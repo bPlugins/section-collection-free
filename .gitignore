@@ -20,3 +20,15 @@ swipeone-mcp-for-email-camping/
 YOUTUBE-API-ACCESS-STEPS.txt
 # Project MCP servers (SwipeOne email campaigns) — local setup, never committed
 .mcp.json
+
+# Internal docs, notes and design files — for our use only, not needed to build or run the plugin
+WPORG-AUDIT.md
+WPORG-MARSET-AUDIT.md
+PRO-BLOCKS-FREEMIUS-PLAN.md
+BUILD-RELEASE.md
+pluginproblem.md
+todo.txt
+bp_design_system/
+email-marketing/
+demo-images/
+.vscode/
