@@ -1,0 +1,482 @@
+.wp-block-bpsc-newsletter-section {
+	* {
+		box-sizing: border-box;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.bpsc-nl-section {
+		width: 100%;
+	}
+
+	.bpsc-nl-container {
+		width: 100%;
+	}
+
+	.bpsc-nl-sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	// ==========================================
+	// Copy column (shared)
+	// ==========================================
+	.bpsc-nl-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.bpsc-nl-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		flex: 0 0 auto;
+	}
+
+	.bpsc-nl-eyebrow {
+		display: inline-block;
+	}
+
+	.bpsc-nl-heading,
+	.bpsc-nl-subheading {
+		margin: 0;
+	}
+
+	.bpsc-nl-fineprint {
+		margin: 0;
+	}
+
+	// ==========================================
+	// Benefits + social proof
+	// ==========================================
+	.bpsc-nl-benefits {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		text-align: left;
+
+		li {
+			display: flex;
+			align-items: flex-start;
+			gap: 10px;
+			margin: 0;
+		}
+	}
+
+	.bpsc-nl-benefit-icon {
+		display: inline-flex;
+		flex: 0 0 auto;
+		margin-top: 3px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	.bpsc-nl-proof {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-nl-avatars {
+		display: flex;
+	}
+
+	.bpsc-nl-avatar {
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		border: 2px solid #fff;
+		margin-left: -10px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		color: #fff;
+		font-size: 14px;
+		font-weight: 600;
+
+		&:first-child {
+			margin-left: 0;
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	// ==========================================
+	// Form
+	// ==========================================
+	.bpsc-nl-form-wrap {
+		width: 100%;
+		max-width: 560px;
+		text-align: left;
+	}
+
+	.bpsc-nl-form {
+		margin: 0;
+		position: relative;
+	}
+
+	.bpsc-nl-fields {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.bpsc-nl-row {
+		display: flex;
+		gap: 10px;
+		align-items: stretch;
+	}
+
+	.bpsc-nl-layout-stacked .bpsc-nl-row {
+		flex-direction: column;
+	}
+
+	.bpsc-nl-field {
+		position: relative;
+		width: 100%;
+	}
+
+	.bpsc-nl-field-email {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.bpsc-nl-input {
+		width: 100%;
+		padding: 0 16px;
+		font-family: inherit;
+		outline: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+		margin: 0;
+	}
+
+	.bpsc-nl-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border: 0;
+		cursor: pointer;
+		font-family: inherit;
+		white-space: nowrap;
+		transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+
+		&:disabled {
+			opacity: 0.7;
+			cursor: progress;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	.bpsc-nl-btn-icon {
+		display: inline-flex;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	.bpsc-nl-spinner {
+		animation: bpsc-nl-spin 0.8s linear infinite;
+	}
+
+	.bpsc-nl-consent {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		text-align: left;
+		font-size: 13px;
+
+		input {
+			margin: 3px 0 0;
+			flex: 0 0 auto;
+		}
+
+		label {
+			cursor: pointer;
+		}
+	}
+
+	.bpsc-nl-privacy-link {
+		text-decoration: underline;
+	}
+
+	// Honeypot: off-screen, not display:none (some bots skip display:none fields).
+	.bpsc-nl-hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.bpsc-nl-status {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 0;
+		margin-top: 10px;
+		outline: none;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.bpsc-nl-status-icon {
+		display: inline-flex;
+		flex: 0 0 auto;
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	// Success: replace the fields with the confirmation message.
+	.bpsc-nl-state-success .bpsc-nl-form {
+		display: none;
+	}
+
+	.bpsc-nl-state-success .bpsc-nl-status {
+		margin-top: 0;
+	}
+
+	// ==========================================
+	// Style 1 - Centered Classic
+	// ==========================================
+	.bpsc-nl-style-1 {
+		.bpsc-nl-copy {
+			gap: 14px;
+		}
+
+		.bpsc-nl-icon {
+			margin-bottom: 4px;
+		}
+	}
+
+	// ==========================================
+	// Style 2 - Split with Benefits
+	// ==========================================
+	.bpsc-nl-split {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: 56px;
+		align-items: center;
+	}
+
+	.bpsc-nl-form-card {
+		padding: 32px;
+		box-shadow: 0 20px 40px -20px rgba(30, 27, 75, 0.25);
+
+		.bpsc-nl-form-wrap {
+			max-width: none;
+		}
+	}
+
+	// ==========================================
+	// Style 3 - Dark Card
+	// ==========================================
+	.bpsc-nl-panel {
+		position: relative;
+		overflow: hidden;
+		padding: 64px 48px;
+	}
+
+	.bpsc-nl-glow {
+		position: absolute;
+		inset: -40% -10% auto auto;
+		width: 60%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(129, 140, 248, 0.45) 0%, rgba(129, 140, 248, 0) 65%);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	// ==========================================
+	// Style 4 - Image Side
+	// ==========================================
+	.bpsc-nl-media-card {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
+		overflow: hidden;
+
+		.bpsc-nl-copy {
+			padding: 48px;
+			justify-content: center;
+		}
+	}
+
+	.bpsc-nl-image {
+		position: relative;
+		overflow: hidden;
+		margin: 12px;
+		min-height: 320px;
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	.bpsc-nl-image-placeholder {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #7dd3fc 0%, #0284c7 100%);
+		color: rgba(255, 255, 255, 0.9);
+
+		svg {
+			width: 72px;
+			height: 72px;
+		}
+	}
+
+	// ==========================================
+	// Style 5 - Slim Strip
+	// ==========================================
+	.bpsc-nl-strip {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+
+		.bpsc-nl-copy {
+			flex-direction: row;
+			align-items: center;
+			gap: 16px;
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+
+		.bpsc-nl-strip-text {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			min-width: 0;
+		}
+
+		.bpsc-nl-strip-form {
+			flex: 0 1 460px;
+			min-width: 0;
+		}
+
+		.bpsc-nl-form-wrap {
+			max-width: none;
+		}
+
+		.bpsc-nl-heading {
+			font-size: 20px;
+		}
+
+		.bpsc-nl-fineprint {
+			margin-top: 6px;
+		}
+	}
+
+	// ==========================================
+	// Responsive
+	// ==========================================
+	@media (max-width: 900px) {
+		.bpsc-nl-split {
+			grid-template-columns: 1fr;
+			gap: 36px;
+		}
+
+		.bpsc-nl-media-card {
+			grid-template-columns: 1fr;
+
+			.bpsc-nl-image {
+				min-height: 220px;
+			}
+
+			.bpsc-nl-copy {
+				padding: 32px 24px;
+			}
+		}
+
+		.bpsc-nl-strip {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 20px;
+
+			.bpsc-nl-strip-form {
+				flex: 1 1 auto;
+			}
+		}
+	}
+
+	@media (max-width: 640px) {
+		.bpsc-nl-row {
+			flex-direction: column;
+		}
+
+		.bpsc-nl-btn {
+			width: 100%;
+		}
+
+		.bpsc-nl-panel {
+			padding: 40px 20px;
+		}
+
+		.bpsc-nl-form-card {
+			padding: 22px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bpsc-nl-spinner {
+			animation: none;
+		}
+
+		.bpsc-nl-input,
+		.bpsc-nl-btn {
+			transition: none;
+		}
+	}
+}
+
+@keyframes bpsc-nl-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

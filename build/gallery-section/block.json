@@ -1,0 +1,431 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/gallery-section",
+  "version": "1.0.0",
+  "title": "Gallery Section",
+  "category": "section-collection",
+  "description": "A photo gallery in grid, masonry, justified or featured layout, with a lightbox, captions, filter tabs and load more, in five styles.",
+  "keywords": [
+    "gallery",
+    "photos",
+    "images",
+    "masonry",
+    "lightbox",
+    "portfolio",
+    "section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "themeStyle": {
+      "type": "object",
+      "default": {
+        "theme": "style-1"
+      }
+    },
+    "sectionTag": {
+      "type": "string",
+      "default": "section"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-138903.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Green lake below rocky mountains",
+          "caption": "Alpine lake",
+          "category": "Nature",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-10717590.webp",
+          "width": 1200,
+          "height": 1800,
+          "alt": "Waves breaking on a rocky coast under a grey sky",
+          "caption": "Rocky coast",
+          "category": "Travel",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-10325024.webp",
+          "width": 1200,
+          "height": 1444,
+          "alt": "Quiet city street between tall buildings in morning light",
+          "caption": "City morning",
+          "category": "City",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-12779583.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Waterfall running down a green mountain into a rocky river",
+          "caption": "Mountain waterfall",
+          "category": "Nature",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-13620670.webp",
+          "width": 1200,
+          "height": 674,
+          "alt": "Smooth sand dune in warm evening light",
+          "caption": "Desert dunes",
+          "category": "Travel",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-14388759.webp",
+          "width": 1200,
+          "height": 2132,
+          "alt": "Narrow cobbled street between old stone buildings",
+          "caption": "Old town",
+          "category": "City",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-15617534.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Green valley with forested hills under a blue sky",
+          "caption": "Green valley",
+          "category": "Nature",
+          "link": ""
+        },
+        {
+          "id": 0,
+          "url": "bpsc-asset:images/defaults/pexels-1449455.webp",
+          "width": 1200,
+          "height": 510,
+          "alt": "City lights reflected in a harbour at night",
+          "caption": "Harbour lights",
+          "category": "City",
+          "link": ""
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "type": "grid",
+        "columns": {
+          "desktop": 4,
+          "tablet": 3,
+          "mobile": 2
+        },
+        "gap": {
+          "desktop": "16px",
+          "tablet": "14px",
+          "mobile": "10px"
+        },
+        "ratio": "4/3",
+        "rowHeight": {
+          "desktop": 260,
+          "tablet": 210,
+          "mobile": 140
+        },
+        "imageSize": "large",
+        "headAlign": "center",
+        "contentMaxWidth": {
+          "desktop": "1200px",
+          "tablet": "100%",
+          "mobile": "100%"
+        }
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isEyebrow": true,
+        "isHeading": true,
+        "isDesc": true,
+        "isCaption": true,
+        "isFilter": false,
+        "isLoadMore": false
+      }
+    },
+    "content": {
+      "type": "object",
+      "default": {
+        "eyebrow": "Gallery",
+        "heading": "Moments worth sharing",
+        "desc": "A look at the places, people and work behind our story.",
+        "headingTag": "h2",
+        "clickAction": "lightbox",
+        "linkNewTab": false,
+        "allLabel": "All",
+        "perPage": 6,
+        "loadMoreText": "Load more"
+      }
+    },
+    "lightbox": {
+      "type": "object",
+      "default": {
+        "isCaption": true,
+        "isCounter": true,
+        "bg": "rgba(12, 14, 18, 0.94)"
+      }
+    },
+    "sectionPadding": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "80px",
+          "right": "32px",
+          "bottom": "80px",
+          "left": "32px"
+        },
+        "tablet": {
+          "top": "64px",
+          "right": "24px",
+          "bottom": "64px",
+          "left": "24px"
+        },
+        "mobile": {
+          "top": "48px",
+          "right": "16px",
+          "bottom": "48px",
+          "left": "16px"
+        }
+      }
+    },
+    "sectionMargin": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "tablet": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "mobile": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "default": {
+        "type": "solid",
+        "color": "#FFFFFF",
+        "gradient": "linear-gradient(135deg, #FFFFFF 0%, #EEF4F3 100%)",
+        "overlayColor": "rgba(0,0,0,0)",
+        "image": {
+          "url": ""
+        },
+        "position": "center center",
+        "repeat": "no-repeat",
+        "size": "cover"
+      }
+    },
+    "item": {
+      "type": "object",
+      "default": {
+        "radius": 12,
+        "captionMode": "hover",
+        "hoverEffect": "zoom",
+        "overlay": "rgba(15, 23, 42, 0.6)",
+        "shadow": "none",
+        "border": {
+          "width": 0,
+          "style": "solid",
+          "color": "#E5E7EB"
+        },
+        "frame": 0,
+        "frameBg": "#FFFFFF"
+      }
+    },
+    "eyebrowStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F4E8C",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 12
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0.02em"
+        }
+      }
+    },
+    "headingStyle": {
+      "type": "object",
+      "default": {
+        "color": "#14233A",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 38,
+            "tablet": 32,
+            "mobile": 28
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "-0.01em"
+        }
+      }
+    },
+    "descStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4B5A6B",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 17,
+            "tablet": 16,
+            "mobile": 15
+          },
+          "lineHeight": "1.6",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "captionStyle": {
+      "type": "object",
+      "default": {
+        "color": "#FFFFFF",
+        "belowColor": "#14233A",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 14
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "filterStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4B5A6B",
+        "bg": "#F1F4F8",
+        "activeColor": "#FFFFFF",
+        "activeBg": "#1F4E8C",
+        "radius": 999,
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 14,
+            "tablet": 14,
+            "mobile": 13
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "buttonStyle": {
+      "type": "object",
+      "default": {
+        "color": "#FFFFFF",
+        "bg": "#1F4E8C",
+        "hoverColor": "#FFFFFF",
+        "hoverBg": "#173B6B",
+        "radius": 10,
+        "padding": {
+          "desktop": {
+            "top": "12px",
+            "right": "26px",
+            "bottom": "12px",
+            "left": "26px"
+          },
+          "tablet": {
+            "top": "12px",
+            "right": "24px",
+            "bottom": "12px",
+            "left": "24px"
+          },
+          "mobile": {
+            "top": "11px",
+            "right": "22px",
+            "bottom": "11px",
+            "left": "22px"
+          }
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 14
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "accent": {
+      "type": "string",
+      "default": "#1F4E8C"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

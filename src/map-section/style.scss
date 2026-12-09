@@ -1,0 +1,220 @@
+// IMPORTANT: We never style .wp-block-bpsc-map-section directly so that themes which
+// apply padding/margin to .wp-block-* / .alignfull don't break our layout.
+// All styles target the inner .bpscMsSection wrapper.
+
+.bpscMsSection {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.bpscMsWrapper {
+		margin: 0 auto;
+		width: 100%;
+	}
+
+	.bpscMsInner {
+		display: flex;
+		width: 100%;
+	}
+
+	&[data-layout="side-by-side-right"] .bpscMsInner,
+	.bpscMsInner[data-layout="side-by-side-right"] {
+		flex-direction: row;
+		align-items: stretch;
+	}
+
+	&[data-layout="side-by-side-left"] .bpscMsInner,
+	.bpscMsInner[data-layout="side-by-side-left"] {
+		flex-direction: row-reverse;
+		align-items: stretch;
+	}
+
+	&[data-layout="map-top"] .bpscMsInner,
+	.bpscMsInner[data-layout="map-top"] {
+		flex-direction: column-reverse;
+	}
+
+	&[data-layout="map-bottom"] .bpscMsInner,
+	.bpscMsInner[data-layout="map-bottom"] {
+		flex-direction: column;
+	}
+
+	.bpscMsInner[data-layout="overlay"] {
+		position: relative;
+		display: block;
+
+		.bpscMsMap {
+			width: 100% !important;
+		}
+
+		.bpscMsContent {
+			position: absolute;
+			top: 50%;
+			left: 24px;
+			transform: translateY(-50%);
+			// above the map panes (z-index 400) — at 2 the card was hidden under the map
+			z-index: 450;
+		}
+
+		// Tablets and phones: the full-width card slid off the right edge → stack it under the map
+		@media only screen and (max-width: 1024px) {
+			.bpscMsContent {
+				position: relative;
+				top: auto;
+				left: auto;
+				transform: none;
+				width: 100% !important;
+				margin-top: 20px;
+			}
+		}
+	}
+
+	.bpscMsContent {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		overflow: hidden;
+	}
+
+	.bpscMsMap {
+		position: relative;
+		overflow: hidden;
+		min-height: 320px;
+
+		.bpscMsMapEl {
+			width: 100%;
+			height: 100%;
+			min-height: inherit;
+		}
+
+		.leaflet-popup-content-wrapper {
+			border-radius: 12px;
+			box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+			padding: 4px 6px;
+		}
+
+		.leaflet-popup-content {
+			margin: 12px 14px;
+			font-family: inherit;
+
+			.bpscMsPopupTitle {
+				font-weight: 600;
+				font-size: 14px;
+				margin-bottom: 4px;
+				color: #0f172a;
+			}
+
+			.bpscMsPopupDesc {
+				font-size: 13px;
+				color: #475569;
+				line-height: 1.5;
+			}
+		}
+
+		.leaflet-container {
+			font-family: inherit;
+		}
+
+		/* Remove the faint seams between map tiles. Stretching tiles to 256.5px
+		   blurred their edges and drew light lines; blending overlapping edges
+		   (Leaflet's recommended fix) hides the sub-pixel gaps without resizing. */
+		.leaflet-container img.leaflet-tile {
+			mix-blend-mode: plus-lighter;
+		}
+	}
+
+	.bpscMsBadge {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		letter-spacing: 0.06em;
+		padding: 6px 14px;
+		border-radius: 999px;
+		margin: 0 0 16px 0;
+	}
+
+	.bpscMsTitle {
+		margin: 0 0 12px 0;
+	}
+
+	.bpscMsDescription {
+		margin: 0;
+	}
+
+	.bpscMsContacts {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.bpscMsContactItem {
+		display: flex;
+		align-items: flex-start;
+		gap: 16px;
+
+		.bpscMsContactIcon {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			line-height: 1;
+
+			svg {
+				display: block;
+				fill: currentColor;
+			}
+		}
+
+		.bpscMsContactBody {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		.bpscMsContactLabel {
+			margin: 0 0 2px 0;
+		}
+
+		.bpscMsContactValue {
+			margin: 0;
+			word-break: break-word;
+		}
+	}
+
+	.bpscMsButton {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		cursor: pointer;
+		border: 0;
+		width: fit-content;
+		transition: all 0.3s ease;
+
+		.bpscMsButtonIcon {
+			display: inline-flex;
+			align-items: center;
+			line-height: 1;
+
+			svg {
+				display: block;
+				fill: currentColor;
+			}
+		}
+	}
+
+	// Alignment helpers (text/badge alignment within content)
+	&[data-alignment="left"] .bpscMsContent,
+	[data-alignment="left"] & .bpscMsContent { text-align: left; align-items: flex-start; }
+
+	&[data-alignment="center"] .bpscMsContent,
+	[data-alignment="center"] & .bpscMsContent { text-align: center; align-items: center; }
+
+	&[data-alignment="right"] .bpscMsContent,
+	[data-alignment="right"] & .bpscMsContent { text-align: right; align-items: flex-end; }
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-map-section', (), () );

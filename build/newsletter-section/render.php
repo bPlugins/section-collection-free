@@ -1,0 +1,79 @@
+<?php
+/**
+ * Newsletter Section - server-side render.
+ *
+ * Emits the hydration node for view.js. The admin-notification settings
+ * (recipient, subject) are registered server-side keyed by an opaque form id
+ * and then REMOVED from the attributes, so they never reach the browser.
+ *
+ * @package SectionCollection
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$bpsc_nl_id      = wp_unique_id( 'bpscNewsletterSection-' );
+$bpsc_nl_attrs   = is_array( $attributes ) ? $attributes : [];
+$bpsc_nl_notify  = isset( $bpsc_nl_attrs['notify'] ) && is_array( $bpsc_nl_attrs['notify'] ) ? $bpsc_nl_attrs['notify'] : [];
+$bpsc_nl_form    = isset( $bpsc_nl_attrs['form'] ) && is_array( $bpsc_nl_attrs['form'] ) ? $bpsc_nl_attrs['form'] : [];
+$bpsc_nl_mode    = isset( $bpsc_nl_form['mode'] ) && 'external' === $bpsc_nl_form['mode'] ? 'external' : 'store';
+$bpsc_nl_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
+$bpsc_nl_form_id = '';
+
+// Position among the newsletter blocks of the same post in this request. A request-wide global,
+// not a `static`: a static inside this render file was not shared between blocks, so every block
+// on a page got position 1 (one shared id, and the last block's notification settings won).
+if ( ! isset( $GLOBALS['bpsc_nl_positions'] ) || ! is_array( $GLOBALS['bpsc_nl_positions'] ) ) {
+	$GLOBALS['bpsc_nl_positions'] = [];
+}
+$GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] = ( isset( $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] ) ? (int) $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] : 0 ) + 1;
+$bpsc_nl_position = $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ];
+
+if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) ) {
+	$bpsc_nl_form_id = BPSCNewsletterNotify::formId( $bpsc_nl_post_id, $bpsc_nl_position );
+	BPSCNewsletterNotify::register(
+		$bpsc_nl_form_id,
+		! empty( $bpsc_nl_notify['enabled'] ),
+		isset( $bpsc_nl_notify['recipient'] ) ? (string) $bpsc_nl_notify['recipient'] : '',
+		isset( $bpsc_nl_notify['subject'] ) ? (string) $bpsc_nl_notify['subject'] : ''
+	);
+}
+
+// Sanitize rich-text copy server-side: block attributes are not run through
+// kses on save, and the front end renders heading/sub-heading as HTML.
+$bpsc_nl_kses = [
+	'strong' => [],
+	'b'      => [],
+	'em'     => [],
+	'i'      => [],
+	'br'     => [],
+	'span'   => [ 'class' => true ],
+	'a'      => [ 'href' => true, 'target' => true, 'rel' => true ],
+];
+foreach ( [ 'heading', 'subheading' ] as $bpsc_nl_key ) {
+	if ( isset( $bpsc_nl_attrs['content'][ $bpsc_nl_key ] ) ) {
+		$bpsc_nl_attrs['content'][ $bpsc_nl_key ] = wp_kses(
+			(string) $bpsc_nl_attrs['content'][ $bpsc_nl_key ],
+			$bpsc_nl_kses,
+			[ 'http', 'https', 'mailto', 'tel' ]
+		);
+	}
+}
+
+// Never expose notification settings to the browser.
+unset( $bpsc_nl_attrs['notify'] );
+
+// External mode: only https action URLs are allowed.
+if ( isset( $bpsc_nl_attrs['form']['externalAction'] ) ) {
+	$bpsc_nl_action = esc_url_raw( (string) $bpsc_nl_attrs['form']['externalAction'], [ 'https' ] );
+	$bpsc_nl_attrs['form']['externalAction'] = $bpsc_nl_action;
+}
+
+$bpsc_nl_attrs['runtime'] = [
+	'endpoint' => esc_url_raw( rest_url( 'bpsc/v1/submit/newsletter' ) ),
+	'formId'   => $bpsc_nl_form_id,
+	'sourceId' => $bpsc_nl_post_id,
+];
+?>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_nl_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_nl_attrs ) ); ?>'></div>

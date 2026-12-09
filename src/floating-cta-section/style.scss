@@ -1,0 +1,443 @@
+.wp-block-bpsc-floating-cta-section {
+
+  /* Scoped reset – only inside our block wrapper, not site-wide */
+  .bpsc-fcs,
+  .bpsc-fcs * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .bpsc-fcs a {
+    text-decoration: none;
+    outline: none;
+  }
+}
+
+/* ===========================================================
+   All floating / static CTA styles are scoped under .bpsc-fcs
+   so they never collide with other blocks or themes.
+   .bpsc-fcs lives on both the floating wrapper (position:fixed,
+   escapes the block in the layout but stays in DOM) and on the
+   static backend wrapper.
+   =========================================================== */
+
+.bpsc-fcs.floating-cta-wrapper {
+  position: fixed;
+  z-index: 9999;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease,
+    box-shadow 0.2s ease;
+  will-change: transform, left, top;
+}
+
+/* Static version for backend */
+.bpsc-fcs.floating-cta-static {
+  position: relative;
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.bpsc-fcs .cta-banner-static {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Position presets (fallback) */
+.bpsc-fcs.floating-cta-wrapper[data-position="top-left"] {
+  left: 20px;
+  top: 20px;
+  right: auto;
+  bottom: auto;
+}
+
+.bpsc-fcs.floating-cta-wrapper[data-position="top-right"] {
+  left: auto;
+  top: 20px;
+  right: 20px;
+  bottom: auto;
+}
+
+.bpsc-fcs.floating-cta-wrapper[data-position="bottom-left"] {
+  left: 20px;
+  top: auto;
+  right: auto;
+  bottom: 20px;
+}
+
+.bpsc-fcs.floating-cta-wrapper[data-position="bottom-right"] {
+  left: auto;
+  top: auto;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* Banner Container */
+.bpsc-fcs .cta-banner {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 16px 24px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  cursor: grab;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  min-width: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bpsc-fcs .cta-banner:active {
+  cursor: grabbing;
+}
+
+.bpsc-fcs.floating-cta-wrapper.dragging .cta-banner {
+  cursor: grabbing;
+  opacity: 0.9;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Minimized State */
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-banner {
+  padding: 12px 20px;
+  min-width: auto;
+  cursor: pointer;
+}
+
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-text h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-text p,
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-button span,
+.bpsc-fcs.floating-cta-wrapper.minimized .button-icon {
+  display: none;
+}
+
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-actions {
+  gap: 8px;
+}
+
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-minimize {
+  display: none;
+}
+
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-restore {
+  display: inline-flex;
+}
+
+/* Content Layout */
+.bpsc-fcs .cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.bpsc-fcs .cta-text {
+  flex: 1;
+}
+
+.bpsc-fcs .cta-text h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bpsc-fcs .cta-text p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Badges */
+.bpsc-fcs .badge-discount {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  animation: bpsc-fcs-pulse 2s infinite;
+}
+
+.bpsc-fcs .stat-counter {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffd93d;
+  backdrop-filter: blur(4px);
+}
+
+/* Actions Container */
+.bpsc-fcs .cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* CTA Button */
+.bpsc-fcs .cta-button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.bpsc-fcs .cta-button:hover {
+  transform: translateY(-2px);
+}
+
+.bpsc-fcs .cta-button:active {
+  transform: translateY(0);
+}
+
+.bpsc-fcs .button-icon {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.bpsc-fcs .cta-button:hover .button-icon {
+  transform: translateX(4px);
+}
+
+/* Minimize & Restore Buttons */
+.bpsc-fcs .cta-minimize,
+.bpsc-fcs .cta-restore {
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.bpsc-fcs .cta-minimize:hover,
+.bpsc-fcs .cta-restore:hover {
+  transform: scale(1.05);
+}
+
+.bpsc-fcs.floating-cta-wrapper[data-position*="top"] .cta-tooltip {
+  bottom: auto;
+  top: -30px;
+}
+
+/* Scroll Hide/Show Animations */
+.bpsc-fcs.floating-cta-wrapper.hide-cta {
+  animation: bpsc-fcs-slideOut 0.3s ease forwards;
+}
+
+.bpsc-fcs.floating-cta-wrapper.show-cta {
+  animation: bpsc-fcs-slideIn 0.3s ease forwards;
+}
+
+/* Animations (namespaced to avoid clashing with other plugins) */
+@keyframes bpsc-fcs-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bpsc-fcs-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes bpsc-fcs-slideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes bpsc-fcs-slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+    visibility: visible;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Entry Animation */
+@keyframes bpsc-fcs-floatIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bpsc-fcs.floating-cta-wrapper {
+  animation: bpsc-fcs-floatIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bpsc-fcs .cta-banner,
+  .bpsc-fcs .cta-banner-static {
+    padding: 12px 16px;
+    min-width: 240px;
+    max-width: 90vw;
+  }
+
+  .bpsc-fcs .cta-content {
+    gap: 12px;
+    flex-direction: row;
+  }
+
+  .bpsc-fcs .cta-text h3 {
+    gap: 6px;
+  }
+
+  .bpsc-fcs .badge-discount {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .bpsc-fcs .stat-counter {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .bpsc-fcs .cta-button {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .bpsc-fcs .cta-minimize,
+  .bpsc-fcs .cta-restore {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .bpsc-fcs .cta-tooltip,
+  .bpsc-fcs .cta-tooltip-static {
+    font-size: 10px;
+    padding: 5px 10px;
+    white-space: nowrap;
+    bottom: -25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bpsc-fcs .cta-content {
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .bpsc-fcs .cta-button {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .bpsc-fcs .badge-discount {
+    font-size: 9px;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .bpsc-fcs .cta-banner {
+    cursor: default;
+  }
+
+  .bpsc-fcs .cta-button,
+  .bpsc-fcs .cta-minimize,
+  .bpsc-fcs .cta-restore {
+    cursor: pointer;
+    min-height: 40px;
+  }
+
+  .bpsc-fcs .cta-button {
+    padding: 10px 16px;
+  }
+
+  .bpsc-fcs .cta-minimize,
+  .bpsc-fcs .cta-restore {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .bpsc-fcs.floating-cta-wrapper,
+  .bpsc-fcs.floating-cta-static {
+    display: none !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .bpsc-fcs .cta-banner,
+  .bpsc-fcs .cta-banner-static {
+    border: 2px solid white;
+  }
+
+  .bpsc-fcs .badge-discount,
+  .bpsc-fcs .cta-button {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .bpsc-fcs.floating-cta-wrapper,
+  .bpsc-fcs .cta-banner,
+  .bpsc-fcs .cta-button,
+  .bpsc-fcs .badge-discount,
+  .bpsc-fcs .cta-tooltip {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.bpsc-fcs.minimized {
+  display: none;
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-floating-cta-section', (), () );

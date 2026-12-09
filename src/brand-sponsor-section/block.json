@@ -1,0 +1,257 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bpsc/brand-sponsor-section",
+	"version": "1.0.0",
+	"title": "Brand Sponsor Section",
+	"category": "section-collection",
+	"description": "A modern, fully responsive Brand Sponsor Section plugin that displays dynamic sponsor logos with smooth floating animations and a professional, premium layout for WordPress websites.",
+	"keywords": [
+		"Brand Sponsor Section"
+	],
+	"textdomain": "section-collection",
+	"attributes": {
+		"sponsors": {
+			"type": "array",
+			"default": [
+				{
+					"name": "Brightfield",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22252%22%20height%3D%2264%22%20viewBox%3D%220%200%20252%2064%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2232%22%20r%3D%2228%22%20fill%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2240%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2222%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%2270%22%20y%3D%2241%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3EBrightfield%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Harbourline",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22259%22%20height%3D%2264%22%20viewBox%3D%220%200%20259%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Cpath%20d%3D%22M4%2034%20Q13%2020%2022%2034%20T40%2034%22%20fill%3D%22none%22%20stroke%3D%22%230f766e%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2228%22%20fill%3D%22%231e293b%22%3E%3Ctspan%20font-weight%3D%22800%22%20fill%3D%22%230f766e%22%3EHarbou%3C%2Ftspan%3E%3Ctspan%20font-weight%3D%22400%22%3Erline%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Kestrel",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%2264%22%20viewBox%3D%220%200%20192%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Cpath%20d%3D%22M22%2012%20L39%2046%20H5%20Z%22%20fill%3D%22%23c2410c%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Georgia%2C%20Times%2C%20serif'%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3EKestrel%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Lumen Labs",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22242%22%20height%3D%2264%22%20viewBox%3D%220%200%20242%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2230%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%237c3aed%22%20stroke-width%3D%226%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2228%22%20fill%3D%22%231e293b%22%3E%3Ctspan%20font-weight%3D%22800%22%20fill%3D%22%237c3aed%22%3ELumen%3C%2Ftspan%3E%3Ctspan%20font-weight%3D%22400%22%3E%20Labs%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Meridian",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22203%22%20height%3D%2264%22%20viewBox%3D%220%200%20203%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%22199%22%20height%3D%2256%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%3Cg%20transform%3D%22translate(13.3%206.5)%20scale(0.85)%22%3E%3Crect%20x%3D%2211%22%20y%3D%2219%22%20width%3D%2222%22%20height%3D%2222%22%20fill%3D%22%23b45309%22%20transform%3D%22rotate(45%2022%2030)%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2258%22%20y%3D%2241%22%20font-family%3D'Georgia%2C%20Times%2C%20serif'%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3EMeridian%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Oakridge",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22210%22%20height%3D%2264%22%20viewBox%3D%220%200%20210%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Cpath%20d%3D%22M8%2046%20C8%2022%2024%2012%2038%2012%20C38%2034%2026%2046%208%2046%20Z%22%20fill%3D%22%2315803d%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Georgia%2C%20Times%2C%20serif'%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3EOakridge%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Northstar",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22220%22%20height%3D%2264%22%20viewBox%3D%220%200%20220%2064%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2232%22%20r%3D%2228%22%20fill%3D%22%23ca8a04%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%2240%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2222%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EN%3C%2Ftext%3E%3Ctext%20x%3D%2270%22%20y%3D%2241%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3ENorthstar%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Tidewater",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22229%22%20height%3D%2264%22%20viewBox%3D%220%200%20229%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Cpath%20d%3D%22M4%2034%20Q13%2020%2022%2034%20T40%2034%22%20fill%3D%22none%22%20stroke%3D%22%230369a1%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Georgia%2C%20Times%2C%20serif'%20font-size%3D%2228%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3ETidewater%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Cobalt",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22166%22%20height%3D%2264%22%20viewBox%3D%220%200%20166%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%22162%22%20height%3D%2256%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%231d4ed8%22%20stroke-width%3D%223%22%2F%3E%3Cg%20transform%3D%22translate(13.3%206.5)%20scale(0.85)%22%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%231d4ed8%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2258%22%20y%3D%2241%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%231e293b%22%3ECobalt%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				},
+				{
+					"name": "Pinecrest",
+					"logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22225%22%20height%3D%2264%22%20viewBox%3D%220%200%20225%2064%22%3E%3Cg%20transform%3D%22translate(-0.20000000000000284%20-1)%20scale(1.1)%22%3E%3Cpath%20d%3D%22M22%2012%20L39%2046%20H5%20Z%22%20fill%3D%22%23166534%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2254%22%20y%3D%2242%22%20font-family%3D'Arial%2C%20Helvetica%2C%20sans-serif'%20font-size%3D%2228%22%20fill%3D%22%231e293b%22%3E%3Ctspan%20font-weight%3D%22800%22%20fill%3D%22%23166534%22%3EPinec%3C%2Ftspan%3E%3Ctspan%20font-weight%3D%22400%22%3Erest%3C%2Ftspan%3E%3C%2Ftext%3E%3C%2Fsvg%3E",
+					"url": ""
+				}
+			]
+		},
+		"sectionHeader": {
+			"type": "object",
+			"default": {
+				"isHide": false,
+				"title": "Our Trusted Sponsors",
+				"description": "We are proud to be supported by industry-leading organizations."
+			}
+		},
+		"layout": {
+			"type": "object",
+			"default": {
+				"section": {
+					"margin": {
+						"desktop": {
+							"top": "0px",
+							"right": "0px",
+							"bottom": "0px",
+							"left": "0px"
+						},
+						"tablet": {
+							"top": "0px",
+							"right": "0px",
+							"bottom": "0px",
+							"left": "0px"
+						},
+						"mobile": {
+							"top": "0px",
+							"right": "0px",
+							"bottom": "0px",
+							"left": "0px"
+						}
+					},
+					"padding": {
+						"desktop": {
+							"top": "90px",
+							"right": "20px",
+							"bottom": "90px",
+							"left": "20px"
+						},
+						"tablet": {
+							"top": "90px",
+							"right": "20px",
+							"bottom": "90px",
+							"left": "20px"
+						},
+						"mobile": {
+							"top": "56px",
+							"right": "16px",
+							"bottom": "56px",
+							"left": "16px"
+						}
+					},
+					"minHeight": {
+						"desktop": "70vh",
+						"tablet": "70vh",
+						"mobile": "70vh"
+					},
+					"gap": "26px"
+				},
+				"cards": {
+					"minHeight": {
+						"desktop": "120px",
+						"tablet": "120px",
+						"mobile": "120px"
+					},
+					"width": {
+						"desktop": "260px",
+						"tablet": "214px",
+						"mobile": "46%"
+					},
+					"borderRadius": {
+						"top": "18px",
+						"right": "18px",
+						"bottom": "18px",
+						"left": "18px"
+					}
+				}
+			}
+		},
+		"styles": {
+			"type": "object",
+			"default": {
+				"sectionBg": {
+					"type": "solid",
+					"overlayColor": "rgba(0, 0, 0, 0)",
+					"position": "center center",
+					"image": {
+						"url": ""
+					},
+					"color": "#ffffff",
+					"gradient": "linear-gradient(135deg, #4a90e2, #2c5282)",
+					"repeat": "no-repeat",
+					"size": "cover"
+				},
+				"cardBg": {
+					"type": "gradient",
+					"overlayColor": "rgba(0, 0, 0, 0)",
+					"position": "center center",
+					"image": {
+						"url": ""
+					},
+					"color": "#ffffff",
+					"gradient": "linear-gradient(180deg, #fcfcfc, #dadada)",
+					"repeat": "no-repeat",
+					"size": "cover"
+				},
+				"title": {
+					"color": "#000",
+					"typo": {
+						"fontCategory": "sans-serif",
+						"fontFamily": "Default",
+						"fontSize": {
+							"desktop": 36,
+							"tablet": 36,
+							"mobile": 36
+						},
+						"fontVariant": 400,
+						"fontWeight": 700,
+						"isUploadFont": true,
+						"lineHeight": 0,
+						"textDecoration": "",
+						"textTransform": "none"
+					}
+				},
+				"description": {
+					"color": "#94a3b8",
+					"typo": {
+						"fontCategory": "sans-serif",
+						"fontFamily": "Default",
+						"fontSize": {
+							"desktop": 14,
+							"tablet": 16,
+							"mobile": 16
+						},
+						"fontVariant": 400,
+						"fontWeight": 400,
+						"isUploadFont": true,
+						"lineHeight": 0,
+						"textDecoration": "",
+						"textTransform": "none"
+					}
+				},
+				"cardBorder": {
+					"normal": {
+						"color": "#1e293b",
+						"style": "solid",
+						"width": "1px"
+					},
+					"hover": {
+						"color": "#38bdf8",
+						"style": "solid",
+						"width": "1px"
+					}
+				}
+			}
+		},
+		"options": {
+			"type": "object",
+			"default": {
+				"isNewTab": true,
+				"isAnimation": true,
+				"isGrayscale": true,
+				"showName": false
+			}
+		},
+		"alignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:../index.js",
+	"style": "file:./view.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

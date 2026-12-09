@@ -1,0 +1,171 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/slider-section",
+  "version": "1.0.1",
+  "title": "Slider Section",
+  "category": "section-collection",
+  "description": "A lightweight WordPress slider section plugin that lets you easily create and customize responsive sliders to showcase content, images, or promotions anywhere on your site.",
+  "keywords": ["Slider Section"],
+  "textdomain": "section-collection",
+  "attributes": {
+    "slides": {
+      "type": "array",
+      "default": [
+        {
+          "image": "bpsc-asset:images/defaults/pexels-brunxs-37779331-1-scaled.webp",
+          "heading": "Slide 1",
+          "content": "Holisticly reconceptualize long-term high-impact technologies after reliable information. Synergistically reintermediate.",
+					"button":{
+						"status":false,
+						"title":"Click Now",
+						"url":"#"
+					},
+          "bgImgOn": true,
+          "bgColor": "#fff"
+        },
+        {
+          "image": "bpsc-asset:images/defaults/pexels-sergeispas-1151756-36295083-scaled.webp",
+          "heading": "Slide 2",
+          "content": "Compellingly provide access to granular leadership without client-centric bandwidth. Intrinsicly create error-free.",
+          "button": {
+            "status": false,
+            "title": "Click Now",
+            "url": "#"
+          },
+          "bgImgOn": true,
+          "bgColor": "#fff"
+        },
+        {
+          "image": "bpsc-asset:images/defaults/pexels-jorge-runnacles-320379648-13681633-scaled.webp",
+          "heading": "Slide 3",
+          "content": "Phosfluorescently expedite clicks-and-mortar initiatives and intuitive total linkage. Assertively expedite ",
+          "button": {
+            "status": false,
+            "title": "Click Now",
+            "url": "#"
+          },
+          "bgImgOn": true,
+          "bgColor": "#fff"
+        }
+      ]
+    },
+    "borderRedius": {
+      "type": "object",
+      "default": {
+        "top": "0px",
+        "right": "0px",
+        "bottom": "0px",
+        "left": "0px"
+      }
+    },
+    "sliderEffect": {
+      "type": "string",
+      "default": "slide"
+    },
+    "navigationBtn": {
+      "type": "boolean",
+      "default": true
+    },
+    "keyboardControl": {
+      "type": "boolean",
+      "default": true
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false
+    },
+    "autoPlay": {
+      "type": "object",
+      "default": {
+        "status": false,
+        "delay": 5000,
+        "disableOnInteraction": false
+      }
+    },
+    "height": {
+      "type": "string",
+      "default": "600px"
+    },
+    "width": {
+      "type": "string",
+      "default": "100%"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "alignment": {
+      "type": "string",
+      "default": ""
+    },
+    "styles": {
+      "type": "object",
+      "default": {
+        "heading":{
+          "color":"#000",
+          "typo":{
+            "fontCategory": "sans-serif",
+            "fontFamily": "Default",
+            "fontSize": {
+              "desktop": 46,
+              "tablet": 36,
+              "mobile": 22
+            },
+            "fontVariant": 400,
+            "fontWeight": 700,
+            "isUploadFont": true,
+            "lineHeight": 0,
+            "textDecoration": "",
+            "textTransform": "none"
+          }
+        },
+        "content":{
+          "color":"#000",
+          "typo":{
+            "fontCategory": "sans-serif",
+            "fontFamily": "Default",
+            "fontSize": {
+              "desktop": 18,
+              "tablet": 16,
+              "mobile": 16
+            },
+            "fontVariant": 400,
+            "fontWeight": 400,
+            "isUploadFont": true,
+            "lineHeight": 0,
+            "textDecoration": "",
+            "textTransform": "none"
+          }
+        },
+        "button":{
+          "colors":{
+            "color":"#fff",
+            "bg":"#000"
+          },
+          "hovColors":{
+            "color": "#fff",
+            "bg": "#303030"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "default": {
+				"isNewTab":false
+			}
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

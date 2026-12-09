@@ -1,0 +1,35 @@
+// Theme-proof link reset for a section's front end.
+//
+// Some themes underline every link in page content with very specific selectors, e.g. OceanWP:
+// `.page:not(.elementor-page):not(.woocommerce-page) .entry a:not(.wp-block-button__link)…` (6 classes),
+// which beats a section's own `.wp-block-x .btn { text-decoration: none }`. `:not(#bpsc-tlr)` matches
+// every block but adds ID weight, so this reset wins without !important.
+//
+// Only text-decoration is reset (button shadows, borders and colours are left alone). Links a section
+// underlines ON PURPOSE are listed so they keep their underline:
+//   $always: selectors underlined all the time      (e.g. '.bpsc-cf-privacy-link')
+//   $hover:  selectors underlined only on hover      (e.g. '.bpsc-ipb-crumb-link')
+//
+// Usage at the end of a block's style.scss:
+//   @import "../utils/theme-link-reset";
+//   @include bpsc-theme-link-reset( '.wp-block-bpsc-contact-form-section', ( '.bpsc-cf-privacy-link' ), ( 'a.bpsc-cf-info-value' ) );
+@mixin bpsc-theme-link-reset( $root, $always: (), $hover: () ) {
+	#{$root}:not(#bpsc-tlr) {
+		a {
+			text-decoration: none;
+		}
+
+		@each $sel in $always {
+			#{$sel} {
+				text-decoration: underline;
+			}
+		}
+
+		@each $sel in $hover {
+			#{$sel}:hover,
+			#{$sel}:focus-visible {
+				text-decoration: underline;
+			}
+		}
+	}
+}

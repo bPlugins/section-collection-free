@@ -1,0 +1,10 @@
+.wp-block-bpsc-newsletter-section {
+	.bpsc-nl-section {
+		width: 100%;
+	}
+
+	// The form is inert in the editor; keep the cursor honest.
+	.bpsc-nl-btn {
+		cursor: default;
+	}
+}

@@ -1,0 +1,10 @@
+.wp-block-bpsc-contact-form-section {
+	.bpsc-cf-section {
+		width: 100%;
+	}
+
+	// The form is inert in the editor; keep the cursor honest.
+	.bpsc-cf-btn {
+		cursor: default;
+	}
+}

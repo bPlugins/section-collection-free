@@ -1,0 +1,65 @@
+@import "../utils/settings-spacing";
+
+.wp-block-bpsc-gallery-section {
+	// Links never navigate inside the editor.
+	.bpsc-gl-link {
+		pointer-events: none;
+	}
+
+	.bpsc-gl-eyebrow[contenteditable],
+	.bpsc-gl-heading[contenteditable],
+	.bpsc-gl-desc[contenteditable] {
+		min-width: 40px;
+	}
+}
+
+// ── Settings sidebar ───────────────────────────────────────────────────────
+.bpsc-gl-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bpsc-gl-items .itemsPanelBody {
+	padding-bottom: 8px;
+}
+
+.bpsc-gl-item-settings {
+	> * + * {
+		margin-top: 12px;
+	}
+
+	.components-base-control {
+		margin-bottom: 0;
+	}
+
+	// Small preview of the chosen image under the URL field.
+	.bpsc-gl-item-preview {
+		display: block;
+		width: 100%;
+		max-height: 140px;
+		border-radius: 4px;
+		object-fit: cover;
+		background: #f0f0f0;
+	}
+}
+
+// No blue frame / focus ring after a mouse click in the sidebar; keyboard users keep it.
+// The blue border bpl-tools draws around an opened panel is the plugin's design: KEEP it.
+.bpsc-gl-settings {
+	button,
+	a,
+	[role="button"],
+	.components-button {
+		&:focus:not(:focus-visible) {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+}
+
+// Space between every setting (General + Style tabs) — see src/utils/_settings-spacing.scss.
+.bpsc-gl-settings {
+	@include bpsc-settings-spacing;
+}

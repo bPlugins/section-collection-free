@@ -1,0 +1,152 @@
+// Feature Details
+// 2.0.15: new Image Fit — "show the whole image" (default; the image was cropped, badly on phones) or "fill
+// the box"; the button had its focus outline removed — restored; space between the text and the image.
+
+.wp-block-feature-details-feature-details {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+  .featureDetailsMain{
+    overflow: hidden;
+  }
+
+
+	.featureDetailsSectionWrapper{
+		// max-width: 1200px;
+		margin: 0 auto;
+	}
+	
+.featureDetailsSection {
+  position: relative;
+  isolation: isolate;
+
+}
+
+
+.featureDetailsSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+ 
+  background-color: rgba(14, 14, 16, 0.1);
+}
+
+
+
+
+.featureDetailsSectionContainerContent {
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center !important;
+}
+
+/* Bootstrap gutter system */
+.featureDetailsSectionContainerContent > * {
+  flex-shrink: 0;
+  width: 100%;
+  // max-width: 100%;
+
+}
+
+/* Text section styles */
+.featureDetailsSectionContainerContentText {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .featureDetailsSectionContainerContentText {
+    flex: 0 0 auto;
+    width: 50%;
+    padding-right: 32px; // the text ran right up to the image
+  }
+}
+
+/* Image container */
+.featureDetailsSectionContainerContentImageContainer {
+  // height: 350px;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .featureDetailsSectionContainerContentImageContainer {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+
+/* Image itself */
+.featureDetailsSectionContainerContentImage {
+  width: 100%;
+  height: 100% !important;
+   display: block;
+  // vertical-align: middle;
+  object-fit: cover;
+    object-position: center; 
+   
+
+}
+
+/* ✅ Responsive stack at 800px */
+@media (max-width: 800px) {
+  .featureDetailsSectionContainerContent {
+    flex-direction: column;
+  }
+
+  .featureDetailsSectionContainerContentText,
+  .featureDetailsSectionContainerContentImageContainer {
+    width: 100% !important;
+    // height: fit-content !important;
+    // height: 300px !important;
+  }
+
+  .featureDetailsSectionContainerContentImage {
+      width: 100%;
+       height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+}
+
+.featureDetailsButton{
+  margin-top: 20px;
+  display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background-color: #D14E2C;
+    padding: 8px 20px;
+    // color:#FCFCFD;
+    // border-radius: 4px;
+    svg{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      // fill: red;
+    }
+
+}
+.featureDetailsHeading{
+  margin: 0;
+}
+
+.featureDetailsButton:focus-visible{
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.featureDetailsSectionContainerContentImage.is-contain{
+  object-fit: contain;
+}
+
+
+ 
+
+}

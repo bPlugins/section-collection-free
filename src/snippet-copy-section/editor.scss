@@ -1,0 +1,262 @@
+/**
+ * Editor-only styles for the Snippet Copy Block.
+ */
+
+.wp-block-bpsc-snippet-copy-section {
+	/* Card header in editor */
+	.snippet-copy-block__card-header {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		flex-wrap: nowrap;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
+		background: var(--scb-header-bg);
+		border-bottom: 1px solid var(--scb-border);
+		position: relative;
+	}
+
+	.snippet-copy-block__traffic-lights {
+		order: -1;
+		flex-shrink: 0;
+		margin-right: 4px;
+	}
+
+	.snippet-copy-block__card-header-left {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex: 1;
+		min-width: 0;
+
+		.components-base-control {
+			margin-bottom: 0 !important;
+		}
+	}
+
+	.snippet-copy-block__title-input {
+		flex: 1;
+		min-width: 120px;
+
+		input {
+			background: transparent !important;
+			border: 1px solid transparent !important;
+			color: var(--scb-text) !important;
+			font-size: 0.85rem !important;
+			font-weight: 600 !important;
+			padding: 0.25rem 0.5rem !important;
+			border-radius: 4px !important;
+			height: auto !important;
+			min-height: 32px !important;
+
+			&::placeholder {
+				color: var(--scb-muted) !important;
+				font-weight: 400 !important;
+			}
+
+			&:focus {
+				border-color: var(--scb-border) !important;
+				box-shadow: none !important;
+			}
+		}
+	}
+
+	.snippet-copy-block__language-select {
+		flex-shrink: 0;
+		width: auto;
+		min-width: 100px;
+
+		select {
+			background: var(--scb-card-bg) !important;
+			border: 1px solid var(--scb-border) !important;
+			color: var(--scb-text) !important;
+			font-size: 0.75rem !important;
+			font-weight: 500 !important;
+			padding: 0.2rem 1.5rem 0.2rem 0.4rem !important;
+			border-radius: 4px !important;
+			height: auto !important;
+			min-height: 28px !important;
+			transition: border-color 0.15s ease !important;
+
+			&:hover {
+				border-color: #3b82f6 !important;
+			}
+
+			&:focus {
+				border-color: #3b82f6 !important;
+				box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4) !important;
+			}
+
+			option {
+				background: var(--scb-card-bg);
+				color: var(--scb-text);
+			}
+		}
+	}
+
+	.snippet-copy-block__card-actions {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		flex-shrink: 0;
+		margin-left: auto;
+
+		.components-button {
+			min-width: auto;
+			height: 28px;
+			padding: 0 8px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+			border-radius: 4px;
+			transition: all 0.15s ease;
+			font-size: 0.72rem;
+			font-weight: 500;
+			line-height: 1;
+
+			svg {
+				width: 16px;
+				height: 16px;
+				fill: currentColor;
+			}
+		}
+
+		.snippet-copy-block__move-btn {
+			color: var(--scb-muted) !important;
+
+			&:hover {
+				color: var(--scb-text) !important;
+				background: rgba(255, 255, 255, 0.08) !important;
+			}
+
+			&:disabled {
+				opacity: 0.3 !important;
+			}
+		}
+
+		.snippet-copy-block__copy-btn {
+			color: #3b82f6 !important;
+
+			&:hover {
+				color: #60a5fa !important;
+				background: rgba(59, 130, 246, 0.12) !important;
+			}
+
+			&.is-copied {
+				color: #22c55e !important;
+			}
+		}
+
+		.snippet-copy-block__duplicate-btn {
+			color: var(--scb-muted) !important;
+
+			&:hover {
+				color: #a78bfa !important;
+				background: rgba(167, 139, 250, 0.12) !important;
+			}
+		}
+
+		.snippet-copy-block__remove-btn {
+			color: var(--scb-muted) !important;
+
+			&:hover {
+				color: #ef4444 !important;
+				background: rgba(239, 68, 68, 0.12) !important;
+			}
+		}
+	}
+
+	/* Code textarea */
+	.snippet-copy-block__card-body {
+		display: flex;
+		position: relative;
+	}
+
+	.snippet-copy-block__line-numbers {
+		display: flex;
+		flex-direction: column;
+		padding: 0.75rem 0.5rem 0.75rem 0.75rem;
+		text-align: right;
+		user-select: none;
+		color: var(--scb-line-num);
+		font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+		line-height: 1.6;
+		flex-shrink: 0;
+		border-right: 1px solid var(--scb-border);
+
+		span {
+			display: block;
+		}
+	}
+
+	.snippet-copy-block__code-input {
+		flex: 1;
+		background: transparent !important;
+		border: none !important;
+		color: var(--scb-text) !important;
+		font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace !important;
+		line-height: 1.6 !important;
+		padding: 0.75rem 1rem !important;
+		resize: vertical;
+		tab-size: 4;
+		outline: none !important;
+		box-shadow: none !important;
+		min-height: 80px;
+
+		&::placeholder {
+			color: var(--scb-muted) !important;
+		}
+	}
+
+	/* Toast */
+	.snippet-copy-block__toast {
+		position: absolute;
+		bottom: 0.5rem;
+		right: 0.5rem;
+	}
+
+	/* Alignment control */
+	.snippet-copy-block__alignment-control {
+		margin-bottom: 16px;
+
+		.components-button-group {
+			display: flex;
+			gap: 0;
+
+			.components-button {
+				min-width: 36px;
+				height: 36px;
+				padding: 0;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+
+				&.is-pressed {
+					background: #1e1e1e;
+					color: #fff;
+				}
+			}
+		}
+	}
+
+	/* Cards centering in editor */
+	.snippet-copy-block__cards {
+		align-items: center;
+	}
+
+	.snippet-copy-block__card {
+		width: 100%;
+	}
+
+	/* Add button */
+	.snippet-copy-block__add-row {
+		display: flex;
+		justify-content: center;
+		margin-top: 1rem;
+
+		.snippet-copy-block__add-btn {
+			border-style: dashed !important;
+		}
+	}
+}

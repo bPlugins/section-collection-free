@@ -1,0 +1,384 @@
+.wp-block-bpsc-announcement-bar-section {
+	* {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	// ==========================================
+	// Section root
+	// ==========================================
+	.bpsc-ab-section {
+		width: 100%;
+		position: relative;
+	}
+
+	// ==========================================
+	// Inner flex row
+	// ==========================================
+	.bpsc-ab-inner {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	// ==========================================
+	// Badge
+	// ==========================================
+	.bpsc-ab-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 8px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.bpsc-ab-badge-outline {
+		background-color: transparent !important;
+		border: 1px solid currentColor;
+	}
+
+	// ==========================================
+	// Message
+	// ==========================================
+	.bpsc-ab-message {
+		font-size: 14px;
+		line-height: 1.4;
+		word-break: break-word;
+	}
+
+	// ==========================================
+	// CTA Button
+	// ==========================================
+	.bpsc-ab-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.2s ease, color 0.2s ease;
+		line-height: 1.2;
+		text-decoration: none;
+		white-space: nowrap;
+		flex-shrink: 0;
+
+		&:focus-visible {
+			outline: 2px solid #fff;
+			outline-offset: 2px;
+		}
+
+		&:active {
+			transform: scale( 0.98 );
+		}
+	}
+
+	// Text-link variant (Style 3)
+	.bpsc-ab-btn-text {
+		background-color: transparent !important;
+		padding: 0 !important;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	// Outline variant (Style 5)
+	.bpsc-ab-btn-outline {
+		background-color: transparent !important;
+		border: 1px solid currentColor;
+	}
+
+	// ==========================================
+	// Countdown inline
+	// ==========================================
+	.bpsc-ab-countdown {
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	.bpsc-ab-cd-digits {
+		font-size: 14px;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	.bpsc-ab-cd-sep {
+		margin: 0 1px;
+		opacity: 0.6;
+	}
+
+	// ==========================================
+	// Dismiss button
+	// ==========================================
+	.bpsc-ab-dismiss {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: transparent;
+		border: none;
+		padding: 4px;
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: color 0.15s ease, opacity 0.15s ease;
+		line-height: 1;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			display: block;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+			border-radius: 2px;
+		}
+	}
+
+	// ==========================================
+	// Style 1 — Gradient + Badge
+	// Single-line: badge | message | countdown | btn | dismiss
+	// ==========================================
+	.bpsc-ab-style-1 {
+		.bpsc-ab-inner {
+			flex-wrap: nowrap;
+		}
+
+		.bpsc-ab-message {
+			flex: 1;
+			text-align: center;
+		}
+
+		.bpsc-ab-dismiss {
+			margin-left: 8px;
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ab-inner {
+				flex-wrap: wrap;
+				justify-content: center;
+				text-align: center;
+			}
+
+			.bpsc-ab-message {
+				width: 100%;
+				order: 2;
+			}
+
+			.bpsc-ab-badge {
+				order: 1;
+			}
+
+			.bpsc-ab-btn {
+				order: 3;
+			}
+
+			.bpsc-ab-dismiss {
+				order: 4;
+				margin-left: auto;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 2 — Countdown urgency bar
+	// badge | message | countdown | btn | dismiss
+	// ==========================================
+	.bpsc-ab-style-2 {
+		.bpsc-ab-inner {
+			flex-wrap: nowrap;
+		}
+
+		.bpsc-ab-message {
+			flex: 1;
+			text-align: center;
+		}
+
+		.bpsc-ab-countdown {
+			font-weight: 700;
+		}
+
+		.bpsc-ab-dismiss {
+			margin-left: 8px;
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ab-inner {
+				flex-wrap: wrap;
+				justify-content: center;
+				text-align: center;
+				row-gap: 6px;
+			}
+
+			.bpsc-ab-message {
+				width: 100%;
+			}
+
+			.bpsc-ab-btn {
+				margin: 0 auto;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 3 — Minimal text-only
+	// Centred message | optional text-link | dismiss
+	// ==========================================
+	.bpsc-ab-style-3 {
+		.bpsc-ab-inner-minimal {
+			justify-content: center;
+			text-align: center;
+		}
+
+		.bpsc-ab-message {
+			font-size: 13px;
+		}
+
+		.bpsc-ab-dismiss {
+			position: absolute;
+			right: 12px;
+			top: 50%;
+			transform: translateY( -50% );
+		}
+	}
+
+	// ==========================================
+	// Style 4 — Icon + two-line stacked
+	// icon | body (badge + message + countdown) | actions | dismiss
+	// ==========================================
+	.bpsc-ab-style-4 {
+		.bpsc-ab-inner {
+			flex-wrap: nowrap;
+			align-items: center;
+		}
+
+		.bpsc-ab-icon-wrap {
+			display: inline-flex;
+			align-items: center;
+			flex-shrink: 0;
+			margin-right: 10px;
+			opacity: 0.9;
+
+			svg {
+				width: 22px;
+				height: 22px;
+			}
+		}
+
+		.bpsc-ab-body {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 6px;
+			flex: 1;
+		}
+
+		.bpsc-ab-actions {
+			display: flex;
+			align-items: center;
+			flex-shrink: 0;
+			margin-left: 12px;
+		}
+
+		.bpsc-ab-dismiss {
+			margin-left: 8px;
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ab-inner {
+				flex-wrap: wrap;
+				row-gap: 8px;
+			}
+
+			.bpsc-ab-body {
+				width: 100%;
+			}
+
+			.bpsc-ab-actions {
+				width: 100%;
+				margin-left: 0;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 5 — Dark / glass bar
+	// badge-outline | message | countdown | btn-outline | dismiss
+	// ==========================================
+	.bpsc-ab-style-5 {
+		.bpsc-ab-inner {
+			flex-wrap: nowrap;
+		}
+
+		.bpsc-ab-message {
+			flex: 1;
+			text-align: center;
+		}
+
+		.bpsc-ab-dismiss {
+			margin-left: 8px;
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ab-inner {
+				flex-wrap: wrap;
+				justify-content: center;
+				text-align: center;
+				row-gap: 6px;
+			}
+
+			.bpsc-ab-message {
+				width: 100%;
+			}
+
+			.bpsc-ab-btn {
+				margin: 0 auto;
+			}
+		}
+	}
+
+	// Phones: the message gets its own full-width row. It is a flex:1 item
+	// (zero basis), so `width: 100%` alone never applied and the message was
+	// squeezed between badge, countdown and button, one or two words per line.
+	@media ( max-width: 640px ) {
+		.bpsc-ab-style-1,
+		.bpsc-ab-style-2,
+		.bpsc-ab-style-5 {
+			.bpsc-ab-inner {
+				flex-wrap: wrap;
+				justify-content: center;
+				row-gap: 6px;
+			}
+
+			.bpsc-ab-message {
+				flex: 1 1 100%;
+				order: 1;
+				text-align: center;
+			}
+
+			.bpsc-ab-badge {
+				order: 0;
+			}
+
+			.bpsc-ab-countdown,
+			.bpsc-ab-btn,
+			.bpsc-ab-dismiss {
+				order: 2;
+			}
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-announcement-bar-section', ( '.bpsc-ab-btn-text', ), () );

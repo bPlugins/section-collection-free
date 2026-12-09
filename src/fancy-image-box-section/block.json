@@ -1,0 +1,191 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/fancy-image-box-section",
+  "version": "1.0.0",
+  "title": "Fancy Image Box Section",
+  "category": "section-collection",
+  "description": "Image Box Section is a WordPress plugin for creating stylish, customizable image boxes with ease.",
+  "keywords": [
+    "Fancy Image Box Section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "cards": {
+      "type": "array",
+      "default": [
+        {
+          "tag": "For developers and startups",
+          "title": "All in One Landing Solutions for businesses",
+          "image": "bpsc-asset:images/defaults/pexels-6893890.webp",
+          "url": ""
+        },
+        {
+          "tag": "For developers and startups",
+          "title": "All in One Landing Solutions for businesses",
+          "image": "bpsc-asset:images/defaults/pexels-6925033.webp",
+          "url": ""
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "section": {
+          "margin": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "70px",
+              "right": "24px",
+              "bottom": "70px",
+              "left": "24px"
+            },
+            "tablet": {
+              "top": "40px",
+              "right": "20px",
+              "bottom": "40px",
+              "left": "20px"
+            },
+            "mobile": {
+              "top": "20px",
+              "right": "16px",
+              "bottom": "20px",
+              "left": "16px"
+            }
+          },
+          "minHeight": {
+            "desktop": "10vh",
+            "tablet": "10vh",
+            "mobile": "10vh"
+          },
+          "gap": "30px",
+          "maxWidth": ""
+        },
+        "cards": {
+          "minHeight": {
+            "desktop": "100%",
+            "tablet": "100%",
+            "mobile": "100%"
+          },
+          "width": {
+            "desktop": "48%",
+            "tablet": "45%",
+            "mobile": "100%"
+          },
+          "borderRadius": {
+            "top": "10px",
+            "right": "10px",
+            "bottom": "10px",
+            "left": "10px"
+          },
+          "ratio": "landscape"
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "default": {
+        "sectionBg": {
+          "type": "solid",
+          "overlayColor": "rgba(0, 0, 0, 0)",
+          "position": "center center",
+          "image": {
+            "url": ""
+          },
+          "color": "#00000000",
+          "gradient": "linear-gradient(135deg, #4a90e2, #2c5282)",
+          "repeat": "no-repeat",
+          "size": "cover"
+        },
+        "tag": {
+          "colors": {
+            "color": "#fff",
+            "bg": "#ed6a04"
+          },
+          "typo": {
+            "fontCategory": "sans-serif",
+            "fontFamily": "Default",
+            "fontSize": {
+              "desktop": 12,
+              "tablet": 10,
+              "mobile": 12
+            },
+            "fontVariant": 400,
+            "fontWeight": 400,
+            "isUploadFont": true,
+            "lineHeight": 0,
+            "textDecoration": "",
+            "textTransform": "none"
+          }
+        },
+        "title": {
+          "color": "#fff",
+          "typo": {
+            "fontCategory": "sans-serif",
+            "fontFamily": "Default",
+            "fontSize": {
+              "desktop": 32,
+              "tablet": 20,
+              "mobile": 24
+            },
+            "fontVariant": 400,
+            "fontWeight": 700,
+            "isUploadFont": true,
+            "lineHeight": 0,
+            "textDecoration": "",
+            "textTransform": "none"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "default": {
+        "isCardsClick": false,
+        "isNewTab": false,
+        "animationDuration": 3
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

@@ -1,0 +1,193 @@
+// Feature Overview
+// 2.0.15: removed an icon font that every visitor downloaded from bplugins.com just to draw the ✔ ticks (a plain
+// character does the same, with no outside request); tablets showed the overview panel half-width under a gap —
+// tablets now show the image and details side by side with the overview full width below; removed a stray rule
+// that targeted <body>; the button gets a keyboard focus ring.
+
+.wp-block-feature-overview-feature-overview-section {
+  .bp-sc-feature-overview-section {
+    * {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		
+		/* Product Card Container */
+		.product-card {
+			border: 1px solid rgba(12, 13, 60, 0.1);
+			border-radius: 1.25rem;
+			padding: 2.5rem;
+			display: grid;
+			grid-template-columns: 1.5fr 2fr 1fr;
+			gap: 1.5rem;
+			max-width: 1260px;
+			width: 100%;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+			transition: box-shadow 0.3s ease;
+			margin-bottom: 24px;
+		}
+		
+		/* Product Sections */
+		
+		/* Product Image Section */
+		.product-image-container {
+			border-radius: 0.5rem;
+			overflow: hidden;
+			height: 100%;
+		}
+		
+		.product-image {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+		
+		/* Product Details Section */
+		.product-details {
+			display: flex;
+			flex-direction: column;
+			justify-content: start;
+		}
+		
+		/* Product Overview Section */
+		.product-overview {
+			// background: linear-gradient(
+			// 	135deg,
+			// 	rgba(246, 76, 127, 0.078),
+			// 	rgba(246, 76, 127, 0.078)
+			// );
+			border-radius: 1rem;
+			padding: 1.5rem;
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+		
+		.overview-title {
+			// color: #0c0d3c;
+			// font-size: 1.375rem;
+			// font-weight: 700;
+			line-height: 1.3;
+			border-bottom: 1px solid rgba(7, 1, 38, 0.1);
+			margin-bottom: 1rem;
+			padding-bottom: 1rem;
+		}
+		
+		.overview-stats {
+			list-style-type: none;
+			// color: #0c0d3c;
+			font-size: 1rem;
+			line-height: 1.55;
+			flex-grow: 1;
+		}
+		
+		.overview-stats li {
+			margin-bottom: 0.84em;
+			padding-left: 1.875rem;
+			position: relative;
+		}
+		
+		.overview-stats li:before {
+			color: inherit;
+			content: "✔";
+			font-size: 0.8em;
+			left: 0;
+			line-height: 1;
+			position: absolute;
+			top: 0.5em;
+		}
+		
+		/* CTA Button */
+		.product-cta {
+			margin-top: auto;
+		}
+		
+		.cta-button {
+			display: inline-block;
+			width: 100%;
+			// background-color: #f64c7f;
+			// color: #fff;
+			font-family: inherit;
+			font-size: 1rem;
+			font-weight: 700;
+			line-height: 1.5;
+			text-align: center;
+			text-decoration: none;
+			border: none;
+			border-radius: 0.5rem;
+			padding: 0.5rem 1rem;
+			cursor: pointer;
+			position: relative;
+			overflow: hidden;
+			transition: all 0.5s ease;
+			z-index: 1;
+		}
+		
+		// .cta-button:before {
+		// 	background: #0c0d3c;
+		// 	height: 100%;
+		// 	left: 0;
+		// 	position: absolute;
+		// 	top: 0;
+		// 	transition: all 0.5s ease;
+		// 	width: 0;
+		// 	z-index: -1;
+		// }
+		
+		// .cta-button:hover:before {
+		// 	width: 100%;
+		// }
+		
+		.cta-button:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+		
+		/* Responsive Adjustments */
+		@media (max-width: 1024px) {
+			.product-card {
+				grid-template-columns: 1fr 1fr; /* image + details side by side, overview below */
+				gap: 1rem;
+				padding: 1.5rem;
+			}
+		
+			.product-section {
+				grid-column: 1 / -1;
+			}
+		}
+		
+		@media (max-width: 768px) {
+			.product-card {
+				grid-template-columns: 1fr; /* stack everything vertically */
+				padding: 1rem;
+			}
+		
+			.product-section {
+				margin-bottom: 1.5rem;
+			}
+		
+			.product-overview {
+				width: 100%;
+			}
+		
+			.product-image-container {
+				height: 250px;
+			}
+		}
+		
+		@media (max-width: 640px) {
+			.product-card {
+				padding: 1rem;
+				gap: 1rem;
+			}
+		}
+		
+  }
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-feature-overview-feature-overview-section', (), () );

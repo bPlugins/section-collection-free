@@ -1,0 +1,211 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/section-collection",
+  "title": "Hero Section",
+  "description": "Create an engaging Hero Section with customizable titles, buttons, and images. Style backgrounds, typography, and layouts for a responsive, professional look. ",
+  "category": "section-collection",
+  "keywords": [
+    "section",
+    "collection",
+    "block",
+    "hero"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "content": {
+      "type": "object",
+      "default": {
+        "title": "It has never been that easy",
+        "subTitle": "Pick a style, write your own words and publish. Everything here can be changed from the block settings, no code needed.",
+        "btnOneText": "Let's Do It",
+        "btnOneUrl": {},
+        "btnTwoText": "Learn More",
+        "btnTwoUrl": {},
+        "img": {
+          "url": "bpsc-asset:images/defaults/n-30.webp"
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "default": {
+        "style": "style4"
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isTitle": true,
+        "isSubTitle": true,
+        "isBtnOne": true,
+        "isBtnTwo": true,
+        "isImg": true
+      }
+    },
+    "wrapper": {
+      "type": "object",
+      "default": {
+        "background": {
+          "color": "#000"
+        },
+        "padding": {
+          "desktop": {
+            "top": "64px",
+            "right": "56px",
+            "bottom": "64px",
+            "left": "56px"
+          },
+          "tablet": {
+            "top": "48px",
+            "right": "32px",
+            "bottom": "48px",
+            "left": "32px"
+          },
+          "mobile": {
+            "top": "40px",
+            "right": "20px",
+            "bottom": "40px",
+            "left": "20px"
+          }
+        },
+        "border": {
+          "radius": "5px",
+          "color": "#000",
+          "width": "1px"
+        }
+      }
+    },
+    "layoutPadding": {
+      "type": "object",
+      "default": {
+        "top": "30px",
+        "right": "15px",
+        "bottom": "30px",
+        "left": "40px"
+      }
+    },
+    "title": {
+      "type": "object",
+      "default": {
+        "typo": {
+          "fontSize": {
+            "desktop": 44,
+            "tablet": 36,
+            "mobile": 28
+          },
+          "fontWeight": 700,
+          "lineHeight": "115%"
+        },
+        "color": "#fff"
+      }
+    },
+    "subTitle": {
+      "type": "object",
+      "default": {
+        "typo": {
+          "fontSize": {
+            "desktop": 18,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "fontWeight": 400,
+          "lineHeight": "160%"
+        },
+        "color": "#fff"
+      }
+    },
+    "button": {
+      "type": "object",
+      "default": {
+        "typo": {
+          "fontSize": {
+            "desktop": 18,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "fontWeight": 400,
+          "lineHeight": "135%"
+        },
+        "colors": {
+          "color": "#000",
+          "bg": "#fff"
+        },
+        "hoverColors": {
+          "color": "#000",
+          "bg": "#fff"
+        },
+        "padding": {
+          "desktop": {
+            "top": "10px",
+            "right": "20px",
+            "bottom": "10px",
+            "left": "20px"
+          },
+          "tablet": {
+            "top": "10px",
+            "right": "20px",
+            "bottom": "10px",
+            "left": "20px"
+          },
+          "mobile": {
+            "top": "10px",
+            "right": "20px",
+            "bottom": "10px",
+            "left": "20px"
+          }
+        },
+        "border": {
+          "radius": "5px",
+          "color": "#000",
+          "width": "0px"
+        }
+      }
+    },
+    "btnPadding": {
+      "type": "object",
+      "default": {
+        "top": "10px",
+        "right": "20px",
+        "bottom": "10px",
+        "left": "20px"
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "cId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {
+      "preview": true,
+      "columns": {
+        "desktop": 1,
+        "tablet": 1,
+        "mobile": 1
+      }
+    }
+  },
+  "editorScript": [
+    "file:../index.js"
+  ],
+  "editorStyle": [
+    "file:./index.css"
+  ],
+  "style": [
+    "file:./view.css"
+  ],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

@@ -1,0 +1,320 @@
+/**
+ * Shared styles for the Premium Testimonial Carousel block.
+ */
+
+/* The WordPress wrapper (.wp-block-bpsc-carousel-testimonial-section) gets no styles from the plugin:
+   WordPress puts its own alignment/spacing there. The inner .ttc-carousel-container is the section.
+   (A forced 100vw / 98.5vw width on full-width blocks also pushed them past the screen edge.) */
+.ttc-carousel-container {
+	// the site font (a system-font stack was forced here)
+	font-family: inherit;
+	max-width: 100%;
+	width: 100%;
+	position: relative;
+	padding: 48px 24px;
+	overflow: hidden;
+	box-sizing: border-box;
+
+	@media (min-width: 600px) {
+		padding: 56px 40px;
+	}
+
+	@media (min-width: 960px) {
+		padding: 64px 60px;
+	}
+}
+
+.ttc-track {
+	padding-bottom: 60px;
+	position: relative;
+	min-height: 280px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	// Clip with room for the card shadow: plain overflow hidden cut the soft shadow into a hard grey band
+	overflow: clip;
+	overflow-clip-margin: 72px;
+
+	@media (min-width: 600px) {
+		min-height: 320px;
+	}
+}
+
+.ttc-card {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	max-width: 680px;
+	margin: 0 auto;
+	padding: 40px 28px 32px;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.5s ease, transform 0.5s ease;
+	transform: translateX(0);
+	box-sizing: border-box;
+
+	&.is-active {
+		opacity: 1;
+		visibility: visible;
+		position: relative;
+	}
+
+	@media (min-width: 600px) {
+		padding: 48px 40px 36px;
+	}
+}
+
+.ttc-carousel-container[data-transition="slide"] {
+	.ttc-card {
+		transform: translateX(60px);
+
+		&.is-active {
+			transform: translateX(0);
+		}
+
+		&.is-exiting-left {
+			transform: translateX(-60px);
+			opacity: 0;
+		}
+
+		&.is-exiting-right {
+			transform: translateX(60px);
+			opacity: 0;
+		}
+	}
+}
+
+.ttc-tag {
+	display: inline-block;
+	padding: 4px 14px;
+	border-radius: 20px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	position: absolute;
+	top: 16px;
+	right: 16px;
+
+	@media (min-width: 600px) {
+		top: 20px;
+		right: 24px;
+		font-size: 12px;
+	}
+}
+
+.ttc-quote-icon {
+	font-size: 64px;
+	line-height: 1;
+	font-family: Georgia, serif;
+	opacity: 0.25;
+	margin-bottom: -8px;
+	user-select: none;
+
+	@media (min-width: 600px) {
+		font-size: 80px;
+	}
+}
+
+.ttc-text {
+	font-size: 16px;
+	line-height: 1.75;
+	margin: 0 0 20px;
+
+	@media (min-width: 600px) {
+		font-size: 18px;
+		line-height: 1.8;
+	}
+}
+
+.ttc-stars {
+	margin-bottom: 20px;
+	display: flex;
+	justify-content: flex-start;
+	gap: 3px;
+}
+
+/* Stars and author row line up with the text alignment chosen for the card */
+// the slide animation rewrites the style attribute with a space ("text-align: center"), so match both
+.ttc-card[style*="text-align:center"],
+.ttc-card[style*="text-align: center"] {
+	.ttc-stars,
+	.ttc-author {
+		justify-content: center;
+	}
+}
+
+.ttc-card[style*="text-align:right"],
+.ttc-card[style*="text-align: right"] {
+	.ttc-stars,
+	.ttc-author {
+		justify-content: flex-end;
+	}
+}
+
+.ttc-star {
+	font-size: 20px;
+	line-height: 1;
+
+	&--filled {
+		color: inherit;
+	}
+
+	&--empty {
+		color: #e2e8f0;
+	}
+}
+
+.ttc-author {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.ttc-avatar {
+	flex-shrink: 0;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.ttc-avatar-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	color: #fff;
+	font-weight: 700;
+	font-size: 18px;
+	letter-spacing: 0.02em;
+}
+
+.ttc-author-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.ttc-name {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.ttc-role {
+	font-size: 13px;
+}
+
+.ttc-company {
+	font-size: 12px;
+}
+
+/* Navigation */
+.ttc-nav {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.ttc-nav-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 2px solid;
+	background: rgba(255, 255, 255, 0.6);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	font-size: 22px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.25s ease;
+	line-height: 1;
+	padding: 0;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.9);
+		transform: scale(1.08);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+/* Progress dots */
+.ttc-dots {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.ttc-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: none;
+	background: rgba(0, 0, 0, 0.15);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	padding: 0;
+
+	&.is-active {
+		transform: scale(1.3);
+	}
+
+	&:hover {
+		transform: scale(1.2);
+		background: rgba(0, 0, 0, 0.3);
+	}
+
+	&.is-active:hover {
+		transform: scale(1.3);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+/* Responsive center alignment */
+@media (max-width: 599px) {
+	.ttc-card {
+		padding: 32px 20px 24px;
+	}
+
+	.ttc-author {
+		flex-direction: column;
+		text-align: center;
+	}
+
+	.ttc-author-info {
+		align-items: center;
+	}
+
+	.ttc-stars {
+		justify-content: center;
+	}
+}

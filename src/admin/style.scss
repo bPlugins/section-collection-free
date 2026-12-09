@@ -1,0 +1,51 @@
+:root {
+    --bpl-dashboard-primary-color: #8c74fd;
+    --bpl-dashboard-primary-color-rgb: 140, 116, 253;
+    --bpl-dashboard-secondary-color: #4017f2;
+    --bpl-dashboard-secondary-color-rgb: 64, 23, 242;
+    --bpl-dashboard-title-color: #070127;
+    --bpl-dashboard-title-color-rgb: 7, 1, 39;
+    --bpl-dashboard-content-color: #1b2e4b;
+    --bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+// Settings / API Integrations page styles now live alongside the component
+// at ./Dashboard/Pages/Settings/style.scss (imported by Settings.js).
+
+@import '../../../bpl-tools/Admin/style.scss';
+
+// V4 Welcome hero + Getting Started (ported from Pricing Table, retokenized to bBlocks)
+@import './Dashboard/welcome-v4.scss';
+
+// Header gutter — give the logo a left/right margin like the Pricing Table dashboard.
+// (The welcome-v4 header rule is scoped to a stale #apbDashboard wrapper and never
+// matches, so apply it on this dashboard's real mount.)
+#sectionCollectionDashboard .bPlDashboardHeader {
+	padding-left: 20px !important;
+	padding-right: 20px !important;
+}
+
+// ── Block icons on the Blocks page ────────────────────────────────────────
+// The shared dashboard (bpl-tools/Admin/Blocks/style.scss) themes block icons
+// with:
+//     .icon svg { fill: var(--bpl-dashboard-primary-color) !important; }
+// It forces `fill` but never sets `color`. That works for solid, fill-based
+// icons, but most of our section icons are OUTLINE icons drawn with
+// `stroke="currentColor"` over `fill="none"`, so on that page they came out
+// wrong in two ways at once: the stroke resolved `currentColor` against the
+// inherited page text colour (black), and their declared `fill="none"` was
+// overridden to solid purple.
+//
+// Setting `color` fixes the stroke; restoring `fill: none` for icons that
+// asked for it keeps them as outlines. Scoped to this dashboard, and done
+// here rather than in bpl-tools because that is a separate repo shared with
+// other bPlugins products.
+#sectionCollectionDashboard {
+	.icon svg {
+		color: var(--bpl-dashboard-primary-color, #6155f5);
+	}
+
+	.icon svg[fill='none'] {
+		fill: none !important;
+	}
+}

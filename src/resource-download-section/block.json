@@ -1,0 +1,391 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bpsc/resource-download-section",
+	"version": "1.0.0",
+	"title": "Resource Download Section",
+	"category": "section-collection",
+	"description": "A dynamic Gutenberg block that lets users browse, search, filter, and download categorized resources through a clean, interactive interface.",
+	"keywords": [
+		"Resource Download Section"
+	],
+	"textdomain": "section-collection",
+	"attributes": {
+    "resourcesData": {
+      "type": "array",
+      "default": [
+        {
+          "title": "UI Kit Pro",
+          "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path d='M14 95.7924C14 42.8877 56.8878 0 109.793 0H274.161C327.066 0 369.954 42.8877 369.954 95.7924C369.954 129.292 352.758 158.776 326.711 175.897C352.758 193.019 369.954 222.502 369.954 256.002C369.954 308.907 327.066 351.795 274.161 351.795H272.081C247.279 351.795 224.678 342.369 207.666 326.904V415.167C207.666 468.777 163.657 512 110.309 512C57.5361 512 14 469.243 14 416.207C14 382.709 31.1945 353.227 57.2392 336.105C31.1945 318.983 14 289.5 14 256.002C14 222.502 31.196 193.019 57.2425 175.897C31.196 158.776 14 129.292 14 95.7924ZM176.288 191.587H109.793C74.2172 191.587 45.3778 220.427 45.3778 256.002C45.3778 291.44 73.9948 320.194 109.381 320.416C109.518 320.415 109.655 320.415 109.793 320.415H176.288V191.587ZM207.666 256.002C207.666 291.577 236.505 320.417 272.081 320.417H274.161C309.737 320.417 338.576 291.577 338.576 256.002C338.576 220.427 309.737 191.587 274.161 191.587H272.081C236.505 191.587 207.666 220.427 207.666 256.002ZM109.793 351.795C109.655 351.795 109.518 351.794 109.381 351.794C73.9948 352.015 45.3778 380.769 45.3778 416.207C45.3778 451.652 74.6025 480.622 110.309 480.622C146.591 480.622 176.288 451.186 176.288 415.167V351.795H109.793ZM109.793 31.3778C74.2172 31.3778 45.3778 60.2173 45.3778 95.7924C45.3778 131.368 74.2172 160.207 109.793 160.207H176.288V31.3778H109.793ZM207.666 160.207H274.161C309.737 160.207 338.576 131.368 338.576 95.7924C338.576 60.2173 309.737 31.3778 274.161 31.3778H207.666V160.207Z'/></svg>",
+          "description": "Modern UI kit with 100+ components.",
+          "category": "design",
+          "size": "12MB",
+          "type": "Figma",
+          "featured": true,
+          "file": "#"
+        },
+        {
+          "title": "React Dashboard",
+          "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='file-earmark-zip'><path d='M5 7.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v.938l.4 1.599a1 1 0 0 1-.416 1.074l-.93.62a1 1 0 0 1-1.11 0l-.929-.62a1 1 0 0 1-.415-1.074L5 8.438zm2 0H6v.938a1 1 0 0 1-.03.243l-.4 1.598.93.62.929-.62-.4-1.598A1 1 0 0 1 7 8.438z'/><path d='M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1h-2v1h-1v1h1v1h-1v1h1v1H6V5H5V4h1V3H5V2h1V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z'/></svg>",
+          "description": "Complete admin dashboard template.",
+          "category": "code",
+          "size": "8MB",
+          "type": "ZIP",
+          "featured": false,
+          "file": "#"
+        },
+        {
+          "title": "JavaScript Guide",
+          "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z'/></svg>",
+          "description": "Learn JS with practical examples.",
+          "category": "ebook",
+          "size": "5MB",
+          "type": "PDF",
+          "featured": false,
+          "file": "#"
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "section": {
+          "margin": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "80px",
+              "right": "20px",
+              "bottom": "80px",
+              "left": "20px"
+            },
+            "tablet": {
+              "top": "80px",
+              "right": "20px",
+              "bottom": "80px",
+              "left": "20px"
+            },
+            "mobile": {
+              "top": "80px",
+              "right": "20px",
+              "bottom": "80px",
+              "left": "20px"
+            }
+          },
+          "minHeight": {
+            "desktop": "100vh",
+            "tablet": "100vh",
+            "mobile": "100vh"
+          }
+        },
+        "container": {
+          "minHeight": {
+            "desktop": "240px",
+            "tablet": "240px",
+            "mobile": "240px"
+          },
+          "maxWidth": "1200px",
+          "cardWidth": {
+            "desktop": "300px",
+            "tablet": "260px",
+            "mobile": "260px"
+          },
+          "columns": {
+            "desktop": 3,
+            "tablet": 2,
+            "mobile": 1
+          },
+          "borderRadius": {
+            "top": "20px",
+            "right": "20px",
+            "bottom": "20px",
+            "left": "20px"
+          }
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "default": {
+        "section": {
+          "bg": {
+            "type": "solid",
+            "overlayColor": "rgba(0, 0, 0, 0)",
+            "position": "center center",
+            "image": { "url": "" },
+            "color": "#0f172a",
+            "gradient": "linear-gradient(135deg, #0f172a, #020617)",
+            "repeat": "no-repeat",
+            "size": "cover"
+          },
+          "title": {
+            "color": "#fff",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 34,
+                "tablet": 32,
+                "mobile": 28
+              },
+              "fontVariant": 400,
+              "fontWeight": 900,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "description": {
+            "color": "#edededcc",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 16,
+                "tablet": 16,
+                "mobile": 16
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "catBtn": {
+            "actColors": {
+              "color": "#fff",
+              "bg": "#6366f1"
+            },
+            "norColors": {
+              "color": "#cbd5f5",
+              "bg": "#1e293b"
+            },
+            "hovColors": {
+              "color": "#fff",
+              "bg": "#6366f1"
+            },
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 14,
+                "tablet": 14,
+                "mobile": 14
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "searchFild": {
+            "colors": {
+              "color": "#fff",
+              "bg": "#1e293b"
+            },
+            "placeholderColor": "#edededcc",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 14,
+                "tablet": 14,
+                "mobile": 14
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          }
+        },
+        "card": {
+          "bg": {
+            "type": "solid",
+            "overlayColor": "rgba(0, 0, 0, 0)",
+            "position": "center center",
+            "image": { "url": "" },
+            "color": "#1e293b",
+            "gradient": "linear-gradient(145deg, #eef2f9 0%, #e0e7f0 100%)",
+            "repeat": "no-repeat",
+            "size": "cover"
+          },
+          "category": {
+            "color": "#38bdf8",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 11,
+                "tablet": 11,
+                "mobile": 11
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "title": {
+            "color": "#fff",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 18,
+                "mobile": 18
+              },
+              "fontVariant": 400,
+              "fontWeight": 600,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "description": {
+            "color": "#edededcc",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 14,
+                "tablet": 14,
+                "mobile": 14
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "meta": {
+            "color": "#cbd5f5",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 12,
+                "tablet": 12,
+                "mobile": 12
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "btn": {
+            "colors": {
+              "color": "#fff",
+              "bg": "#6366f1"
+            },
+            "hovColors": {
+              "color": "#fff",
+              "bg": "#6366f1"
+            },
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 14,
+                "tablet": 14,
+                "mobile": 14
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "svg":{
+            "color":"#6366F1"
+          },
+          "tag":{
+            "color":"white",
+            "bg":"#b45309"
+          }
+        }
+      }
+    },
+    "sectionHeading": {
+      "type": "object",
+      "default": {
+        "status": true,
+        "title": "Download Resources",
+        "description": "High quality assets for your projects"
+      }
+    },
+    "tagText": {
+      "type": "string",
+      "default": "Featured"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "purposeType": {
+      "type": "string",
+      "default": "test"
+    },
+    "colors": {
+      "type": "object",
+      "default": {
+        "color": "black",
+        "bg": "#B1C5A4"
+      }
+    }
+  },
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:../index.js",
+	"style": "file:./view.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

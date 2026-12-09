@@ -1,0 +1,288 @@
+// Pro Blocks page — designed for the dashboard's V4 (sharp-edge) chrome.
+// Colors come from the --bpl-dashboard-* tokens defined in src/admin/style.scss.
+
+.bpscProBlocks {
+	width: 100%;
+	max-width: 1180px;
+	margin: 0 auto !important;
+	padding: 30px 24px 48px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	.bpscProHead {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		.bpscProTitle {
+			margin: 0;
+			font-size: 22px;
+			font-weight: 700;
+			line-height: 1.25;
+			color: var(--bpl-dashboard-title-color, #070127);
+		}
+
+		.bpscProSub {
+			margin: 0;
+			max-width: 720px;
+			font-size: 14px;
+			line-height: 1.6;
+			color: rgba(var(--bpl-dashboard-content-color-rgb, 27, 46, 75), 0.7);
+		}
+	}
+
+	// ---- All-access banner ----
+	.bpscProBanner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+		padding: 26px 28px;
+		color: #fff;
+		background: linear-gradient(120deg, var(--bpl-dashboard-primary-color, #8c74fd) 0%, var(--bpl-dashboard-secondary-color, #4017f2) 100%);
+		box-shadow: 0 12px 30px rgba(var(--bpl-dashboard-primary-color-rgb, 140, 116, 253), 0.28);
+
+		.bpscProBannerText {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			min-width: 260px;
+
+			.bpscProBannerBadge {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				align-self: flex-start;
+				padding: 4px 10px;
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				background: rgba(255, 255, 255, 0.18);
+			}
+
+			h3 {
+				margin: 4px 0 0;
+				font-size: 20px;
+				font-weight: 700;
+				color: #fff;
+				line-height: 1.25;
+			}
+
+			p {
+				margin: 0;
+				font-size: 13.5px;
+				color: rgba(255, 255, 255, 0.88);
+			}
+		}
+
+		.bpscProBannerCta {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+
+			.bpscProBannerPrice {
+				font-size: 18px;
+				font-weight: 700;
+				white-space: nowrap;
+			}
+		}
+	}
+
+	// ---- Grid of pro section cards ----
+	.bpscProGrid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+		gap: 18px;
+	}
+
+	.bpscProCard {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 20px;
+		background: #fff;
+		border: 1px solid #e8e6f2;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+		&:hover {
+			border-color: rgba(var(--bpl-dashboard-primary-color-rgb, 140, 116, 253), 0.55);
+			box-shadow: 0 10px 26px rgba(var(--bpl-dashboard-primary-color-rgb, 140, 116, 253), 0.12);
+		}
+
+		&.isUnlocked {
+			border-color: rgba(34, 197, 94, 0.4);
+			background: linear-gradient(180deg, rgba(34, 197, 94, 0.05), #fff 60%);
+		}
+
+		.bpscProCardTop {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+
+			.bpscProIcon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 44px;
+				height: 44px;
+				color: var(--bpl-dashboard-primary-color, #8c74fd);
+				background: rgba(var(--bpl-dashboard-primary-color-rgb, 140, 116, 253), 0.1);
+				flex-shrink: 0;
+
+				// Each card now shows the section's OWN registered icon, and those
+				// SVGs declare wildly different intrinsic sizes (1em, 20px, 300,
+				// 800px, 100%, and 21 of them declare none at all — which browsers
+				// render at 300x150). Pin the rendered size here so every card
+				// matches regardless of what the icon itself asks for.
+				svg {
+					width: 22px;
+					height: 22px;
+					display: block;
+					flex-shrink: 0;
+				}
+			}
+
+			.bpscProTag {
+				font-size: 10px;
+				font-weight: 800;
+				letter-spacing: 0.06em;
+				padding: 3px 8px;
+				color: var(--bpl-dashboard-secondary-color, #4017f2);
+				background: rgba(var(--bpl-dashboard-secondary-color-rgb, 64, 23, 242), 0.1);
+			}
+		}
+
+		.bpscProName {
+			margin: 2px 0 0;
+			font-size: 16px;
+			font-weight: 700;
+			color: var(--bpl-dashboard-title-color, #070127);
+			line-height: 1.25;
+		}
+
+		.bpscProDesc {
+			margin: 0;
+			font-size: 13px;
+			line-height: 1.55;
+			color: rgba(var(--bpl-dashboard-content-color-rgb, 27, 46, 75), 0.7);
+		}
+
+		.bpscProCardFoot {
+			margin-top: auto;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding-top: 12px;
+			border-top: 1px solid #f0eef8;
+
+			.bpscProActions {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+			}
+
+			.bpscProDemo {
+				display: inline-flex;
+				align-items: center;
+				gap: 5px;
+				font-size: 13px;
+				font-weight: 600;
+				white-space: nowrap;
+				text-decoration: none;
+				color: var(--bpl-dashboard-primary-color, #8c74fd);
+				transition: gap 0.15s ease, color 0.15s ease;
+
+				&:hover {
+					gap: 8px;
+					color: var(--bpl-dashboard-secondary-color, #4017f2);
+					text-decoration: underline;
+				}
+
+				svg { flex: 0 0 auto; }
+			}
+
+			.bpscProPrice {
+				font-size: 17px;
+				font-weight: 700;
+				color: var(--bpl-dashboard-title-color, #070127);
+			}
+
+			// Shown in place of the price while per-block selling is paused.
+			.bpscProMuted {
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: #9aa3b5;
+			}
+
+			.bpscProActive {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				font-size: 13px;
+				font-weight: 600;
+				color: #15803d;
+			}
+		}
+	}
+
+	// ---- Buttons (override bpl Button) ----
+	.bpscProBtn {
+		flex: 0 0 auto;
+		padding: 9px 20px !important;
+		border: 0 !important;
+		font-size: 13px !important;
+		font-weight: 600 !important;
+		line-height: 1.4 !important;
+		height: auto !important;
+		cursor: pointer;
+		background-color: var(--bpl-dashboard-primary-color, #8c74fd) !important;
+		color: #fff !important;
+		transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+
+		&:hover {
+			background-color: var(--bpl-dashboard-secondary-color, #4017f2) !important;
+			color: #fff !important;
+			box-shadow: 0 4px 12px rgba(var(--bpl-dashboard-primary-color-rgb, 140, 116, 253), 0.35);
+		}
+		&:active { transform: translateY(1px); }
+
+		&:disabled,
+		&.bPlButton-disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+			&:hover {
+				background-color: var(--bpl-dashboard-primary-color, #8c74fd) !important;
+				box-shadow: none;
+				transform: none;
+			}
+		}
+
+		// Light variant (gradient banner) — keep text readable on hover.
+		&.bpscProBtnLight {
+			background-color: #fff !important;
+			color: var(--bpl-dashboard-secondary-color, #4017f2) !important;
+
+			&:hover {
+				background-color: #fff !important;
+				color: var(--bpl-dashboard-primary-color, #8c74fd) !important;
+				box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+				transform: translateY(-1px);
+			}
+		}
+	}
+
+	@media (max-width: 600px) {
+		padding: 22px 16px 40px;
+
+		.bpscProBanner {
+			padding: 22px;
+		}
+	}
+}

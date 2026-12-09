@@ -1,0 +1,284 @@
+// Multi Tab Timeline Section
+// 2.0.15: the colour variables were set on :root (the whole site) and are now scoped to the section; every element
+// was forced to the "Inter" font, which is never loaded (visitors got the fallback) — the section now uses the site
+// font; a leftover rule turned every <button> inside the block blue; phones lost a third of the width to the line;
+// visitors who prefer reduced motion no longer get the card animation.
+
+.wp-block-bpsc-multi-tab-timeline-section .multi-tab-timeline {
+  --mtt-line: #e5e7eb;
+  --mtt-accent: #1a56db;
+  --mtt-text: #111827;
+  --mtt-muted: #6b7280;
+  --mtt-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  box-sizing: border-box;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    max-width: 600px;
+    margin: 1rem auto 0;
+  }
+
+  /* Tabs */
+  .tabs-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .tab {
+    appearance: none;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid var(--mtt-line);
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .tab:hover {
+    transform: translateY(-2px);
+  }
+
+  .tab:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .tab.active {
+    box-shadow: var(--mtt-shadow);
+    border-color: transparent;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    background: linear-gradient(to bottom, var(--mtt-line), var(--mtt-accent), var(--mtt-line));
+    pointer-events: none;
+  }
+
+  .timeline-item {
+    position: relative;
+    width: 100%;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: bpscMttFadeInUp 0.6s ease forwards;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-content {
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--mtt-shadow);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1;
+  }
+
+  .timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* odd items on the right of the line, even items on the left */
+  .timeline-item:nth-child(odd) .timeline-content {
+    margin-left: calc(50% + 30px);
+    width: calc(50% - 30px);
+    border-left: none;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-right: calc(50% + 30px);
+    width: calc(50% - 30px);
+  }
+
+  .timeline-item::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 4px solid var(--mtt-accent);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+
+  .timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .year {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .timeline-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .tab-badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--mtt-muted);
+  }
+
+  .empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--mtt-text);
+  }
+
+  /* Tablet and phone: one column, the line on the left */
+  @media (max-width: 900px) {
+    .timeline::before {
+      left: 10px;
+      transform: none;
+    }
+
+    .timeline-item::after {
+      left: 11px;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content {
+      width: auto;
+      margin-left: 40px;
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 1.5rem 1rem;
+    }
+
+    .tabs-container {
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      padding: 0.65rem 1.1rem;
+    }
+
+    .timeline-content {
+      padding: 1.25rem;
+    }
+
+    .timeline-content h3 {
+      font-size: 1.2rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-item {
+      opacity: 1;
+      animation: none;
+    }
+
+    .tab,
+    .timeline-content {
+      transition: none;
+    }
+
+    .tab:hover,
+    .timeline-content:hover {
+      transform: none;
+    }
+  }
+}
+
+@keyframes bpscMttFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

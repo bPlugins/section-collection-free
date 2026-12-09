@@ -1,0 +1,32 @@
+// Consistent vertical spacing for a section's settings sidebar (General + Style tabs).
+//
+// bpl-tools zeroes `.components-base-control` margins, and controls such as
+// BButtonGroup, Device rows or Typography have no margin of their own, so mixed
+// controls end up touching. This spaces every direct child of an opened panel
+// by $gap. A label row (PanelRow with Label + Device) and the control under it
+// are ONE setting, so there is NO gap between them ($pair: 0 — product owner's
+// rule; never space a label component away from its own control).
+//
+// Usage — in a block's editor.scss, with the TabPanel given an extra class:
+//   @import "../utils/settings-spacing";
+//   .bpsc-xx-settings { @include bpsc-settings-spacing; }
+//
+// !important is needed to beat bpl-tools' `.mt10` / `.mb5` / `.mt0` helpers.
+@mixin bpsc-settings-spacing( $gap: 16px, $pair: 0 ) {
+	.components-panel__body.is-opened {
+		> :not(.components-panel__body-title) {
+			margin-top: 0 !important;
+			margin-bottom: 0 !important;
+		}
+
+		> :not(.components-panel__body-title) + :not(.components-panel__body-title) {
+			margin-top: $gap !important;
+		}
+
+		// A label row (Label + Device switcher) sits right above the control it
+		// labels. Only rows with a Device: ColorControl etc. are PanelRows too.
+		> .components-panel__row:has(.bPlDeviceControl) + :not(.components-panel__body-title) {
+			margin-top: $pair !important;
+		}
+	}
+}

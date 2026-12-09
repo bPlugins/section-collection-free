@@ -1,0 +1,414 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bpsc/inner-page-banner-section",
+	"version": "1.0.0",
+	"title": "Inner Page Banner Section",
+	"category": "section-collection",
+	"description": "Page title band with a real breadcrumb trail and image, gradient or solid background, five styles.",
+	"keywords": [
+		"page title",
+		"page header",
+		"breadcrumb",
+		"inner page",
+		"title bar",
+		"hero",
+		"section"
+	],
+	"textdomain": "section-collection",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"themeStyle": {
+			"type": "object",
+			"default": {
+				"theme": "style-1"
+			}
+		},
+		"sectionTag": {
+			"type": "string",
+			"default": "section"
+		},
+		"ariaLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"display": {
+			"type": "object",
+			"default": {
+				"scope": "page",
+				"showOnFront": false,
+				"headerSelector": "",
+				"hideThemeTitle": true,
+				"themeTitleSelector": ""
+			}
+		},
+		"elements": {
+			"type": "object",
+			"default": {
+				"isEyebrow": true,
+				"isTitle": true,
+				"isDescription": true,
+				"isBreadcrumb": true,
+				"isBtnOne": false,
+				"isBtnTwo": false,
+				"isShapes": false
+			}
+		},
+		"content": {
+			"type": "object",
+			"default": {
+				"titleSource": "post",
+				"customTitle": "About Our Studio",
+				"titleTag": "h1",
+				"eyebrow": "OUR STORY",
+				"description": "A short line about this page that sets expectations for the visitor.",
+				"descriptionSource": "custom",
+				"btnOneText": "Get in touch",
+				"btnOneUrl": {},
+				"btnTwoText": "See our work",
+				"btnTwoUrl": {},
+				"label404": "Page not found",
+				"labelSearch": "Search results for %s",
+				"labelBlog": "Blog"
+			}
+		},
+		"breadcrumb": {
+			"type": "object",
+			"default": {
+				"separator": "chevron",
+				"customSeparator": "/",
+				"homeLabel": "Home",
+				"showHome": true,
+				"showCurrent": true,
+				"hideOnFrontPage": true,
+				"showBlogPage": true,
+				"maxItems": 0,
+				"position": "below",
+				"ariaLabel": "Breadcrumb",
+				"schema": false
+			}
+		},
+		"layout": {
+			"type": "object",
+			"default": {
+				"align": "center",
+				"vAlign": "middle",
+				"minHeight": {
+					"desktop": "340px",
+					"tablet": "280px",
+					"mobile": "220px"
+				},
+				"contentGap": 14
+			}
+		},
+		"contentMaxWidth": {
+			"type": "object",
+			"default": {
+				"desktop": "960px",
+				"tablet": "100%",
+				"mobile": "100%"
+			}
+		},
+		"sectionMargin": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"top": "0px",
+					"right": "0px",
+					"bottom": "0px",
+					"left": "0px"
+				},
+				"tablet": {
+					"top": "0px",
+					"right": "0px",
+					"bottom": "0px",
+					"left": "0px"
+				},
+				"mobile": {
+					"top": "0px",
+					"right": "0px",
+					"bottom": "0px",
+					"left": "0px"
+				}
+			}
+		},
+		"sectionPadding": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"top": "88px",
+					"right": "32px",
+					"bottom": "88px",
+					"left": "32px"
+				},
+				"tablet": {
+					"top": "64px",
+					"right": "24px",
+					"bottom": "64px",
+					"left": "24px"
+				},
+				"mobile": {
+					"top": "48px",
+					"right": "16px",
+					"bottom": "48px",
+					"left": "16px"
+				}
+			}
+		},
+		"sectionRadius": {
+			"type": "number",
+			"default": 0
+		},
+		"background": {
+			"type": "object",
+			"default": {
+				"type": "image",
+				"color": "#17324D",
+				"from": "#0F766E",
+				"to": "#17324D",
+				"angle": 135,
+				"image": {
+					"id": null,
+					"url": "",
+					"alt": ""
+				},
+				"sample": "scene-1",
+				"useFeatured": false,
+				"position": "center center",
+				"size": "cover",
+				"repeat": "no-repeat",
+				"parallax": false
+			}
+		},
+		"overlay": {
+			"type": "object",
+			"default": {
+				"on": true,
+				"type": "solid",
+				"color": "#0F2A43",
+				"from": "#0F2A43",
+				"to": "rgba(15,42,67,0)",
+				"angle": 90,
+				"opacity": 62,
+				"evenOnMobile": true
+			}
+		},
+		"borderBottom": {
+			"type": "object",
+			"default": {
+				"width": "0px",
+				"color": "#E3DCCF"
+			}
+		},
+		"accent": {
+			"type": "string",
+			"default": "#F2B23A"
+		},
+		"eyebrowStyle": {
+			"type": "object",
+			"default": {
+				"color": "#F2B23A",
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 700,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 13,
+						"tablet": 12,
+						"mobile": 12
+					},
+					"lineHeight": "1.4",
+					"textTransform": "none",
+					"letterSpace": "0.16em"
+				}
+			}
+		},
+		"titleStyle": {
+			"type": "object",
+			"default": {
+				"color": "#FFFFFF",
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 700,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 46,
+						"tablet": 38,
+						"mobile": 30
+					},
+					"lineHeight": "1.12",
+					"textTransform": "none",
+					"letterSpace": "-0.01em"
+				}
+			}
+		},
+		"descStyle": {
+			"type": "object",
+			"default": {
+				"color": "#E6ECF2",
+				"maxWidth": "640px",
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 400,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 18,
+						"tablet": 16,
+						"mobile": 15
+					},
+					"lineHeight": "1.6",
+					"textTransform": "none",
+					"letterSpace": "0"
+				}
+			}
+		},
+		"crumbStyle": {
+			"type": "object",
+			"default": {
+				"color": "#E6ECF2",
+				"linkColor": "#FFFFFF",
+				"hoverColor": "#F2B23A",
+				"currentColor": "#F2B23A",
+				"sepColor": "#9FB3C6",
+				"chipOn": false,
+				"chipBg": "rgba(255,255,255,0.12)",
+				"gap": 8,
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 500,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 14,
+						"tablet": 14,
+						"mobile": 13
+					},
+					"lineHeight": "1.4",
+					"textTransform": "none",
+					"letterSpace": "0"
+				}
+			}
+		},
+		"btnOneStyle": {
+			"type": "object",
+			"default": {
+				"bg": "#F2B23A",
+				"color": "#1F2933",
+				"hoverBg": "#E0A526",
+				"hoverColor": "#1F2933",
+				"borderColor": "rgba(0,0,0,0)",
+				"radius": 8,
+				"padding": {
+					"desktop": {
+						"top": "13px",
+						"right": "26px",
+						"bottom": "13px",
+						"left": "26px"
+					},
+					"tablet": {
+						"top": "12px",
+						"right": "22px",
+						"bottom": "12px",
+						"left": "22px"
+					},
+					"mobile": {
+						"top": "11px",
+						"right": "20px",
+						"bottom": "11px",
+						"left": "20px"
+					}
+				},
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 600,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 15,
+						"tablet": 15,
+						"mobile": 14
+					},
+					"lineHeight": "1.2",
+					"textTransform": "none",
+					"letterSpace": "0"
+				}
+			}
+		},
+		"btnTwoStyle": {
+			"type": "object",
+			"default": {
+				"bg": "rgba(0,0,0,0)",
+				"color": "#FFFFFF",
+				"hoverBg": "rgba(255,255,255,0.14)",
+				"hoverColor": "#FFFFFF",
+				"borderColor": "rgba(255,255,255,0.7)",
+				"radius": 8,
+				"padding": {
+					"desktop": {
+						"top": "13px",
+						"right": "26px",
+						"bottom": "13px",
+						"left": "26px"
+					},
+					"tablet": {
+						"top": "12px",
+						"right": "22px",
+						"bottom": "12px",
+						"left": "22px"
+					},
+					"mobile": {
+						"top": "11px",
+						"right": "20px",
+						"bottom": "11px",
+						"left": "20px"
+					}
+				},
+				"typo": {
+					"fontCategory": "sans-serif",
+					"fontFamily": "Default",
+					"fontWeight": 600,
+					"isUploadFont": true,
+					"fontSize": {
+						"desktop": 15,
+						"tablet": 15,
+						"mobile": 14
+					},
+					"lineHeight": "1.2",
+					"textTransform": "none",
+					"letterSpace": "0"
+				}
+			}
+		},
+		"shapesStyle": {
+			"type": "object",
+			"default": {
+				"color": "rgba(255,255,255,0.10)",
+				"accent": "#F2B23A"
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:../index.js",
+	"style": "file:./view.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

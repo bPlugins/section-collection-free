@@ -1,0 +1,939 @@
+.wp-block-bpsc-how-it-works-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.bpsc-hiw-section {
+		width: 100%;
+		position: relative;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-hiw-container {
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	// ==========================================
+	// Shared: Section header
+	// ==========================================
+	.bpsc-hiw-header {
+		margin-bottom: 56px;
+	}
+
+	.bpsc-hiw-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-hiw-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #eff6ff;
+		color: #2563eb;
+	}
+
+	.bpsc-hiw-title {
+		font-size: 40px;
+		font-weight: 700;
+		color: #111827;
+		line-height: 1.2;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-hiw-subtitle {
+		font-size: 18px;
+		color: #6b7280;
+		line-height: 1.65;
+		max-width: 640px;
+	}
+
+	// ==========================================
+	// Shared: Step card base
+	// ==========================================
+	.bpsc-hiw-card {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		background-color: #f9fafb;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		padding: 32px 28px;
+		transition: box-shadow 0.2s ease, transform 0.2s ease;
+		position: relative;
+
+		&:hover {
+			box-shadow: 0 8px 32px rgba( 0, 0, 0, 0.10 );
+			transform: translateY( -2px );
+		}
+	}
+
+	// ==========================================
+	// Shared: Step number badge
+	// ==========================================
+	.bpsc-hiw-number-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background-color: #6366f1;
+		color: #ffffff;
+		font-size: 18px;
+		font-weight: 700;
+		flex-shrink: 0;
+		line-height: 1;
+	}
+
+	// ==========================================
+	// Shared: Icon
+	// ==========================================
+	.bpsc-hiw-icon-wrap {
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.bpsc-hiw-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	// ==========================================
+	// Shared: Step text
+	// ==========================================
+	.bpsc-hiw-step-title {
+		font-size: 20px;
+		font-weight: 600;
+		color: #111827;
+		line-height: 1.35;
+	}
+
+	.bpsc-hiw-step-desc {
+		font-size: 16px;
+		color: #6b7280;
+		line-height: 1.65;
+	}
+
+	// ==========================================
+	// Shared: Step image
+	// ==========================================
+	.bpsc-hiw-step-img-wrap {
+		border-radius: 10px;
+		overflow: hidden;
+		margin-top: 8px;
+	}
+
+	.bpsc-hiw-step-img {
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+		display: block;
+	}
+
+	// ==========================================
+	// Shared: Step link
+	// ==========================================
+	.bpsc-hiw-step-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 14px;
+		font-weight: 500;
+		color: #6366f1;
+		margin-top: 4px;
+		transition: gap 0.2s ease;
+
+		&:hover {
+			gap: 10px;
+		}
+	}
+
+	.bpsc-hiw-step-link-arrow {
+		display: inline-flex;
+		align-items: center;
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	// ==========================================
+	// Shared: CTA buttons
+	// ==========================================
+	.bpsc-hiw-cta-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		margin-top: 56px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-hiw-cta-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 14px 32px;
+		font-size: 15px;
+		font-weight: 600;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid #6366f1;
+			outline-offset: 3px;
+		}
+	}
+
+	.bpsc-hiw-cta-primary {
+		background-color: #6366f1;
+		color: #ffffff;
+
+		&:hover {
+			background-color: #4f46e5;
+			color: #ffffff;
+		}
+	}
+
+	.bpsc-hiw-cta-secondary {
+		background-color: transparent;
+		color: #6366f1;
+		border: 1.5px solid #6366f1;
+
+		&:hover {
+			color: #4f46e5;
+			border-color: #4f46e5;
+		}
+	}
+
+	// ==========================================
+	// Style 1 — Horizontal Cards with Connector Line
+	// ==========================================
+	&.bpsc-hiw-style-1,
+	.bpsc-hiw-style-1 {
+		.bpsc-hiw-header {
+			text-align: center;
+
+			.bpsc-hiw-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-hiw-s1-steps {
+			display: flex;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		.bpsc-hiw-s1-step-wrap {
+			display: flex;
+			align-items: stretch;
+			flex: 1;
+		}
+
+		.bpsc-hiw-s1-card {
+			flex: 1;
+			align-items: flex-start;
+			min-width: 0;
+		}
+
+		.bpsc-hiw-s1-number {
+			margin-bottom: 4px;
+		}
+
+		// Connector between cards
+		.bpsc-hiw-s1-connector {
+			display: flex;
+			align-items: center;
+			flex-shrink: 0;
+			width: 48px;
+			position: relative;
+		}
+
+		.bpsc-hiw-connector-line {
+			flex: 1;
+			height: 0;
+			border-top: 2px solid #d1d5db;
+		}
+
+		.bpsc-hiw-connector-arrow {
+			width: 0;
+			height: 0;
+			border-top: 7px solid transparent;
+			border-bottom: 7px solid transparent;
+			border-left: 10px solid #6366f1;
+			flex-shrink: 0;
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-hiw-s1-steps {
+				flex-wrap: wrap;
+				gap: 24px;
+			}
+
+			.bpsc-hiw-s1-step-wrap {
+				flex: 0 0 calc( 50% - 12px );
+			}
+
+			.bpsc-hiw-s1-connector {
+				display: none;
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-hiw-s1-step-wrap {
+				flex: 0 0 100%;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 2 — Alternating Zigzag Split
+	// ==========================================
+	&.bpsc-hiw-style-2,
+	.bpsc-hiw-style-2 {
+		.bpsc-hiw-s2-header {
+			text-align: center;
+
+			.bpsc-hiw-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-hiw-s2-steps {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.bpsc-hiw-s2-timeline-line {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			transform: translateX( -50% );
+			width: 2px;
+			background-color: rgba( 99, 102, 241, 0.25 );
+			z-index: 0;
+		}
+
+		.bpsc-hiw-s2-step {
+			display: grid;
+			grid-template-columns: 1fr 56px 1fr;
+			align-items: center;
+			gap: 24px;
+			padding: 48px 0;
+			position: relative;
+			z-index: 1;
+
+			&.bpsc-hiw-s2-step--reverse {
+				.bpsc-hiw-s2-text-side {
+					order: 3;
+					text-align: left;
+				}
+
+				.bpsc-hiw-s2-image-side {
+					order: 1;
+				}
+			}
+		}
+
+		.bpsc-hiw-s2-text-side {
+			order: 1;
+			text-align: right;
+		}
+
+		.bpsc-hiw-s2-text-inner {
+			display: inline-flex;
+			flex-direction: column;
+			gap: 12px;
+			max-width: 440px;
+			text-align: left;
+		}
+
+		.bpsc-hiw-s2-node-wrap {
+			order: 2;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+		}
+
+		.bpsc-hiw-s2-node {
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 17px;
+			font-weight: 700;
+			color: #ffffff;
+			background-color: #6366f1;
+			border: 3px solid #6366f1;
+			flex-shrink: 0;
+			z-index: 2;
+			box-shadow: 0 0 0 4px rgba( 99, 102, 241, 0.15 );
+		}
+
+		.bpsc-hiw-s2-image-side {
+			order: 3;
+		}
+
+		.bpsc-hiw-s2-img-wrap {
+			border-radius: 14px;
+			overflow: hidden;
+			box-shadow: 0 8px 32px rgba( 0, 0, 0, 0.12 );
+		}
+
+		.bpsc-hiw-s2-img {
+			width: 100%;
+			height: auto;
+		}
+
+		.bpsc-hiw-s2-img-placeholder {
+			border-radius: 14px;
+			border: 2px dashed rgba( 99, 102, 241, 0.2 );
+			min-height: 200px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: rgba( 99, 102, 241, 0.04 );
+		}
+
+		.bpsc-hiw-s2-placeholder-icon {
+			display: inline-flex;
+
+			svg {
+				width: 64px;
+				height: 64px;
+			}
+		}
+
+		// Step title in zigzag doesn't use .bpsc-hiw-card so reset number badge
+		.bpsc-hiw-s2-number {
+			display: none; // node is on the timeline; number badge hidden in text side
+		}
+
+		.bpsc-hiw-cta-wrap {
+			justify-content: center;
+		}
+
+		@media ( max-width: 860px ) {
+			.bpsc-hiw-s2-timeline-line {
+				display: none;
+			}
+
+			.bpsc-hiw-s2-step {
+				grid-template-columns: 1fr;
+				padding: 24px 0;
+				gap: 16px;
+
+				&.bpsc-hiw-s2-step--reverse {
+					.bpsc-hiw-s2-text-side {
+						order: unset;
+					}
+
+					.bpsc-hiw-s2-image-side {
+						order: unset;
+					}
+				}
+			}
+
+			// keep the step number on phones (it was hidden with the centre line), above each step
+			.bpsc-hiw-s2-node-wrap {
+				display: flex;
+				justify-content: flex-start;
+				order: -1;
+			}
+
+			.bpsc-hiw-s2-text-side {
+				text-align: left;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 3 — Dark Glassmorphism Cards (PRESET)
+	// ==========================================
+	&.bpsc-hiw-style-3,
+	.bpsc-hiw-style-3 {
+		background-color: #0f172a;
+		// the section itself carries the style class: clip the wide glow here (it made phones scroll sideways)
+		position: relative;
+		overflow: hidden;
+
+		.bpsc-hiw-section {
+			background-color: #0f172a;
+			color: #e2e8f0;
+		}
+
+		.bpsc-hiw-s3-container {
+			position: relative;
+		}
+
+		.bpsc-hiw-s3-glow {
+			position: absolute;
+			top: -80px;
+			left: 50%;
+			transform: translateX( -50% );
+			width: 900px;
+			height: 600px;
+			background: radial-gradient( ellipse at center, color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 15%, transparent ) 0%, transparent 70% );
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.bpsc-hiw-s3-header,
+		.bpsc-hiw-s3-steps,
+		.bpsc-hiw-cta-wrap {
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-hiw-s3-header {
+			text-align: center;
+
+			.bpsc-hiw-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-hiw-s3-badge {
+			background: rgba( 255, 255, 255, 0.08 );
+			color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff );
+			border: 1px solid color-mix( in srgb, color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff ) 25%, transparent );
+		}
+
+		.bpsc-hiw-s3-title {
+			color: #f1f5f9;
+		}
+
+		.bpsc-hiw-s3-subtitle {
+			color: #94a3b8;
+		}
+
+		.bpsc-hiw-s3-steps {
+			display: flex;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		// equal-height cards; only the connector dots stay centred
+		.bpsc-hiw-s3-step-wrap {
+			display: flex;
+			align-items: stretch;
+			flex: 1;
+		}
+
+		.bpsc-hiw-s3-connector {
+			align-self: center;
+		}
+
+		.bpsc-hiw-s3-card {
+			flex: 1;
+			align-items: flex-start;
+			min-width: 0;
+			backdrop-filter: blur( 14px );
+			-webkit-backdrop-filter: blur( 14px );
+			background: rgba( 255, 255, 255, 0.05 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+			border-radius: 16px;
+			transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+			&:hover {
+				background: rgba( 255, 255, 255, 0.09 );
+				border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff ) 35%, transparent );
+				box-shadow: 0 0 32px color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 25%, transparent );
+				transform: translateY( -3px );
+			}
+		}
+
+		.bpsc-hiw-s3-number {
+			background: linear-gradient( 135deg, var( --bpsc-hiw-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 80%, #ffffff ) );
+			color: var( --bpsc-hiw-on-accent, #ffffff );
+			box-shadow: 0 4px 12px color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 40%, transparent );
+		}
+
+		.bpsc-hiw-s3-icon-wrap {
+			background-color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 15%, transparent );
+		}
+
+		.bpsc-hiw-s3-icon {
+			color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff );
+		}
+
+		.bpsc-hiw-s3-step-title {
+			color: #f1f5f9;
+		}
+
+		.bpsc-hiw-s3-step-desc {
+			color: #94a3b8;
+		}
+
+		.bpsc-hiw-s3-step-link {
+			color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff );
+
+			&:hover {
+				color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 30%, #ffffff );
+			}
+		}
+
+		// Dot connector between cards
+		.bpsc-hiw-s3-connector {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			flex-shrink: 0;
+			width: 40px;
+		}
+
+		.bpsc-hiw-s3-dot {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff ) 40%, transparent );
+		}
+
+		.bpsc-hiw-s3-cta-primary {
+			background: linear-gradient( 135deg, var( --bpsc-hiw-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 80%, #ffffff ) );
+			color: var( --bpsc-hiw-on-accent, #ffffff );
+			box-shadow: 0 8px 24px color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 40%, transparent );
+			border-radius: 12px;
+
+			&:hover {
+				box-shadow: 0 12px 32px color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 60%, transparent );
+				background: linear-gradient( 135deg, var( --bpsc-hiw-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 80%, #ffffff ) );
+			}
+		}
+
+		.bpsc-hiw-s3-cta-secondary {
+			color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff );
+			border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 45%, #ffffff ) 40%, transparent );
+
+			&:hover {
+				color: color-mix( in srgb, var( --bpsc-hiw-accent, #6366f1 ) 30%, #ffffff );
+				border-color: rgba( 199, 210, 254, 0.6 );
+			}
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-hiw-s3-steps {
+				flex-wrap: wrap;
+				gap: 24px;
+			}
+
+			.bpsc-hiw-s3-step-wrap {
+				flex: 0 0 calc( 50% - 12px );
+			}
+
+			.bpsc-hiw-s3-connector {
+				display: none;
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-hiw-s3-step-wrap {
+				flex: 0 0 100%;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 4 — Numbered Icon Grid Minimal
+	// ==========================================
+	&.bpsc-hiw-style-4,
+	.bpsc-hiw-style-4 {
+		.bpsc-hiw-header {
+			text-align: center;
+
+			.bpsc-hiw-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-hiw-s4-header {
+			text-align: center;
+		}
+
+		.bpsc-hiw-s4-grid {
+			display: grid;
+			grid-template-columns: repeat( 3, 1fr );
+			gap: 28px;
+		}
+
+		.bpsc-hiw-s4-card {
+			position: relative;
+			overflow: hidden;
+			background-color: transparent;
+			border: none;
+			border-radius: 0;
+			padding: 28px 24px;
+			box-shadow: none;
+			gap: 12px;
+
+			&:hover {
+				transform: none;
+				box-shadow: none;
+			}
+
+			&::before {
+				display: none;
+			}
+		}
+
+		// Giant watermark number
+		.bpsc-hiw-s4-watermark {
+			position: absolute;
+			top: -10px;
+			right: 16px;
+			font-size: 100px;
+			font-weight: 900;
+			line-height: 1;
+			color: #f3f4f6;
+			pointer-events: none;
+			user-select: none;
+			z-index: 0;
+			letter-spacing: -0.04em;
+		}
+
+		.bpsc-hiw-s4-icon-wrap,
+		.bpsc-hiw-s4-step-num,
+		.bpsc-hiw-step-title,
+		.bpsc-hiw-step-desc,
+		.bpsc-hiw-step-img-wrap {
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-hiw-s4-icon-wrap {
+			border: 1.5px solid rgba( 99, 102, 241, 0.2 );
+		}
+
+		.bpsc-hiw-s4-step-num {
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			color: #6366f1;
+		}
+
+		.bpsc-hiw-s4-step-title {
+			font-size: 20px;
+			font-weight: 600;
+			color: #111827;
+		}
+
+		.bpsc-hiw-s4-img-wrap {
+			border-radius: 10px;
+			overflow: hidden;
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-hiw-s4-grid {
+				grid-template-columns: repeat( 2, 1fr );
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-hiw-s4-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 5 — Vertical Timeline with Screenshot Previews
+	// ==========================================
+	&.bpsc-hiw-style-5,
+	.bpsc-hiw-style-5 {
+		.bpsc-hiw-header {
+			text-align: center;
+
+			.bpsc-hiw-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-hiw-s5-header {
+			text-align: center;
+		}
+
+		.bpsc-hiw-s5-timeline {
+			display: flex;
+			flex-direction: column;
+			max-width: 900px;
+			margin: 0 auto;
+		}
+
+		.bpsc-hiw-s5-step {
+			display: flex;
+			gap: 0;
+			padding-bottom: 48px;
+
+			&:last-child {
+				padding-bottom: 0;
+			}
+		}
+
+		// Left column: number + vertical line
+		.bpsc-hiw-s5-left-col {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			flex-shrink: 0;
+			margin-right: 28px;
+		}
+
+		.bpsc-hiw-s5-node {
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 17px;
+			font-weight: 700;
+			color: #ffffff;
+			flex-shrink: 0;
+			border: 3px solid #6366f1;
+			box-shadow: 0 0 0 4px rgba( 99, 102, 241, 0.12 );
+		}
+
+		.bpsc-hiw-s5-line-segment {
+			flex: 1;
+			width: 0;
+			border-left: 2px solid rgba( 99, 102, 241, 0.25 );
+			margin-top: 8px;
+		}
+
+		// Step content right side
+		.bpsc-hiw-s5-content {
+			flex: 1;
+			display: flex;
+			gap: 28px;
+			align-items: flex-start;
+			padding-top: 8px;
+			min-width: 0;
+		}
+
+		.bpsc-hiw-s5-text-block {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			min-width: 0;
+		}
+
+		// Screenshot card floats to the right
+		.bpsc-hiw-s5-screenshot-card {
+			flex-shrink: 0;
+			width: 280px;
+			border-radius: 12px;
+			overflow: hidden;
+			box-shadow: 0 8px 32px rgba( 0, 0, 0, 0.12 );
+			border: 1px solid #e5e7eb;
+		}
+
+		.bpsc-hiw-s5-img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		@media ( max-width: 860px ) {
+			.bpsc-hiw-s5-content {
+				flex-direction: column;
+			}
+
+			.bpsc-hiw-s5-screenshot-card {
+				width: 100%;
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-hiw-s5-step {
+				padding-bottom: 32px;
+			}
+
+			.bpsc-hiw-s5-left-col {
+				margin-right: 16px;
+			}
+
+			.bpsc-hiw-s5-node {
+				width: 40px;
+				height: 40px;
+				font-size: 14px;
+			}
+		}
+	}
+
+	// ==========================================
+	// Global responsive overrides
+	// ==========================================
+	@media ( max-width: 640px ) {
+		.bpsc-hiw-title {
+			font-size: 26px;
+		}
+
+		.bpsc-hiw-subtitle {
+			font-size: 15px;
+		}
+
+		.bpsc-hiw-cta-wrap {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.bpsc-hiw-cta-btn {
+			text-align: center;
+			justify-content: center;
+		}
+
+		.bpsc-hiw-header {
+			margin-bottom: 36px;
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-how-it-works-section', (), () );

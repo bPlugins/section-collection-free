@@ -1,0 +1,389 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "scmfaqs/modern-faq-section",
+  "version": "1.0.0",
+  "title": "FAQ with search & filter",
+  "category": "section-collection",
+  "description": "Clean and responsive FAQ layout featuring expandable questions, category tabs, and a smart search function",
+  "keywords": ["Modern FAQ Section", "modern", "faq", "accordian"],
+  "textdomain": "section-collection",
+  "attributes": {
+    "faqData": {
+      "type": "array",
+      "default": [
+        {
+          "category": "general",
+          "title": "General Questions",
+          "items": [
+            {
+              "question": "What services do you offer?",
+              "answer": "We offer a comprehensive range of services including web development, cloud solutions, digital marketing, and technical support. Our team of experts is dedicated to providing high-quality solutions tailored to your specific needs."
+            },
+            {
+              "question": "How can I contact customer support?",
+              "answer": "You can reach our customer support team through multiple channels: email at support@example.com, phone at +1 (555) 123-4567, or through our live chat feature available 24/7 on our website."
+            }
+          ]
+        },
+        {
+          "category": "account",
+          "title": "Account Management",
+          "items": [
+            {
+              "question": "How do I create an account?",
+              "answer": "Creating an account is simple! Click the \"Sign Up\" button in the top right corner, fill in your details, verify your email address, and you're ready to go. The entire process takes less than 2 minutes."
+            },
+            {
+              "question": "How can I reset my password?",
+              "answer": "To reset your password, click on the \"Forgot Password\" link on the login page. Enter your email address, and we'll send you a password reset link. Follow the instructions in the email to create a new password."
+            }
+          ]
+        },
+        {
+          "category": "billing",
+          "title": "Billing & Payments",
+          "items": [
+            {
+              "question": "What payment methods do you accept?",
+              "answer": "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers. For enterprise customers, we also offer custom payment terms and invoicing options."
+            },
+            {
+              "question": "How do I update my billing information?",
+              "answer": "You can update your billing information by logging into your account, navigating to the \"Billing\" section, and clicking on \"Update Payment Method\". Here you can add, remove, or modify your payment details."
+            }
+          ]
+        },
+        {
+          "category": "technical",
+          "title": "Technical Support",
+          "items": [
+            {
+              "question": "What are your system requirements?",
+              "answer": "Our platform is designed to work on all modern browsers (Chrome, Firefox, Safari, Edge) and devices. We recommend using the latest version of your preferred browser for the best experience."
+            },
+            {
+              "question": "How do I integrate your API?",
+              "answer": "We provide comprehensive API documentation and SDKs for various programming languages. You can find detailed integration guides, code examples, and API references in our Developer Portal."
+            }
+          ]
+        }
+      ]
+    },
+    "faqHeader": {
+      "type": "object",
+      "default": {
+        "title": "Frequently Asked Questions",
+        "subTitle": "Find answers to common questions about our products and services",
+        "noDataMessage": "No matching questions found."
+      }
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "section": {
+          "margin": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "40px",
+              "right": "0px",
+              "bottom": "40px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "minHeight": {
+            "desktop": "1420px",
+            "tablet": "1420px",
+            "mobile": "1420px"
+          }
+        },
+        "container": {
+          "margin": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "borderRadius": {
+            "top": "12px",
+            "right": "12px",
+            "bottom": "12px",
+            "left": "12px"
+          }
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "default": {
+        "section": {
+          "background": {
+            "type": "solid",
+            "overlayColor": "rgba(0, 0, 0, 0.70)",
+            "position": "center center",
+            "image": { "url": "" },
+            "color": "#00000000",
+            "gradient": "linear-gradient(135deg, #4a90e2, #2c5282)",
+            "repeat": "no-repeat",
+            "size": "cover"
+          }
+        },
+        "container": {
+          "upperBg": {
+            "type": "gradient",
+            "overlayColor": "rgba(0, 0, 0, 0.70)",
+            "position": "center center",
+            "image": { "url": "" },
+            "color": "#00000000",
+            "gradient": "linear-gradient(135deg, #4a90e2, #2c5282)",
+            "repeat": "no-repeat",
+            "size": "cover"
+          },
+          "lowerBg": {
+            "type": "solid",
+            "overlayColor": "rgba(0, 0, 0, 0.70)",
+            "position": "center center",
+            "image": { "url": "" },
+            "color": "#fff",
+            "gradient": "linear-gradient(to bottom, #0f172a, #1e293b)",
+            "repeat": "no-repeat",
+            "size": "cover"
+          },
+          "shadow": {},
+          "title": {
+            "color": "#fff",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 40,
+                "tablet": 32,
+                "mobile": 29
+              },
+              "fontVariant": 400,
+              "fontWeight": 900,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "subTitle": {
+            "color": "#fff",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 18,
+                "mobile": 18
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "searchBar": {
+            "background": "#fff",
+            "color": "#2d3436",
+            "iconColor": "#636e72",
+            "btnColor": "#636e72"
+          },
+          "catBtn": {
+            "border": { "color": "#fff", "style": "solid", "width": "2px" },
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 15,
+                "mobile": 15
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            },
+            "colors": {
+              "color": "#fff",
+              "bg": "#00000000"
+            },
+            "activeColors": {
+              "color": "#4a90e2",
+              "bg": "#fff"
+            },
+            "hoverColors": {
+              "color": "#fff",
+              "bg": "rgba(255, 255, 255, 0.1)"
+            }
+          },
+          "catTitle": {
+            "color": "#4a90e2",
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 24,
+                "tablet": 24,
+                "mobile": 24
+              },
+              "fontVariant": 400,
+              "fontWeight": 900,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "question": {
+            "colors": {
+              "color": "#2d3436",
+              "bg": "#fff"
+            },
+            "hoverColors": {
+              "color": "#2d3436",
+              "bg": "rgba(74, 144, 226, 0.05)"
+            },
+            "border": { "color": "#e1e1e1", "style": "solid", "width": "1px" },
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 17,
+                "mobile": 16
+              },
+              "fontVariant": 400,
+              "fontWeight": 900,
+              "isUploadFont": true,
+              "lineHeight": 0,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "answer": {
+            "colors":{
+              "color":"#636e72",
+              "bg":"#00000000"
+            },
+            "typo": {
+              "fontCategory": "sans-serif",
+              "fontFamily": "Default",
+              "fontSize": {
+                "desktop": 16,
+                "tablet": 16,
+                "mobile": 16
+              },
+              "fontVariant": 400,
+              "fontWeight": 400,
+              "isUploadFont": true,
+              "lineHeight": 1.6,
+              "textDecoration": "",
+              "textTransform": "none"
+            }
+          },
+          "plusIcon": {
+            "size": "18px",
+            "color": "#4a90e2"
+          }
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "colors": {
+      "type": "object",
+      "default": {
+        "color": "black",
+        "bg": "#B1C5A4"
+      }
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

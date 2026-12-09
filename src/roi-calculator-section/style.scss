@@ -1,0 +1,1023 @@
+.wp-block-bpsc-roi-calculator-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	button {
+		cursor: pointer;
+		border: none;
+		background: none;
+		font-family: inherit;
+	}
+
+	// ==========================================
+	// Section wrapper (shared)
+	// ==========================================
+	.bpsc-roi-section {
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-roi-container {
+		width: 100%;
+		max-width: 1100px;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	// ==========================================
+	// Section header (shared)
+	// ==========================================
+	.bpsc-roi-header {
+		margin-bottom: 48px;
+		text-align: center;
+
+		&.bpsc-roi-header--left {
+			text-align: left;
+
+			.bpsc-roi-subtitle {
+				margin-left: 0;
+				margin-right: 0;
+			}
+		}
+
+		&.bpsc-roi-header--center {
+			.bpsc-roi-subtitle {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+	}
+
+	.bpsc-roi-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-roi-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #eef2ff;
+		color: #4f46e5;
+	}
+
+	.bpsc-roi-title {
+		font-size: 42px;
+		font-weight: 700;
+		color: #0f172a;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-roi-subtitle {
+		font-size: 18px;
+		color: #475569;
+		line-height: 1.65;
+		max-width: 680px;
+	}
+
+	.bpsc-roi-results-heading {
+		font-size: 18px;
+		font-weight: 600;
+		color: #0f172a;
+		margin-bottom: 24px;
+
+		&.bpsc-roi-results-heading--center {
+			text-align: center;
+		}
+
+		&.bpsc-roi-results-heading--dark {
+			color: rgba( 255, 255, 255, 0.80 );
+		}
+	}
+
+	// ==========================================
+	// Input rows (shared)
+	// ==========================================
+	.bpsc-roi-input-row {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-bottom: 28px;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.bpsc-roi-input-top-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.bpsc-roi-input-label {
+		font-size: 15px;
+		font-weight: 600;
+		color: #1e293b;
+		line-height: 1.4;
+	}
+
+	.bpsc-roi-input-current-value {
+		font-size: 15px;
+		font-weight: 700;
+		color: var( --bpsc-roi-accent, #6366f1 );
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.bpsc-roi-input-helper {
+		font-size: 13px;
+		color: #94a3b8;
+		line-height: 1.5;
+		margin-top: -6px;
+	}
+
+	// ==========================================
+	// Range Slider (shared)
+	// ==========================================
+	.bpsc-roi-slider {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 100%;
+		height: var( --slider-track-h, 6px );
+		border-radius: 9999px;
+		background: var( --slider-track, #e2e8f0 );
+		outline: none;
+		cursor: pointer;
+		transition: opacity 0.2s;
+
+		&::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			appearance: none;
+			width: var( --slider-thumb-sz, 20px );
+			height: var( --slider-thumb-sz, 20px );
+			border-radius: 50%;
+			background: var( --slider-thumb, #6366f1 );
+			cursor: pointer;
+			box-shadow: 0 0 0 3px color-mix( in srgb, var( --slider-thumb, #6366f1 ) 20%, transparent );
+			transition: box-shadow 0.2s ease;
+
+			&:hover {
+				box-shadow: 0 0 0 6px color-mix( in srgb, var( --slider-thumb, #6366f1 ) 18%, transparent );
+			}
+		}
+
+		&::-moz-range-thumb {
+			width: var( --slider-thumb-sz, 20px );
+			height: var( --slider-thumb-sz, 20px );
+			border-radius: 50%;
+			border: none;
+			background: var( --slider-thumb, #6366f1 );
+			cursor: pointer;
+			box-shadow: 0 0 0 3px color-mix( in srgb, var( --slider-thumb, #6366f1 ) 20%, transparent );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-roi-accent, #6366f1 );
+			outline-offset: 3px;
+		}
+	}
+
+	// ==========================================
+	// Number input (shared)
+	// ==========================================
+	.bpsc-roi-number-wrap {
+		display: flex;
+		align-items: center;
+		border: 1.5px solid #e2e8f0;
+		border-radius: 8px;
+		overflow: hidden;
+		transition: border-color 0.2s ease;
+
+		&:focus-within {
+			border-color: var( --bpsc-roi-accent, #6366f1 );
+			box-shadow: 0 0 0 3px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 12%, transparent );
+		}
+	}
+
+	.bpsc-roi-number-unit {
+		padding: 10px 12px;
+		font-size: 14px;
+		font-weight: 600;
+		color: #64748b;
+		background-color: #f8fafc;
+		border-right: 1.5px solid #e2e8f0;
+		white-space: nowrap;
+		flex-shrink: 0;
+		line-height: 1;
+
+		&--suffix {
+			border-right: none;
+			border-left: 1.5px solid #e2e8f0;
+		}
+	}
+
+	.bpsc-roi-number-input {
+		flex: 1;
+		padding: 10px 12px;
+		font-size: 15px;
+		font-weight: 600;
+		color: #0f172a;
+		background: transparent;
+		border: none;
+		outline: none;
+		min-width: 0;
+		font-family: inherit;
+
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			opacity: 0.5;
+		}
+	}
+
+	// ==========================================
+	// Select input (shared)
+	// ==========================================
+	.bpsc-roi-select-wrap {
+		position: relative;
+
+		&::after {
+			content: '▾';
+			position: absolute;
+			right: 14px;
+			top: 50%;
+			transform: translateY( -50% );
+			pointer-events: none;
+			color: #64748b;
+			font-size: 14px;
+		}
+	}
+
+	.bpsc-roi-select {
+		width: 100%;
+		padding: 10px 40px 10px 14px;
+		font-size: 15px;
+		font-weight: 500;
+		color: #0f172a;
+		background-color: #ffffff;
+		border: 1.5px solid #e2e8f0;
+		border-radius: 8px;
+		appearance: none;
+		-webkit-appearance: none;
+		cursor: pointer;
+		font-family: inherit;
+		outline: none;
+		transition: border-color 0.2s ease;
+
+		&:focus-visible {
+			border-color: var( --bpsc-roi-accent, #6366f1 );
+			box-shadow: 0 0 0 3px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 12%, transparent );
+		}
+	}
+
+	// ==========================================
+	// Output metric (shared)
+	// ==========================================
+	.bpsc-roi-output {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 20px 0;
+
+		&--hero {
+			margin-bottom: 24px;
+			padding-bottom: 28px;
+			border-bottom: 1px solid #e2e8f0;
+		}
+	}
+
+	.bpsc-roi-output-value {
+		display: block;
+		font-size: 56px;
+		font-weight: 800;
+		color: var( --bpsc-roi-accent, #6366f1 );
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+
+		.bpsc-roi-output--normal & {
+			font-size: 32px;
+			color: #0f172a;
+		}
+	}
+
+	.bpsc-roi-output-label {
+		font-size: 14px;
+		font-weight: 500;
+		color: #64748b;
+		line-height: 1.4;
+	}
+
+	.bpsc-roi-output-description {
+		font-size: 12px;
+		color: #94a3b8;
+	}
+
+	// Secondary outputs row
+	.bpsc-roi-secondary-outputs {
+		display: flex;
+		gap: 24px;
+		flex-wrap: wrap;
+
+		.bpsc-roi-output {
+			flex: 1;
+			min-width: 140px;
+			padding: 16px 0;
+		}
+	}
+
+	// ==========================================
+	// CTA wrap (shared)
+	// ==========================================
+	.bpsc-roi-cta-wrap {
+		margin-top: 32px;
+	}
+
+	.bpsc-roi-cta-btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-roi-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 14px 32px;
+		font-size: 15px;
+		font-weight: 600;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+		text-decoration: none;
+		font-family: inherit;
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-roi-accent, #6366f1 );
+			outline-offset: 3px;
+		}
+
+		&--primary {
+			background-color: var( --bpsc-roi-accent, #6366f1 );
+			color: #ffffff;
+			border: 2px solid transparent;
+
+			&:hover {
+				background-color: #4f46e5;
+				color: #ffffff;
+			}
+		}
+
+		&--secondary {
+			background-color: transparent;
+			color: var( --bpsc-roi-accent, #6366f1 );
+			border: 2px solid var( --bpsc-roi-accent, #6366f1 );
+
+			&:hover {
+				background-color: #eef2ff;
+				color: #4f46e5;
+			}
+		}
+	}
+
+	.bpsc-roi-disclaimer {
+		font-size: 12px;
+		color: #94a3b8;
+		line-height: 1.5;
+	}
+
+	// ==========================================
+	// Input and output panels (shared)
+	// ==========================================
+	.bpsc-roi-input-panel,
+	.bpsc-roi-output-panel {
+		background-color: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 16px;
+		padding: 40px;
+		box-shadow: 0 4px 24px rgba( 0, 0, 0, 0.07 );
+	}
+
+	.bpsc-roi-output-panel {
+		background-color: #f8fafc;
+	}
+
+	// ==========================================
+	// Style 1 — Split Panel Light
+	// ==========================================
+	&.bpsc-roi-style-1,
+	.bpsc-roi-style-1 {
+		.bpsc-roi-split-layout {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 32px;
+			align-items: start;
+		}
+	}
+
+	// ==========================================
+	// Style 2 — Dark Glassmorphism
+	// ==========================================
+	&.bpsc-roi-style-2,
+	.bpsc-roi-style-2 {
+		// The section element itself carries .bpsc-roi-style-2, so the old nested
+		// `.bpsc-roi-section` rule never matched: no dark background, and the
+		// style's light text sat on the page's light background (unreadable).
+		background-color: #0b1120;
+
+		.bpsc-roi-section {
+			background-color: #0b1120;
+		}
+
+		.bpsc-roi-s2-bg-glow {
+			position: absolute;
+			top: -200px;
+			left: 50%;
+			transform: translateX( -50% );
+			width: 800px;
+			height: 800px;
+			background: radial-gradient(
+				ellipse at center,
+				color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 15%, transparent ) 0%,
+				transparent 60%
+			);
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.bpsc-roi-container {
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-roi-badge--dark {
+			background-color: rgba( 255, 255, 255, 0.06 );
+			color: var( --bpsc-roi-accent, #6366f1 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+		}
+
+		.bpsc-roi-title--gradient {
+			background: linear-gradient( 135deg, #ffffff 0%, color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 80%, #ffffff ) 100% );
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		.bpsc-roi-subtitle--dark {
+			color: rgba( 255, 255, 255, 0.55 );
+		}
+
+		.bpsc-roi-split-layout {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 32px;
+			align-items: start;
+		}
+
+		// Frosted input panel
+		.bpsc-roi-input-panel--dark {
+			background-color: rgba( 255, 255, 255, 0.04 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+			backdrop-filter: blur( 14px );
+			-webkit-backdrop-filter: blur( 14px );
+
+			.bpsc-roi-input-label {
+				color: rgba( 255, 255, 255, 0.85 );
+			}
+
+			.bpsc-roi-input-current-value {
+				color: var( --bpsc-roi-accent, #6366f1 );
+			}
+
+			.bpsc-roi-input-helper {
+				color: rgba( 255, 255, 255, 0.35 );
+			}
+
+			.bpsc-roi-slider {
+				--slider-track: rgba( 255, 255, 255, 0.12 );
+
+				&::-webkit-slider-thumb {
+					background: var( --bpsc-roi-accent, #6366f1 );
+					box-shadow: 0 0 12px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 50%, transparent ),
+					            0 0 0 3px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 20%, transparent );
+				}
+
+				&::-moz-range-thumb {
+					background: var( --bpsc-roi-accent, #6366f1 );
+				}
+			}
+
+			.bpsc-roi-number-wrap {
+				background-color: rgba( 255, 255, 255, 0.06 );
+				border-color: rgba( 255, 255, 255, 0.12 );
+			}
+
+			.bpsc-roi-number-unit {
+				background-color: rgba( 255, 255, 255, 0.06 );
+				border-color: rgba( 255, 255, 255, 0.08 );
+				color: rgba( 255, 255, 255, 0.50 );
+			}
+
+			.bpsc-roi-number-input {
+				color: #ffffff;
+				background: transparent;
+			}
+
+			.bpsc-roi-select {
+				background-color: rgba( 255, 255, 255, 0.06 );
+				border-color: rgba( 255, 255, 255, 0.12 );
+				color: #ffffff;
+			}
+		}
+
+		// Output panel dark
+		.bpsc-roi-output-panel--dark {
+			background-color: rgba( 255, 255, 255, 0.03 );
+			border: 1px solid rgba( 255, 255, 255, 0.08 );
+			backdrop-filter: blur( 14px );
+			-webkit-backdrop-filter: blur( 14px );
+
+			.bpsc-roi-output--hero .bpsc-roi-output-value {
+				color: var( --bpsc-roi-accent, #6366f1 );
+				filter: drop-shadow( 0 0 20px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 40%, transparent ) );
+			}
+
+			.bpsc-roi-output--normal .bpsc-roi-output-value {
+				color: #ffffff;
+			}
+
+			.bpsc-roi-output-label {
+				color: rgba( 255, 255, 255, 0.50 );
+			}
+
+			.bpsc-roi-output-description {
+				color: rgba( 255, 255, 255, 0.35 );
+			}
+
+			.bpsc-roi-output--hero {
+				border-bottom-color: rgba( 255, 255, 255, 0.08 );
+			}
+
+			.bpsc-roi-secondary-outputs {
+				.bpsc-roi-output {
+					background-color: rgba( 255, 255, 255, 0.04 );
+					border: 1px solid rgba( 255, 255, 255, 0.08 );
+					border-radius: 10px;
+					padding: 16px 20px;
+				}
+			}
+		}
+
+		.bpsc-roi-results-heading--dark {
+			color: rgba( 255, 255, 255, 0.70 );
+		}
+
+		// CTA dark
+		.bpsc-roi-cta-wrap--dark {
+			.bpsc-roi-btn--primary {
+				background-color: var( --bpsc-roi-accent, #6366f1 );
+				color: #ffffff;
+				box-shadow: 0 0 20px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 35%, transparent );
+
+				&:hover {
+					box-shadow: 0 0 32px color-mix( in srgb, var( --bpsc-roi-accent, #6366f1 ) 50%, transparent );
+				}
+			}
+
+			.bpsc-roi-btn--secondary {
+				background-color: rgba( 255, 255, 255, 0.06 );
+				color: rgba( 255, 255, 255, 0.80 );
+				border-color: rgba( 255, 255, 255, 0.15 );
+
+				&:hover {
+					background-color: rgba( 255, 255, 255, 0.10 );
+					color: #ffffff;
+				}
+			}
+
+			.bpsc-roi-disclaimer {
+				color: rgba( 255, 255, 255, 0.30 );
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 3 — Centred Stacked
+	// ==========================================
+	&.bpsc-roi-style-3,
+	.bpsc-roi-style-3 {
+		.bpsc-roi-input-panel--stacked {
+			max-width: 640px;
+			margin: 0 auto 40px;
+		}
+
+		.bpsc-roi-output-panel--row {
+			background-color: transparent;
+			border: none;
+			box-shadow: none;
+			padding: 0;
+		}
+
+		.bpsc-roi-s3-outputs {
+			display: flex;
+			gap: 24px;
+			flex-wrap: wrap;
+			justify-content: center;
+
+			.bpsc-roi-output {
+				flex: 1;
+				min-width: 200px;
+				text-align: center;
+				background-color: #ffffff;
+				border: 1px solid #e2e8f0;
+				border-radius: 16px;
+				padding: 32px 24px;
+				box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.06 );
+
+				&--hero {
+					border-top: 3px solid var( --bpsc-roi-accent, #6366f1 );
+					border-bottom: none;
+					margin-bottom: 0;
+					padding-bottom: 32px;
+				}
+			}
+		}
+
+		.bpsc-roi-cta-wrap {
+			text-align: center;
+
+			.bpsc-roi-cta-btns {
+				justify-content: center;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 4 — Stepped Wizard
+	// ==========================================
+	&.bpsc-roi-style-4,
+	.bpsc-roi-style-4 {
+		.bpsc-roi-wizard-wrap {
+			background-color: #ffffff;
+			border: 1px solid #e2e8f0;
+			border-radius: 20px;
+			padding: 40px;
+			box-shadow: 0 4px 32px rgba( 0, 0, 0, 0.08 );
+		}
+
+		.bpsc-roi-wizard-steps {
+			display: flex;
+			align-items: center;
+			gap: 0;
+			margin-bottom: 28px;
+			overflow-x: auto;
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		.bpsc-roi-wizard-step-indicator {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			flex: 1;
+			min-width: 60px;
+			position: relative;
+
+			&:not( :last-child )::after {
+				content: '';
+				position: absolute;
+				top: 14px;
+				left: calc( 50% + 14px );
+				width: calc( 100% - 28px );
+				height: 2px;
+				background-color: #e2e8f0;
+				z-index: 0;
+			}
+
+			&.is-done::after,
+			&.is-active::after {
+				background-color: var( --bpsc-roi-accent, #6366f1 );
+			}
+		}
+
+		.bpsc-roi-wizard-step-pill {
+			width: 28px;
+			height: 28px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 12px;
+			font-weight: 700;
+			background-color: #e2e8f0;
+			color: #64748b;
+			position: relative;
+			z-index: 1;
+			transition: background-color 0.2s ease, color 0.2s ease;
+
+			.bpsc-roi-wizard-step-indicator.is-active &,
+			.bpsc-roi-wizard-step-indicator.is-done & {
+				background-color: var( --bpsc-roi-accent, #6366f1 );
+				color: #ffffff;
+			}
+		}
+
+		.bpsc-roi-wizard-step-label {
+			font-size: 11px;
+			font-weight: 600;
+			color: #94a3b8;
+			text-align: center;
+			white-space: nowrap;
+
+			.bpsc-roi-wizard-step-indicator.is-active & {
+				color: var( --bpsc-roi-accent, #6366f1 );
+			}
+		}
+
+		// Progress bar
+		.bpsc-roi-wizard-progress {
+			height: 6px;
+			background-color: #e2e8f0;
+			border-radius: 9999px;
+			margin-bottom: 40px;
+			overflow: hidden;
+		}
+
+		.bpsc-roi-wizard-progress-fill {
+			height: 100%;
+			background-color: var( --bpsc-roi-accent, #6366f1 );
+			border-radius: 9999px;
+			transition: width 0.4s ease;
+		}
+
+		// Wizard panels
+		.bpsc-roi-wizard-panel {
+			&[hidden] {
+				display: none;
+			}
+		}
+
+		.bpsc-roi-wizard-panel-heading {
+			font-size: 20px;
+			font-weight: 700;
+			color: #0f172a;
+			margin-bottom: 24px;
+		}
+
+		// Wizard input panel inside wizard
+		.bpsc-roi-wizard-panel .bpsc-roi-input-panel {
+			background-color: #f8fafc;
+			border-color: #e2e8f0;
+			box-shadow: none;
+		}
+
+		// Wizard output panel
+		.bpsc-roi-output-panel--wizard {
+			background-color: #f8fafc;
+			border-color: #e2e8f0;
+		}
+
+		// Nav buttons
+		.bpsc-roi-wizard-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-top: 32px;
+		}
+
+		.bpsc-roi-wizard-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 12px 24px;
+			font-size: 15px;
+			font-weight: 600;
+			border-radius: 8px;
+			transition: background-color 0.2s ease, color 0.2s ease;
+			font-family: inherit;
+
+			&:focus-visible {
+				outline: 2px solid var( --bpsc-roi-accent, #6366f1 );
+				outline-offset: 3px;
+			}
+
+			&--next {
+				background-color: var( --bpsc-roi-accent, #6366f1 );
+				color: #ffffff;
+				margin-left: auto;
+
+				&:hover {
+					background-color: #4f46e5;
+				}
+			}
+
+			&--prev {
+				background-color: transparent;
+				color: #475569;
+				border: 1.5px solid #e2e8f0;
+
+				&:hover {
+					background-color: #f1f5f9;
+					color: #0f172a;
+				}
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 5 — Minimal Inline Trust Strip
+	// ==========================================
+	&.bpsc-roi-style-5,
+	.bpsc-roi-style-5 {
+		.bpsc-roi-section {
+			background-color: #f8fafc;
+			border-top: 1px solid #e2e8f0;
+			border-bottom: 1px solid #e2e8f0;
+		}
+
+		.bpsc-roi-s5-strip {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			flex-wrap: wrap;
+			justify-content: center;
+			padding: 28px 0;
+		}
+
+		.bpsc-roi-s5-inputs {
+			display: flex;
+			align-items: center;
+			gap: 0;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+
+		.bpsc-roi-s5-input-item {
+			padding: 0 20px;
+
+			.bpsc-roi-input-row {
+				margin-bottom: 0;
+				gap: 6px;
+			}
+
+			.bpsc-roi-input-top-row {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 4px;
+			}
+
+			.bpsc-roi-input-label {
+				font-size: 12px;
+				font-weight: 600;
+				color: #64748b;
+				letter-spacing: 0.06em;
+			}
+
+			.bpsc-roi-number-wrap {
+				border-radius: 6px;
+			}
+
+			.bpsc-roi-number-input {
+				width: 80px;
+				padding: 7px 10px;
+				font-size: 16px;
+				font-weight: 700;
+				color: #0f172a;
+			}
+
+			.bpsc-roi-input-helper {
+				display: none;
+			}
+		}
+
+		.bpsc-roi-s5-divider {
+			width: 1px;
+			height: 52px;
+			background-color: #e2e8f0;
+			flex-shrink: 0;
+		}
+
+		.bpsc-roi-s5-result {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 0 24px;
+			border-left: 1px solid #e2e8f0;
+		}
+
+		.bpsc-roi-s5-result-value {
+			font-size: 40px;
+			font-weight: 800;
+			color: var( --bpsc-roi-accent, #6366f1 );
+			letter-spacing: -0.02em;
+			line-height: 1.1;
+		}
+
+		.bpsc-roi-s5-result-label {
+			font-size: 12px;
+			font-weight: 600;
+			color: #64748b;
+			letter-spacing: 0.05em;
+			margin-top: 4px;
+		}
+
+		.bpsc-roi-s5-trust {
+			text-align: center;
+			font-size: 13px;
+			color: #64748b;
+			font-weight: 500;
+			padding-bottom: 16px;
+		}
+	}
+
+	// ==========================================
+	// Responsive overrides (shared)
+	// ==========================================
+	@media ( max-width: 1024px ) {
+		.bpsc-roi-split-layout {
+			grid-template-columns: 1fr !important;
+		}
+
+		.bpsc-roi-s3-outputs {
+			flex-direction: column;
+		}
+	}
+
+	@media ( max-width: 640px ) {
+		.bpsc-roi-title { font-size: 28px; }
+		.bpsc-roi-subtitle { font-size: 16px; }
+		.bpsc-roi-header { margin-bottom: 32px; }
+
+		.bpsc-roi-output-value {
+			font-size: 40px !important;
+		}
+
+		.bpsc-roi-input-panel,
+		.bpsc-roi-output-panel {
+			padding: 20px;
+		}
+
+		.bpsc-roi-wizard-wrap {
+			padding: 24px !important;
+		}
+
+		.bpsc-roi-cta-btns {
+			flex-direction: column;
+
+			.bpsc-roi-btn {
+				width: 100%;
+			}
+		}
+
+		.bpsc-roi-s5-strip {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.bpsc-roi-s5-inputs {
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.bpsc-roi-s5-divider {
+			display: none;
+		}
+
+		.bpsc-roi-s5-input-item {
+			padding: 0;
+		}
+
+		.bpsc-roi-s5-result {
+			border-left: none;
+			border-top: 1px solid #e2e8f0;
+			padding: 16px 0 0;
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-roi-calculator-section', (), () );

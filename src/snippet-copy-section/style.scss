@@ -1,0 +1,479 @@
+/**
+ * Shared styles for the Snippet Copy Block.
+ * Applied both in the editor and on the frontend.
+ */
+
+$dark-bg: #1e1e2e;
+$dark-card-bg: #282a3a;
+$dark-header-bg: #2e3044;
+$dark-text: #cdd6f4;
+$dark-muted: #9399b2;
+$dark-border: #45475a;
+$dark-line-num: #8b90a8;
+
+$light-bg: #f8f9fc;
+$light-card-bg: #ffffff;
+$light-header-bg: #f0f2f5;
+$light-text: #1e293b;
+$light-muted: #64748b;
+$light-border: #e2e8f0;
+$light-line-num: #6b7280;
+
+$accent: #3b82f6;
+$accent-success: #22c55e;
+$font-mono: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+/* The WordPress wrapper (.wp-block-bpsc-snippet-copy-section) is left untouched so WordPress's own
+   spacing/alignment styles never clash with ours. The inner box is the section. */
+.snippet-copy-block__inner {
+	max-width: 100%;
+
+	/* Dark theme */
+	&.theme-dark {
+		--scb-bg: #{$dark-bg};
+		--scb-card-bg: #{$dark-card-bg};
+		--scb-header-bg: #{$dark-header-bg};
+		--scb-text: #{$dark-text};
+		--scb-muted: #{$dark-muted};
+		--scb-border: #{$dark-border};
+		--scb-line-num: #{$dark-line-num};
+		--scb-code-bg: #{$dark-card-bg};
+		--scb-scrollbar-thumb: #{$dark-border};
+		--scb-scrollbar-track: #{$dark-card-bg};
+	}
+
+	/* Light theme */
+	&.theme-light {
+		--scb-bg: #{$light-bg};
+		--scb-card-bg: #{$light-card-bg};
+		--scb-header-bg: #{$light-header-bg};
+		--scb-text: #{$light-text};
+		--scb-muted: #{$light-muted};
+		--scb-border: #{$light-border};
+		--scb-line-num: #{$light-line-num};
+		--scb-code-bg: #{$light-card-bg};
+		--scb-scrollbar-thumb: #{$light-border};
+		--scb-scrollbar-track: #{$light-card-bg};
+	}
+
+	/* Auto theme — dark by default, light if user prefers */
+	&.theme-auto {
+		--scb-bg: #{$dark-bg};
+		--scb-card-bg: #{$dark-card-bg};
+		--scb-header-bg: #{$dark-header-bg};
+		--scb-text: #{$dark-text};
+		--scb-muted: #{$dark-muted};
+		--scb-border: #{$dark-border};
+		--scb-line-num: #{$dark-line-num};
+		--scb-code-bg: #{$dark-card-bg};
+		--scb-scrollbar-thumb: #{$dark-border};
+		--scb-scrollbar-track: #{$dark-card-bg};
+
+		@media (prefers-color-scheme: light) {
+			--scb-bg: #{$light-bg};
+			--scb-card-bg: #{$light-card-bg};
+			--scb-header-bg: #{$light-header-bg};
+			--scb-text: #{$light-text};
+			--scb-muted: #{$light-muted};
+			--scb-border: #{$light-border};
+			--scb-line-num: #{$light-line-num};
+			--scb-code-bg: #{$light-card-bg};
+			--scb-scrollbar-thumb: #{$light-border};
+			--scb-scrollbar-track: #{$light-card-bg};
+		}
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+/* Section box: background and spacing sit here, not on the block root */
+.snippet-copy-block__inner {
+	background-color: var(--scb-bg);
+	padding: 1.5rem;
+	color: var(--scb-text);
+	border-radius: 12px;
+}
+
+/* Section header */
+.snippet-copy-block__header {
+	margin-bottom: 1.25rem;
+
+	&--align-left {
+		text-align: left;
+	}
+
+	&--align-center {
+		text-align: center;
+	}
+
+	&--align-right {
+		text-align: right;
+	}
+}
+
+.snippet-copy-block__title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin: 0 0 0.35rem;
+	color: var(--scb-text);
+}
+
+.snippet-copy-block__description {
+	font-size: 0.9rem;
+	color: var(--scb-muted);
+	margin: 0;
+	line-height: 1.5;
+}
+
+/* Cards container */
+.snippet-copy-block__cards {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+}
+
+/* Cards line up with the header: left-aligned header → left-aligned cards (they stayed centred) */
+.snippet-copy-block__cards--align-left { align-items: flex-start; }
+.snippet-copy-block__cards--align-right { align-items: flex-end; }
+.snippet-copy-block__copy-all--align-left { justify-content: flex-start !important; }
+.snippet-copy-block__copy-all--align-right { justify-content: flex-end !important; }
+
+/* Individual card */
+.snippet-copy-block__card {
+	background: var(--scb-card-bg);
+	border: 1px solid var(--scb-border);
+	border-radius: 8px;
+	overflow: hidden;
+	transition: box-shadow 0.2s ease, border-color 0.2s ease;
+	position: relative;
+	width: 100%;
+
+	&:hover {
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+		border-color: $accent;
+	}
+}
+
+/* Traffic lights (macOS dots) — positioned on the left */
+.snippet-copy-block__traffic-lights {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+	margin-right: 8px;
+	order: -1;
+}
+
+.snippet-copy-block__traffic-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	display: block;
+}
+
+.snippet-copy-block__traffic-dot--red {
+	background-color: #ff5f57;
+}
+
+.snippet-copy-block__traffic-dot--yellow {
+	background-color: #febc2e;
+}
+
+.snippet-copy-block__traffic-dot--green {
+	background-color: #28c840;
+}
+
+/* Card header */
+.snippet-copy-block__card-header {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5rem;
+	padding: 0.6rem 0.75rem;
+	background: var(--scb-header-bg);
+	border-bottom: 1px solid var(--scb-border);
+	min-height: 42px;
+	flex-wrap: nowrap;
+	position: relative;
+}
+
+.snippet-copy-block__card-title {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--scb-text);
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 50%;
+}
+
+.snippet-copy-block__language-badge {
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: $accent;
+	background: rgba($accent, 0.12);
+	padding: 0.15rem 0.5rem;
+	border-radius: 4px;
+	white-space: nowrap;
+}
+
+.snippet-copy-block__card-header-right {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+/* Copy button (frontend) */
+.snippet-copy-block__copy-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	background: rgba($accent, 0.15);
+	color: $accent;
+	border: 1px solid rgba($accent, 0.3);
+	padding: 0.3rem 0.65rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-family: inherit;
+	line-height: 1;
+	position: relative;
+
+	&:hover {
+		background: rgba($accent, 0.25);
+		border-color: $accent;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+
+	&.is-copied {
+		background: rgba($accent-success, 0.15);
+		color: $accent-success;
+		border-color: rgba($accent-success, 0.3);
+	}
+
+	.snippet-copy-block__copy-icon {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+	}
+}
+
+/* Button style variants */
+.button-style-rounded .snippet-copy-block__copy-button {
+	border-radius: 20px;
+}
+
+.button-style-square .snippet-copy-block__copy-button {
+	border-radius: 4px;
+}
+
+.button-style-minimal .snippet-copy-block__copy-button {
+	background: transparent;
+	border-color: transparent;
+	padding: 0.3rem;
+
+	&:hover {
+		background: rgba($accent, 0.1);
+	}
+}
+
+/* Copy All button */
+.snippet-copy-block__copy-all {
+	display: flex;
+	justify-content: center;
+	margin-top: 0.75rem;
+}
+
+.snippet-copy-block__copy-all-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	background: $accent;
+	color: #fff;
+	border: none;
+	padding: 0.5rem 1rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	cursor: pointer;
+	border-radius: 6px;
+	transition: all 0.2s ease;
+	font-family: inherit;
+
+	&:hover {
+		background: darken($accent, 8%);
+		transform: translateY(-1px);
+		box-shadow: 0 2px 8px rgba($accent, 0.35);
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent;
+		outline-offset: 2px;
+	}
+
+	&.is-copied {
+		background: $accent-success;
+	}
+
+	.snippet-copy-block__copy-icon {
+		width: 14px;
+		height: 14px;
+	}
+}
+
+/* Card body — code area */
+.snippet-copy-block__card-body {
+	display: flex;
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--scb-scrollbar-thumb) var(--scb-scrollbar-track);
+
+	&::-webkit-scrollbar {
+		height: 6px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: var(--scb-scrollbar-track);
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: var(--scb-scrollbar-thumb);
+		border-radius: 3px;
+	}
+}
+
+/* Line numbers */
+.snippet-copy-block__line-numbers {
+	display: flex;
+	flex-direction: column;
+	padding: 1rem 0.75rem 1rem 1rem;
+	text-align: right;
+	user-select: none;
+	color: var(--scb-line-num);
+	font-family: $font-mono;
+	line-height: 1.6;
+	flex-shrink: 0;
+	border-right: 1px solid var(--scb-border);
+}
+
+/* Code content (frontend) */
+.snippet-copy-block__code-content {
+	flex: 1;
+	padding: 1rem;
+	margin: 0;
+	font-family: $font-mono;
+	line-height: 1.6;
+	color: var(--scb-text);
+	white-space: pre;
+	overflow-x: auto;
+
+	&.is-wrapped {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	background: transparent;
+	tab-size: 4;
+
+	code {
+		font-family: inherit;
+		font-size: inherit;
+		background: transparent;
+		padding: 0;
+		color: inherit;
+	}
+}
+
+/* Toast notification */
+.snippet-copy-block__toast {
+	position: absolute;
+	bottom: 0.75rem;
+	right: 0.75rem;
+	background: $accent-success;
+	color: #fff;
+	font-size: 0.78rem;
+	font-weight: 600;
+	padding: 0.35rem 0.75rem;
+	border-radius: 6px;
+	animation: scb-toast-in 0.25s ease, scb-toast-out 0.25s ease 1.5s forwards;
+	pointer-events: none;
+	z-index: 10;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes scb-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes scb-toast-out {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+	.snippet-copy-block__inner {
+		padding: 1rem;
+		border-radius: 8px;
+	}
+
+	.snippet-copy-block__card-header {
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.snippet-copy-block__traffic-lights {
+		order: -1;
+	}
+
+	.snippet-copy-block__card-title {
+		max-width: 100%;
+	}
+
+	.snippet-copy-block__card-header-right {
+		margin-left: auto;
+		justify-content: flex-end;
+	}
+
+	.snippet-copy-block__copy-button {
+		padding: 0.4rem 0.8rem;
+		font-size: 0.82rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.snippet-copy-block__inner {
+		padding: 0.75rem;
+	}
+
+	.snippet-copy-block__line-numbers {
+		display: none;
+	}
+}

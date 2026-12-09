@@ -1,0 +1,21 @@
+import { createRoot } from 'react-dom/client';
+import './style.scss';
+import Style from './Components/Common/Style';
+import PressMentionsSection from './Components/Common/PressMentionsSection';
+
+document.addEventListener( 'DOMContentLoaded', () => {
+	const blockEls = document.querySelectorAll( '.wp-block-bpsc-press-mentions-section' );
+
+	blockEls.forEach( ( blockEl ) => {
+		const attributes = JSON.parse( blockEl.dataset.attributes );
+
+		createRoot( blockEl ).render(
+			<>
+				<Style attributes={ attributes } id={ blockEl.id } />
+				<PressMentionsSection attributes={ attributes } />
+			</>
+		);
+
+		blockEl?.removeAttribute( 'data-attributes' );
+	} );
+} );

@@ -1,0 +1,381 @@
+// All styling on the inner .bpscSsSection so theme paddings/margins on .wp-block-*
+// and .alignfull do not break our layout.
+
+.bpscSsSection {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.bpscSsWrapper {
+		margin: 0 auto;
+		width: 100%;
+	}
+
+	.bpscSsHeader {
+		margin-left: auto;
+		margin-right: auto;
+		width: 100%;
+
+		.bpscSsBadge {
+			display: inline-flex;
+			align-items: center;
+			letter-spacing: 0.08em;
+			padding: 6px 14px;
+			border-radius: 999px;
+			margin: 0 0 18px 0;
+		}
+
+		.bpscSsTitle { margin: 0 0 14px 0; }
+		.bpscSsDescription { margin: 0; }
+
+		&[data-align="left"] { text-align: left; .bpscSsBadge { align-self: flex-start; } }
+		&[data-align="center"] { text-align: center; .bpscSsBadge { align-self: center; } }
+		&[data-align="right"] { text-align: right; .bpscSsBadge { align-self: flex-end; } }
+	}
+
+	// ===== Grid =====
+	.bpscSsGrid {
+		display: grid;
+		width: 100%;
+    align-items: stretch;          // ← add
+    grid-auto-rows: 1fr; 
+	}
+
+	// ===== Event Card (redesigned) =====
+	.bpscSsEvent {
+    height: 100%; 
+		position: relative;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-rows: auto 1fr auto;
+		grid-template-areas:
+			"date  top"
+			"date  content"
+			"date  button";
+		gap: 16px 20px;
+		transition: transform var(--bpscSsTransition, 0.3s) cubic-bezier(0.4, 0, 0.2, 1),
+		            box-shadow var(--bpscSsTransition, 0.3s) cubic-bezier(0.4, 0, 0.2, 1),
+		            border-color var(--bpscSsTransition, 0.3s) ease;
+		will-change: transform, box-shadow;
+		overflow: hidden;
+
+		// Top accent bar (sits behind everything)
+		&::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 3px;
+			background: var(--bpscSsAccent, #4f46e5);
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+			z-index: 1;
+		}
+
+		&:hover {
+			transform: translateY(var(--bpscSsHoverLift, -6px));
+
+			&::before { transform: scaleX(1); }
+		}
+
+		// Featured cards: thicker accent bar always visible + gradient
+		&[data-featured="true"] {
+			&::before {
+				height: 4px;
+				transform: scaleX(1);
+				background: linear-gradient(90deg, var(--bpscSsAccent, #4f46e5), color-mix(in srgb, var(--bpscSsAccent, #4f46e5) 55%, #ffffff));
+			}
+		}
+
+		// ===== Date Pill (left side, taller, prominent) =====
+		.bpscSsDatePill {
+			grid-area: date;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			line-height: 1;
+			flex-shrink: 0;
+			min-width: 72px;
+			align-self: start;
+			transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+
+		&:hover .bpscSsDatePill {
+			transform: scale(1.04);
+		}
+
+		.bpscSsDay {
+			margin: 0;
+			letter-spacing: -0.02em;
+		}
+
+		.bpscSsMonth {
+			margin: 4px 0 0 0;
+			letter-spacing: 0.1em;
+			opacity: 0.9;
+		}
+
+		// ===== Top row: featured + category =====
+		// badge row inside the content is only for list view
+		.bpscSsListBadges {
+			display: none;
+		}
+
+		.bpscSsTopRow {
+			grid-area: top;
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 8px;
+			min-height: 22px;
+		}
+
+		.bpscSsBadges {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			align-items: center;
+		}
+
+		.bpscSsCategory,
+		.bpscSsFeatured {
+			display: inline-flex;
+			align-items: center;
+			padding: 4px 10px;
+			border-radius: 999px;
+			letter-spacing: 0.06em;
+			line-height: 1.2;
+		}
+
+		.bpscSsFeatured {
+			font-size: 11px;
+			font-weight: 700;
+			gap: 4px;
+
+			&::before {
+				content: '★';
+				font-size: 10px;
+			}
+		}
+
+		// ===== Content =====
+		.bpscSsContent {
+			grid-area: content;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.bpscSsEventTitle {
+			margin: 0;
+			transition: color 0.2s ease;
+		}
+
+		.bpscSsMeta {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.bpscSsTime,
+		.bpscSsLocation {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			margin: 0;
+
+			svg {
+				width: 14px;
+				height: 14px;
+				flex-shrink: 0;
+				display: block;
+				fill: currentColor;
+				opacity: 0.7;
+			}
+		}
+
+		.bpscSsLocation a {
+			color: inherit;
+			text-decoration: none;
+			border-bottom: 1px dashed currentColor;
+			padding-bottom: 1px;
+			transition: border-bottom-style 0.2s ease;
+
+			&:hover { border-bottom-style: solid; }
+		}
+
+		.bpscSsEventDescription {
+			margin: 0;
+		}
+
+		// ===== Button =====
+		.bpscSsEventButton {
+			grid-area: button;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-decoration: none;
+			cursor: pointer;
+			width: fit-content;
+			transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+			align-self: start;
+
+			.bpscSsEventButtonIcon {
+				display: inline-flex;
+				line-height: 1;
+				transition: transform 0.25s ease;
+
+				svg {
+					width: 1em;
+					height: 1em;
+					display: block;
+					fill: currentColor;
+				}
+			}
+
+			// Slide the icon a bit on hover for that nice "arrow forward" feel
+			&:hover .bpscSsEventButtonIcon { transform: translateX(3px); }
+		}
+	}
+
+	// ===== List view variant =====
+	&[data-view="list"] .bpscSsGrid {
+		grid-template-columns: 1fr !important;
+	}
+
+	&[data-view="list"] .bpscSsEvent {
+		grid-template-columns: auto 1fr auto;
+		grid-template-rows: auto;
+		grid-template-areas: "date content button";
+		align-items: center;
+		gap: 24px;
+
+		.bpscSsTopRow {
+			display: none; // hidden in list view, badges move to content
+		}
+
+		.bpscSsContent {
+			gap: 8px;
+
+			// inject the badges into the start of content
+			.bpscSsListBadges {
+				display: flex;
+				gap: 6px;
+				flex-wrap: wrap;
+				margin-bottom: 2px;
+			}
+		}
+
+		.bpscSsEventButton { align-self: center; }
+	}
+
+	// ===== Archive =====
+	.bpscSsArchive {
+		margin-top: 48px;
+		border-top: 1px dashed rgba(15, 23, 42, 0.12);
+		padding-top: 28px;
+
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+			color: #475569;
+			padding: 14px 18px;
+			border-radius: 12px;
+			background: rgba(15, 23, 42, 0.04);
+			list-style: none;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			user-select: none;
+			transition: background 0.2s ease;
+
+			&::-webkit-details-marker { display: none; }
+
+			&::before {
+				content: '▸';
+				transition: transform 0.25s ease;
+				display: inline-block;
+				color: #94a3b8;
+			}
+
+			&:hover { background: rgba(15, 23, 42, 0.07); }
+		}
+
+		&[open] summary::before { transform: rotate(90deg); }
+
+		.bpscSsGrid {
+			margin-top: 24px;
+			opacity: 0.72;
+		}
+
+		.bpscSsEvent {
+			filter: grayscale(0.35);
+			transition: filter 0.3s ease, opacity 0.3s ease;
+
+			&:hover { filter: grayscale(0); opacity: 1; }
+		}
+	}
+
+	// ===== Empty state =====
+	.bpscSsEmpty {
+		text-align: center;
+		padding: 48px 20px;
+		color: #94a3b8;
+		font-style: italic;
+		background: rgba(15, 23, 42, 0.03);
+		border-radius: 12px;
+		border: 1px dashed rgba(15, 23, 42, 0.1);
+	}
+}
+
+// Tablet: list view becomes cards-style stacked
+@media only screen and (max-width: 1024px) {
+	.bpscSsSection[data-view="list"] .bpscSsEvent {
+		grid-template-columns: auto 1fr !important;
+		grid-template-rows: auto 1fr auto !important;
+		grid-template-areas:
+			"date  content"
+			"date  content"
+			"date  button" !important;
+
+		.bpscSsEventButton { align-self: start !important; }
+	}
+}
+
+// Mobile: stack everything
+@media only screen and (max-width: 640px) {
+	// list view too: the tablet list rule is more specific and kept two columns on phones
+	.bpscSsSection .bpscSsEvent,
+	.bpscSsSection[data-view="list"] .bpscSsEvent {
+		grid-template-columns: 1fr !important;
+		grid-template-rows: auto auto auto auto !important;
+		grid-template-areas:
+			"date"
+			"top"
+			"content"
+			"button" !important;
+		gap: 14px !important;
+
+		.bpscSsDatePill {
+			justify-self: start;
+			flex-direction: row;
+			gap: 8px;
+			min-width: 0;
+			justify-content: flex-start;
+			padding: 6px 12px !important;
+
+			.bpscSsDay { font-size: 22px !important; }
+			.bpscSsMonth { margin: 0 !important; }
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-schedule-section', (), () );

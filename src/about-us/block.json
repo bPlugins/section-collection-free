@@ -1,0 +1,492 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "b-blocks/about-us",
+  "version": "1.0.2",
+  "title": "About Us Section",
+  "category": "section-collection",
+  "description": "Create a customizable About Us section with images, headings, buttons, and feature lists. Easily style backgrounds, typography, and layouts for a professional look on all devices.",
+  "keywords": [
+    "about",
+    "about us",
+    "about section",
+    "about us section",
+    "about us block",
+    "about us b-blocks"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+
+    "themeSl": {
+      "type": "string",
+      "default": "themeOne"
+    },
+
+    "about": {
+      "type": "object",
+      "default": {
+        "heading": {
+          "image": {
+            "desktop": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp",
+            "mobile": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp",
+            "tablet": "bpsc-asset:images/defaults/about-2-img-mobile-40704995-4.webp"
+          },
+          "title": "Our Mission is to Make Work Meaningful",
+          "button": {
+            "text": "About Us",
+            "url": "https://",
+            "target": true
+          }
+        },
+        "items": [
+          {
+            "id": 1,
+            "image": {
+              "url": "bpsc-asset:images/defaults/about-2-icon-1.webp"
+            },
+            "title": "Business Plans Auth for all",
+            "description": "Progressively onboard every potential user with just one library."
+          },
+          {
+            "id": 2,
+            "image": {
+              "url": "bpsc-asset:images/defaults/about-2-icon-2.webp"
+            },
+            "title": "Business Plans Auth for all",
+            "description": "Progressively onboard every potential user with just one library."
+          },
+          {
+            "id": 3,
+            "image": {
+              "url": "bpsc-asset:images/defaults/about-2-icon-3.webp"
+            },
+            "title": "Business Plans Auth for all",
+            "description": "Progressively onboard every potential user with just one library."
+          },
+          {
+            "id": 4,
+            "image": {
+              "url": "bpsc-asset:images/defaults/about-2-icon-4.webp"
+            },
+            "title": "Business Plans Auth for all",
+            "description": "Progressively onboard every potential user with just one library."
+          }
+        ],
+        "isOpenLinkInNewTab": {},
+        "bg": {
+          "desktop": {
+            "type": "image",
+            "color": "#ff0000",
+            "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
+            "image": {
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
+            },
+            "position": "center center",
+            "repeat": "no-repeat",
+            "size": "cover",
+            "overlayColor": "#00000080"
+          },
+          "mobile": {
+            "type": "gradient",
+            "color": "#ff0000",
+            "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
+            "image": {
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
+            },
+            "position": "center center",
+            "repeat": "no-repeat",
+            "size": "cover",
+            "overlayColor": "#00000080"
+          },
+          "tablet": {
+            "type": "gradient",
+            "color": "#ff0000",
+            "gradient": "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
+            "image": {
+              "url": "bpsc-asset:images/defaults/screenshot-2025-05-05-153010-photoroom-min.webp"
+            },
+            "position": "center center",
+            "repeat": "no-repeat",
+            "size": "cover",
+            "overlayColor": "#00000080"
+          }
+        }
+      }
+    },
+
+    "styles": {
+      "type": "object",
+      "default": {
+        "heading": {
+          "layout": {
+            "rowDirection": false,
+            "image": {
+              "desktop": { "height": "256", "width": "526" },
+              "tablet": { "height": "134", "width": "276" },
+              "mobile": { "height": "156", "width": "321" }
+            },
+            "sectionPadding": {
+              "desktop": 60,
+              "tablet": 60,
+              "mobile": 60
+            }
+          },
+          "title": {
+            "typography": {
+              "fontSize": {
+                "desktop": 48,
+                "tablet": 28.8,
+                "mobile": 28.8
+              },
+              "fontWeight": 700,
+              "lineHeight": "1.20"
+            },
+            "color": "#dee2e6"
+          },
+          "button": {
+            "typography": {
+              "fontSize": {
+                "desktop": 14,
+                "tablet": 14,
+                "mobile": 14
+              },
+              "lineHeight": "1.715"
+            },
+            "bgColor": {
+              "normal": { "color": "#fff", "bg": "#6328FF" },
+              "hover": { "color": "#fff", "bg": "#5422D9" }
+            },
+            "border": {
+              "color": "#5422D9",
+              "width": "1px",
+              "style": "solid"
+            },
+            "borderRadius": {
+              "top": "0.25rem",
+              "right": "0.25rem",
+              "bottom": "0.25rem",
+              "left": "0.25rem"
+            },
+            "margin": {
+              "top": "0rem",
+              "right": "0rem",
+              "bottom": "1rem",
+              "left": "0rem"
+            },
+            "padding": {
+              "top": "0.25rem",
+              "right": "1rem",
+              "bottom": "0.25rem",
+              "left": "1rem"
+            },
+            "icon": {
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M10.313 16.094a1 1 0 0 1-.708-.293l-2.812-2.813a1 1 0 0 1 1.414-1.414l2.105 2.106l5.481-5.48a1 1 0 0 1 1.414 1.413l-6.188 6.188a1 1 0 0 1-.707.293Z\" opacity=\".99\"></path><path fill=\"currentColor\" d=\"M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2m5.207 7.613l-6.188 6.188a1 1 0 0 1-1.414 0l-2.812-2.813a1 1 0 0 1 1.414-1.414l2.105 2.106l5.481-5.48a1 1 0 0 1 1.414 1.413\" opacity=\".5\"></path></svg>",
+              "size": {
+                "desktop": 20,
+                "tablet": 16.06,
+                "mobile": 16
+              },
+              "color": "#fff"
+            },
+            "iconTextGap": {
+              "desktop": 0,
+              "tablet": 0,
+              "mobile": 0
+            }
+          }
+        },
+        "items": {
+          "title": {
+            "typography": {
+              "fontSize": {
+                "desktop": 24,
+                "tablet": 20,
+                "mobile": 20
+              },
+              "fontWeight": 700,
+              "lineHeight": "1.2",
+              "alignment": "center"
+            },
+            "color": "#dee2e6"
+          },
+          "description": {
+            "typography": {
+              "fontWeight": "400",
+              "fontSize": {
+                "desktop": 16,
+                "tablet": 14.4666,
+                "mobile": 14
+              },
+
+              "lineHeight": "1.5"
+            },
+            "color": "#dee2e6"
+          },
+          "icon": {
+            "size": {
+              "desktop": {
+                "width": 119,
+                "height": 110
+              },
+              "tablet": {
+                "width": 119,
+                "height": 110
+              },
+              "mobile": {
+                "width": 119,
+                "height": 110
+              }
+            }
+          },
+          
+          "separator": {
+            "color": "#495057",
+            "width": 1
+          }
+        },
+        "bg": {
+          "borderRadius": {
+            "top": "0rem",
+            "right": "0rem",
+            "bottom": "0rem",
+            "left": "0rem"
+          },
+          "margin": {
+            "desktop": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tablet": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "mobile": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "120px",
+              "right": 0,
+              "bottom": "120px",
+              "left": 0
+            },
+            "tablet": {
+              "top": "66.7px",
+              "right": 0,
+              "bottom": "66.7px",
+              "left": 0
+            },
+            "mobile": {
+              "top": "60px",
+              "right": "30px",
+              "bottom": "60px",
+              "left": "30px"
+            }
+          }
+        }
+      }
+    },
+    "advanced": {
+      "type": "object",
+      "default": {
+        "dimension": {
+          "padding": {
+            "desktop": {
+              "top": "",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          }
+        },
+        "transform": {
+          "rotate": {
+            "desktop": {
+              "z": "",
+              "y": "",
+              "x": ""
+            },
+            "tablet": {
+              "z": "",
+              "y": "",
+              "x": ""
+            },
+            "mobile": {
+              "z": "",
+              "y": "",
+              "x": ""
+            },
+            "threeDRotate": false
+          },
+          "offset": {
+            "desktop": {
+              "x": "",
+              "y": ""
+            },
+            "tablet": {
+              "x": "",
+              "y": ""
+            },
+            "mobile": {
+              "x": "",
+              "y": ""
+            }
+          },
+          "scale": {
+            "isProportion": true,
+            "desktop": {
+              "x": "",
+              "y": "",
+              "scale": ""
+            },
+            "tablet": {
+              "x": "",
+              "y": "",
+              "scale": ""
+            },
+            "mobile": {
+              "x": "",
+              "y": "",
+              "scale": ""
+            }
+          },
+          "skew": {
+            "desktop": {
+              "x": "",
+              "y": ""
+            },
+            "tablet": {
+              "x": "",
+              "y": ""
+            },
+            "mobile": {
+              "x": "",
+              "y": ""
+            }
+          },
+          "flipX": false,
+          "flipY": false
+        },
+        "borderShadow": {
+          "normal": {
+            "radius": {
+              "top": "px",
+              "right": "px",
+              "bottom": "px",
+              "left": "px"
+            },
+            "shadow": [
+              {
+                "hOffset": "0px",
+                "vOffset": "0px",
+                "blur": "0px",
+                "spreed": "0px",
+                "color": "",
+                "isInset": false
+              }
+            ]
+          }
+        },
+        "background": {
+          "normal": {
+            "type": "color",
+            "color": "",
+            "gradient": {
+              "type": "radial",
+              "radialType": "ellipse",
+              "colors": [
+                {
+                  "color": "rgba(58, 66, 222, 1)",
+                  "position": "0"
+                },
+                {
+                  "color": "rgba(176, 195, 235, 1)",
+                  "position": "80"
+                }
+              ],
+              "centerPositions": {
+                "x": 50,
+                "y": 50
+              },
+              "angel": 90
+            },
+            "img": {
+              "url": "",
+              "desktop": {
+                "position": "center center",
+                "xPosition": 0,
+                "yPosition": 0,
+                "attachment": "",
+                "repeat": "no-repeat",
+                "size": "",
+                "customSize": "0px"
+              },
+              "tablet": {
+                "position": "center center",
+                "xPosition": 0,
+                "yPosition": 0,
+                "attachment": "",
+                "repeat": "no-repeat",
+                "size": "",
+                "customSize": "0px"
+              },
+              "mobile": {
+                "position": "center center",
+                "xPosition": 0,
+                "yPosition": 0,
+                "attachment": "",
+                "repeat": "no-repeat",
+                "size": "",
+                "customSize": "0px"
+              }
+            },
+            "video": {
+              "url": "",
+              "loop": false
+            },
+            "transition": 0.3
+          }
+        }
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": [ "file:./view.css", "bpsc-local-fonts" ],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

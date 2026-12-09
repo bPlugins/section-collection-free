@@ -1,0 +1,112 @@
+// Mission and Vision
+// 2.0.15: the link focus outline was removed (keyboard users could not see where they were) — restored;
+// "Card Width" now includes the card padding (480px gave a 544px card) and never runs wider than the screen;
+// leftover colour variables that were never set are gone; visitors who prefer reduced motion get no slide-in.
+
+.wp-block-bpsc-mission-and-vision-section .mv-section {
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	a.mv-card-link {
+		display: block;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		box-shadow: none;
+		border: none;
+		border-radius: inherit;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 6px;
+		}
+	}
+
+	.mv-container {
+		margin: 0 auto;
+	}
+
+	.mv-header {
+		text-align: center;
+		max-width: 650px;
+		margin: 0 auto 60px;
+	}
+
+	.mv-header h2 {
+		margin: 0 0 14px;
+	}
+
+	.mv-header p {
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	.mv-grid {
+		width: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+	}
+
+	.mv-card {
+		max-width: 100%;
+		padding: 40px 32px;
+		box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+		transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.4s ease;
+		transform: translateY(40px);
+	}
+
+	.mv-card.visible {
+		transform: translateY(0);
+	}
+
+	.mv-card:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 30px 60px rgba(15, 23, 42, 0.1);
+	}
+
+	.mv-icon {
+		font-size: 42px;
+		line-height: 1;
+		margin-bottom: 20px;
+	}
+
+	.mv-card h3 {
+		margin: 0 0 14px;
+	}
+
+	.mv-card p {
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	@media (max-width: 768px) {
+		.mv-header {
+			margin-bottom: 40px;
+		}
+
+		.mv-card {
+			padding: 32px 24px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.mv-card {
+			text-align: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mv-card,
+		.mv-card.visible,
+		.mv-card:hover {
+			transform: none;
+			transition: none;
+		}
+	}
+}

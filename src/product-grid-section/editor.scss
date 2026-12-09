@@ -1,0 +1,135 @@
+@import "../utils/settings-spacing";
+
+.wp-block-bpsc-product-grid-section {
+	// Links and buttons never navigate or add to the cart inside the editor.
+	.bpsc-pg-card a,
+	.bpsc-pg-foot a {
+		pointer-events: none;
+	}
+
+	.bpsc-pg-eyebrow[contenteditable],
+	.bpsc-pg-heading[contenteditable],
+	.bpsc-pg-desc[contenteditable] {
+		min-width: 40px;
+	}
+
+	.bpsc-pg-empty {
+		display: flex;
+		justify-content: center;
+	}
+
+	// Editor-only hint under the grid.
+	.bpsc-pg-editor-note {
+		margin: 20px auto 0;
+		max-width: 520px;
+		padding: 8px 12px;
+		border: 1px dashed #b5bcc2;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.7);
+		color: #50575e;
+		font-size: 12px;
+		line-height: 1.5;
+		text-align: center;
+	}
+}
+
+// ── Settings sidebar ───────────────────────────────────────────────────────
+.bpsc-pg-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+// Product picker (Hand-picked products).
+.bpsc-pg-picker {
+	> * + * {
+		margin-top: 12px;
+	}
+
+	.bpsc-pg-picker-title {
+		margin-bottom: 0;
+		font-weight: 600;
+	}
+
+	.bpsc-pg-picker-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+	}
+
+	.bpsc-pg-picker-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 6px 8px;
+
+		+ .bpsc-pg-picker-row {
+			border-top: 1px solid #ececec;
+		}
+	}
+
+	.bpsc-pg-picker-thumb {
+		flex: 0 0 40px;
+		width: 40px;
+		height: 40px;
+		border-radius: 4px;
+		object-fit: cover;
+		background: #f0f0f0;
+	}
+
+	.bpsc-pg-picker-name {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-width: 0;
+		font-size: 12px;
+		line-height: 1.35;
+		word-break: break-word;
+	}
+
+	.bpsc-pg-picker-price {
+		color: #757575;
+
+		del {
+			opacity: 0.7;
+		}
+
+		ins {
+			background: transparent;
+			text-decoration: none;
+		}
+
+		.screen-reader-text {
+			display: none;
+		}
+	}
+
+	.bpsc-pg-picker-actions {
+		display: flex;
+		flex: 0 0 auto;
+		gap: 2px;
+	}
+}
+
+// No blue frame / focus ring after a mouse click in the sidebar; keyboard users keep it.
+// The blue border bpl-tools draws around an opened panel is the plugin's design: KEEP it.
+.bpsc-pg-settings {
+	button,
+	a,
+	[role="button"],
+	.components-button {
+		&:focus:not(:focus-visible) {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+}
+
+// Space between every setting (General + Style tabs) — see src/utils/_settings-spacing.scss.
+.bpsc-pg-settings {
+	@include bpsc-settings-spacing;
+}

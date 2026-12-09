@@ -1,0 +1,131 @@
+<?php
+/**
+ * Contact Form Section - server-side render.
+ *
+ * Emits the hydration node for view.js. The field configuration (which fields
+ * are on / required, the dropdown choices) and the notification settings
+ * (recipient, subject) are registered server-side keyed by an opaque form id and
+ * the recipient is then REMOVED from the attributes, so it never reaches the
+ * browser. Submissions are validated against the stored configuration only.
+ *
+ * @package SectionCollection
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$bpsc_cf_id      = wp_unique_id( 'bpscContactForm-' );
+$bpsc_cf_attrs   = is_array( $attributes ) ? $attributes : [];
+$bpsc_cf_fields  = isset( $bpsc_cf_attrs['fields'] ) && is_array( $bpsc_cf_attrs['fields'] ) ? $bpsc_cf_attrs['fields'] : [];
+$bpsc_cf_notify  = isset( $bpsc_cf_attrs['notify'] ) && is_array( $bpsc_cf_attrs['notify'] ) ? $bpsc_cf_attrs['notify'] : [];
+$bpsc_cf_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
+$bpsc_cf_form_id = '';
+
+// Position of this form among the contact forms of the same post in this request. A request-wide
+// global, not a `static`: this file is included from a render closure, where a static variable is
+// not reliably shared between blocks (every form on a page got position 1 and the same form id).
+if ( ! isset( $GLOBALS['bpsc_cf_positions'] ) || ! is_array( $GLOBALS['bpsc_cf_positions'] ) ) {
+	$GLOBALS['bpsc_cf_positions'] = [];
+}
+$GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] = ( isset( $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] ) ? (int) $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] : 0 ) + 1;
+$bpsc_cf_position = $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ];
+
+if ( class_exists( 'BPSCContactNotify' ) ) {
+	// Server-trusted configuration: the only thing submissions are validated against.
+	$bpsc_cf_config = [];
+	foreach ( [ 'name', 'phone', 'subject', 'dropdown', 'message', 'consent' ] as $bpsc_cf_key ) {
+		$bpsc_cf_field                   = isset( $bpsc_cf_fields[ $bpsc_cf_key ] ) && is_array( $bpsc_cf_fields[ $bpsc_cf_key ] ) ? $bpsc_cf_fields[ $bpsc_cf_key ] : [];
+		$bpsc_cf_config[ $bpsc_cf_key ] = [
+			'on'       => ! empty( $bpsc_cf_field['on'] ),
+			'required' => ! empty( $bpsc_cf_field['required'] ),
+		];
+	}
+
+	$bpsc_cf_options = [];
+	if ( isset( $bpsc_cf_attrs['dropdownOptions'] ) && is_array( $bpsc_cf_attrs['dropdownOptions'] ) ) {
+		foreach ( $bpsc_cf_attrs['dropdownOptions'] as $bpsc_cf_option ) {
+			if ( is_array( $bpsc_cf_option ) && isset( $bpsc_cf_option['label'] ) && is_scalar( $bpsc_cf_option['label'] ) ) {
+				$bpsc_cf_options[] = (string) $bpsc_cf_option['label'];
+			}
+		}
+	}
+	$bpsc_cf_config['dropdown']['options'] = $bpsc_cf_options;
+	$bpsc_cf_config['dropdown']['label']   = isset( $bpsc_cf_fields['dropdown']['label'] ) ? (string) $bpsc_cf_fields['dropdown']['label'] : '';
+	$bpsc_cf_config['notify']              = [
+		'enabled'   => ! empty( $bpsc_cf_notify['enabled'] ),
+		'recipient' => isset( $bpsc_cf_notify['recipient'] ) ? (string) $bpsc_cf_notify['recipient'] : '',
+		'subject'   => isset( $bpsc_cf_notify['subject'] ) ? (string) $bpsc_cf_notify['subject'] : '',
+	];
+
+	$bpsc_cf_form_id = BPSCContactNotify::formId( $bpsc_cf_post_id, $bpsc_cf_position );
+	BPSCContactNotify::register( $bpsc_cf_form_id, $bpsc_cf_config );
+}
+
+// Sanitize rich-text copy server-side: block attributes are not run through
+// kses on save, and the front end renders heading/text as HTML.
+$bpsc_cf_kses = [
+	'strong' => [],
+	'b'      => [],
+	'em'     => [],
+	'i'      => [],
+	'br'     => [],
+	'span'   => [ 'class' => true ],
+	'a'      => [ 'href' => true, 'target' => true, 'rel' => true ],
+];
+foreach ( [ 'heading', 'text' ] as $bpsc_cf_key ) {
+	if ( isset( $bpsc_cf_attrs['content'][ $bpsc_cf_key ] ) ) {
+		$bpsc_cf_attrs['content'][ $bpsc_cf_key ] = wp_kses(
+			(string) $bpsc_cf_attrs['content'][ $bpsc_cf_key ],
+			$bpsc_cf_kses,
+			[ 'http', 'https', 'mailto', 'tel' ]
+		);
+	}
+}
+
+// Never expose notification settings to the browser.
+unset( $bpsc_cf_attrs['notify'] );
+
+// Dropdown choices reach the browser as labels only (value == label).
+if ( isset( $bpsc_cf_attrs['dropdownOptions'] ) && is_array( $bpsc_cf_attrs['dropdownOptions'] ) ) {
+	$bpsc_cf_clean_options = [];
+	foreach ( $bpsc_cf_attrs['dropdownOptions'] as $bpsc_cf_i => $bpsc_cf_option ) {
+		if ( is_array( $bpsc_cf_option ) && isset( $bpsc_cf_option['label'] ) && is_scalar( $bpsc_cf_option['label'] ) ) {
+			$bpsc_cf_clean_options[] = [
+				'id'    => isset( $bpsc_cf_option['id'] ) && is_scalar( $bpsc_cf_option['id'] ) ? (string) $bpsc_cf_option['id'] : 'd' . $bpsc_cf_i,
+				'label' => (string) $bpsc_cf_option['label'],
+			];
+		}
+	}
+	$bpsc_cf_attrs['dropdownOptions'] = $bpsc_cf_clean_options;
+}
+
+// URLs: http(s) only (mailto/tel are built client-side from the info fields).
+if ( isset( $bpsc_cf_attrs['form']['redirectUrl'] ) ) {
+	$bpsc_cf_attrs['form']['redirectUrl'] = esc_url_raw( (string) $bpsc_cf_attrs['form']['redirectUrl'], [ 'http', 'https' ] );
+}
+if ( isset( $bpsc_cf_attrs['fields']['consent']['privacyUrl'] ) ) {
+	$bpsc_cf_attrs['fields']['consent']['privacyUrl'] = esc_url_raw( (string) $bpsc_cf_attrs['fields']['consent']['privacyUrl'], [ 'http', 'https' ] );
+}
+if ( isset( $bpsc_cf_attrs['social'] ) && is_array( $bpsc_cf_attrs['social'] ) ) {
+	foreach ( $bpsc_cf_attrs['social'] as $bpsc_cf_i => $bpsc_cf_item ) {
+		if ( ! is_array( $bpsc_cf_item ) ) {
+			unset( $bpsc_cf_attrs['social'][ $bpsc_cf_i ] );
+			continue;
+		}
+		$bpsc_cf_attrs['social'][ $bpsc_cf_i ]['url']     = isset( $bpsc_cf_item['url'] ) ? esc_url_raw( (string) $bpsc_cf_item['url'], [ 'http', 'https' ] ) : '';
+		$bpsc_cf_attrs['social'][ $bpsc_cf_i ]['network'] = isset( $bpsc_cf_item['network'] ) ? sanitize_key( (string) $bpsc_cf_item['network'] ) : '';
+	}
+	$bpsc_cf_attrs['social'] = array_values( $bpsc_cf_attrs['social'] );
+}
+if ( isset( $bpsc_cf_attrs['content']['image']['url'] ) ) {
+	$bpsc_cf_attrs['content']['image']['url'] = esc_url_raw( (string) $bpsc_cf_attrs['content']['image']['url'], [ 'http', 'https' ] );
+}
+
+$bpsc_cf_attrs['runtime'] = [
+	'endpoint' => esc_url_raw( rest_url( 'bpsc/v1/submit/contact' ) ),
+	'formId'   => $bpsc_cf_form_id,
+	'sourceId' => $bpsc_cf_post_id,
+];
+?>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_cf_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_cf_attrs ) ); ?>'></div>

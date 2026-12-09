@@ -1,0 +1,42 @@
+.wp-block-bpsc-progress-section{
+  .bpsc-task-input{
+    padding: 0rem 1rem !important;
+		border-radius: 2rem;
+		font-size: 0.85rem;
+		flex: 1;
+		min-width: 150px;
+		transition: all 0.2s;
+		outline: none;
+}
+
+.task-check {
+  width: 20px !important;
+  height: 20px !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+}
+
+.bpsc-storytelling-warning{
+	color: orange;
+}
+
+.wp-block-bpsc-recommendation-section{
+	.card{
+		border: none;
+	}
+}
+.wp-block-bpsc-filterable-showcase-section{
+	.card{
+		border: none;
+	}
+}
+.wp-block-bpsc-resource-download-section{
+	.card{
+		border: none;
+	}
+}
+.bpsc-resource-download-note{
+	font-size: 12px;
+	color: orange;
+}

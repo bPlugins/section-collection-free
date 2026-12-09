@@ -1,0 +1,437 @@
+// Inner Page Banner Section.
+// Every rule is nested under the block root class but only ever targets DESCENDANTS
+// (never the root itself). Visual values come from --bpsc-ipb-* custom properties
+// written on .bpsc-ipb-wrap by render.php (front end) and Banner.js (editor).
+
+@mixin bpsc-ipb-typo($p, $fs, $fw, $lh, $ls) {
+	font-size: var(--bpsc-ipb-#{$p}-fs, #{$fs});
+	font-weight: var(--bpsc-ipb-#{$p}-fw, #{$fw});
+	line-height: var(--bpsc-ipb-#{$p}-lh, #{$lh});
+	letter-spacing: var(--bpsc-ipb-#{$p}-ls, #{$ls});
+	font-style: var(--bpsc-ipb-#{$p}-st, normal);
+	text-transform: var(--bpsc-ipb-#{$p}-tt, none);
+	text-decoration: var(--bpsc-ipb-#{$p}-td, none);
+
+	@media (max-width: 1024px) {
+		font-size: var(--bpsc-ipb-#{$p}-fs-t, #{$fs});
+	}
+
+	@media (max-width: 640px) {
+		font-size: var(--bpsc-ipb-#{$p}-fs-m, #{$fs});
+	}
+}
+
+.wp-block-bpsc-inner-page-banner-section {
+	.bpsc-ipb-wrap {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		box-sizing: border-box;
+		// No width: 100% here: with a side margin it would overflow the page.
+		min-height: var(--bpsc-ipb-minh, 340px);
+		margin: var(--bpsc-ipb-margin, 0);
+		padding: var(--bpsc-ipb-pad, 88px 32px);
+		border-bottom: var(--bpsc-ipb-border-w, 0) solid var(--bpsc-ipb-border-c, transparent);
+		border-radius: var(--bpsc-ipb-radius, 0);
+		overflow: hidden;
+		isolation: isolate;
+
+		@media (max-width: 1024px) {
+			min-height: var(--bpsc-ipb-minh-t, 280px);
+			margin: var(--bpsc-ipb-margin-t, 0);
+			padding: var(--bpsc-ipb-pad-t, 64px 24px);
+		}
+
+		@media (max-width: 640px) {
+			min-height: var(--bpsc-ipb-minh-m, 220px);
+			margin: var(--bpsc-ipb-margin-m, 0);
+			padding: var(--bpsc-ipb-pad-m, 48px 16px);
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+	}
+
+	.bpsc-ipb-valign-top {
+		justify-content: flex-start;
+	}
+
+	.bpsc-ipb-valign-bottom {
+		justify-content: flex-end;
+	}
+
+	// ---- Layers ----
+	.bpsc-ipb-bg,
+	.bpsc-ipb-overlay,
+	.bpsc-ipb-shapes {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.bpsc-ipb-bg {
+		z-index: -3;
+		background-color: var(--bpsc-ipb-bg-color, #17324d);
+		background-image: var(--bpsc-ipb-bg-image, none);
+		background-position: var(--bpsc-ipb-bg-pos, center center);
+		background-size: var(--bpsc-ipb-bg-size, cover);
+		background-repeat: var(--bpsc-ipb-bg-repeat, no-repeat);
+	}
+
+	.bpsc-ipb-overlay {
+		z-index: -2;
+		background: var(--bpsc-ipb-ov, transparent);
+		opacity: var(--bpsc-ipb-ov-op, 0.6);
+
+		@media (max-width: 640px) {
+			background: var(--bpsc-ipb-ov-m, var(--bpsc-ipb-ov, transparent));
+		}
+	}
+
+	.bpsc-ipb-shapes {
+		z-index: -1;
+		overflow: hidden;
+	}
+
+	// Fixed (parallax) backgrounds only on large screens that allow motion; iOS ignores them anyway.
+	// (hover/pointer) excludes iPads in landscape, which are wider than 1024px but zoom fixed backgrounds.
+	@media (min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.bpsc-ipb-parallax .bpsc-ipb-bg {
+			background-attachment: fixed;
+		}
+	}
+
+	// ---- Layout ----
+	.bpsc-ipb-inner {
+		position: relative;
+		width: 100%;
+		max-width: var(--bpsc-ipb-maxw, 960px);
+		margin-inline: auto;
+
+		@media (max-width: 1024px) {
+			max-width: var(--bpsc-ipb-maxw-t, 100%);
+		}
+
+		@media (max-width: 640px) {
+			max-width: var(--bpsc-ipb-maxw-m, 100%);
+		}
+	}
+
+	.bpsc-ipb-row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--bpsc-ipb-gap, 14px);
+	}
+
+	.bpsc-ipb-copy {
+		display: flex;
+		flex-direction: column;
+		gap: var(--bpsc-ipb-gap, 14px);
+		order: 1;
+		min-width: 0;
+	}
+
+	.bpsc-ipb-crumbs {
+		order: 0;
+		min-width: 0;
+	}
+
+	.bpsc-ipb-crumbs-below .bpsc-ipb-crumbs {
+		order: 2;
+	}
+
+	.bpsc-ipb-align-center {
+		text-align: center;
+
+		.bpsc-ipb-row,
+		.bpsc-ipb-copy {
+			align-items: center;
+		}
+
+		.bpsc-ipb-crumbs-list,
+		.bpsc-ipb-actions {
+			justify-content: center;
+		}
+
+		.bpsc-ipb-desc {
+			margin-inline: auto;
+		}
+	}
+
+	.bpsc-ipb-align-left {
+		text-align: left;
+
+		.bpsc-ipb-row,
+		.bpsc-ipb-copy {
+			align-items: flex-start;
+		}
+
+		.bpsc-ipb-crumbs-list,
+		.bpsc-ipb-actions {
+			justify-content: flex-start;
+		}
+	}
+
+	// Split: copy on one side, breadcrumb on the other. Stacks on tablets and below.
+	.bpsc-ipb-crumbs-split .bpsc-ipb-row {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px 32px;
+
+		.bpsc-ipb-copy {
+			align-items: flex-start;
+			text-align: left;
+			flex: 1 1 320px;
+		}
+
+		.bpsc-ipb-crumbs {
+			order: 2;
+			margin-inline-start: auto;
+		}
+
+		.bpsc-ipb-crumbs-list {
+			justify-content: flex-end;
+		}
+
+		@media (max-width: 768px) {
+			flex-direction: column;
+			align-items: flex-start;
+
+			// The 320px basis is a width in the row layout; in a column it would become a height.
+			.bpsc-ipb-copy {
+				flex: 0 1 auto;
+			}
+
+			.bpsc-ipb-crumbs {
+				order: 0;
+				margin-inline-start: 0;
+			}
+
+			.bpsc-ipb-crumbs-list {
+				justify-content: flex-start;
+			}
+		}
+	}
+
+	// ---- Text ----
+	.bpsc-ipb-eyebrow,
+	.bpsc-ipb-title,
+	.bpsc-ipb-desc {
+		margin: 0;
+	}
+
+	.bpsc-ipb-eyebrow {
+		color: var(--bpsc-ipb-eb-color, #f2b23a);
+		@include bpsc-ipb-typo(eb, 13px, 700, 1.4, 0.16em);
+	}
+
+	.bpsc-ipb-title {
+		color: var(--bpsc-ipb-ti-color, #fff);
+		overflow-wrap: anywhere;
+		@include bpsc-ipb-typo(ti, 46px, 700, 1.12, -0.01em);
+	}
+
+	.bpsc-ipb-desc {
+		max-width: var(--bpsc-ipb-de-maxw, 640px);
+		overflow-wrap: anywhere;
+		color: var(--bpsc-ipb-de-color, #e6ecf2);
+		@include bpsc-ipb-typo(de, 18px, 400, 1.6, 0);
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+
+	// ---- Breadcrumb ----
+	.bpsc-ipb-crumbs {
+		color: var(--bpsc-ipb-cr-color, #e6ecf2);
+		@include bpsc-ipb-typo(cr, 14px, 500, 1.4, 0);
+	}
+
+	.bpsc-ipb-crumbs-list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px var(--bpsc-ipb-cr-gap, 8px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.bpsc-ipb-crumb {
+		display: inline-flex;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		align-items: center;
+		gap: var(--bpsc-ipb-cr-gap, 8px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.bpsc-ipb-crumb-link {
+		color: var(--bpsc-ipb-cr-link, #fff);
+		text-decoration: none;
+		transition: color 0.15s ease;
+
+		&:hover {
+			color: var(--bpsc-ipb-cr-hover, #f2b23a);
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--bpsc-ipb-accent, #f2b23a);
+			outline-offset: 3px;
+			border-radius: 3px;
+		}
+	}
+
+	.bpsc-ipb-crumb-current {
+		color: var(--bpsc-ipb-cr-current, #f2b23a);
+		font-weight: 600;
+	}
+
+	.bpsc-ipb-sep {
+		color: var(--bpsc-ipb-cr-sep, #9fb3c6);
+		line-height: 1;
+	}
+
+	.bpsc-ipb-chip .bpsc-ipb-crumbs-list {
+		display: inline-flex;
+		padding: 7px 16px;
+		border-radius: 999px;
+		background: var(--bpsc-ipb-cr-chip, rgba(255, 255, 255, 0.12));
+	}
+
+	// ---- Buttons ----
+	.bpsc-ipb-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 6px;
+	}
+
+	.bpsc-ipb-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+		&:focus-visible {
+			outline: 2px solid var(--bpsc-ipb-accent, #f2b23a);
+			outline-offset: 3px;
+		}
+
+		&:hover {
+			transform: translateY(-1px);
+		}
+	}
+
+	@each $n, $p in (1: b1, 2: b2) {
+		.bpsc-ipb-btn-#{$n} {
+			background-color: var(--bpsc-ipb-#{$p}-bg, transparent);
+			color: var(--bpsc-ipb-#{$p}-color, #fff);
+			border: 1px solid var(--bpsc-ipb-#{$p}-border, transparent);
+			border-radius: var(--bpsc-ipb-#{$p}-radius, 8px);
+			padding: var(--bpsc-ipb-#{$p}-pad, 13px 26px);
+			@include bpsc-ipb-typo($p, 15px, 600, 1.2, 0);
+
+			&:hover {
+				background-color: var(--bpsc-ipb-#{$p}-hbg, transparent);
+				color: var(--bpsc-ipb-#{$p}-hcolor, #fff);
+			}
+
+			@media (max-width: 1024px) {
+				padding: var(--bpsc-ipb-#{$p}-pad-t, 12px 22px);
+			}
+
+			@media (max-width: 640px) {
+				padding: var(--bpsc-ipb-#{$p}-pad-m, 11px 20px);
+			}
+		}
+	}
+
+	// ---- Style 4: decorative shapes ----
+	.bpsc-ipb-shape {
+		position: absolute;
+		display: block;
+	}
+
+	.bpsc-ipb-shape-1 {
+		top: -90px;
+		right: -60px;
+		width: 340px;
+		height: 340px;
+		border: 38px solid var(--bpsc-ipb-sh-color, rgba(255, 255, 255, 0.1));
+		border-radius: 50%;
+	}
+
+	.bpsc-ipb-shape-2 {
+		bottom: -120px;
+		left: 8%;
+		width: 260px;
+		height: 260px;
+		border-radius: 50%;
+		background: var(--bpsc-ipb-sh-color, rgba(255, 255, 255, 0.1));
+	}
+
+	.bpsc-ipb-shape-3 {
+		top: 28px;
+		right: 22%;
+		width: 150px;
+		height: 90px;
+		background-image: radial-gradient(var(--bpsc-ipb-sh-color, rgba(255, 255, 255, 0.1)) 2.5px, transparent 3px);
+		background-size: 18px 18px;
+	}
+
+	.bpsc-ipb-shape-4 {
+		top: 58%;
+		right: 14%;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: var(--bpsc-ipb-sh-accent, #f2b23a);
+	}
+
+	@media (max-width: 640px) {
+		.bpsc-ipb-shape-1 {
+			width: 220px;
+			height: 220px;
+			border-width: 26px;
+		}
+
+		// Phones: the text spans the full width, so the small accent dot would sit on it.
+		.bpsc-ipb-shape-3,
+		.bpsc-ipb-shape-4 {
+			display: none;
+		}
+	}
+
+	// ---- Style 5: small accent bar under the title ----
+	.bpsc-ipb-style-5 .bpsc-ipb-title::after {
+		content: "";
+		display: block;
+		width: 48px;
+		height: 3px;
+		margin-top: 14px;
+		border-radius: 2px;
+		background: var(--bpsc-ipb-accent, #0f766e);
+	}
+
+	.bpsc-ipb-style-5.bpsc-ipb-align-center .bpsc-ipb-title::after {
+		margin-inline: auto;
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-inner-page-banner-section', ( '.bpsc-ipb-desc a', ), ( '.bpsc-ipb-crumb-link', ) );

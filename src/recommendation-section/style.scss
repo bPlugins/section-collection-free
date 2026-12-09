@@ -1,0 +1,158 @@
+$primaryColor: #4527a4;
+
+.wp-block-bpsc-recommendation-section {
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+	a{
+		text-decoration: none;
+	}
+		
+
+	.bpsc-recommendation-section {
+		// background: linear-gradient(135deg, #0f172a, #020617);
+		// padding: 80px 20px;
+		text-align: center;
+	}
+
+	.bpsc-recommendation-section h2 {
+		margin-bottom: 10px;
+	}
+	.bpsc-recommendation-section p {
+		margin-bottom: 40px;
+	}
+
+	.filters {
+		margin-bottom: 30px;
+	}
+	.filters button {
+		// background: rgba(255, 255, 255, 0.08);
+		border: none;
+		padding: 8px 16px;
+		margin: 5px;
+		border-radius: 20px;
+		// color: #fff;
+		cursor: pointer;
+	}
+	// .filters button.active,
+	// .filters button:hover {
+	// 	background: linear-gradient(135deg, #6366f1, #22d3ee);
+	// }
+
+	/* SLIDER */
+	.slider {
+		position: relative;
+		background: transparent;
+		// max-width: 1100px;
+		margin: auto;
+		overflow: hidden;
+	}
+
+	.bpsc-rec-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		border: none;
+		cursor: pointer ;
+		// background: rgba(255, 255, 255, 0.15);
+		// color: #fff;
+		
+		z-index: 20;
+	}
+
+	.bpsc-rec-prev {
+		left: 10px;
+		right: auto;
+	}
+	.bpsc-rec-next {
+		right: 10px;
+		left: auto;
+	}
+
+	// .nav:hover {
+	// 	background: linear-gradient(135deg, #6366f1, #22d3ee);
+	// }
+
+	.track {
+		display: flex;
+		gap: 16px;
+		// room below the cards so the slider's hidden overflow doesn't cut their shadow into a hard grey band
+		padding: 14px 50px 44px;
+		will-change: transform;
+	}
+
+	/* SMALL DATA */
+	.center-mode {
+		justify-content: center;
+		transform: none !important;
+	}
+
+	.card {
+		// flex: 0 0 300px;
+		// border-radius: 20px;
+		overflow: hidden;
+		// background: rgba(255, 255, 255, 0.05);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+		transition: 0.4s;
+	}
+
+	.card:hover {
+		transform: translateY(-8px) scale(1.03);
+	}
+
+	.card img {
+		width: 100%;
+		height: 180px;
+		object-fit: cover;
+	}
+
+	.card-content {
+		padding: 18px;
+		text-align: left;
+	}
+
+	// .category {
+	// 	font-size: 11px;
+	// 	color: #38bdf8;
+	// }
+
+	.card h3 {
+		margin: 6px 0;
+		// font-size: 18px;
+	}
+	// .card p {
+	// 	font-size: 14px;
+	// 	opacity: 0.8;
+	// }
+
+	.card-footer {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 12px;
+	}
+
+	// .rating {
+	// 	color: gold;
+	// }
+
+	.btn {
+		// background: linear-gradient(135deg, #6366f1, #22d3ee);
+		// color: #fff;
+		border: none;
+		padding: 5px 10px;
+		border-radius: 15px;
+		font-size: 12px;
+	}
+
+
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-recommendation-section', (), () );

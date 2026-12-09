@@ -1,0 +1,199 @@
+@import "../utils/settings-spacing";
+
+.wp-block-bpsc-latest-posts-section {
+	// Links never navigate inside the editor.
+	.bpsc-lp-card a,
+	.bpsc-lp-foot a {
+		pointer-events: none;
+	}
+
+	.bpsc-lp-eyebrow[contenteditable],
+	.bpsc-lp-heading[contenteditable],
+	.bpsc-lp-desc[contenteditable] {
+		min-width: 40px;
+	}
+
+	.bpsc-lp-empty {
+		display: flex;
+		justify-content: center;
+	}
+}
+
+// ── Manage posts (editor only) ─────────────────────────────────────────────
+.wp-block-bpsc-latest-posts-section {
+	.bpsc-lp-card {
+		position: relative;
+	}
+
+	.bpsc-lp-tools {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		z-index: 5;
+		display: flex;
+		gap: 2px;
+		padding: 2px;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+		.components-button {
+			color: #1e1e1e;
+
+			&.is-destructive {
+				color: #cc1818;
+			}
+		}
+	}
+
+	.bpsc-lp-empty .components-button {
+		pointer-events: auto;
+	}
+}
+
+.bpsc-lp-manage-help {
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.bpsc-lp-manage-links {
+	margin: 12px 0 0;
+}
+
+.bpsc-lp-modal {
+	width: 100%;
+	max-width: 560px;
+
+	&.bpsc-lp-modal-small {
+		max-width: 440px;
+	}
+
+	// TrashModal has no form; its action row still needs the layout.
+	.bpsc-lp-mf-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 24px;
+	}
+
+	.bpsc-lp-mf-spacer {
+		flex: 1;
+	}
+}
+
+// Shared post form (popup + Manage Posts sidebar panel).
+.bpsc-lp-form {
+	> * + * {
+		margin-top: 16px;
+	}
+
+	.bpsc-lp-mf-label {
+		margin: 0 0 8px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: none;
+	}
+
+	.bpsc-lp-mf-image img {
+		display: block;
+		max-width: 220px;
+		max-height: 140px;
+		margin-bottom: 8px;
+		border-radius: 4px;
+		object-fit: cover;
+	}
+
+	.bpsc-lp-mf-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.bpsc-lp-mf-help {
+		margin: 6px 0 0;
+		color: #757575;
+		font-size: 12px;
+	}
+
+	.bpsc-lp-mf-actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 24px;
+	}
+
+	.bpsc-lp-mf-spacer {
+		flex: 1;
+	}
+
+	&.bpsc-lp-form-compact {
+		> * + * {
+			margin-top: 12px;
+		}
+
+		.bpsc-lp-mf-image img {
+			max-width: 100%;
+			max-height: 120px;
+		}
+
+		.bpsc-lp-mf-actions {
+			margin-top: 16px;
+		}
+	}
+}
+
+// ItemsPanel: post order comes from the Query settings, so no drag handle.
+.bpsc-lp-items {
+	// Must beat bpl-tools' `.bPlSortablePanelItem .itemsPanelHeader .gripIcon`.
+	.bPlSortablePanelItem .itemsPanelHeader .gripIcon {
+		display: none;
+	}
+
+	.bPlSortablePanelItem .itemsPanelHeader .panel-header-title {
+		padding-left: 10px;
+	}
+
+	.itemsPanelBody {
+		padding-bottom: 8px;
+	}
+}
+
+// ── Settings sidebar: no blue frame / focus ring after a mouse click ───────
+// WordPress shows a focus ring on clicked buttons and links: hide it after a
+// mouse click; keyboard users still get it (:focus-visible). The blue border
+// bpl-tools draws around an opened panel is the plugin's design: KEEP it.
+.bpsc-lp-settings {
+	button,
+	a,
+	[role="button"],
+	.components-button {
+		&:focus:not(:focus-visible) {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+}
+
+// ── Canvas: card Edit/Trash buttons + "Add your first post" ────────────────
+// No blue ring after a click, or when focus comes back from a closed popup.
+// Keyboard users get a light background instead of the ring.
+.wp-block-bpsc-latest-posts-section {
+	.bpsc-lp-tools .components-button,
+	.bpsc-lp-empty .components-button {
+		&:focus,
+		&:focus-visible {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+
+	.bpsc-lp-tools .components-button:focus-visible {
+		background: #f0f0f0;
+	}
+}
+
+// Space between every setting (General + Style tabs) — see src/utils/_settings-spacing.scss.
+.bpsc-lp-settings {
+	@include bpsc-settings-spacing;
+}

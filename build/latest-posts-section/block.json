@@ -1,0 +1,428 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/latest-posts-section",
+  "version": "1.0.0",
+  "title": "Blog Posts Section",
+  "category": "section-collection",
+  "description": "Show your latest posts as a card grid with image, category, excerpt and meta, in four styles.",
+  "keywords": [
+    "blog",
+    "posts",
+    "latest posts",
+    "news",
+    "articles",
+    "card grid",
+    "section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "themeStyle": {
+      "type": "object",
+      "default": {
+        "theme": "style-1"
+      }
+    },
+    "sectionTag": {
+      "type": "string",
+      "default": "section"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "query": {
+      "type": "object",
+      "default": {
+        "count": 6,
+        "orderBy": "date",
+        "order": "desc"
+      }
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "columns": {
+          "desktop": 3,
+          "tablet": 2,
+          "mobile": 1
+        },
+        "gap": {
+          "desktop": "28px",
+          "tablet": "24px",
+          "mobile": "20px"
+        },
+        "imageRatio": "16/10",
+        "imageSize": "medium_large",
+        "headAlign": "center",
+        "contentMaxWidth": {
+          "desktop": "1200px",
+          "tablet": "100%",
+          "mobile": "100%"
+        },
+        "equalHeight": true
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isEyebrow": true,
+        "isHeading": true,
+        "isDesc": true,
+        "isImage": true,
+        "isCategory": true,
+        "isTitle": true,
+        "isExcerpt": true,
+        "isAuthor": true,
+        "isDate": true,
+        "isReadTime": false,
+        "isComments": false,
+        "isReadMore": true,
+        "isButton": false
+      }
+    },
+    "content": {
+      "type": "object",
+      "default": {
+        "eyebrow": "From the blog",
+        "heading": "Latest stories",
+        "desc": "Fresh ideas, guides and news from our team.",
+        "headingTag": "h2",
+        "titleTag": "h3",
+        "excerptWords": 18,
+        "readMoreText": "Read more",
+        "buttonText": "View all posts",
+        "buttonUrl": {
+          "url": "",
+          "opensInNewTab": false
+        },
+        "noImage": "placeholder",
+        "emptyText": "No posts yet.",
+        "dateFormat": ""
+      }
+    },
+    "sectionPadding": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "80px",
+          "right": "32px",
+          "bottom": "80px",
+          "left": "32px"
+        },
+        "tablet": {
+          "top": "64px",
+          "right": "24px",
+          "bottom": "64px",
+          "left": "24px"
+        },
+        "mobile": {
+          "top": "48px",
+          "right": "16px",
+          "bottom": "48px",
+          "left": "16px"
+        }
+      }
+    },
+    "sectionMargin": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "tablet": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "mobile": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "default": {
+        "type": "color",
+        "color": "#FFFFFF",
+        "from": "#FFFFFF",
+        "to": "#EEF4F3",
+        "angle": 180
+      }
+    },
+    "eyebrowStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F4E8C",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 12
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0.02em"
+        }
+      }
+    },
+    "headingStyle": {
+      "type": "object",
+      "default": {
+        "color": "#14233A",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 38,
+            "tablet": 32,
+            "mobile": 28
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "-0.01em"
+        }
+      }
+    },
+    "descStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4B5A6B",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 17,
+            "tablet": 16,
+            "mobile": 15
+          },
+          "lineHeight": "1.6",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "default": {
+        "bg": "#FFFFFF",
+        "border": {
+          "width": 1,
+          "style": "solid",
+          "color": "#E6E1D8"
+        },
+        "radius": 14,
+        "padding": {
+          "desktop": {
+            "top": "22px",
+            "right": "22px",
+            "bottom": "22px",
+            "left": "22px"
+          },
+          "tablet": {
+            "top": "20px",
+            "right": "20px",
+            "bottom": "20px",
+            "left": "20px"
+          },
+          "mobile": {
+            "top": "18px",
+            "right": "18px",
+            "bottom": "18px",
+            "left": "18px"
+          }
+        },
+        "imageRadius": 0,
+        "shadow": "sm",
+        "hoverShadow": "md",
+        "hoverLift": true,
+        "imageZoom": true
+      }
+    },
+    "categoryStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F4E8C",
+        "bg": "#E3ECF7",
+        "radius": 999,
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 12,
+            "tablet": 12,
+            "mobile": 12
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0.01em"
+        }
+      }
+    },
+    "titleStyle": {
+      "type": "object",
+      "default": {
+        "color": "#14233A",
+        "hoverColor": "#1F4E8C",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 21,
+            "tablet": 20,
+            "mobile": 19
+          },
+          "lineHeight": "1.3",
+          "textTransform": "none",
+          "letterSpace": "-0.005em"
+        }
+      }
+    },
+    "excerptStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4B5A6B",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "lineHeight": "1.6",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "metaStyle": {
+      "type": "object",
+      "default": {
+        "color": "#5F6B7A",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 500,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 13
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "readMoreStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F4E8C",
+        "hoverColor": "#173B6B",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 14,
+            "tablet": 14,
+            "mobile": 14
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "buttonStyle": {
+      "type": "object",
+      "default": {
+        "color": "#FFFFFF",
+        "bg": "#1F4E8C",
+        "hoverColor": "#FFFFFF",
+        "hoverBg": "#173B6B",
+        "radius": 10,
+        "padding": {
+          "desktop": {
+            "top": "12px",
+            "right": "24px",
+            "bottom": "12px",
+            "left": "24px"
+          },
+          "tablet": {
+            "top": "12px",
+            "right": "22px",
+            "bottom": "12px",
+            "left": "22px"
+          },
+          "mobile": {
+            "top": "11px",
+            "right": "20px",
+            "bottom": "11px",
+            "left": "20px"
+          }
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 14
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "accent": {
+      "type": "string",
+      "default": "#1F4E8C"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

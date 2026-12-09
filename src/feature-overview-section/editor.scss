@@ -1,0 +1,58 @@
+$primaryColor: #4527a4;
+
+.bBlocksInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+}
+
+.wp-block-feature-overview-feature-overview-section{
+	.selectHelp{
+		color: #616063;
+	}
+}
+
+.bpl-sc-fos-copy-btn{
+	background: #f0f0f0;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 4px;
+	font-size: 14px;
+	line-height: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.bpl-sc-fos-delete-btn{
+	background: #ffdddd;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border-radius: 4px;
+	font-size: 14px;
+	line-height: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.bpl-sc-fos-add-btn{
+	margin-top: 10px;
+	width: 100%;
+	padding: 8px 0;
+	background: #146EF5;
+	color: #fff;
+	border-radius: 4px;
+	font-weight: 500;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	outline: #146EF5 1px solid;
+	&:hover{
+	background: #025adf;
+	color: #fff !important;
+	}
+}
