@@ -22,7 +22,6 @@
 		"plugin-zip": "bash bin/plugin-zip.sh",
 		"check-version": "node bin/check-version.js",
 		"zip": "node bin/release-zip.js",
-		"deploy": "npm run build && npm run pluginzip && gulp deploy",
 		"bundle": "npm run lint && npm run build && npm run i18n && npm run pluginzip",
 		"video": "node video/make-video.js",
 		"youtube": "node video/youtube-kit.js",
@@ -62,9 +61,7 @@
 		"@wordpress/data": "^10.5.0",
 		"@wordpress/i18n": "^5.5.0",
 		"@wordpress/scripts": "^27.9.0",
-		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0",
-		"gulp-freemius-deploy": "^1.0.11"
+		"eslint-webpack-plugin": "^4.2.0"
 	},
 	"eslintConfig": {
 		"settings": {
