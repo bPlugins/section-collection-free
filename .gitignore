@@ -1,0 +1,22 @@
+node_modules
+manual-deployment/
+*.zip
+freemius-config.json
+
+# Section video generator (local tooling, API key, generated media) — never committed
+video/
+
+# Monthly report tool (local tooling, screenshots, generated decks) — never committed
+report/
+
+# sectionswp.com promo-campaign tool (mirrors bplugins.com sales; generated pages/snippets) — local only, never committed or shipped
+promo/
+.gitkeep
+
+# Claude Code agents, commands and pipeline reports (local tooling) — never committed
+.claude/
+# Email campaign tooling (SwipeOne MCP; workspace id / API key in .env) — local only, never committed or shipped
+swipeone-mcp-for-email-camping/
+YOUTUBE-API-ACCESS-STEPS.txt
+# Project MCP servers (SwipeOne email campaigns) — local setup, never committed
+.mcp.json

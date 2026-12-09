@@ -1,0 +1,891 @@
+.wp-block-bpsc-awards-recognition-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	button {
+		cursor: pointer;
+		border: none;
+		background: none;
+		font-family: inherit;
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	// ==========================================
+	// Section wrapper (shared)
+	// ==========================================
+	.bpsc-ars-section {
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-ars-container {
+		width: 100%;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	// ==========================================
+	// Section header (shared)
+	// ==========================================
+	.bpsc-ars-header {
+		margin-bottom: 48px;
+
+		&.bpsc-ars-header--center {
+			text-align: center;
+
+			.bpsc-ars-subtitle {
+				margin: 0 auto;
+			}
+
+			.bpsc-ars-stats,
+			.bpsc-ars-cta-wrap {
+				display: flex;
+				justify-content: center;
+			}
+		}
+	}
+
+	.bpsc-ars-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-ars-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #fef3c7;
+		color: #92400e;
+	}
+
+	.bpsc-ars-title {
+		font-size: 42px;
+		font-weight: 800;
+		color: #111827;
+		line-height: 1.2;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-ars-subtitle {
+		font-size: 18px;
+		color: #6b7280;
+		line-height: 1.6;
+		max-width: 640px;
+		margin-bottom: 24px;
+	}
+
+	// ==========================================
+	// Stat Strip (shared)
+	// ==========================================
+	.bpsc-ars-stats {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0;
+		margin-bottom: 28px;
+		justify-content: center;
+	}
+
+	.bpsc-ars-stat-item {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 0 24px;
+
+		&:first-child { padding-left: 0; }
+		&:last-child  { padding-right: 0; }
+	}
+
+	.bpsc-ars-stat-sep {
+		width: 1px;
+		height: 32px;
+		background-color: #e5e7eb;
+		flex-shrink: 0;
+	}
+
+	.bpsc-ars-stat-value {
+		font-size: 32px;
+		font-weight: 800;
+		color: #111827;
+		line-height: 1;
+	}
+
+	.bpsc-ars-stat-label {
+		font-size: 14px;
+		color: #6b7280;
+		line-height: 1.4;
+	}
+
+	// ==========================================
+	// CTA (shared)
+	// ==========================================
+	.bpsc-ars-cta-wrap {
+		margin-top: 40px;
+
+		&.bpsc-ars-cta-wrap--center {
+			display: flex;
+			justify-content: center;
+		}
+	}
+
+	.bpsc-ars-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 13px 28px;
+		font-size: 15px;
+		font-weight: 600;
+		border-radius: 10px;
+		background-color: #4f46e5;
+		color: #ffffff;
+		transition: background-color 0.2s ease, color 0.2s ease;
+
+		&:hover {
+			background-color: #4338ca;
+			color: #ffffff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #4f46e5;
+			outline-offset: 3px;
+		}
+	}
+
+	// ==========================================
+	// Card grid (shared — Styles 1, 3, 4)
+	// ==========================================
+	.bpsc-ars-grid {
+		display: grid;
+		grid-template-columns: repeat( 3, 1fr );
+		gap: 24px;
+		align-items: stretch;
+	}
+
+	// ==========================================
+	// Award Card (shared — Styles 1, 3, 4)
+	// ==========================================
+	.bpsc-ars-card {
+		text-align: left;
+		background-color: #ffffff;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.08 );
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		transition: box-shadow 0.2s ease, transform 0.2s ease;
+		position: relative;
+		color: inherit;
+
+		&:hover {
+			box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.12 );
+			transform: translateY( -2px );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-ars-accent, #4f46e5 );
+			outline-offset: 3px;
+		}
+
+		&.is-featured {
+			border-color: var( --bpsc-ars-accent, #4f46e5 );
+			box-shadow: 0 0 0 2px color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 20%, transparent ), 0 4px 16px rgba( 0, 0, 0, 0.08 );
+		}
+	}
+
+	// Badge image / placeholder
+	.bpsc-ars-card-badge-wrap {
+		display: flex;
+		align-items: center;
+	}
+
+	.bpsc-ars-card-badge-img {
+		height: 56px;
+		width: auto;
+		max-width: 120px;
+		object-fit: contain;
+	}
+
+	.bpsc-ars-badge-placeholder {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		font-size: 22px;
+		font-weight: 800;
+		color: #ffffff;
+		background-color: var( --bpsc-ars-accent, #4f46e5 );
+		flex-shrink: 0;
+	}
+
+	// Card content
+	.bpsc-ars-card-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.bpsc-ars-award-name {
+		font-size: 16px;
+		font-weight: 600;
+		color: #111827;
+		line-height: 1.4;
+	}
+
+	.bpsc-ars-card-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-ars-awarding-body {
+		font-size: 13px;
+		font-weight: 600;
+		color: #6b7280;
+		letter-spacing: 0.02em;
+	}
+
+	.bpsc-ars-year-chip {
+		display: inline-block;
+		padding: 2px 8px;
+		font-size: 12px;
+		font-weight: 600;
+		border-radius: 6px;
+		background-color: #f3f4f6;
+		color: #6b7280;
+		white-space: nowrap;
+	}
+
+	.bpsc-ars-description {
+		font-size: 14px;
+		color: #6b7280;
+		line-height: 1.6;
+	}
+
+	// Link icon (top-right corner)
+	.bpsc-ars-card-link-icon {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		opacity: 0.4;
+		transition: opacity 0.2s ease;
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	.bpsc-ars-card:hover .bpsc-ars-card-link-icon {
+		opacity: 0.8;
+	}
+
+	// Featured flag
+	.bpsc-ars-featured-flag {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 3px 10px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		border-radius: 8px;
+		background-color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 12%, transparent );
+		color: var( --bpsc-ars-accent, #4f46e5 );
+		align-self: flex-start;
+	}
+
+	.bpsc-ars-featured-icon {
+		display: inline-flex;
+
+		svg {
+			width: 10px;
+			height: 10px;
+			color: var( --bpsc-ars-accent, #4f46e5 );
+		}
+	}
+
+	// Empty placeholder
+	.bpsc-ars-empty {
+		text-align: center;
+		color: #9ca3af;
+		font-size: 14px;
+		padding: 24px 0;
+	}
+
+	// ==========================================
+	// Style 1 — Light Badge Grid
+	// ==========================================
+	&.bpsc-ars-style-1,
+	.bpsc-ars-style-1 {
+		.bpsc-ars-header {
+			text-align: center;
+
+			.bpsc-ars-subtitle {
+				margin: 0 auto;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 2 — Horizontal Marquee Strip
+	// ==========================================
+	&.bpsc-ars-style-2,
+	.bpsc-ars-style-2 {
+		.bpsc-ars-s2-marquee-wrap {
+			position: relative;
+			overflow: hidden;
+			margin-top: 0;
+
+			.bpsc-ars-s2-fade {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				width: 120px;
+				z-index: 2;
+				pointer-events: none;
+			}
+
+			.bpsc-ars-s2-fade--left {
+				left: 0;
+				background: linear-gradient( 90deg, var( --bpsc-ars-bg, #f9fafb ) 0%, transparent 100% );
+			}
+
+			.bpsc-ars-s2-fade--right {
+				right: 0;
+				background: linear-gradient( 270deg, var( --bpsc-ars-bg, #f9fafb ) 0%, transparent 100% );
+			}
+		}
+
+		.bpsc-ars-s2-row {
+			overflow: hidden;
+			padding: 16px 0;
+
+			&:hover .bpsc-ars-s2-track {
+				animation-play-state: paused;
+			}
+		}
+
+		.bpsc-ars-s2-track {
+			display: flex;
+			gap: 32px;
+			width: max-content;
+			animation: arsMarqueeLeft 40s linear infinite;
+		}
+
+		.bpsc-ars-s2-badge-item {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+			flex-shrink: 0;
+			padding: 12px 20px;
+			background-color: #ffffff;
+			border: 1px solid #e5e7eb;
+			border-radius: 12px;
+			transition: box-shadow 0.2s ease;
+			color: inherit;
+			min-width: 120px;
+			text-align: center;
+
+			&:hover {
+				box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.10 );
+			}
+
+			&:focus-visible {
+				outline: 2px solid var( --bpsc-ars-accent, #4f46e5 );
+				outline-offset: 3px;
+			}
+		}
+
+		.bpsc-ars-s2-badge-img {
+			height: 48px;
+			width: auto;
+			max-width: 100px;
+			object-fit: contain;
+		}
+
+		.bpsc-ars-s2-badge-label {
+			font-size: 12px;
+			font-weight: 700;
+			color: #374151;
+			letter-spacing: 0.04em;
+		}
+
+		// Stat strip below marquee
+		.bpsc-ars-s2-stats {
+			margin-top: 40px;
+		}
+
+		@keyframes arsMarqueeLeft {
+			from { transform: translateX( 0 ); }
+			to   { transform: translateX( -33.333% ); }
+		}
+
+		// Pause on hover is handled by .bpsc-ars-s2-row:hover .bpsc-ars-s2-track
+
+		// Respect prefers-reduced-motion
+		@media ( prefers-reduced-motion: reduce ) {
+			.bpsc-ars-s2-track {
+				animation: none !important;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 3 — Dark Glassmorphism Wall
+	// ==========================================
+	&.bpsc-ars-style-3,
+	.bpsc-ars-style-3 {
+		background-color: #0f172a;
+
+		.bpsc-ars-section {
+			background-color: #0f172a;
+			color: #e2e8f0;
+		}
+
+		.bpsc-ars-s3-glow {
+			position: absolute;
+			top: -140px;
+			left: 50%;
+			transform: translateX( -50% );
+			width: 900px;
+			height: 700px;
+			background: radial-gradient( ellipse at center, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 20%, transparent ) 0%, transparent 70% );
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.bpsc-ars-s3-content {
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-ars-s3-badge {
+			background: rgba( 255, 255, 255, 0.08 );
+			color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff );
+			border: 1px solid color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 25%, transparent );
+		}
+
+		.bpsc-ars-s3-title {
+			background: linear-gradient( 135deg, #f1f5f9 0%, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 100% );
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			color: #f1f5f9;
+		}
+
+		.bpsc-ars-s3-subtitle {
+			color: #94a3b8;
+		}
+
+		.bpsc-ars-s3-grid {
+			// uses shared .bpsc-ars-grid
+		}
+
+		// Dark glassmorphism card
+		.bpsc-ars-s3-card {
+			backdrop-filter: blur( 14px );
+			-webkit-backdrop-filter: blur( 14px );
+			background: rgba( 255, 255, 255, 0.05 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+			border-radius: 16px;
+			transform: none;
+
+			&:hover {
+				background: rgba( 255, 255, 255, 0.09 );
+				border-color: color-mix( in srgb, var( --bpsc-ars-item-accent, #4f46e5 ) 30%, transparent );
+				box-shadow: 0 0 32px color-mix( in srgb, var( --bpsc-ars-item-accent, #4f46e5 ) 15%, transparent );
+				transform: translateY( -2px );
+			}
+
+			&.is-featured {
+				border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 40%, transparent );
+				box-shadow: 0 0 0 1px color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 25%, transparent ), 0 0 40px color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 22%, transparent );
+			}
+
+			.bpsc-ars-award-name {
+				background: linear-gradient( 135deg, #f1f5f9 0%, var( --bpsc-ars-item-accent, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) ) 100% );
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-clip: text;
+				color: #f1f5f9;
+				font-weight: 700;
+			}
+
+			.bpsc-ars-awarding-body { color: #94a3b8; }
+			.bpsc-ars-year-chip {
+				background: rgba( 255, 255, 255, 0.08 );
+				color: #94a3b8;
+				border: 1px solid rgba( 255, 255, 255, 0.10 );
+			}
+			.bpsc-ars-description { color: #94a3b8; }
+			.bpsc-ars-card-link-icon { color: #94a3b8; }
+		}
+
+		.bpsc-ars-s3-badge-circle {
+			border-radius: 50%;
+		}
+
+		.bpsc-ars-s3-badge-wrap {
+			.bpsc-ars-badge-placeholder {
+				background-color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 35%, transparent );
+				box-shadow: 0 0 16px color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 30%, transparent );
+			}
+		}
+
+		.bpsc-ars-s3-badge-img {
+			filter: drop-shadow( 0 0 8px rgba( 255, 255, 255, 0.15 ) );
+		}
+
+		.bpsc-ars-s3-featured-flag {
+			background: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 12%, transparent );
+			color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff );
+		}
+
+		.bpsc-ars-s3-cta {
+			background: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 15%, transparent );
+			color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff );
+			border: 1px solid color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 30%, transparent );
+
+			&:hover {
+				background: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 45%, #ffffff ) 25%, transparent );
+				color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 30%, #ffffff );
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 4 — Tabbed by Category (ARIA tablist)
+	// ==========================================
+	&.bpsc-ars-style-4,
+	.bpsc-ars-style-4 {
+		.bpsc-ars-s4-tablist {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			justify-content: center;
+			margin-bottom: 40px;
+		}
+
+		.bpsc-ars-s4-tab {
+			display: inline-flex;
+			align-items: center;
+			padding: 8px 20px;
+			font-size: 14px;
+			font-weight: 600;
+			border-radius: 24px;
+			border: 1.5px solid #e5e7eb;
+			background-color: #ffffff;
+			color: #6b7280;
+			cursor: pointer;
+			transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+			&:hover {
+				border-color: var( --bpsc-ars-accent, #4f46e5 );
+				color: var( --bpsc-ars-accent, #4f46e5 );
+			}
+
+			&.is-active {
+				border-color: var( --bpsc-ars-accent, #4f46e5 );
+				background-color: var( --bpsc-ars-accent, #4f46e5 );
+				color: #ffffff;
+			}
+
+			&:focus-visible {
+				outline: 2px solid var( --bpsc-ars-accent, #4f46e5 );
+				outline-offset: 3px;
+			}
+		}
+
+		.bpsc-ars-s4-panel {
+			// .bpsc-ars-grid inside handles layout
+		}
+
+		.bpsc-ars-s4-grid {
+			// inherits .bpsc-ars-grid
+		}
+	}
+
+	// ==========================================
+	// Style 5 — Chronological Timeline
+	// ==========================================
+	&.bpsc-ars-style-5,
+	.bpsc-ars-style-5 {
+		.bpsc-ars-s5-timeline {
+			position: relative;
+			padding-left: 40px;
+
+			// The vertical line
+			&::before {
+				content: '';
+				position: absolute;
+				left: 12px;
+				top: 0;
+				bottom: 0;
+				width: 2px;
+				background-color: #e5e7eb;
+			}
+		}
+
+		.bpsc-ars-s5-year-group {
+			margin-bottom: 48px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		// Year node on the timeline line
+		.bpsc-ars-s5-year-node {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			margin-bottom: 20px;
+			margin-left: -40px;
+		}
+
+		.bpsc-ars-s5-year-dot {
+			width: 26px;
+			height: 26px;
+			border-radius: 50%;
+			background-color: var( --bpsc-ars-accent, #4f46e5 );
+			border: 3px solid #ffffff;
+			box-shadow: 0 0 0 2px var( --bpsc-ars-accent, #4f46e5 );
+			flex-shrink: 0;
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-ars-s5-year-label {
+			font-size: 18px;
+			font-weight: 800;
+			color: var( --bpsc-ars-accent, #4f46e5 );
+			letter-spacing: -0.02em;
+		}
+
+		// Year cards column
+		.bpsc-ars-s5-year-cards {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		// Individual timeline card
+		.bpsc-ars-s5-card {
+			text-align: left;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			background-color: #ffffff;
+			border: 1px solid #e5e7eb;
+			border-radius: 12px;
+			padding: 20px 24px;
+			transition: box-shadow 0.2s ease, transform 0.2s ease;
+			position: relative;
+			color: inherit;
+
+			&:hover {
+				box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.10 );
+				transform: translateX( 4px );
+			}
+
+			&:focus-visible {
+				outline: 2px solid var( --bpsc-ars-accent, #4f46e5 );
+				outline-offset: 3px;
+			}
+
+			&.is-featured {
+				border-color: var( --bpsc-ars-accent, #4f46e5 );
+				border-width: 2px;
+			}
+		}
+
+		.bpsc-ars-s5-card-inner {
+			display: flex;
+			align-items: flex-start;
+			gap: 16px;
+		}
+
+		.bpsc-ars-s5-badge-col {
+			flex-shrink: 0;
+
+			.bpsc-ars-badge-placeholder {
+				width: 48px;
+				height: 48px;
+				font-size: 18px;
+			}
+		}
+
+		.bpsc-ars-s5-badge-img {
+			height: 48px;
+			width: auto;
+			max-width: 100px;
+			object-fit: contain;
+		}
+
+		.bpsc-ars-s5-text-col {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.bpsc-ars-s5-award-name {
+			font-size: 16px;
+			font-weight: 700;
+			color: #111827;
+			line-height: 1.3;
+		}
+
+		.bpsc-ars-s5-awarding-body {
+			font-size: 13px;
+			font-weight: 600;
+			color: #6b7280;
+		}
+
+		.bpsc-ars-s5-description {
+			font-size: 14px;
+			color: #6b7280;
+			line-height: 1.6;
+		}
+
+		.bpsc-ars-s5-featured-flag {
+			background-color: color-mix( in srgb, var( --bpsc-ars-accent, #4f46e5 ) 10%, transparent );
+			color: var( --bpsc-ars-accent, #4f46e5 );
+			align-self: flex-start;
+		}
+
+		.bpsc-ars-s5-link-icon {
+			position: absolute;
+			top: 16px;
+			right: 16px;
+			opacity: 0.4;
+			transition: opacity 0.2s ease;
+			color: #6b7280;
+
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+		}
+
+		.bpsc-ars-s5-card:hover .bpsc-ars-s5-link-icon {
+			opacity: 0.8;
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ars-s5-timeline {
+				padding-left: 28px;
+
+				&::before {
+					left: 8px;
+				}
+			}
+
+			.bpsc-ars-s5-year-node {
+				margin-left: -28px;
+			}
+
+			.bpsc-ars-s5-year-dot {
+				width: 20px;
+				height: 20px;
+			}
+
+			.bpsc-ars-s5-year-label {
+				font-size: 16px;
+			}
+
+			.bpsc-ars-s5-card {
+				padding: 16px;
+			}
+		}
+	}
+
+	// ==========================================
+	// Global responsive overrides (shared)
+	// ==========================================
+	@media ( max-width: 1024px ) {
+		.bpsc-ars-grid {
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 20px;
+		}
+	}
+
+	@media ( max-width: 640px ) {
+		.bpsc-ars-title {
+			font-size: 28px;
+		}
+
+		.bpsc-ars-subtitle {
+			font-size: 16px;
+		}
+
+		.bpsc-ars-header {
+			margin-bottom: 32px;
+		}
+
+		.bpsc-ars-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.bpsc-ars-stats {
+			flex-direction: column;
+			gap: 16px;
+
+			.bpsc-ars-stat-item {
+				padding: 0;
+
+				&:first-child,
+				&:last-child {
+					padding: 0;
+				}
+			}
+
+			.bpsc-ars-stat-sep {
+				display: none;
+			}
+		}
+
+		.bpsc-ars-s4-tablist {
+			gap: 6px;
+		}
+
+		.bpsc-ars-s4-tab {
+			font-size: 13px;
+			padding: 7px 14px;
+		}
+	}
+}

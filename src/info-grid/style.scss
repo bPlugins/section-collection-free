@@ -1,0 +1,105 @@
+// Info Grid
+// 2.0.15: removed six colour variables (--bg, --card, --text …) that were set on :root for the whole site and
+// clashed with themes; the glow shapes were drawn over the title — now behind the text; the title link had its
+// focus outline removed (keyboard users could not see it); the hover colour now only shows on linked titles.
+
+.wp-block-info-grid-info-grid .infoGridWrapper {
+  box-sizing: border-box;
+  overflow: hidden;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .infoGridGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .infoGridCardcardExtraRow {
+    grid-column: span 1;
+  }
+
+  @media (min-width: 640px) {
+    .infoGridGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .infoGridCardcardExtraRow {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .infoGridGrid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .infoGridCardcardExtraRow {
+      grid-column: span 2;
+    }
+  }
+
+  .infoGridCard {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-width: 0;
+
+    .columnsFourSvg {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
+      width: 100%;
+      height: auto;
+      z-index: -1;
+    }
+
+    .columnsThreeSvg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      pointer-events: none;
+      max-width: 100%;
+      height: auto;
+      z-index: -1;
+    }
+
+    .titleLink {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 4px;
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  .infoGridTitle {
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+    transition: color 0.2s ease-in;
+    overflow-wrap: anywhere;
+  }
+
+  .infoGridMedia {
+    margin-top: clamp(10px, 1.5vw, 14px);
+    overflow: hidden;
+    min-height: 100px;
+  }
+
+  .infoGridMedia img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .infoGridTitle {
+      transition: none;
+    }
+  }
+}

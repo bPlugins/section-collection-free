@@ -1,0 +1,440 @@
+.mbg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid;
+  border-radius: 0;
+  padding: 40px;
+  // max-width: 800px;
+  margin: 0 auto;
+}
+
+// 2.0.15: on a wide or full-width card the text ran in one very long line — the inner wrapper now stops at
+// 1100px (centred) and the text at about 70 characters; with the seal at the top right or top left, the seal
+// covered the start of the title — the content now starts below the seal.
+.mbg-inner-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.mbg-seal-wrapper {
+  flex-shrink: 0;
+}
+
+.mbg-seal-left .mbg-seal-wrapper {
+  order: 1;
+}
+
+.mbg-seal-left .mbg-content {
+  order: 2;
+  flex: 1;
+}
+
+.mbg-seal-right .mbg-inner-wrapper {
+  flex-direction: row-reverse;
+}
+
+.mbg-seal-right .mbg-seal-wrapper {
+  order: 1;
+}
+
+.mbg-seal-right .mbg-content {
+  order: 2;
+  flex: 1;
+}
+
+.mbg-seal-center-top .mbg-inner-wrapper {
+  flex-direction: column;
+  align-items: center;
+}
+
+.mbg-seal-center-top .mbg-seal-wrapper {
+  order: 1;
+  margin-bottom: 20px;
+}
+
+.mbg-seal-center-top .mbg-content {
+  order: 2;
+  width: 100%;
+}
+
+.mbg-seal-top-right .mbg-inner-wrapper {
+  position: relative;
+}
+
+.mbg-seal-top-right .mbg-seal-wrapper {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  z-index: 10;
+}
+
+.mbg-seal-top-right .mbg-content {
+  width: 100%;
+  padding-top: 88px;
+}
+
+.mbg-seal-top-left .mbg-inner-wrapper {
+  position: relative;
+}
+
+.mbg-seal-top-left .mbg-seal-wrapper {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  z-index: 10;
+}
+
+.mbg-seal-top-left .mbg-content {
+  width: 100%;
+  padding-top: 88px;
+}
+
+.mbg-seal {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.mbg-seal-custom {
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.mbg-seal-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.mbg-seal-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-weight: 700;
+}
+
+.mbg-seal-percent {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.mbg-seal-label {
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  max-width: 70px;
+}
+
+.mbg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+.bpl-sc-mbg-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+.bpl-sc-mbg-text {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.mbg-ceo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.bpl-sc-mbg-ceo-photo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.mbg-ceo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.mbg-ceo-name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mbg-ceo-designation {
+  font-size: 14px;
+  opacity: 0.7;
+  line-height: 1.3;
+}
+
+.mbg-signature {
+  margin-top: 8px;
+  max-width: 150px;
+  height: 40px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+.mbg-layout-center {
+  .mbg-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .mbg-ceo {
+    justify-content: center;
+  }
+
+  .mbg-signature img {
+    object-position: center;
+  }
+}
+
+.mbg-layout-right {
+  .mbg-content {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .mbg-ceo {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  .mbg-signature img {
+    object-position: right center;
+  }
+}
+
+.mbg-theme-classic {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+
+  .bpl-sc-mbg-title {
+    color: #ffffff;
+  }
+
+  .mbg-seal {
+    background: #ffd700;
+    color: #333333;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.mbg-theme-modern {
+  background: #ffffff;
+  color: #2c3e50;
+  border-color: #ecf0f1;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+
+  .bpl-sc-mbg-title {
+    color: #2c3e50;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .mbg-seal {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    border-color: #667eea;
+  }
+}
+
+.mbg-theme-elegant {
+  background: #1a1a2e;
+  color: #eaeaea;
+  border-color: #16213e;
+  border-width: 1px;
+
+  .bpl-sc-mbg-title {
+    color: #f0a500;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .mbg-seal {
+    background: #f0a500;
+    color: #1a1a2e;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    border-color: #f0a500;
+  }
+
+  .bpl-sc-mbg-text {
+    opacity: 0.85;
+  }
+}
+
+.mbg-theme-bold {
+  background: #ff6b6b;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 32px rgba(255, 107, 107, 0.3);
+
+  .bpl-sc-mbg-title {
+    color: #ffffff;
+    letter-spacing: 1px;
+    font-weight: 900;
+  }
+
+  .mbg-seal {
+    background: #ffffff;
+    color: #ff6b6b;
+    font-weight: 900;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    border-color: #ffffff;
+    border-width: 4px;
+  }
+}
+
+.mbg-theme-minimal {
+  background: #f8f9fa;
+  color: #495057;
+  border-color: #dee2e6;
+  border-width: 1px;
+
+  .bpl-sc-mbg-title {
+    color: #212529;
+    font-weight: 600;
+  }
+
+  .mbg-seal {
+    background: #28a745;
+    color: #ffffff;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    border-color: #dee2e6;
+    border-width: 2px;
+  }
+
+  .bpl-sc-mbg-text {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .mbg-card {
+    padding: 24px;
+  }
+
+  .mbg-seal-top-right .mbg-content,
+  .mbg-seal-top-left .mbg-content {
+    padding-top: 68px;
+  }
+
+  .mbg-inner-wrapper {
+    gap: 20px;
+  }
+
+  .mbg-seal-left .mbg-inner-wrapper,
+  .mbg-seal-right .mbg-inner-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mbg-seal {
+    width: 80px;
+    height: 80px;
+  }
+
+  .mbg-seal-percent {
+    font-size: 16px;
+  }
+
+  .mbg-seal-label {
+    font-size: 8px;
+    max-width: 60px;
+  }
+
+  .bpl-sc-mbg-title {
+    font-size: 24px;
+  }
+
+  .bpl-sc-mbg-text {
+    font-size: 14px;
+  }
+
+  .mbg-ceo {
+    gap: 16px;
+  }
+
+  .bpl-sc-mbg-ceo-photo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .mbg-ceo-name {
+    font-size: 16px;
+  }
+
+  .mbg-ceo-designation {
+    font-size: 12px;
+  }
+}

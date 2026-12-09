@@ -1,0 +1,1292 @@
+.wp-block-bpsc-project-portfolio-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	button {
+		cursor: pointer;
+		border: none;
+		background: none;
+		font-family: inherit;
+	}
+
+	ul,
+	ol,
+	li {
+		list-style: none;
+	}
+
+	// ==========================================
+	// Section wrapper (shared)
+	// ==========================================
+	.bpsc-pp-section {
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-pp-container {
+		width: 100%;
+		max-width: 1280px;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	// ==========================================
+	// Section header (shared)
+	// ==========================================
+	.bpsc-pp-header {
+		margin-bottom: 52px;
+
+		&.bpsc-pp-header--center {
+			text-align: center;
+
+			.bpsc-pp-subtitle {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+
+		&.bpsc-pp-header--dark {
+			.bpsc-pp-badge {
+				background-color: rgba( 255, 255, 255, 0.1 );
+				color: rgba( 255, 255, 255, 0.9 );
+				border: 1px solid rgba( 255, 255, 255, 0.15 );
+			}
+
+			.bpsc-pp-title {
+				color: #f1f5f9;
+			}
+
+			.bpsc-pp-subtitle {
+				color: rgba( 255, 255, 255, 0.6 );
+			}
+		}
+	}
+
+	.bpsc-pp-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-pp-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #eef2ff;
+		color: #4f46e5;
+	}
+
+	.bpsc-pp-title {
+		font-size: 48px;
+		font-weight: 800;
+		color: #111827;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-pp-subtitle {
+		font-size: 18px;
+		color: #6b7280;
+		line-height: 1.6;
+		max-width: 620px;
+	}
+
+	// ==========================================
+	// CSS grid (shared — Styles 1, 3)
+	// ==========================================
+	.bpsc-pp-grid {
+		display: grid;
+		grid-template-columns: repeat( 3, 1fr );
+		gap: 24px;
+	}
+
+	// ==========================================
+	// Card (shared base)
+	// ==========================================
+	.bpsc-pp-card {
+		background-color: #ffffff;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+
+		&:hover {
+			box-shadow: 0 12px 32px -4px rgba( 0, 0, 0, 0.14 );
+			transform: translateY( -3px );
+			border-top-color: var( --bpsc-pp-item-accent, var( --bpsc-pp-accent, #6366f1 ) );
+		}
+	}
+
+	// ==========================================
+	// Card image wrapper (shared)
+	// ==========================================
+	.bpsc-pp-card-img-wrap {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background-color: #f3f4f6;
+		flex-shrink: 0;
+	}
+
+	.bpsc-pp-card-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.4s ease;
+
+		.bpsc-pp-card:hover & {
+			transform: scale( 1.04 );
+		}
+	}
+
+	.bpsc-pp-card-img-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #f3f4f6;
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	// ==========================================
+	// Card hover overlay (shared — used in Style 1)
+	// ==========================================
+	.bpsc-pp-card-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient( to top, rgba( 0, 0, 0, 0.75 ) 0%, transparent 60% );
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		display: flex;
+		align-items: flex-end;
+		padding: 16px;
+
+		.bpsc-pp-card:hover & {
+			opacity: 1;
+		}
+	}
+
+	.bpsc-pp-card-overlay-inner {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	.bpsc-pp-card-overlay-tags {
+		flex: 1;
+
+		.bpsc-pp-tag-chip {
+			background-color: rgba( 255, 255, 255, 0.15 ) !important;
+			color: #ffffff !important;
+			backdrop-filter: blur( 4px );
+		}
+	}
+
+	.bpsc-pp-card-overlay-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background-color: rgba( 255, 255, 255, 0.15 );
+		color: #ffffff;
+		backdrop-filter: blur( 4px );
+		transition: background-color 0.2s ease;
+		flex-shrink: 0;
+
+		&:hover {
+			background-color: var( --bpsc-pp-item-accent, var( --bpsc-pp-accent, #6366f1 ) );
+		}
+
+		&:focus-visible {
+			outline: 2px solid #ffffff;
+			outline-offset: 2px;
+		}
+	}
+
+	// ==========================================
+	// Featured badge (shared)
+	// ==========================================
+	.bpsc-pp-featured-badge {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 4px 10px;
+		border-radius: 20px;
+		background-color: var( --bpsc-pp-item-accent, var( --bpsc-pp-accent, #6366f1 ) );
+		color: #ffffff;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		z-index: 2;
+	}
+
+	// ==========================================
+	// Category chip on image (shared)
+	// ==========================================
+	.bpsc-pp-category-chip {
+		position: absolute;
+		bottom: 10px;
+		right: 10px;
+		padding: 4px 10px;
+		border-radius: 6px;
+		background-color: rgba( 0, 0, 0, 0.55 );
+		color: #ffffff;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		backdrop-filter: blur( 4px );
+		z-index: 2;
+	}
+
+	// ==========================================
+	// Card body (shared)
+	// ==========================================
+	.bpsc-pp-card-body {
+		padding: 20px 20px 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		flex: 1;
+	}
+
+	// ==========================================
+	// Card meta row (shared)
+	// ==========================================
+	.bpsc-pp-card-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pp-card-client {
+		font-size: 13px;
+		font-weight: 600;
+		color: #6b7280;
+		letter-spacing: 0.02em;
+	}
+
+	.bpsc-pp-card-year {
+		font-size: 12px;
+		color: #9ca3af;
+		margin-left: auto;
+	}
+
+	// ==========================================
+	// Card title (shared)
+	// ==========================================
+	.bpsc-pp-card-title {
+		font-size: 20px;
+		font-weight: 700;
+		color: #111827;
+		line-height: 1.3;
+	}
+
+	// ==========================================
+	// Tag chips (shared)
+	// ==========================================
+	.bpsc-pp-tag-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.bpsc-pp-tag-chip {
+		display: inline-block;
+		padding: 3px 10px;
+		border-radius: 6px;
+		background-color: rgba( 99, 102, 241, 0.1 );
+		color: #4f46e5;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
+
+	// ==========================================
+	// Card description (shared)
+	// ==========================================
+	.bpsc-pp-card-description {
+		font-size: 14px;
+		color: #374151;
+		line-height: 1.6;
+	}
+
+	// ==========================================
+	// Card links (shared)
+	// ==========================================
+	.bpsc-pp-card-links {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex-wrap: wrap;
+		margin-top: auto;
+		padding-top: 4px;
+	}
+
+	.bpsc-pp-card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 13px;
+		font-weight: 600;
+		transition: opacity 0.2s ease;
+
+		&:hover {
+			opacity: 0.75;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+			border-radius: 3px;
+		}
+
+		&--primary {
+			color: var( --bpsc-pp-item-accent, var( --bpsc-pp-accent, #6366f1 ) );
+		}
+
+		&--secondary {
+			color: #6b7280;
+
+			&:hover {
+				color: #374151;
+			}
+		}
+	}
+
+	// ==========================================
+	// Filter row — pill buttons (shared)
+	// ==========================================
+	.bpsc-pp-filter-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 32px;
+	}
+
+	.bpsc-pp-filter-btn {
+		padding: 8px 18px;
+		border-radius: 20px;
+		font-size: 13px;
+		font-weight: 600;
+		border: 1.5px solid transparent;
+		background-color: #f3f4f6;
+		color: #374151;
+		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+		cursor: pointer;
+		line-height: 1;
+
+		&[aria-pressed="true"] {
+			background-color: var( --bpsc-pp-accent, #6366f1 );
+			color: #ffffff;
+			border-color: var( --bpsc-pp-accent, #6366f1 );
+		}
+
+		&:hover:not( [aria-pressed="true"] ) {
+			background-color: #e5e7eb;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pp-accent, #6366f1 );
+			outline-offset: 2px;
+		}
+	}
+
+	// ==========================================
+	// Empty state (shared)
+	// ==========================================
+	.bpsc-pp-empty {
+		text-align: center;
+		color: #9ca3af;
+		font-size: 15px;
+		padding: 40px 0;
+	}
+
+	// ==========================================
+	// CTA wrap (shared)
+	// ==========================================
+	.bpsc-pp-cta-wrap {
+		margin-top: 48px;
+		display: flex;
+		justify-content: center;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pp-btn--primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background-color: var( --bpsc-pp-accent, #6366f1 );
+		color: #ffffff;
+		font-size: 15px;
+		font-weight: 600;
+		padding: 12px 28px;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.9;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pp-accent, #6366f1 );
+			outline-offset: 3px;
+		}
+	}
+
+	.bpsc-pp-btn--secondary {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background-color: transparent;
+		color: #374151;
+		font-size: 15px;
+		font-weight: 600;
+		padding: 12px 28px;
+		border-radius: 8px;
+		border: 1.5px solid #d1d5db;
+		transition: background-color 0.2s ease, border-color 0.2s ease;
+		cursor: pointer;
+
+		&:hover {
+			background-color: #f3f4f6;
+			border-color: #9ca3af;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pp-accent, #6366f1 );
+			outline-offset: 3px;
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 1 — Light Card Grid
+	// ==========================================
+	.bpsc-pp-style-1 {
+		background-color: #f9fafb;
+	}
+
+	.bpsc-pp-s1-card {
+		// inherits base card styles
+	}
+
+
+	// ==========================================
+	// STYLE 2 — Masonry with Overlay
+	// ==========================================
+	.bpsc-pp-style-2 {
+		background-color: #f9fafb;
+	}
+
+	.bpsc-pp-masonry {
+		columns: 3;
+		column-gap: 20px;
+	}
+
+	.bpsc-pp-masonry-item {
+		break-inside: avoid;
+		margin-bottom: 20px;
+		border-radius: 12px;
+		overflow: hidden;
+		position: relative;
+		cursor: pointer;
+
+		&:hover {
+			.bpsc-pp-masonry-overlay {
+				opacity: 1;
+
+				.bpsc-pp-masonry-overlay-content {
+					transform: translateY( 0 );
+				}
+			}
+
+			.bpsc-pp-masonry-img {
+				transform: scale( 1.04 );
+			}
+		}
+	}
+
+	.bpsc-pp-masonry-img-wrap {
+		position: relative;
+		overflow: hidden;
+		background-color: #e5e7eb;
+	}
+
+	.bpsc-pp-masonry-img {
+		width: 100%;
+		height: auto;
+		display: block;
+		transition: transform 0.4s ease;
+	}
+
+	.bpsc-pp-masonry-img-placeholder {
+		width: 100%;
+		min-height: 220px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #f3f4f6;
+	}
+
+	.bpsc-pp-masonry-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient( to top, rgba( 0, 0, 0, 0.85 ) 0%, rgba( 0, 0, 0, 0.3 ) 60%, transparent 100% );
+		opacity: 0;
+		transition: opacity 0.35s ease;
+		display: flex;
+		align-items: flex-end;
+		padding: 0;
+		z-index: 2;
+	}
+
+	.bpsc-pp-masonry-overlay-content {
+		width: 100%;
+		padding: 20px;
+		transform: translateY( 10px );
+		transition: transform 0.35s ease;
+	}
+
+	.bpsc-pp-masonry-overlay-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 8px;
+	}
+
+	.bpsc-pp-masonry-category {
+		padding: 3px 10px;
+		border-radius: 4px;
+		font-size: 11px;
+		font-weight: 700;
+		color: #ffffff;
+		letter-spacing: 0.04em;
+	}
+
+	.bpsc-pp-masonry-year {
+		font-size: 12px;
+		color: rgba( 255, 255, 255, 0.7 );
+	}
+
+	.bpsc-pp-masonry-title {
+		font-size: 18px;
+		font-weight: 700;
+		color: #ffffff;
+		line-height: 1.3;
+		margin-bottom: 6px;
+	}
+
+	.bpsc-pp-masonry-client {
+		font-size: 13px;
+		color: rgba( 255, 255, 255, 0.75 );
+		margin-bottom: 10px;
+	}
+
+	.bpsc-pp-masonry-tags {
+		margin-bottom: 12px;
+
+		.bpsc-pp-tag-chip {
+			background-color: rgba( 255, 255, 255, 0.15 ) !important;
+			color: rgba( 255, 255, 255, 0.9 ) !important;
+			backdrop-filter: blur( 4px );
+		}
+	}
+
+	.bpsc-pp-masonry-links {
+		display: flex;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pp-masonry-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		padding: 7px 14px;
+		border-radius: 6px;
+		font-size: 12px;
+		font-weight: 600;
+		color: #ffffff;
+		transition: opacity 0.2s ease;
+
+		&:hover {
+			opacity: 0.9;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #ffffff;
+			outline-offset: 2px;
+		}
+
+		&--ghost {
+			background-color: rgba( 255, 255, 255, 0.15 ) !important;
+			color: rgba( 255, 255, 255, 0.9 ) !important;
+			backdrop-filter: blur( 4px );
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 3 — Dark Glassmorphism Spotlight
+	// ==========================================
+	.bpsc-pp-style-3 {
+		background-color: #0b1120;
+		color: #f1f5f9;
+	}
+
+	.bpsc-pp-s3-glow {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.bpsc-pp-style-3 .bpsc-pp-container {
+		position: relative;
+		z-index: 1;
+	}
+
+	.bpsc-pp-s3-card {
+		background: rgba( 255, 255, 255, 0.04 ) !important;
+		-webkit-backdrop-filter: blur( 14px );
+		backdrop-filter: blur( 14px );
+		border: 1px solid rgba( 255, 255, 255, 0.10 ) !important;
+		border-radius: 14px !important;
+		transform: none;
+		transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease !important;
+
+		&:hover {
+			box-shadow: 0 0 0 1px rgba( 255, 255, 255, 0.15 ), 0 8px 32px rgba( 0, 0, 0, 0.4 ) !important;
+			border-top-color: var( --bpsc-pp-item-accent, #6366f1 ) !important;
+			transform: translateY( -3px ) !important;
+		}
+
+		&.bpsc-pp-s3-card--featured {
+			border-color: rgba( 255, 255, 255, 0.18 ) !important;
+		}
+	}
+
+	.bpsc-pp-s3-img-wrap {
+		overflow: hidden;
+	}
+
+	.bpsc-pp-s3-img-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba( 255, 255, 255, 0.05 );
+	}
+
+	.bpsc-pp-s3-category-chip {
+		background-color: rgba( 0, 0, 0, 0.4 ) !important;
+		backdrop-filter: blur( 4px );
+	}
+
+	.bpsc-pp-s3-card-body {
+		background: transparent;
+	}
+
+	.bpsc-pp-s3-meta {
+		.bpsc-pp-card-meta {}
+	}
+
+	.bpsc-pp-s3-client {
+		color: rgba( 255, 255, 255, 0.6 ) !important;
+	}
+
+	.bpsc-pp-s3-year {
+		color: rgba( 255, 255, 255, 0.35 ) !important;
+	}
+
+	.bpsc-pp-s3-title {
+		// gradient text applied inline
+	}
+
+	.bpsc-pp-s3-tags {
+		.bpsc-pp-tag-chip {
+			background-color: rgba( 255, 255, 255, 0.08 ) !important;
+			color: var( --bpsc-pp-item-accent, #a5b4fc ) !important;
+			border: 1px solid rgba( 255, 255, 255, 0.08 );
+		}
+	}
+
+	.bpsc-pp-s3-desc {
+		color: rgba( 255, 255, 255, 0.55 ) !important;
+	}
+
+	.bpsc-pp-s3-links {
+		.bpsc-pp-card-links {}
+	}
+
+	.bpsc-pp-s3-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 13px;
+		font-weight: 600;
+		transition: opacity 0.2s ease;
+
+		&:hover {
+			opacity: 0.75;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+			border-radius: 3px;
+		}
+
+		&--secondary {
+			color: rgba( 255, 255, 255, 0.45 );
+
+			&:hover {
+				color: rgba( 255, 255, 255, 0.75 );
+			}
+		}
+	}
+
+	.bpsc-pp-s3-empty {
+		color: rgba( 255, 255, 255, 0.35 ) !important;
+	}
+
+
+	// ==========================================
+	// STYLE 4 — Editorial Horizontal List
+	// ==========================================
+	.bpsc-pp-style-4 {
+		background-color: #ffffff;
+	}
+
+	.bpsc-pp-s4-filter-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		border-bottom: 2px solid #e5e7eb;
+		margin-bottom: 40px;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.bpsc-pp-s4-tab {
+		padding: 10px 20px;
+		font-size: 14px;
+		font-weight: 600;
+		color: #6b7280;
+		background: none;
+		border: none;
+		border-bottom: 3px solid transparent;
+		cursor: pointer;
+		transition: color 0.2s ease, border-color 0.2s ease;
+		white-space: nowrap;
+		margin-bottom: -2px;
+
+		&:hover:not( .bpsc-pp-s4-tab--active ) {
+			color: #374151;
+		}
+
+		&--active {
+			color: var( --bpsc-pp-accent, #6366f1 );
+			border-bottom-color: var( --bpsc-pp-accent, #6366f1 );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pp-accent, #6366f1 );
+			outline-offset: -2px;
+		}
+	}
+
+	.bpsc-pp-s4-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.bpsc-pp-s4-row {
+		display: grid;
+		grid-template-columns: 40% 1fr;
+		gap: 48px;
+		align-items: center;
+		padding: 48px 0;
+		border-bottom: 1px solid #f3f4f6;
+
+		&:first-child {
+			border-top: 1px solid #f3f4f6;
+		}
+
+		&:hover {
+			.bpsc-pp-s4-img {
+				transform: scale( 1.03 );
+			}
+		}
+	}
+
+	.bpsc-pp-s4-img-col {
+		// 40% width via grid
+	}
+
+	.bpsc-pp-s4-img-wrap {
+		position: relative;
+		border-radius: 12px;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		background-color: #f3f4f6;
+	}
+
+	.bpsc-pp-s4-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.4s ease;
+		display: block;
+	}
+
+	.bpsc-pp-s4-img-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.bpsc-pp-s4-meta-col {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.bpsc-pp-s4-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pp-s4-index {
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		opacity: 0.6;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.bpsc-pp-s4-client {
+		font-size: 12px;
+		font-weight: 700;
+		color: #6b7280;
+		letter-spacing: 0.06em;
+	}
+
+	.bpsc-pp-s4-year-chip {
+		padding: 2px 8px;
+		border: 1px solid #e5e7eb;
+		border-radius: 4px;
+		font-size: 11px;
+		font-weight: 600;
+		color: #6b7280;
+		letter-spacing: 0.04em;
+	}
+
+	.bpsc-pp-s4-category {
+		font-size: 12px;
+		color: #9ca3af;
+		letter-spacing: 0.05em;
+		margin-left: auto;
+	}
+
+	.bpsc-pp-s4-title {
+		font-size: 28px;
+		font-weight: 800;
+		color: #111827;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+	}
+
+	.bpsc-pp-s4-tags {
+		// uses shared tag chips
+	}
+
+	.bpsc-pp-s4-description {
+		font-size: 15px;
+		color: #374151;
+		line-height: 1.65;
+	}
+
+	.bpsc-pp-s4-links {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		flex-wrap: wrap;
+		margin-top: 4px;
+	}
+
+	.bpsc-pp-s4-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 14px;
+		font-weight: 600;
+		transition: opacity 0.2s ease;
+
+		&:hover {
+			opacity: 0.75;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+			border-radius: 3px;
+		}
+
+		&--secondary {
+			color: #6b7280;
+			font-weight: 500;
+
+			&:hover {
+				color: #374151;
+				opacity: 1;
+			}
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 5 — Featured Spotlight + Compact Grid
+	// ==========================================
+	.bpsc-pp-style-5 {
+		background-color: #f9fafb;
+	}
+
+	// Hero / Featured card
+	.bpsc-pp-s5-hero {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
+		border-radius: 16px !important;
+		overflow: hidden;
+		margin-bottom: 32px;
+		border-top-width: 3px !important;
+
+		&:hover {
+			transform: none !important;
+		}
+	}
+
+	.bpsc-pp-s5-hero-img-col {
+		// 50% via grid
+	}
+
+	.bpsc-pp-s5-hero-img-wrap {
+		height: 100%;
+		min-height: 360px;
+		position: relative;
+		overflow: hidden;
+		background-color: #e5e7eb;
+	}
+
+	.bpsc-pp-s5-hero-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.bpsc-pp-s5-hero-img-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #f3f4f6;
+	}
+
+	.bpsc-pp-s5-hero-meta {
+		padding: 40px 36px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		justify-content: center;
+	}
+
+	.bpsc-pp-s5-hero-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pp-s5-hero-category {
+		padding: 4px 12px;
+		border-radius: 20px;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+	}
+
+	.bpsc-pp-s5-hero-year {
+		font-size: 12px;
+		color: #9ca3af;
+		font-weight: 500;
+	}
+
+	.bpsc-pp-s5-featured-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 4px 10px;
+		border-radius: 20px;
+		font-size: 11px;
+		font-weight: 700;
+		color: #ffffff;
+		letter-spacing: 0.04em;
+	}
+
+	.bpsc-pp-s5-hero-title {
+		font-size: 32px;
+		font-weight: 800;
+		color: #111827;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+	}
+
+	.bpsc-pp-s5-hero-client {
+		font-size: 14px;
+		font-weight: 600;
+		color: #6b7280;
+	}
+
+	.bpsc-pp-s5-hero-tags {
+		// uses shared tag chips
+	}
+
+	.bpsc-pp-s5-hero-description {
+		font-size: 15px;
+		color: #374151;
+		line-height: 1.65;
+	}
+
+	.bpsc-pp-s5-hero-links {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 4px;
+	}
+
+	.bpsc-pp-s5-hero-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 11px 22px;
+		border-radius: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		transition: opacity 0.2s ease;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.9;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+
+		&--primary {
+			color: #ffffff;
+		}
+
+		&--secondary {
+			border: 1.5px solid #d1d5db;
+			color: #374151;
+			background-color: transparent;
+
+			&:hover {
+				background-color: #f3f4f6;
+				opacity: 1;
+			}
+		}
+	}
+
+	// Compact 4-col grid below
+	.bpsc-pp-s5-compact-grid {
+		display: grid;
+		grid-template-columns: repeat( 4, 1fr );
+		gap: 20px;
+	}
+
+	.bpsc-pp-s5-compact-card {
+		.bpsc-pp-card-body {
+			padding: 14px 14px 16px;
+			gap: 8px;
+		}
+
+		.bpsc-pp-card-title {
+			font-size: 15px;
+		}
+
+		.bpsc-pp-card-description {
+			font-size: 13px;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		.bpsc-pp-tag-chip {
+			font-size: 11px;
+			padding: 2px 8px;
+		}
+	}
+
+
+	// ==========================================
+	// Responsive — Tablet
+	// ==========================================
+	@media ( min-width: 641px ) and ( max-width: 1024px ) {
+		.bpsc-pp-title { font-size: 40px; }
+		.bpsc-pp-subtitle { font-size: 17px; }
+
+		.bpsc-pp-grid {
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 20px;
+		}
+
+		// Style 2 masonry
+		.bpsc-pp-masonry {
+			columns: 2;
+		}
+
+		// Style 4
+		.bpsc-pp-s4-row {
+			grid-template-columns: 45% 1fr;
+			gap: 32px;
+			padding: 36px 0;
+		}
+
+		.bpsc-pp-s4-title {
+			font-size: 24px;
+		}
+
+		// Style 5 hero
+		.bpsc-pp-s5-hero {
+			grid-template-columns: 1fr;
+		}
+
+		.bpsc-pp-s5-hero-img-wrap {
+			min-height: 280px;
+		}
+
+		.bpsc-pp-s5-compact-grid {
+			grid-template-columns: repeat( 2, 1fr );
+		}
+	}
+
+	// ==========================================
+	// Responsive — Mobile
+	// ==========================================
+	@media ( max-width: 640px ) {
+		.bpsc-pp-title { font-size: 32px; }
+		.bpsc-pp-subtitle { font-size: 16px; }
+		.bpsc-pp-header { margin-bottom: 32px; }
+
+		.bpsc-pp-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.bpsc-pp-filter-row {
+			gap: 6px;
+		}
+
+		.bpsc-pp-filter-btn {
+			padding: 7px 14px;
+			font-size: 12px;
+		}
+
+		// Style 2 masonry
+		.bpsc-pp-masonry {
+			columns: 1;
+		}
+
+		// Style 4
+		.bpsc-pp-s4-row {
+			grid-template-columns: 1fr;
+			gap: 20px;
+			padding: 28px 0;
+		}
+
+		.bpsc-pp-s4-title {
+			font-size: 22px;
+		}
+
+		.bpsc-pp-s4-filter-tabs {
+			margin-bottom: 24px;
+		}
+
+		// Style 5 hero
+		.bpsc-pp-s5-hero {
+			grid-template-columns: 1fr;
+		}
+
+		.bpsc-pp-s5-hero-img-wrap {
+			min-height: 220px;
+		}
+
+		.bpsc-pp-s5-hero-meta {
+			padding: 24px 20px;
+		}
+
+		.bpsc-pp-s5-hero-title {
+			font-size: 24px;
+		}
+
+		.bpsc-pp-s5-compact-grid {
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 12px;
+		}
+	}
+}

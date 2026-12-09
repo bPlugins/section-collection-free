@@ -1,0 +1,1108 @@
+.wp-block-bpsc-open-positions-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	button {
+		cursor: pointer;
+		border: none;
+		background: none;
+		font-family: inherit;
+	}
+
+	.bpsc-ops-section {
+		width: 100%;
+		position: relative;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-ops-container {
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	// ==========================================
+	// Section header (shared)
+	// ==========================================
+	.bpsc-ops-header {
+		margin-bottom: 48px;
+	}
+
+	.bpsc-ops-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-ops-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #eff6ff;
+		color: #2563eb;
+	}
+
+	.bpsc-ops-title {
+		font-size: 40px;
+		font-weight: 700;
+		color: #111827;
+		line-height: 1.2;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-ops-subtitle {
+		font-size: 18px;
+		color: #6b7280;
+		line-height: 1.65;
+		max-width: 640px;
+	}
+
+	// ==========================================
+	// Shared: Job card
+	// ==========================================
+	.bpsc-ops-card {
+		background-color: #f9fafb;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		padding: 24px 28px;
+		position: relative;
+		transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+
+		&:hover {
+			box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.09 );
+			transform: translateY( -1px );
+		}
+
+		&.is-highlighted {
+			border-color: #6366f1;
+			box-shadow: 0 0 0 1px #6366f1;
+		}
+	}
+
+	.bpsc-ops-highlighted-badge {
+		position: absolute;
+		top: -1px;
+		right: 20px;
+		display: inline-block;
+		padding: 3px 12px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		background-color: #6366f1;
+		color: #ffffff;
+		border-radius: 0 0 8px 8px;
+	}
+
+	// ==========================================
+	// Shared: Job text
+	// ==========================================
+	.bpsc-ops-job-title {
+		font-size: 18px;
+		font-weight: 600;
+		color: #111827;
+		line-height: 1.35;
+	}
+
+	.bpsc-ops-job-desc {
+		font-size: 15px;
+		color: #6b7280;
+		line-height: 1.6;
+		margin-top: 6px;
+	}
+
+	// ==========================================
+	// Shared: Chips
+	// ==========================================
+	.bpsc-ops-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 12px;
+	}
+
+	.bpsc-ops-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 3px 10px;
+		font-size: 12px;
+		font-weight: 600;
+		border-radius: 20px;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.bpsc-ops-chip-icon {
+		display: inline-flex;
+		align-items: center;
+
+		svg {
+			width: 11px;
+			height: 11px;
+		}
+	}
+
+	.bpsc-ops-chip-dept {
+		background-color: #eff6ff;
+		color: #2563eb;
+	}
+
+	.bpsc-ops-chip-location {
+		background-color: #f0fdf4;
+		color: #16a34a;
+	}
+
+	.bpsc-ops-chip-type {
+		background-color: #fdf4ff;
+		color: #7c3aed;
+	}
+
+	// ==========================================
+	// Shared: Apply button
+	// ==========================================
+	.bpsc-ops-apply-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 20px;
+		font-size: 14px;
+		font-weight: 600;
+		border-radius: 8px;
+		background-color: #6366f1;
+		color: #ffffff;
+		transition: background-color 0.2s ease, color 0.2s ease;
+		white-space: nowrap;
+		flex-shrink: 0;
+
+		&:hover {
+			background-color: #4f46e5;
+			color: #ffffff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #6366f1;
+			outline-offset: 3px;
+		}
+	}
+
+	.bpsc-ops-btn-icon {
+		display: inline-flex;
+		align-items: center;
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	// ==========================================
+	// Shared: Benefit cards
+	// ==========================================
+	.bpsc-ops-benefit-card {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+		background-color: #f9fafb;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		padding: 20px;
+		transition: box-shadow 0.2s ease;
+
+		&:hover {
+			box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.07 );
+		}
+	}
+
+	.bpsc-ops-benefit-icon-wrap {
+		width: 44px;
+		height: 44px;
+		border-radius: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		background-color: #eff6ff;
+	}
+
+	.bpsc-ops-benefit-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: #6366f1;
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	.bpsc-ops-benefit-text {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.bpsc-ops-benefit-label {
+		font-size: 15px;
+		font-weight: 600;
+		color: #111827;
+		line-height: 1.3;
+	}
+
+	.bpsc-ops-benefit-desc {
+		font-size: 14px;
+		color: #6b7280;
+		line-height: 1.55;
+	}
+
+	// ==========================================
+	// Shared: Filter bar
+	// ==========================================
+	.bpsc-ops-filter-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 28px;
+	}
+
+	.bpsc-ops-filter-pill {
+		padding: 6px 18px;
+		font-size: 13px;
+		font-weight: 600;
+		border-radius: 20px;
+		background-color: #f3f4f6;
+		color: #374151;
+		transition: background-color 0.2s ease, color 0.2s ease;
+		cursor: pointer;
+		border: none;
+		outline: none;
+
+		&:hover {
+			background-color: #e5e7eb;
+		}
+
+		&.is-active {
+			background-color: #6366f1;
+			color: #ffffff;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #6366f1;
+			outline-offset: 2px;
+		}
+	}
+
+	// ==========================================
+	// Shared: CTA area
+	// ==========================================
+	.bpsc-ops-cta-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		margin-top: 48px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-ops-cta-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 14px 32px;
+		font-size: 15px;
+		font-weight: 600;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+		white-space: nowrap;
+
+		&:focus-visible {
+			outline: 2px solid #6366f1;
+			outline-offset: 3px;
+		}
+	}
+
+	.bpsc-ops-cta-primary {
+		background-color: #6366f1;
+		color: #ffffff;
+
+		&:hover {
+			background-color: #4f46e5;
+			color: #ffffff;
+		}
+	}
+
+	.bpsc-ops-cta-secondary {
+		background-color: transparent;
+		color: #6366f1;
+		border: 1.5px solid #6366f1;
+
+		&:hover {
+			color: #4f46e5;
+			border-color: #4f46e5;
+		}
+	}
+
+	// ==========================================
+	// No positions message
+	// ==========================================
+	.bpsc-ops-no-positions {
+		text-align: center;
+		color: #6b7280;
+		font-size: 16px;
+		padding: 40px 0;
+	}
+
+	// ==========================================
+	// Style 1 — Light Card List with Dept Filter
+	// ==========================================
+	&.bpsc-ops-style-1,
+	.bpsc-ops-style-1 {
+		.bpsc-ops-header {
+			text-align: center;
+
+			.bpsc-ops-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-ops-s1-benefits {
+			display: grid;
+			grid-template-columns: repeat( 4, 1fr );
+			gap: 16px;
+			margin-bottom: 48px;
+		}
+
+		.bpsc-ops-s1-benefit-card {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+		}
+
+		.bpsc-ops-filter-bar {
+			justify-content: center;
+		}
+
+		.bpsc-ops-s1-list {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		.bpsc-ops-s1-card {
+			background-color: #ffffff;
+		}
+
+		.bpsc-ops-s1-card-body {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+		}
+
+		.bpsc-ops-s1-card-left {
+			flex: 1;
+			min-width: 0;
+		}
+
+		.bpsc-ops-s1-card-right {
+			flex-shrink: 0;
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-ops-s1-benefits {
+				grid-template-columns: repeat( 2, 1fr );
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ops-s1-benefits {
+				grid-template-columns: 1fr;
+			}
+
+			.bpsc-ops-s1-card-body {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 16px;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 2 — Two-Column Department Groups
+	// ==========================================
+	&.bpsc-ops-style-2,
+	.bpsc-ops-style-2 {
+		.bpsc-ops-header {
+			text-align: left;
+		}
+
+		.bpsc-ops-s2-culture-strip {
+			display: grid;
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 16px;
+			margin-bottom: 48px;
+			padding: 28px;
+			background-color: #f9fafb;
+			border: 1px solid #e5e7eb;
+			border-radius: 16px;
+		}
+
+		.bpsc-ops-s2-culture-item {
+			display: flex;
+			align-items: flex-start;
+			gap: 14px;
+		}
+
+		.bpsc-ops-s2-groups {
+			display: flex;
+			flex-direction: column;
+			gap: 48px;
+		}
+
+		.bpsc-ops-s2-group {
+			display: grid;
+			grid-template-columns: 220px 1fr;
+			gap: 32px;
+			align-items: flex-start;
+		}
+
+		.bpsc-ops-s2-group-header {
+			padding-top: 4px;
+		}
+
+		.bpsc-ops-s2-dept-label {
+			font-size: 20px;
+			font-weight: 700;
+			color: #6366f1;
+			line-height: 1.2;
+			margin-bottom: 6px;
+		}
+
+		.bpsc-ops-s2-dept-count {
+			font-size: 13px;
+			color: #9ca3af;
+			font-weight: 500;
+		}
+
+		.bpsc-ops-s2-group-cards {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.bpsc-ops-s2-card {
+			background-color: #ffffff;
+		}
+
+		.bpsc-ops-s2-card-row {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+		}
+
+		.bpsc-ops-s2-card-info {
+			flex: 1;
+			min-width: 0;
+		}
+
+		@media ( max-width: 860px ) {
+			.bpsc-ops-s2-group {
+				grid-template-columns: 1fr;
+				gap: 16px;
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ops-s2-culture-strip {
+				grid-template-columns: 1fr;
+			}
+
+			.bpsc-ops-s2-card-row {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 14px;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 3 — Dark Glassmorphism (dark preset)
+	// ==========================================
+	&.bpsc-ops-style-3,
+	.bpsc-ops-style-3 {
+		background-color: #0f172a;
+		// the section itself carries the style class: clip the wide glow here (it made phones scroll sideways)
+		position: relative;
+		overflow: hidden;
+
+		.bpsc-ops-section {
+			background-color: #0f172a;
+			color: #e2e8f0;
+		}
+
+		.bpsc-ops-s3-container {
+			position: relative;
+		}
+
+		.bpsc-ops-s3-glow {
+			position: absolute;
+			top: -80px;
+			left: 50%;
+			transform: translateX( -50% );
+			width: 900px;
+			height: 600px;
+			background: radial-gradient( ellipse at center, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 15%, transparent ) 0%, transparent 70% );
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.bpsc-ops-s3-header,
+		.bpsc-ops-s3-benefits,
+		.bpsc-ops-s3-filter-bar,
+		.bpsc-ops-list,
+		.bpsc-ops-cta-wrap {
+			position: relative;
+			z-index: 1;
+		}
+
+		.bpsc-ops-s3-header {
+			text-align: center;
+
+			.bpsc-ops-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-ops-s3-badge {
+			background: rgba( 255, 255, 255, 0.08 );
+			color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff );
+			border: 1px solid color-mix( in srgb, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 25%, transparent );
+		}
+
+		.bpsc-ops-s3-title {
+			background: linear-gradient( 135deg, #f1f5f9 0%, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 100% );
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			color: #f1f5f9; // fallback
+		}
+
+		.bpsc-ops-s3-subtitle {
+			color: #94a3b8;
+		}
+
+		// Benefits (dark)
+		.bpsc-ops-s3-benefits {
+			display: grid;
+			grid-template-columns: repeat( 4, 1fr );
+			gap: 16px;
+			margin-bottom: 48px;
+		}
+
+		.bpsc-ops-s3-benefit-card {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+			backdrop-filter: blur( 12px );
+			-webkit-backdrop-filter: blur( 12px );
+			background: rgba( 255, 255, 255, 0.05 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+			border-radius: 14px;
+		}
+
+		.bpsc-ops-s3-benefit-icon-wrap {
+			background-color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 15%, transparent );
+		}
+
+		.bpsc-ops-s3-benefit-icon {
+			color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff );
+		}
+
+		.bpsc-ops-s3-benefit-label {
+			color: #f1f5f9;
+		}
+
+		.bpsc-ops-s3-benefit-desc {
+			color: #94a3b8;
+		}
+
+		// Filter pills (dark)
+		.bpsc-ops-s3-filter-bar {
+			justify-content: center;
+		}
+
+		.bpsc-ops-s3-filter-pill {
+			background-color: rgba( 255, 255, 255, 0.07 );
+			color: #94a3b8;
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+
+			&:hover {
+				background-color: rgba( 255, 255, 255, 0.12 );
+				color: #e2e8f0;
+			}
+
+			&.is-active {
+				background: linear-gradient( 135deg, var( --bpsc-ops-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 80%, #ffffff ) );
+				color: var( --bpsc-ops-on-accent, #ffffff );
+				border-color: transparent;
+				box-shadow: 0 4px 12px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 40%, transparent );
+			}
+		}
+
+		// Job list (dark)
+		.bpsc-ops-s3-list {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		.bpsc-ops-s3-card {
+			backdrop-filter: blur( 14px );
+			-webkit-backdrop-filter: blur( 14px );
+			background: rgba( 255, 255, 255, 0.05 );
+			border: 1px solid rgba( 255, 255, 255, 0.10 );
+			border-radius: 16px;
+			transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+			&:hover {
+				background: rgba( 255, 255, 255, 0.09 );
+				border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 35%, transparent );
+				box-shadow: 0 0 32px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 20%, transparent );
+			}
+
+			&.bpsc-ops-s3-highlighted {
+				border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 50%, transparent );
+				box-shadow: 0 0 0 1px color-mix( in srgb, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 30%, transparent );
+			}
+		}
+
+		.bpsc-ops-s3-card-body {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+		}
+
+		.bpsc-ops-s3-card-left {
+			flex: 1;
+			min-width: 0;
+		}
+
+		.bpsc-ops-s3-card-right {
+			flex-shrink: 0;
+		}
+
+		.bpsc-ops-s3-job-title {
+			color: #f1f5f9;
+		}
+
+		.bpsc-ops-s3-job-desc {
+			color: #94a3b8;
+		}
+
+		// One accent: the department chip uses it, place and type stay neutral
+		.bpsc-ops-s3-chip-dept {
+			background-color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 22%, transparent );
+			color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff );
+			border-radius: 20px;
+		}
+
+		.bpsc-ops-s3-chip-location {
+			background-color: rgba( 255, 255, 255, 0.08 );
+			color: #cbd5e1;
+			border-radius: 20px;
+		}
+
+		.bpsc-ops-s3-chip-type {
+			background-color: rgba( 255, 255, 255, 0.08 );
+			color: #cbd5e1;
+			border-radius: 20px;
+		}
+
+		.bpsc-ops-s3-apply-btn {
+			background: linear-gradient( 135deg, var( --bpsc-ops-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 80%, #ffffff ) );
+			color: var( --bpsc-ops-on-accent, #ffffff );
+			box-shadow: 0 4px 12px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 35%, transparent );
+
+			&:hover {
+				box-shadow: 0 8px 20px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 50%, transparent );
+			}
+		}
+
+		.bpsc-ops-s3-featured-badge {
+			background: linear-gradient( 135deg, var( --bpsc-ops-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 80%, #ffffff ) );
+			color: var( --bpsc-ops-on-accent, #ffffff );
+		}
+
+		.bpsc-ops-s3-cta-primary {
+			background: linear-gradient( 135deg, var( --bpsc-ops-accent, #6366f1 ), color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 80%, #ffffff ) );
+			color: var( --bpsc-ops-on-accent, #ffffff );
+			box-shadow: 0 8px 24px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 40%, transparent );
+			border-radius: 12px;
+
+			&:hover {
+				box-shadow: 0 12px 32px color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 60%, transparent );
+			}
+		}
+
+		.bpsc-ops-s3-cta-secondary {
+			color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff );
+			border-color: color-mix( in srgb, color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 45%, #ffffff ) 40%, transparent );
+
+			&:hover {
+				color: color-mix( in srgb, var( --bpsc-ops-accent, #6366f1 ) 30%, #ffffff );
+				border-color: rgba( 199, 210, 254, 0.6 );
+			}
+		}
+
+		.bpsc-ops-s3-no-positions {
+			color: #64748b;
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-ops-s3-benefits {
+				grid-template-columns: repeat( 2, 1fr );
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ops-s3-benefits {
+				grid-template-columns: 1fr;
+			}
+
+			.bpsc-ops-s3-card-body {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 16px;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 4 — Compact Table / Editorial List
+	// ==========================================
+	&.bpsc-ops-style-4,
+	.bpsc-ops-style-4 {
+		.bpsc-ops-s4-container {
+			// slightly tighter max-width for table
+		}
+
+		.bpsc-ops-s4-header {
+			text-align: center;
+
+			.bpsc-ops-subtitle {
+				margin: 0 auto;
+			}
+		}
+
+		.bpsc-ops-s4-table-wrap {
+			overflow-x: auto;
+			-webkit-overflow-scrolling: touch;
+			border-radius: 12px;
+			border: 1px solid #e5e7eb;
+		}
+
+		.bpsc-ops-s4-table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 15px;
+		}
+
+		.bpsc-ops-s4-th {
+			text-align: left;
+			padding: 14px 20px;
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			color: #9ca3af;
+			background-color: #f9fafb;
+			border-bottom: 1px solid #e5e7eb;
+		}
+
+		.bpsc-ops-s4-th-apply {
+			text-align: right;
+		}
+
+		.bpsc-ops-s4-thead-row {
+			// thead styling
+		}
+
+		.bpsc-ops-s4-row {
+			transition: background-color 0.15s ease;
+
+			&:hover {
+				background-color: #f9fafb;
+			}
+
+			&:not( :last-child ) {
+				border-bottom: 1px solid #f3f4f6;
+			}
+		}
+
+		.bpsc-ops-s4-row-even {
+			background-color: #ffffff;
+		}
+
+		.bpsc-ops-s4-row-odd {
+			background-color: #fafafa;
+		}
+
+		.bpsc-ops-s4-row-highlighted {
+			background-color: #eff6ff;
+
+			&:hover {
+				background-color: #dbeafe;
+			}
+		}
+
+		.bpsc-ops-s4-td {
+			padding: 16px 20px;
+			vertical-align: middle;
+			color: #374151;
+		}
+
+		.bpsc-ops-s4-td-role {
+			// Role column gets most space
+		}
+
+		.bpsc-ops-s4-td-apply {
+			text-align: right;
+		}
+
+		.bpsc-ops-s4-job-title {
+			display: block;
+			font-size: 15px;
+			font-weight: 600;
+			color: #111827;
+			margin-bottom: 2px;
+		}
+
+		.bpsc-ops-s4-job-desc {
+			font-size: 13px;
+			color: #9ca3af;
+			margin-top: 4px;
+			line-height: 1.5;
+		}
+
+		.bpsc-ops-s4-featured-tag {
+			display: inline-block;
+			padding: 2px 8px;
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			border-radius: 4px;
+			margin-left: 8px;
+			vertical-align: middle;
+		}
+
+		.bpsc-ops-s4-apply-btn {
+			padding: 7px 16px;
+			font-size: 13px;
+		}
+
+		// Phones: each row becomes a card. The 5-column table squeezed the role into a
+		// narrow column and pushed Type and Apply off-screen, so nobody could apply.
+		@media ( max-width: 640px ) {
+			.bpsc-ops-s4-table,
+			.bpsc-ops-s4-table tbody,
+			.bpsc-ops-s4-row {
+				display: block;
+				width: 100%;
+			}
+
+			.bpsc-ops-s4-table thead {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect( 0 0 0 0 );
+			}
+
+			.bpsc-ops-s4-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 8px 12px;
+				padding: 18px 16px;
+			}
+
+			.bpsc-ops-s4-td {
+				display: block;
+				padding: 0;
+			}
+
+			.bpsc-ops-s4-td-role,
+			.bpsc-ops-s4-td-apply {
+				flex: 1 1 100%;
+				text-align: left;
+			}
+
+			.bpsc-ops-s4-td-apply {
+				margin-top: 6px;
+			}
+
+			.bpsc-ops-s4-apply-btn {
+				width: 100%;
+				justify-content: center;
+			}
+		}
+	}
+
+	// ==========================================
+	// Style 5 — Culture-Forward Split Hero
+	// ==========================================
+	&.bpsc-ops-style-5,
+	.bpsc-ops-style-5 {
+		.bpsc-ops-s5-container {
+			// container inherits max-width from dynamic styles
+		}
+
+		.bpsc-ops-s5-split {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 60px;
+			align-items: flex-start;
+		}
+
+		.bpsc-ops-s5-left {
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.bpsc-ops-s5-title {
+			font-size: 36px;
+			line-height: 1.2;
+		}
+
+		.bpsc-ops-s5-subtitle {
+			max-width: 440px;
+		}
+
+		.bpsc-ops-s5-benefits-grid {
+			display: grid;
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 14px;
+		}
+
+		.bpsc-ops-s5-benefit-card {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 10px;
+			padding: 16px;
+		}
+
+		.bpsc-ops-s5-secondary-cta {
+			// sits below benefits
+		}
+
+		.bpsc-ops-s5-right {
+			// job list column
+		}
+
+		.bpsc-ops-s5-list {
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.bpsc-ops-s5-card {
+			background-color: #ffffff;
+			border-color: #e5e7eb;
+		}
+
+		.bpsc-ops-s5-job-title {
+			font-size: 16px;
+			margin-bottom: 4px;
+		}
+
+		.bpsc-ops-s5-job-desc {
+			font-size: 14px;
+			margin-top: 4px;
+		}
+
+		.bpsc-ops-s5-card-footer {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin-top: 12px;
+			flex-wrap: wrap;
+		}
+
+		.bpsc-ops-s5-apply-btn {
+			padding: 8px 16px;
+			font-size: 13px;
+		}
+
+		.bpsc-ops-s5-view-all {
+			margin-top: 8px;
+			text-align: center;
+		}
+
+		@media ( max-width: 1024px ) {
+			.bpsc-ops-s5-split {
+				grid-template-columns: 1fr;
+				gap: 40px;
+			}
+
+			.bpsc-ops-s5-title {
+				font-size: 32px;
+			}
+		}
+
+		@media ( max-width: 640px ) {
+			.bpsc-ops-s5-benefits-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+
+	// ==========================================
+	// Global responsive overrides
+	// ==========================================
+	@media ( max-width: 640px ) {
+		.bpsc-ops-title {
+			font-size: 28px;
+		}
+
+		.bpsc-ops-subtitle {
+			font-size: 16px;
+		}
+
+		.bpsc-ops-header {
+			margin-bottom: 32px;
+		}
+
+		.bpsc-ops-cta-wrap {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.bpsc-ops-cta-btn {
+			text-align: center;
+			justify-content: center;
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-open-positions-section', (), () );

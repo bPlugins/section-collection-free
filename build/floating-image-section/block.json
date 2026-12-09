@@ -1,0 +1,109 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/floating-image-section",
+  "version": "1.0.0",
+  "title": "Floating Image Section",
+  "category": "section-collection",
+  "description": "A Floating Image Section WordPress block plugin lets you showcase images with smooth floating animations, adding depth, motion, and a modern visual touch to your content.",
+  "keywords": [
+    "Floating Image Section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "layout": {
+      "type": "object",
+      "default": {
+        "section": {
+          "margin": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "mobile": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            }
+          },
+          "padding": {
+            "desktop": {
+              "top": "0px",
+              "right": "0px",
+              "bottom": "0px",
+              "left": "0px"
+            },
+            "tablet": {
+              "top": "40px",
+              "right": "24px",
+              "bottom": "40px",
+              "left": "24px"
+            },
+            "mobile": {
+              "top": "32px",
+              "right": "16px",
+              "bottom": "32px",
+              "left": "16px"
+            }
+          },
+          "minHeight": {
+            "desktop": "500px",
+            "tablet": "500px",
+            "mobile": "500px"
+          }
+        }
+      }
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "center"
+    },
+    "image": {
+      "type": "string",
+      "default": "bpsc-asset:images/defaults/japay-bg.webp"
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "bgColor": {
+      "type": "string",
+      "default": ""
+    },
+    "overlay": {
+      "type": "string",
+      "default": ""
+    },
+    "motion": {
+      "type": "number",
+      "default": 20
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

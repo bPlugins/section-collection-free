@@ -1,0 +1,223 @@
+$primaryColor: #4527a4;
+
+// Hero Section
+// 2.0.15: removed two rules that changed the whole site (smooth scrolling on <html> and a forced Dashicons font);
+// links had their focus outline removed — restored; button labels no longer break mid-word and buttons wrap onto
+// a new line when there is no room; the second style's buttons sit at the right; the fourth style's image keeps a
+// height on phones; the sub title is a paragraph; a tall photo in the fourth style no longer stretches the
+// whole hero; the third style's buttons line up with the text on phones.
+
+// Block Name
+.wp-block-bpsc-section-collection {
+	* {
+		box-sizing: border-box;
+	}
+
+	.prefixBlockName {
+		display: inline-block;
+	}
+
+	.icon {
+		font-style: inherit;
+	}
+
+	a {
+		text-decoration: none;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+	}
+
+	img {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	h2,
+	h4,
+	.subTitle {
+		margin: 0;
+		padding: 0;
+	}
+
+
+
+	.bpscSectionCollection {
+		.layoutStyle {
+			.mainArea {
+
+
+
+				h2 {
+					color: #fff;
+				}
+
+				h4,
+				.subTitle {
+					color: #fff;
+					line-height: 1.6;
+				}
+
+				.title {
+					line-height: 1.15;
+				}
+
+				.btn {
+					white-space: nowrap;
+					text-align: center;
+				}
+
+				a.btn, span.btn {
+					color: #fff;
+					padding: 13px 24px;
+					color: #ffffff;
+					font-size: 20px;
+					font-weight: 400;
+					line-height: 24px;
+					border: 0;
+					border-radius: 5px;
+					background-color: #7EC954;
+					transition-property: all;
+					transition-duration: 0.15s;
+					transition-timing-function: ease-in-out;
+					margin-bottom: 10px;
+					display: inline-block;
+					text-decoration: none;
+					cursor: pointer;
+
+					a {
+						text-decoration: none;
+					}
+				}
+			}
+
+			&.style1 {
+				text-align: center;
+
+				.mainArea {
+					.title {
+						width: 90%;
+						margin: 0 auto;
+
+						@media (max-width: 576px) {
+							width: 100%;
+						}
+					}
+
+					.subTitle {
+						margin: 20px 0px 20px;
+					}
+
+					.btn {}
+				}
+			}
+
+			&.style2,
+			&.style3 {
+				.mainArea {
+					display: grid;
+					gap: 10px;
+					grid-template-columns: repeat(2, 1fr);
+					align-items: self-start;
+
+					@media (max-width: 768px) {
+						grid-template-columns: repeat(1, 1fr);
+					}
+
+
+					.title {}
+
+					.buttonArea {
+						display: flex;
+						flex-wrap: wrap;
+						align-items: center;
+						gap: 10px;
+					}
+				}
+			}
+
+			&.style2 .mainArea {
+				align-items: center;
+
+				.buttonArea {
+					justify-content: flex-end;
+
+					@media (max-width: 768px) {
+						justify-content: flex-start;
+					}
+				}
+			}
+
+			&.style3 {
+				.mainArea {
+					gap: 20px;
+					align-items: center;
+
+					.subTitle {
+						margin-top: 15px;
+					}
+
+					.buttonArea {
+						justify-content: center;
+						gap: 20px;
+
+						@media (max-width: 768px) {
+							justify-content: flex-start;
+						}
+					}
+				}
+
+			}
+
+			&.style4 {
+				.mainArea {
+					display: grid;
+					grid-template-columns: repeat(2, 1fr);
+					align-items: center;
+					gap: 15px;
+
+					@media (max-width: 768px) {
+						grid-template-columns: repeat(1, 1fr);
+					}
+
+					.subTitle {
+						margin: 15px 0px;
+					}
+
+					.imgArea {
+						position: relative;
+						width: 100%;
+						height: 100%;
+						min-height: 300px;
+
+						// the photo fills the column; the text sets the height (a tall photo no longer stretches the hero)
+						.img {
+							position: absolute;
+							inset: 0;
+						}
+
+						@media (max-width: 768px) {
+							min-height: 240px;
+						}
+						border-radius: inherit;
+						overflow: hidden;
+
+						.img {
+							width: 100%;
+							height: 100%;
+
+							img {
+								width: 100%;
+								height: 100%;
+								object-fit: cover;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+}

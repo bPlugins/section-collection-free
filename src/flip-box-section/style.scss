@@ -1,0 +1,334 @@
+// Flip Box
+// 2.0.15: every element was forced to the "GT Walsheim" font, which is never loaded (visitors got a fallback) — the
+// section now uses the site font; links had their focus outline removed — restored; a card flips on keyboard focus
+// and on tap (class is-flipped); new vertical flip direction; reduced motion swaps sides without the 3D turn.
+.wp-block-scfbs-flip-box-section {
+
+	.bpl-scfbs * {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+	a{
+		text-decoration: none;
+	}
+	
+	
+	.bpl-scfbs{
+		// background: #ffffff;
+		// color: #333;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+
+		.container {
+			max-width: 1200px;
+			width: 100%;
+			margin: 0 auto;
+		}
+		
+		.boxes-grid {
+			display: grid;
+			width: 100%;
+			// grid-template-columns: repeat(3, 1fr);
+			// gap: 30px;
+		}
+		
+		/* Your original styles preserved */
+		.flipbox-container {
+			display: flex;
+			// min-height: 270px;
+			position: relative;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			perspective: 1200px;
+		}
+		
+		.flipbox-wrapper {
+			width: 100%;
+			min-height: inherit;
+			border-radius: inherit;
+			position: relative;
+			transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+			transform-style: preserve-3d;
+		}
+		
+		.flipbox-container {
+			cursor: pointer;
+			outline: none;
+		}
+
+		.flipbox-container:hover .flipbox-wrapper,
+		.flipbox-container:focus-within .flipbox-wrapper,
+		.flipbox-container.is-flipped .flipbox-wrapper {
+			transform: rotateY(-180deg);
+			box-shadow: 0 50px 60px rgba(0, 0, 0, 0.15);
+		}
+
+		.flipbox-container:focus-visible .flipbox-wrapper {
+			outline: 3px solid currentColor;
+			outline-offset: 4px;
+		}
+
+		&.bpsc-fb-vertical .flipbox-back {
+			transform: rotateX(180deg) translateZ(1px);
+		}
+
+		&.bpsc-fb-vertical .flipbox-container:hover .flipbox-wrapper,
+		&.bpsc-fb-vertical .flipbox-container:focus-within .flipbox-wrapper,
+		&.bpsc-fb-vertical .flipbox-container.is-flipped .flipbox-wrapper {
+			transform: rotateX(180deg);
+		}
+
+		.bpsc-fb-backtext {
+			max-width: 32ch;
+			margin: 0 auto 1.4em;
+			text-align: center;
+			line-height: 1.6;
+		}
+
+		.flipbox-button:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.flipbox-wrapper {
+				transition: none;
+			}
+		}
+		
+		.flipbox-front,
+		.flipbox-back {
+			width: 100%;
+			min-height: inherit;
+			border-radius: inherit;
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			background-size: cover;
+			background-position: center;
+			background-color: var(--color-primary);
+			backface-visibility: hidden;
+			transform-style: preserve-3d;
+		}
+		
+		.flipbox-back {
+			height: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+			transform: rotateY(180deg) translateZ(1px);
+		}
+		
+		.flipbox-overlay {
+			display: flex;
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+		}
+		
+		.flipbox-content {
+			display: grid;
+			flex: 1 auto;
+			padding: 40px 50px;
+			align-content: center;
+			justify-content: center;
+			grid-auto-columns: 1fr;
+			backface-visibility: hidden;
+			position: relative;
+			z-index: 2;
+		}
+		
+		.flipbox-back .flipbox-content {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			transform: translate3d(0, 0, 60px) scale(0.95);
+		}
+		
+		.flipbox-front .flipbox-content {
+			transform: translate3d(0, 0, 60px) scale(0.85);
+		}
+		
+		.icon-box {
+			display: flex;
+			margin-bottom: 2em;
+			position: relative;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			text-align: center;
+			transition: all 0.3s ease;
+		}
+		
+		.icon-container {
+			display: flex;
+			margin-bottom: 15px !important;
+			align-items: center;
+			justify-content: center;
+			// font-size: 40px;
+			line-height: 1em;
+			color: rgb(255, 255, 255);
+			transition: all 0.3s;
+		}
+		
+		.icon {
+			display: inline-block;
+			// font-size: 1em;
+			height: auto;
+			position: relative;
+			z-index: 2;
+		}
+		
+		.content .title {
+			// font-weight: 700;
+			// line-height: 1.2em;
+			// font-size: 21px;
+			// color: rgb(255, 255, 255);
+			margin: 0 0 0.7em;
+			display: inline-block;
+		}
+		
+		.content .description {
+			margin-bottom: 0;
+		}
+		
+		.content .description span {
+			display: inline-block;
+			// color: #fff;
+		}
+		
+		.flipbox-button {
+			display: inline-flex;
+			padding: 0;
+			position: relative;
+			// border: 3px solid rgb(238, 201, 162);
+			border-radius: 0;
+			font-size: 13px;
+			white-space: nowrap;
+			overflow: hidden;
+			// color: rgb(255, 255, 255);
+			font-weight: 500;
+			letter-spacing: 0.2em;
+			transition: all 0.3s;
+			font-family: inherit;
+		}
+		
+		.flipbox-button>span:not(.button-text) {
+			display: inline-flex;
+			padding: 1.15em 2.1em;
+			border-radius: inherit;
+			border-color: inherit;
+			align-items: center;
+			margin: -2px;
+			transition: transform 0.3s cubic-bezier(0.22, 0.665, 0.34, 0.875);
+		}
+		
+		.button-text {
+			position: relative;
+			z-index: 3;
+		}
+		
+		.flipbox-button:hover {
+			// border-color: rgb(238, 201, 162);
+			// background-color: rgb(238, 201, 162);
+			// color: rgb(255, 255, 255);
+			transform: translate3d(0, -2px, 0);
+			box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+		}
+		
+		/* Card-specific backgrounds - YOUR ORIGINAL PHOTOS AND OVERLAYS */
+		// .box-1 .flipbox-front {
+		// 	background-image: url(bpsc-asset:images/defaults/f-3.webp);
+		// }
+		
+		// .box-1 .flipbox-front .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		// .box-1 .flipbox-back {
+		// 	background-image: url(bpsc-asset:images/defaults/c-6.webp);
+		// }
+		
+		// .box-1 .flipbox-back .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		// .box-2 .flipbox-front {
+		// 	background-image: url(bpsc-asset:images/defaults/f-3.webp);
+		// }
+		
+		// .box-2 .flipbox-front .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		// .box-2 .flipbox-back {
+		// 	background-image: url(bpsc-asset:images/defaults/c-6.webp);
+		// }
+		
+		// .box-2 .flipbox-back .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		// .box-3 .flipbox-front {
+		// 	background-image: url(bpsc-asset:images/defaults/f-3.webp);
+		// }
+		
+		// .box-3 .flipbox-front .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		// .box-3 .flipbox-back {
+		// 	background-image: url(bpsc-asset:images/defaults/c-6.webp);
+		// }
+		
+		// .box-3 .flipbox-back .flipbox-overlay {
+		// 	background: rgba(0, 0, 0, 0.35);
+		// }
+		
+		/* Icon Font */
+		// .lqd-icn-ess {
+		// 	display: inline-block;
+		// 	font: normal normal normal 1em/1 'lqd-essentials';
+		// 	speak: none;
+		// 	text-transform: none;
+		// 	-webkit-font-smoothing: antialiased;
+		// 	-moz-osx-font-smoothing: grayscale;
+		// }
+		
+		.icon-lqd-atom::before {
+			content: "\ea10";
+		}
+		
+		.icon-lqd-rocket::before {
+			content: "\f135";
+		}
+		
+		.icon-lqd-users::before {
+			content: "\f0c0";
+		}
+		
+		/* Responsive Design */
+		// @media (max-width: 992px) {
+		// 	.boxes-grid {
+		// 		grid-template-columns: repeat(2, 1fr);
+		// 	}
+		// }
+		
+		@media (max-width: 768px) {
+			// .boxes-grid {
+			// 	grid-template-columns: 1fr;
+			// }
+		
+			.flipbox-content {
+				padding: 30px;
+			}
+		}
+	}
+}

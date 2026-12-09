@@ -1,0 +1,122 @@
+{
+	"name": "section-collection",
+	"version": "0.1.0",
+	"description": "Section Collection: ready-made sections for the WordPress block editor. Source of the build/ folder; see readme.txt \"Source code\".",
+	"author": "bPlugins",
+	"license": "GPL-3.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"packages-update": "wp-scripts packages-update",
+		"lint": "eslint src",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"format": "wp-scripts format",
+		"bundle:leaflet": "node bin/bundle-leaflet.js",
+		"start": "wp-scripts start --webpack-copy-php",
+		"build": "npm run bundle:leaflet && wp-scripts build --webpack-copy-php",
+		"i18n-pot": "wp i18n make-pot . languages/section-collection.pot --exclude=\"src\" && cp ./languages/section-collection.pot ./languages/section-collection-en_US.po",
+		"i18n-json": "wp i18n make-json languages/ --no-purge",
+		"i18n-mo": "wp i18n make-mo languages/",
+		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"pluginzip": "bash bin/plugin-zip.sh",
+		"plugin-zip": "bash bin/plugin-zip.sh",
+		"check-version": "node bin/check-version.js",
+		"zip": "node bin/release-zip.js",
+		"deploy": "npm run build && npm run pluginzip && gulp deploy",
+		"bundle": "npm run lint && npm run build && npm run i18n && npm run pluginzip",
+		"video": "node video/make-video.js",
+		"youtube": "node video/youtube-kit.js",
+		"report": "node report/build.js",
+		"report:shots": "node report/shots.js"
+	},
+	"dependencies": {
+		"@dnd-kit/core": "6.3.1",
+		"@dnd-kit/modifiers": "9.0.0",
+		"@dnd-kit/sortable": "10.0.0",
+		"@dnd-kit/utilities": "3.2.2",
+		"@fancyapps/ui": "^5.0.36",
+		"@gsap/react": "^2.1.1",
+		"ace-builds": "1.45.2",
+		"immer": "^10.1.1",
+		"immer-bpl": "npm:immer@11.2.14",
+		"lucide-react": "^1.21.0",
+		"plyr-react": "^5.3.0",
+		"react-ace": "15.0.0",
+		"react-bootstrap": "^2.10.5",
+		"react-hot-toast": "^2.5.2",
+		"react-icons": "^5.5.0",
+		"react-inlinesvg": "^4.1.3",
+		"react-responsive-masonry": "^2.3.0",
+		"react-router-dom": "^7.5.0",
+		"react-video-thumbnail": "^0.1.3",
+		"sanitize-html": "^2.14.0",
+		"select-pure": "^2.1.4",
+		"swiper": "^11.1.14",
+		"typed.js": "^2.1.0"
+	},
+	"devDependencies": {
+		"@wordpress/block-editor": "^14.0.0",
+		"@wordpress/blocks": "^13.5.0",
+		"@wordpress/components": "^28.5.0",
+		"@wordpress/compose": "^7.5.0",
+		"@wordpress/data": "^10.5.0",
+		"@wordpress/i18n": "^5.5.0",
+		"@wordpress/scripts": "^27.9.0",
+		"eslint-webpack-plugin": "^4.2.0",
+		"gulp": "^5.0.0",
+		"gulp-freemius-deploy": "^1.0.11"
+	},
+	"eslintConfig": {
+		"settings": {
+			"react": {
+				"version": "detect"
+			}
+		},
+		"env": {
+			"browser": true,
+			"commonjs": true,
+			"es6": true,
+			"node": true
+		},
+		"extends": [
+			"eslint:recommended",
+			"plugin:react/recommended"
+		],
+		"globals": {
+			"wp": "readonly",
+			"globalThis": "readonly",
+			"jQuery": "readonly"
+		},
+		"parserOptions": {
+			"ecmaFeatures": {
+				"jsx": true
+			},
+			"ecmaVersion": 12,
+			"sourceType": "module"
+		},
+		"plugins": [
+			"react"
+		],
+		"rules": {
+			"func-names": "off",
+			"no-console": "warn",
+			"no-unused-vars": "warn",
+			"react/jsx-filename-extension": [
+				1,
+				{
+					"extensions": [
+						".js",
+						".jsx"
+					]
+				}
+			],
+			"react/prop-types": "off",
+			"react/react-in-jsx-scope": "off",
+			"react/display-name": "off",
+			"no-process-exit": "off",
+			"no-unsafe-optional-chaining": "off",
+			"object-shorthand": "warn",
+			"class-methods-use-this": "off"
+		}
+	}
+}

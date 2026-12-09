@@ -1,0 +1,8 @@
+// Project Portfolio Section — editor-only styles
+// The block uses style.scss (compiled to view.css) for frontend styles.
+// Only add editor-specific overrides here.
+
+.wp-block-bpsc-project-portfolio-section {
+	// Ensure the block preview is visible in the editor
+	min-height: 200px;
+}

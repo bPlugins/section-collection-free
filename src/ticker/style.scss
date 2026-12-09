@@ -1,0 +1,408 @@
+$primaryColor: #4527a4;
+
+.wp-block-b-blocks-ticker-plugins {
+ 
+
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        margin-top: 20px !important;
+        .mainWrapper{
+          margin-top: 0 !important;
+        }
+// 	ul
+// {
+// 	padding-left:2rem
+// }
+// 	ul
+// {
+// 	margin-top:0;
+// 	margin-bottom:1rem
+// }
+// .ticker-container-fluid
+// {
+	
+// 	width:100%;
+// 	margin-right:auto;
+// 	margin-left:auto
+// }
+// .row
+// {
+	
+// 	display:flex;
+// 	flex-wrap:wrap;
+// 	margin-top:calc(-1 * var(--bs-gutter-y));
+// 	margin-right:calc(-.5 * var(--bs-gutter-x));
+// 	margin-left:calc(-.5 * var(--bs-gutter-x))
+// }
+// .row>*
+// {
+// 	flex-shrink:0;
+// 	width:100%;
+// 	max-width:100%;
+// 	margin-top:var(--bs-gutter-y)
+// }
+
+// .col-12
+// {
+// 	flex:0 0 auto;
+// 	width:100%
+// }
+// .d-inline-block
+// {
+// 	display:inline-block!important
+// }
+// .d-block
+// {
+// 	display:block!important
+// }
+// .d-inline-flex
+// {
+// 	display:inline-flex!important
+// }
+// .flex-shrink-0
+// {
+// 	flex-shrink:0!important
+// }
+// .align-items-center
+// {
+// 	align-items:center!important
+// }
+// .mb-4
+// {
+// 	margin-block-end:1rem!important
+// }
+// .gap-2
+// {
+// 	gap:.5rem!important
+// }
+// .gap-4
+// {
+// 	gap:1rem!important
+// }
+.container{
+	overflow:hidden;
+			-webkit-mask: linear-gradient(
+          transparent,
+          #fff 20%,
+          #fff 80%,
+          transparent
+        );
+}
+.name a , .buttonLink{
+	text-decoration:none;
+}
+
+
+
+
+
+.ticker-list
+{
+	--direction:column;
+	display:flex;
+	flex-direction:row;
+	margin:0;
+	padding:0;
+	list-style:none;
+	
+}
+.ticker-list-row
+{
+	--direction:row
+}
+.ticker-scroller-x
+{
+	overflow:hidden
+}
+.ticker-scroller-x[data-direction=right]
+{
+	--_animation-direction:reverse
+}
+
+.ticker-scroller-x__list
+{
+	width:-moz-max-content;
+	width:max-content;
+	flex-wrap:nowrap;
+}
+
+.ticker-scroller-x__list>li
+{
+	flex-shrink:0
+}
+.container-max
+{
+	margin-inline:auto
+}
+
+.tricker{
+	
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	
+	
+	
+}
+
+.add-ticker-btn {
+	width: 100%; 
+	padding: 10px 20px; 
+	font-size: 1.125rem; 
+	cursor: pointer;
+	text-align: center; 
+	color: white; 
+	background: linear-gradient(90deg, #4c6ef5,  #4c6ef5);
+	border: none; 
+	border-radius: 0.75rem; 
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, background-color 0.3s ease; 
+  }
+  
+  .add-ticker-btn:hover {
+	background: linear-gradient(90deg, #3a53d9, #3a53d9);
+	
+  }
+  
+  .add-ticker-btn:focus {
+	outline: none; 
+	
+  }
+  
+  
+	@media (min-width:1600px)
+{
+.container-max
+{
+	max-width:100%
+}
+
+}
+	@media (min-width:1800px)
+{
+.container-max
+{
+	max-width:109.5rem
+}
+
+}
+	@media (min-width:2100px)
+{
+.container-max
+{
+	max-width:128.25rem
+}
+
+}
+	@media (min-width:2500px)
+{
+.container-max
+{
+	max-width:153.25rem
+}
+
+}
+.bg-opacity-5
+{
+	--bs-bg-opacity:0.05
+}
+.text-opacity-70
+{
+	--bs-text-opacity:0.7
+}
+@keyframes scroll {
+	from {
+	  transform: translate(0);
+	}
+	to {
+	  transform: translate(calc(-50% - 0.5rem));
+	}
+  }
+  .wrapper{
+	// position: relative;
+	align-items:center;
+	overflow:hidden;
+
+  }
+  .wrapper-container{
+	display:flex;
+	align-items:center;
+	overflow: hidden;
+	position: relative;
+  }
+  .content-container{
+	display: flex;
+	flex-direction: column;
+  }
+  .img-fluid svg{
+	padding:2px;
+
+  }
+
+//    animations styles start here
+
+
+  .pulser
+    {
+        position:absolute;
+        left:50%;
+        top:50%;
+        transform:translate(-50%,-50%);
+        display:grid;
+        place-content:center;
+		overflow: hidden;
+    }
+    .pulser__content
+    {
+        position:relative;
+        isolation:isolate;
+        display:grid;
+        place-content:center;
+       
+    }
+    .pulser__content::before
+    {
+        content:"";
+        position:absolute;
+        inset:0;
+        animation:multiplePulse 3s linear infinite;
+        animation-delay:1s;
+        border-radius:50%;
+        z-index:-1;
+        
+        
+    }
+    .pulser__content::after
+    {
+        content:"";
+        position:absolute;
+        inset:0;
+        animation:multiplePulse 3s linear infinite;
+        animation-delay:2s;
+        border-radius:50%;
+        z-index:-1;
+        
+    
+    }
+	.bBlocksTestPurpose{
+		overflow: hidden;
+	}
+
+      
+    
+        
+        @keyframes multiplePulse
+    {
+        0%
+    {
+        transform:scale(1);
+        opacity:1
+    }
+        100%
+    {
+        transform:scale(2.5);
+        opacity:0
+    }
+    
+    }
+
+
+
+/* Custom Styles with theme3Ticker Prefix */
+.theme3Ticker :is(h1, p.name) {
+    margin: 0 0 1rem;
+    font-family: var(--ff-1);
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: var(--h1);
+}
+
+.theme3Ticker.list {
+    --direction: column;
+    flex-direction: var(--direction);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.theme3Ticker.list-row {
+    --direction: row;
+}
+
+.theme3Ticker.scroller-x {
+    overflow: hidden;
+}
+
+.theme3Ticker.theme3Ticker-scroller-x__list ,.theme3Ticker .theme3Ticker-scroller-x__list_second{
+    width: -moz-max-content;
+    width: max-content;
+    flex-wrap: nowrap;
+   
+}
+.theme3Ticker .tickerButtonLink{
+    display: flex;
+    text-decoration:none;
+	color:black;
+    align-items:center;
+    display:flex;
+	justify-content:center
+    
+  
+}
+
+
+
+.theme3Ticker.scroller-x__list > li {
+    flex-shrink: 0;
+}
+
+.theme3Ticker.section-space-top {
+    padding-block-start: clamp(3.75rem, 6.5vw + 1rem, 7.5rem);
+}
+
+.theme3Ticker.section-space-xsm-bottom {
+    padding-block-end: clamp(1rem, 1.68vw + 1rem, 2rem);
+}
+
+/* Keyframes for Animations with theme3Ticker Prefix */
+@keyframes theme3Ticker-scroll {
+	from {
+		transform: translate(0);
+	  }
+	  to {
+		transform: translate(calc(-50% - 0.5rem));
+	  }
+}
+
+    
+}
+// 2.0.15: visitors who ask their system for less motion get a still ticker; links get a visible focus ring.
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-b-blocks-ticker-plugins .wrapper-container * {
+    animation-play-state: paused !important;
+  }
+}
+.wp-block-b-blocks-ticker-plugins .wrapper-container a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+// 2.0.15: the wrapper was 100% wide PLUS its side padding (wider than the block), so the Theme-2 centre circle sat
+// off-centre (50px at desktop) and the rows ran past the edge — the padding is now inside the width.
+.wp-block-b-blocks-ticker-plugins .wrapper-container {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+// 2.0.15: on screens wider than 1800px the ticker rows are capped in width but sat on the LEFT (the inner wrapper
+// shrank to its content), so the right side had more space and the Theme-2 circle was off the middle of the rows.
+.wp-block-b-blocks-ticker-plugins .wrapper-container > .wrapper {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-b-blocks-ticker-plugins', (), () );

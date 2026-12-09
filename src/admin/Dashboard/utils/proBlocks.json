@@ -1,0 +1,116 @@
+[
+	{
+		"name": "bpsc/image-hotspots-section",
+		"title": "Image Hotspots",
+		"description": "An interactive image with clickable hotspot markers that reveal tooltips — perfect for product tours and feature callouts.",
+		"demo": "https://sectionswp.com/demo/image-hotspots/"
+	},
+	{
+		"name": "bpsc/video-showcase-wall-section",
+		"title": "Video Showcase Wall",
+		"description": "A streaming-service-style wall of video cards that autoplay a muted preview on hover and expand into a spotlight — as a grid or scrolling category rows.",
+		"demo": "https://sectionswp.com/demo/video-showcase-wall/"
+	},
+	{
+		"name": "bpsc/video-slider-section",
+		"title": "Video Slider",
+		"description": "A polished, touch-friendly video carousel with autoplay previews and lightbox playback.",
+		"demo": "https://sectionswp.com/demo/video-slider/"
+	},
+	{
+		"name": "bpsc/video-scrollytelling-showcase-section",
+		"title": "Video Scrollytelling Showcase",
+		"description": "A scroll-driven cinematic showcase where videos pin and play as the visitor scrolls, with synced captions and chapters.",
+		"demo": "https://sectionswp.com/demo/video-scrollytelling-showcase/"
+	},
+	{
+		"name": "bpsc/video-timeline-gallery-section",
+		"title": "Video Timeline Gallery",
+		"description": "A vertical timeline of video milestones with date markers and rich descriptions — ideal for stories, roadmaps and case studies.",
+		"demo": "https://sectionswp.com/demo/video-timeline-gallery/"
+	},
+	{
+		"name": "bpsc/sticky-feature-steps-section",
+		"title": "Sticky Feature Steps",
+		"description": "A scroll-driven showcase that pins your product visual while feature steps animate into view one by one as visitors scroll — the SaaS landing page pattern that converts.",
+		"demo": "https://sectionswp.com/demo/sticky-feature-steps/"
+	},
+	{
+		"name": "bpsc/spotlight-feature-cards-section",
+		"title": "Interactive Spotlight Feature Cards",
+		"description": "Feature cards that 3D-tilt toward the cursor and emit a radial spotlight glow on hover — five distinct style presets from dark glass to holographic borders.",
+		"demo": "https://sectionswp.com/demo/spotlight-feature-cards/"
+	},
+	{
+		"name": "bpsc/morphing-persona-showcase-section",
+		"title": "Morphing Persona Showcase",
+		"description": "A click-driven section where visitors choose their role and the headline, features, visual, and CTA all morph in place with GSAP animations — the SaaS conversion pattern that lifts sign-ups.",
+		"demo": "https://sectionswp.com/demo/morphing-persona-showcase/"
+	},
+	{
+		"name": "bpsc/spin-to-win-wheel-section",
+		"title": "Spin-to-Win Reward Wheel",
+		"description": "A gamified spinning reward wheel with weighted prizes, drag-or-click spin physics, confetti win reveal, and an optional email gate — four style presets from neon casino to festive gift-box.",
+		"demo": "https://sectionswp.com/demo/spin-to-win-reward-wheel/"
+	},
+	{
+		"name": "bpsc/drag-sort-challenge-section",
+		"title": "Drag-to-Sort Gamified Challenge",
+		"description": "A drag-and-drop sorting mini-game with labeled bins, live scoring, confetti payoff, and an optional email-gated reward code — five style presets from a clean sorting tray to a mobile-first card stack.",
+		"demo": "https://sectionswp.com/demo/drag-to-sort-gamified-challenge/"
+	},
+	{
+		"name": "bpsc/horizontal-scroll-story-section",
+		"title": "Horizontal Scroll Story Gallery",
+		"description": "A pinned section where vertical scroll drives a strip of story panels sideways — the award-site \"product page\" pattern, with a clickable progress rail, five style presets, and a native swipe fallback on touch.",
+		"demo": "https://sectionswp.com/demo/horizontal-scroll-story-gallery/"
+	},
+	{
+		"name": "bpsc/journey-roadmap-path-section",
+		"title": "Journey Roadmap Path",
+		"description": "A winding SVG path connects your milestones and draws itself in as visitors scroll, with a glowing marker that travels the curve and pops each step open — the gamified journey-map pattern from onboarding flows and product roadmaps, in five style presets.",
+		"demo": "https://sectionswp.com/demo/journey-roadmap-path/"
+	},
+	{
+		"name": "bpsc/expanding-panels-showcase-section",
+		"title": "Cinematic Expanding Panels",
+		"description": "A full-bleed row of panels that expand and squeeze on hover or tap, five distinct editorial style presets, built-in autoplay.",
+		"demo": "https://sectionswp.com/demo/cinematic-expanding-panels/"
+	},
+	{
+		"name": "bpsc/split-flap-board-section",
+		"title": "Split-Flap Reveal Board",
+		"description": "A mechanical split-flap board that clatters through characters to reveal headlines, stats or feature callouts, in five style presets.",
+		"demo": "https://sectionswp.com/demo/split-flap-reveal-board/"
+	},
+	{
+		"name": "bpsc/page-flip-lookbook-section",
+		"title": "Interactive Page-Flip Lookbook",
+		"description": "A realistic 3D page-turn book for catalogs, lookbooks and portfolios — drag the corner, click the edge, or browse the thumbnail rail, in five style presets from a hardcover book to a dark cinematic case.",
+		"demo": "https://sectionswp.com/demo/page-flip-lookbook/"
+	},
+	{
+		"name": "bpsc/zoom-explorer-section",
+		"title": "Zoom Explorer",
+		"description": "A collection grid that zooms a clicked tile into a full detail view with a GSAP shared-element transition, while every other tile compresses into a jump-between filmstrip, in five style presets from a modern bento grid to a radial category wheel.",
+		"demo": "https://sectionswp.com/demo/zoom-explorer/"
+	},
+	{
+		"name": "bpsc/hover-reveal-index-section",
+		"title": "Hover Reveal Index",
+		"description": "An oversized editorial index where hovering a row dims the rest and a preview image chases your cursor with spring lag, skew and a clip-path reveal, in five style presets from a cursor-follow portfolio list to a marquee image-burst, with tap-to-expand on touch.",
+		"demo": "https://sectionswp.com/demo/hover-reveal-index/"
+	},
+	{
+		"name": "bpsc/stacking-cards-section",
+		"title": "Stacking Cards Scroll Deck",
+		"description": "Full-width cards that pin and stack over each other as visitors scroll, with depth effects, a progress rail and five preset looks, perfect for process, services and case studies.",
+		"demo": "https://sectionswp.com/demo/stacking-cards/"
+	},
+	{
+		"name": "bpsc/kinetic-text-manifesto-section",
+		"title": "Kinetic Text Manifesto",
+		"description": "A big brand statement that reads itself into existence as visitors scroll, with word, line and character reveals, inline image, icon and counter chips and five preset looks, perfect for mission and about moments.",
+		"demo": "https://sectionswp.com/demo/kinetic-text-manifesto/"
+	}
+]

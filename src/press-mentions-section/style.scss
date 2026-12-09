@@ -1,0 +1,813 @@
+.wp-block-bpsc-press-mentions-section {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none;
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	button {
+		cursor: pointer;
+		border: none;
+		background: none;
+		font-family: inherit;
+	}
+
+	// ==========================================
+	// Section wrapper (shared)
+	// ==========================================
+	.bpsc-pm-section {
+		width: 100%;
+		position: relative;
+		overflow: hidden;
+	}
+
+	// ==========================================
+	// Container (shared)
+	// ==========================================
+	.bpsc-pm-container {
+		width: 100%;
+		max-width: 1200px;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	// ==========================================
+	// Section header (shared)
+	// ==========================================
+	.bpsc-pm-header {
+		margin-bottom: 52px;
+
+		&.bpsc-pm-header--center {
+			text-align: center;
+
+			.bpsc-pm-subtitle {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
+
+		&.bpsc-pm-header--dark {
+			.bpsc-pm-badge {
+				background-color: rgba( 255, 255, 255, 0.1 );
+				color: rgba( 255, 255, 255, 0.9 );
+				border: 1px solid rgba( 255, 255, 255, 0.15 );
+			}
+
+			.bpsc-pm-title {
+				color: #f1f5f9;
+			}
+
+			.bpsc-pm-subtitle {
+				color: rgba( 255, 255, 255, 0.6 );
+			}
+		}
+	}
+
+	.bpsc-pm-badge-wrap {
+		margin-bottom: 14px;
+	}
+
+	.bpsc-pm-badge {
+		display: inline-block;
+		padding: 5px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		border-radius: 20px;
+		background-color: #eef2ff;
+		color: #4f46e5;
+	}
+
+	.bpsc-pm-title {
+		font-size: 42px;
+		font-weight: 800;
+		color: #0f172a;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-pm-subtitle {
+		font-size: 18px;
+		color: #64748b;
+		line-height: 1.65;
+		max-width: 640px;
+	}
+
+	// ==========================================
+	// CSS grid (shared)
+	// ==========================================
+	.bpsc-pm-grid {
+		display: grid;
+		grid-template-columns: repeat( 3, 1fr );
+		gap: 28px;
+	}
+
+	// ==========================================
+	// Card (shared base)
+	// ==========================================
+	.bpsc-pm-card {
+		background-color: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 12px;
+		padding: 28px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+
+		&:hover {
+			box-shadow: 0 8px 32px rgba( 0, 0, 0, 0.12 );
+			transform: translateY( -3px );
+			border-left-width: 3px;
+			border-left-color: var( --bpsc-pm-accent, #6366f1 );
+		}
+	}
+
+	// ==========================================
+	// Quote mark (shared)
+	// ==========================================
+	.bpsc-pm-quote-mark {
+		display: block;
+		width: 32px;
+		height: 26px;
+		color: var( --bpsc-pm-accent, #6366f1 );
+		opacity: 0.6;
+		flex-shrink: 0;
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	// ==========================================
+	// Blockquote / quote text (shared)
+	// ==========================================
+	.bpsc-pm-blockquote {
+		margin: 0;
+		flex: 1;
+	}
+
+	.bpsc-pm-quote-text {
+		font-size: 17px;
+		font-weight: 500;
+		color: #1e293b;
+		line-height: 1.65;
+	}
+
+	// ==========================================
+	// Optional meta (shared)
+	// ==========================================
+	.bpsc-pm-article-title {
+		font-size: 13px;
+		font-weight: 600;
+		color: #475569;
+	}
+
+	.bpsc-pm-journalist {
+		font-size: 13px;
+		color: #94a3b8;
+		font-style: italic;
+	}
+
+	.bpsc-pm-date {
+		font-size: 12px;
+		color: #94a3b8;
+	}
+
+	// ==========================================
+	// Divider (shared)
+	// ==========================================
+	.bpsc-pm-divider {
+		border: none;
+		border-top: 1px solid #f1f5f9;
+		margin: 0;
+	}
+
+	// ==========================================
+	// Card footer (shared)
+	// ==========================================
+	.bpsc-pm-card-footer {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.bpsc-pm-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		flex: 1;
+	}
+
+	// ==========================================
+	// Logo (shared)
+	// ==========================================
+	.bpsc-pm-logo-wrap {
+		flex-shrink: 0;
+	}
+
+	.bpsc-pm-logo-img {
+		height: 28px;
+		width: auto;
+		max-width: 100px;
+		object-fit: contain;
+		transition: filter 0.25s ease;
+
+		&.bpsc-pm-logo-img--grayscale {
+			filter: grayscale( 100% ) opacity( 0.6 );
+
+			.wp-block-bpsc-press-mentions-section .bpsc-pm-card:hover &,
+			.wp-block-bpsc-press-mentions-section .bpsc-pm-s2-logo-btn--active & {
+				filter: none;
+			}
+		}
+	}
+
+	.bpsc-pm-logo-initial {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 28px;
+		border-radius: 6px;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+	}
+
+	// ==========================================
+	// Publication name (shared)
+	// ==========================================
+	.bpsc-pm-pub-name {
+		font-style: normal;
+		font-size: 13px;
+		font-weight: 600;
+		color: #64748b;
+		letter-spacing: 0.03em;
+	}
+
+	// ==========================================
+	// Article link (shared)
+	// ==========================================
+	.bpsc-pm-article-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var( --bpsc-pm-accent, #6366f1 );
+		transition: opacity 0.2s ease;
+		white-space: nowrap;
+		margin-left: auto;
+
+		&:hover {
+			opacity: 0.75;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pm-accent, #6366f1 );
+			outline-offset: 3px;
+			border-radius: 3px;
+		}
+	}
+
+	.bpsc-pm-article-link-arrow {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	// ==========================================
+	// CTA wrap (shared)
+	// ==========================================
+	.bpsc-pm-cta-wrap {
+		margin-top: 44px;
+		display: flex;
+		justify-content: center;
+	}
+
+	.bpsc-pm-btn--primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background-color: var( --bpsc-pm-accent, #6366f1 );
+		color: #ffffff;
+		font-size: 15px;
+		font-weight: 600;
+		padding: 13px 28px;
+		border-radius: 8px;
+		transition: background-color 0.2s ease, opacity 0.2s ease;
+		cursor: pointer;
+		text-decoration: none;
+
+		&:hover {
+			opacity: 0.9;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pm-accent, #6366f1 );
+			outline-offset: 3px;
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 1 — Light Quote Card Grid
+	// ==========================================
+	.bpsc-pm-style-1 {
+		background-color: #f8fafc;
+
+		.bpsc-pm-s1-card {
+			position: relative;
+		}
+
+		.bpsc-pm-quote-mark {
+			opacity: 0.5;
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 2 — Logo Strip + Expandable Quotes
+	// ==========================================
+	.bpsc-pm-style-2 {
+		background-color: #f8fafc;
+	}
+
+	.bpsc-pm-s2-logo-strip {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px 20px;
+		margin-bottom: 0;
+	}
+
+	.bpsc-pm-s2-logo-item {
+		list-style: none;
+	}
+
+	.bpsc-pm-s2-logo-btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 16px 20px;
+		border: 2px solid transparent;
+		border-radius: 10px;
+		background-color: #ffffff;
+		cursor: pointer;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		min-width: 120px;
+		text-align: center;
+
+		&:hover {
+			box-shadow: 0 2px 12px rgba( 0, 0, 0, 0.08 );
+		}
+
+		&.bpsc-pm-s2-logo-btn--active {
+			box-shadow: 0 4px 16px rgba( 0, 0, 0, 0.1 );
+		}
+
+		&:focus-visible {
+			outline: 2px solid var( --bpsc-pm-accent, #6366f1 );
+			outline-offset: 2px;
+		}
+	}
+
+	.bpsc-pm-s2-pub-label {
+		font-size: 11px;
+		font-weight: 600;
+		color: #64748b;
+		letter-spacing: 0.04em;
+	}
+
+	.bpsc-pm-s2-panel {
+		margin-top: 32px;
+	}
+
+	.bpsc-pm-s2-panel-inner {
+		background-color: #ffffff;
+		border: 1px solid #e2e8f0;
+		border-radius: 14px;
+		padding: 32px 36px;
+		position: relative;
+
+		.bpsc-pm-quote-mark {
+			margin-bottom: 8px;
+		}
+	}
+
+	.bpsc-pm-s2-blockquote {
+		.bpsc-pm-quote-text {
+			font-size: 20px;
+			font-weight: 400;
+			line-height: 1.7;
+		}
+	}
+
+	.bpsc-pm-s2-panel-footer {
+		margin-top: 20px;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+
+	// ==========================================
+	// STYLE 3 — Dark Glassmorphism Cards
+	// ==========================================
+	.bpsc-pm-style-3 {
+		background-color: #0b1120;
+		color: #f1f5f9;
+	}
+
+	.bpsc-pm-s3-glow {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.bpsc-pm-style-3 .bpsc-pm-container {
+		position: relative;
+		z-index: 1;
+	}
+
+	.bpsc-pm-s3-card {
+		background: rgba( 255, 255, 255, 0.04 );
+		-webkit-backdrop-filter: blur( 14px );
+		backdrop-filter: blur( 14px );
+		border: 1px solid rgba( 255, 255, 255, 0.1 ) !important;
+		border-radius: 14px !important;
+		transition: box-shadow 0.25s ease, border-color 0.25s ease !important;
+
+		&:hover {
+			box-shadow: 0 0 0 1px rgba( 255, 255, 255, 0.15 ), 0 8px 32px rgba( 0, 0, 0, 0.4 ) !important;
+			border-left-color: var( --bpsc-pm-item-accent, #6366f1 ) !important;
+			transform: translateY( -2px );
+		}
+	}
+
+	.bpsc-pm-s3-quote-mark {
+		opacity: 0.85;
+	}
+
+	.bpsc-pm-s3-quote-text {
+		color: #e2e8f0;
+	}
+
+	.bpsc-pm-s3-article-title {
+		color: rgba( 255, 255, 255, 0.5 );
+	}
+
+	.bpsc-pm-s3-journalist {
+		color: rgba( 255, 255, 255, 0.65 );
+	}
+
+	.bpsc-pm-s3-divider {
+		border-top-color: rgba( 255, 255, 255, 0.08 ) !important;
+	}
+
+	.bpsc-pm-s3-logo-wrap {
+		.bpsc-pm-logo-img {
+			filter: brightness( 10 ) opacity( 0.7 );
+		}
+	}
+
+	.bpsc-pm-s3-pub-name {
+		// gradient applied inline via style prop
+	}
+
+	.bpsc-pm-s3-date {
+		color: rgba( 255, 255, 255, 0.65 );
+	}
+
+	// Follows the accent colour (lightened for the dark card). It was a fixed
+	// indigo whatever accent was chosen.
+	.bpsc-pm-s3-link {
+		color: color-mix( in srgb, var( --bpsc-pm-accent, #6366f1 ) 70%, #ffffff );
+
+		&:hover {
+			color: color-mix( in srgb, var( --bpsc-pm-accent, #6366f1 ) 45%, #ffffff );
+		}
+	}
+
+
+	// ==========================================
+	// STYLE 4 — Editorial Magazine Strip (Marquee)
+	// ==========================================
+	.bpsc-pm-style-4 {
+		background-color: #f8fafc;
+	}
+
+	.bpsc-pm-s4-marquee-wrap {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.bpsc-pm-s4-track {
+		display: flex;
+		gap: 0;
+		width: max-content;
+		animation: bpsc-pm-marquee-left 40s linear infinite;
+
+		@media ( prefers-reduced-motion: reduce ) {
+			animation: none !important;
+		}
+
+		&:hover {
+			animation-play-state: paused;
+		}
+	}
+
+	@keyframes bpsc-pm-marquee-left {
+		from { transform: translateX( 0 ); }
+		to   { transform: translateX( -33.333% ); }
+	}
+
+	.bpsc-pm-s4-card {
+		flex-shrink: 0;
+		width: 340px;
+		padding: 28px 28px 24px;
+		border-top: 3px solid var( --bpsc-pm-item-accent, #6366f1 );
+		border-right: 1px solid #e2e8f0;
+		background-color: #ffffff;
+		position: relative;
+		transition: background-color 0.2s ease;
+
+		&:hover {
+			background-color: #f8fafc;
+
+			.bpsc-pm-s4-link {
+				opacity: 1;
+			}
+		}
+	}
+
+	.bpsc-pm-s4-logo-wrap {
+		margin-bottom: 16px;
+
+		.bpsc-pm-logo-img {
+			height: 24px;
+		}
+	}
+
+	.bpsc-pm-s4-quote-text {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 1.7;
+		font-style: italic;
+		color: #1e293b;
+		margin-bottom: 16px;
+	}
+
+	.bpsc-pm-s4-article-title {
+		font-size: 12px;
+		font-weight: 700;
+		color: #475569;
+		letter-spacing: 0.06em;
+		margin-bottom: 8px;
+	}
+
+	.bpsc-pm-s4-footer {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.bpsc-pm-s4-pub-name {
+		font-style: italic;
+		font-size: 13px;
+		color: #475569;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+
+	.bpsc-pm-s4-link {
+		opacity: 0;
+		transition: opacity 0.2s ease;
+		margin-left: 0;
+		margin-top: 8px;
+		font-size: 12px;
+	}
+
+
+	// ==========================================
+	// STYLE 5 — Featured Spotlight + Compact Logos
+	// ==========================================
+	.bpsc-pm-style-5 {
+		background-color: #f8fafc;
+	}
+
+	.bpsc-pm-s5-hero {
+		display: grid;
+		grid-template-columns: 200px 1fr;
+		gap: 40px;
+		align-items: flex-start;
+		margin-bottom: 40px;
+		border-left-width: 3px;
+	}
+
+	.bpsc-pm-s5-hero-logo {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		padding-right: 40px;
+		border-right: 1px solid #e2e8f0;
+
+		.bpsc-pm-logo-img {
+			height: 48px;
+			max-width: 160px;
+		}
+
+		.bpsc-pm-logo-initial {
+			width: 80px;
+			height: 48px;
+			font-size: 24px;
+		}
+	}
+
+	.bpsc-pm-s5-logo-img {
+		filter: none !important;
+	}
+
+	.bpsc-pm-s5-pub-name {
+		font-size: 15px;
+		letter-spacing: 0.06em;
+		font-weight: 700;
+	}
+
+	.bpsc-pm-s5-hero-content {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.bpsc-pm-s5-quote-mark {
+		width: 40px;
+		height: 32px;
+		opacity: 0.5;
+	}
+
+	.bpsc-pm-s5-blockquote {
+		.bpsc-pm-s5-quote-text {
+			font-size: 22px;
+			font-weight: 400;
+			line-height: 1.65;
+			color: #0f172a;
+		}
+	}
+
+	.bpsc-pm-s5-article-title {
+		font-size: 14px;
+		font-weight: 600;
+		color: #475569;
+	}
+
+	.bpsc-pm-s5-hero-footer {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin-top: 8px;
+	}
+
+	.bpsc-pm-s5-link {
+		color: var( --bpsc-pm-accent, #6366f1 );
+		font-size: 14px;
+		margin-left: 0;
+	}
+
+	.bpsc-pm-s5-logo-strip {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		padding: 28px 0 0;
+		border-top: 1px solid #e2e8f0;
+		list-style: none;
+	}
+
+	.bpsc-pm-s5-logo-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		padding: 10px 16px;
+		border-radius: 8px;
+		transition: background-color 0.2s ease;
+		cursor: default;
+
+		&:hover {
+			background-color: rgba( 0, 0, 0, 0.03 );
+		}
+	}
+
+	.bpsc-pm-s5-strip-logo {
+		height: 24px;
+		max-width: 80px;
+	}
+
+	.bpsc-pm-s5-strip-name {
+		font-size: 11px;
+		font-weight: 600;
+		color: #94a3b8;
+		letter-spacing: 0.04em;
+	}
+
+
+	// ==========================================
+	// Responsive — Tablet
+	// ==========================================
+	@media ( min-width: 641px ) and ( max-width: 1024px ) {
+		.bpsc-pm-title { font-size: 34px; }
+		.bpsc-pm-subtitle { font-size: 16px; }
+
+		.bpsc-pm-grid {
+			grid-template-columns: repeat( 2, 1fr );
+			gap: 20px;
+		}
+
+		.bpsc-pm-s5-hero {
+			grid-template-columns: 160px 1fr;
+			gap: 28px;
+		}
+
+		.bpsc-pm-s5-hero-logo {
+			padding-right: 28px;
+		}
+	}
+
+	// ==========================================
+	// Responsive — Mobile
+	// ==========================================
+	@media ( max-width: 640px ) {
+		.bpsc-pm-title { font-size: 28px; }
+		.bpsc-pm-subtitle { font-size: 15px; }
+
+		.bpsc-pm-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.bpsc-pm-s2-logo-strip {
+			gap: 8px;
+		}
+
+		.bpsc-pm-s2-logo-btn {
+			min-width: 90px;
+			padding: 12px 14px;
+		}
+
+		.bpsc-pm-s2-panel-inner {
+			padding: 20px 18px;
+		}
+
+		.bpsc-pm-s4-card {
+			width: 280px;
+			padding: 20px;
+		}
+
+		.bpsc-pm-s5-hero {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+
+		.bpsc-pm-s5-hero-logo {
+			flex-direction: row;
+			align-items: center;
+			padding-right: 0;
+			border-right: none;
+			padding-bottom: 20px;
+			border-bottom: 1px solid #e2e8f0;
+		}
+
+		.bpsc-pm-s5-blockquote .bpsc-pm-s5-quote-text {
+			font-size: 18px;
+		}
+
+		.bpsc-pm-s5-logo-strip {
+			gap: 6px 16px;
+		}
+	}
+}

@@ -1,0 +1,116 @@
+// Service Section
+// 2.0.15: cards had a fixed 350px height with overflow hidden, so longer text was cut off — the height is now a
+// minimum and the card grows; cards never run wider than the screen; the button gets a visible keyboard focus
+// ring; visitors who prefer reduced motion get no colour flood animation.
+
+.wp-block-bpsc-service-section .card__container {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: stretch;
+	align-content: center;
+	width: 100%;
+
+	*,
+	*::after,
+	*::before {
+		padding: 0;
+		margin: 0;
+		box-sizing: border-box;
+	}
+
+	.card__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.card__bx {
+		position: relative;
+		max-width: 100%;
+		transition: 0.5s ease-in-out;
+	}
+
+	.shadow__div {
+		overflow: hidden;
+		max-width: 100%;
+		height: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 32px 12px;
+	}
+
+	.card__data {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+		padding: 0 20px;
+		gap: 32px;
+	}
+
+	.card__icon {
+		flex-shrink: 0;
+		height: 80px;
+		width: 80px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		font-size: 3rem;
+		color: var(--clr);
+		box-shadow: 0 0 0 4px #2e2e2e, 0 0 0 6px var(--clr);
+		transition: 0.5s ease-in-out;
+
+		svg {
+			height: 50px;
+			width: 50px;
+		}
+
+		svg:not([fill="none"]) {
+			fill: currentColor;
+		}
+	}
+
+	.card__bx:hover .card__icon,
+	.card__bx:focus-within .card__icon {
+		background-color: var(--clr);
+	}
+
+	.card__data h3 {
+		position: relative;
+		font-size: 1.5rem;
+		font-weight: 500;
+		transition: 0.5s ease-in-out;
+	}
+
+	.card__data p {
+		position: relative;
+		color: #777777;
+		font-size: 0.9rem;
+		transition: 0.5s ease-in-out;
+		margin: 12px 0;
+	}
+
+	.card__data a {
+		position: relative;
+		margin-top: 4px;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.card__bx,
+		.card__icon,
+		.card__data h3,
+		.card__data p,
+		.card__data a {
+			transition: none !important;
+		}
+	}
+}

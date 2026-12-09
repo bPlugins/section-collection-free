@@ -1,0 +1,141 @@
+// Fancy Image Box
+// 2.0.15: the dark overlay that should slide up on hover never appeared (it was pushed down twice and only moved
+// back once) — it now slides up; the hidden duplicate <img> in every card is gone (the image is the background);
+// the card link gets a visible keyboard focus ring; visitors who prefer reduced motion get no zoom or slide.
+
+.wp-block-bpsc-fancy-image-box-section .fancy-section {
+	box-sizing: border-box;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	.container {
+		width: 100%;
+		margin-inline: auto;
+	}
+
+	.fancy-grid {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+	}
+
+	.fancy-card {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+		isolation: isolate;
+		transition: transform 0.5s ease, box-shadow 0.5s ease;
+	}
+
+	.fancy-card:hover,
+	.fancy-card:focus-within {
+		transform: translateY(-4px);
+		box-shadow: 0 15px 60px rgba(0, 0, 0, 0.25);
+	}
+
+	.fancy-card-link {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+
+		&:focus-visible {
+			outline: 3px solid #ffffff;
+			outline-offset: -6px;
+		}
+	}
+
+	.fancy-card-imgWrapper {
+		position: relative;
+		width: 100%;
+		padding-top: 80%;
+		overflow: hidden;
+	}
+
+	.fancy-card-figure {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		background-color: #1f2937;
+		background-size: cover;
+		background-position: center;
+	}
+
+	.fancy-card:hover .fancy-card-figure,
+	.fancy-card:focus-within .fancy-card-figure {
+		transform: scale(1.2);
+	}
+
+	.fancy-card-content {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 2;
+		width: 100%;
+		padding: 25px;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.fancy-card-tag {
+		padding: 6px 16px;
+		letter-spacing: 0.1em;
+		border-radius: 4px;
+		width: fit-content;
+	}
+
+	.fancy-card-title {
+		margin: 0;
+		line-height: 1.25;
+	}
+
+	// dark layer that slides up from the bottom on hover
+	.fancy-card-overlay {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: 1;
+		width: 100%;
+		height: 60%;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+		transform: translateY(100%);
+		transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+		pointer-events: none;
+	}
+
+	.fancy-card:hover .fancy-card-overlay,
+	.fancy-card:focus-within .fancy-card-overlay {
+		transform: translateY(0);
+	}
+
+	@media (max-width: 768px) {
+		.fancy-card {
+			max-width: 100%;
+		}
+
+		.fancy-card-content {
+			padding: 20px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fancy-card,
+		.fancy-card-figure,
+		.fancy-card-overlay {
+			transition: none !important;
+		}
+
+		.fancy-card:hover,
+		.fancy-card:hover .fancy-card-figure {
+			transform: none;
+		}
+	}
+}

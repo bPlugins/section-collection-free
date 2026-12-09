@@ -1,0 +1,69 @@
+.mbg-card {
+  .bpl-sc-mbg-photo-placeholder {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    border: 2px dashed rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .bpl-sc-mbg-signature-placeholder {
+    font-size: 13px;
+    padding: 4px 0;
+    text-decoration: none;
+  }
+
+  .bpl-sc-mbg-title,
+  .bpl-sc-mbg-text {
+    &:focus {
+      outline: 2px solid #007cba;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.editor-styles-wrapper .mbg-card {
+  .bpl-sc-mbg-ceo-photo img {
+    pointer-events: none;
+  }
+}
+
+// Inspector controls styling
+.bpl-sc-mbg-media-control {
+  margin-bottom: 16px;
+
+  p {
+    margin-bottom: 8px;
+  }
+}
+
+.bpl-sc-mbg-media-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+
+  img {
+    display: block;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+}
+
+.bpl-sc-mbg-media-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

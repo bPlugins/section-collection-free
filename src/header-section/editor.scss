@@ -1,0 +1,254 @@
+.wp-block-bpsc-header-section {
+	// Never fixed / sticky inside the editor canvas.
+	.bpsc-header-section.is-editor {
+		position: relative;
+	}
+
+	// Dark stand-in "hero" so the transparent state is legible.
+	&.bpsc-header-preview-dark {
+		background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+		min-height: 160px;
+	}
+
+	// Mobile drawer preview: rendered inline inside the canvas, not full viewport.
+	.bpsc-header-section.is-editor.is-drawer-open .bpsc-header-drawer-root {
+		display: block;
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 560px;
+		overflow: hidden;
+	}
+
+	.bpsc-header-editor-notices {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 12px 16px;
+
+		.components-notice {
+			margin: 0;
+		}
+	}
+}
+
+// ==========================================================
+// Menu editor UI (sidebar summary + modal). Scoped class names, no text-transform.
+// ==========================================================
+.bpsc-hm-sidebar {
+	min-width: 0;
+
+	// Item type: full width, three equal options.
+	// Item type: three options sized to fit the 280px sidebar.
+	.bpsc-hm-type {
+		max-width: 100%;
+		margin-top: 4px;
+
+		button {
+			white-space: nowrap;
+		}
+	}
+
+	.bpsc-hm-summary {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-top: 14px;
+		padding: 10px 12px;
+		border: 1px solid #e0e0e0;
+		border-radius: 6px;
+		background: #f6f7f7;
+		font-size: 12px;
+		color: #50575e;
+
+		.bpsc-hm-edit {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+}
+
+.bpsc-hm-modal.components-modal__frame {
+	width: min(1280px, 94vw);
+	max-width: none;
+	height: min(88vh, 900px);
+
+	.components-modal__content {
+		padding-bottom: 0;
+	}
+
+	.bpsc-hm-body {
+		padding: 4px 4px 16px;
+	}
+
+	.bpsc-hm-footer {
+		position: sticky;
+		bottom: 0;
+		z-index: 3;
+		display: flex;
+		justify-content: flex-end;
+		padding: 12px 0 20px;
+		border-top: 1px solid #e0e0e0;
+		background: #fff;
+	}
+
+	.components-base-control__label,
+	.components-input-control__label {
+		text-transform: none;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.bpsc-hm-cols {
+		display: grid;
+		grid-template-columns: repeat(var(--bpsc-hm-cols, 3), minmax(0, 1fr));
+		gap: 16px;
+		align-items: start;
+	}
+
+	@media (max-width: 1000px) {
+		.bpsc-hm-cols {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.bpsc-hm-cols {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	.bpsc-hm-card {
+		min-width: 0;
+		padding: 14px;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		background: #fff;
+		box-sizing: border-box;
+	}
+
+	.bpsc-hm-card-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 10px;
+	}
+
+	.bpsc-hm-card-title {
+		font-weight: 600;
+		font-size: 13px;
+	}
+
+	.bpsc-hm-fields {
+		display: grid;
+		gap: 10px;
+		margin-bottom: 12px;
+
+		.components-base-control {
+			margin: 0;
+		}
+	}
+
+	.bpsc-hm-list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.bpsc-hm-row {
+		min-width: 0;
+		padding: 8px;
+		border: 1px solid #e6e6e6;
+		border-radius: 6px;
+		background: #fafafa;
+	}
+
+	.bpsc-hm-row-main {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.bpsc-hm-input {
+		flex: 1 1 110px;
+		min-width: 0;
+		height: 32px;
+		padding: 0 8px;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		font-size: 13px;
+	}
+
+	.bpsc-hm-actions {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: center;
+		margin-left: auto;
+
+		.components-button.is-small {
+			min-width: 26px;
+			height: 26px;
+			padding: 0 3px;
+		}
+	}
+
+	.bpsc-hm-more {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px 12px;
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: 1px dashed #dcdcde;
+
+		.components-base-control {
+			margin: 0;
+		}
+	}
+
+	.bpsc-hm-fly {
+		margin-top: 8px;
+		margin-left: 14px;
+		padding-left: 10px;
+		border-left: 3px solid #e0e0e0;
+	}
+
+	.bpsc-hm-sub-title {
+		display: block;
+		margin-bottom: 6px;
+		font-size: 12px;
+		font-weight: 600;
+		color: #50575e;
+	}
+
+	.bpsc-hm-add {
+		align-self: flex-start;
+	}
+
+	.bpsc-hm-add-col {
+		margin: 16px 0;
+	}
+
+	.bpsc-hm-featured {
+		background: #f6f7f7;
+	}
+
+	.bpsc-hm-featured-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+		gap: 20px;
+		align-items: start;
+		margin-top: 10px;
+	}
+
+	.bpsc-hm-dropdown {
+		max-width: 900px;
+	}
+}
+
+.bpsc-hm-help {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #757575;
+	line-height: 1.4;
+}

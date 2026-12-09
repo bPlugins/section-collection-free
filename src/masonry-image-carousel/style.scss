@@ -1,0 +1,74 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ */
+ 
+// 2.0.15: no layout rules on the block wrapper itself (the theme sizes it); the old full-width rule used 100vw,
+// which runs under the scrollbar and made the page scroll sideways. The keyframes had a generic name.
+.telex-masonry-carousel {
+	.telex-masonry-rows {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.telex-masonry-row {
+		display: flex;
+		overflow: hidden;
+	}
+
+	.telex-masonry-track {
+		display: flex;
+		animation: bpsc-masonry-scroll 30s linear infinite;
+		will-change: transform;
+	}
+
+	.telex-masonry-item {
+		flex-shrink: 0;
+		height: 100%;
+		overflow: hidden;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+		&:hover {
+			transform: scale(1.02);
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+		}
+
+		img {
+			height: 100%;
+			width: auto;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	@keyframes bpsc-masonry-scroll {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+
+	// visitors who ask for less motion: no endless scrolling, swipe the rows instead
+	@media (prefers-reduced-motion: reduce) {
+		.telex-masonry-row {
+			overflow-x: auto;
+		}
+
+		.telex-masonry-track {
+			animation: none;
+		}
+
+		.telex-masonry-item[aria-hidden="true"] {
+			display: none;
+		}
+
+		.telex-masonry-item:hover {
+			transform: none;
+		}
+	}
+}

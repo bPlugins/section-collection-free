@@ -1,0 +1,88 @@
+// Counter Section
+// 2.0.15: "Card Width" now includes the card padding (220px gave a 286px card; the default is now 286px so pages
+// look the same) and never runs wider than the screen; a screen-reader
+// copy of the final value; tabular figures so the number does not jiggle while counting; line icons (fill="none") are no longer filled in.
+
+.wp-block-bpsc-counter-section .bpl-sc-cs {
+	position: relative;
+	box-sizing: border-box;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	.counter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.list-item {
+		display: inline-flex;
+		flex-direction: column;
+		justify-content: center;
+		max-width: 100%;
+		padding: 2em;
+		border-radius: 20px;
+		text-align: center;
+		box-shadow: 0 1px 2px rgb(1 41 112 / 10%);
+	}
+
+	.list-item .svg-icon {
+		margin: 0 auto 10px;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		box-shadow: 0 1px 2px rgb(1 41 112 / 10%);
+
+		svg {
+			padding: 10px;
+		}
+
+		// filled icons take the icon colour; line icons (fill="none") keep their outline look
+		svg:not([fill="none"]) {
+			fill: currentColor;
+		}
+	}
+
+	.bpsc-cs-value {
+		margin: 2px 0;
+		line-height: 1.15;
+	}
+
+	.count {
+		display: inline-block;
+		letter-spacing: 1px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.bpsc-cs-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.bpsc-cs-label {
+		margin: 8px 0 0;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 640px) {
+		.list-item {
+			padding: 1.4em 1em;
+		}
+	}
+}

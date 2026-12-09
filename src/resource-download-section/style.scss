@@ -1,0 +1,191 @@
+$primaryColor: #4527a4;
+
+.wp-block-bpsc-resource-download-section {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    // "Inter" was forced here but never loaded, so visitors got the system font; use the site font instead
+    font-family: inherit;
+  }
+  .bpl-sc-resource-download {
+    // background: #0f172a;
+    // color: #fff;
+    // padding: 80px 20px;
+
+		a {
+			text-decoration: none;
+			outline: none;
+		}
+
+    .section {
+      // max-width: 1200px;
+      margin: auto;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    // .header h1 {
+    //   font-size: 2.5rem;
+    // }
+
+    .header p {
+      margin-top: 10px;
+    }
+
+    /* SEARCH */
+    .search-box {
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      // background: #1e293b;
+      // color: #fff;
+      outline: none;
+    }
+
+    /* TABS */
+    .tabs {
+      font-size: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab {
+      // tabs are buttons now (keyboard accessible): reset the browser button look
+      border: 0;
+      font: inherit;
+      line-height: 1.4;
+      padding: 8px 16px;
+      // background: #1e293b;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    // .tab.active,
+    // .tab:hover {
+    //   background: #6366f1;
+    // }
+
+    /* GRID (FIXED) */
+    .grid {
+      display: grid;
+      // grid-template-columns: repeat(3, 1fr);
+      justify-content: center; /* 🔥 centers single item */
+      gap: 20px;
+    }
+
+    /* CARD */
+    .card {
+      width: 100%;
+      // max-width:300px;
+      // background: #1e293b;
+      // border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* TILTED RIBBON */
+    .ribbon {
+      position: absolute;
+      top: 12px;
+      right: -40px;
+      // background: #f59e0b;
+      // color: #000;
+      padding: 5px 40px;
+      font-size: 11px;
+      font-weight: 600;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ICON */
+    .icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      // fill: #6366f1;
+    }
+
+    /* TEXT */
+    .card h3 {
+      margin-top: 5px;
+    }
+
+    // .card p {
+    //   font-size: 14px;
+    //   color: #94a3b8;
+    // }
+
+    /* META */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      // font-size: 12px;
+      // color: #cbd5f5;
+    }
+
+    /* BUTTON */
+    .btn {
+      font-size: 14px;
+      margin-top: auto;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      // background: #6366f1;
+      // color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    // .btn:hover {
+    //   background: #4f46e5;
+    // }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      margin-top: 40px;
+      display: none;
+      color: #94a3b8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .header h2 {
+        font-size: 1.8rem;
+      }
+    }
+  }
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-resource-download-section', (), () );

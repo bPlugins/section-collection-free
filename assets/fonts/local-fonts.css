@@ -1,0 +1,39 @@
+/*
+ * Default fonts of six Section Collection blocks, shipped with the plugin so
+ * visitors' browsers don't contact Google Fonts for a font nobody chose
+ * (WPORG-AUDIT item 20). Latin subset, variable weight. A font file is only
+ * downloaded when a section on the page actually uses that font.
+ *
+ * Fonts: SIL Open Font License 1.1, see OFL.txt in this folder.
+ */
+@font-face {
+	font-family: "Manrope";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url("manrope.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Archivo";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("archivo.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Plus Jakarta Sans";
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url("plus-jakarta-sans.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Open Sans";
+	font-style: normal;
+	font-weight: 300 800;
+	font-display: swap;
+	src: url("open-sans.woff2") format("woff2");
+}

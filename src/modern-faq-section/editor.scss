@@ -1,0 +1,65 @@
+$primaryColor: #4527a4;
+
+.bBlocksInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+}
+
+.wp-block-scmfaqs-modern-faq-section{
+	.selectHelp{
+		color: #616063;
+	}
+}
+
+.bpl-sc-mfaq-question-delete-btn{
+	width: 80px;
+	padding: 8px 6px;
+	background: rgb(255, 193, 193);
+	color: rgb(255, 44, 44);
+	font-size: 14px;
+	border-radius: 6px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: rgb(255, 156, 156);
+		color: rgb(255, 0, 0);
+		transition-duration: 0.5s;
+	 }
+}
+.bpl-sc-mfaq-question-copy-btn{
+	width: 80px;
+	padding: 8px 6px;
+	background: rgba(171, 255, 173, 0.826);
+	color: rgb(8, 152, 17);
+	font-size: 14px;
+	border-radius: 6px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: rgb(147, 255, 149);
+		color: rgb(2, 158, 13);
+		transition-duration: 0.5s;
+	 }
+}
+.bpl-sc-mfaq-question-add-btn{
+	padding: 8px 6px;
+	width: 100%;
+	background: #82b4ffca;
+	color: #1d78ff;
+	font-size: 14px;
+	border-radius: 3px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: #74aafcf0;
+		color: #0669ff;
+		transition-duration: 0.5s;
+	 }
+}

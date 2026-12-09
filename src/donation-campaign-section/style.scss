@@ -1,0 +1,554 @@
+.wp-block-bpsc-donation-campaign-section {
+	* {
+		box-sizing: border-box;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.bpsc-dc-section,
+	.bpsc-dc-container {
+		width: 100%;
+	}
+
+	.bpsc-dc-sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	// ==========================================
+	// Card + head (shared)
+	// ==========================================
+	.bpsc-dc-card {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		position: relative;
+		min-width: 0;
+	}
+
+	.bpsc-dc-head {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.bpsc-dc-eyebrow {
+		display: inline-block;
+	}
+
+	.bpsc-dc-heading,
+	.bpsc-dc-description,
+	.bpsc-dc-fineprint {
+		margin: 0;
+	}
+
+	// ==========================================
+	// Goal meter
+	// ==========================================
+	.bpsc-dc-meter {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.bpsc-dc-figures {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+	}
+
+	.bpsc-dc-fig {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.bpsc-dc-fig-goal {
+		text-align: right;
+		align-items: flex-end;
+	}
+
+	.bpsc-dc-raised {
+		display: block;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.bpsc-dc-goal {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.bpsc-dc-bar-wrap {
+		position: relative;
+	}
+
+	.bpsc-dc-bar {
+		position: relative;
+		width: 100%;
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.bpsc-dc-bar-fill {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		min-width: 0;
+	}
+
+	// Thermometer: thicker tube, quarter ticks and a percent bubble.
+	.bpsc-dc-meter-thermometer .bpsc-dc-bar-wrap {
+		padding-top: 30px;
+	}
+
+	.bpsc-dc-bubble {
+		position: absolute;
+		top: 0;
+		transform: translateX(-50%);
+		padding: 3px 9px;
+		border-radius: 8px;
+		font-size: 12px;
+		font-weight: 700;
+		line-height: 1.3;
+		white-space: nowrap;
+
+		&::after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			bottom: -5px;
+			transform: translateX(-50%);
+			border: 5px solid transparent;
+			border-bottom: 0;
+		}
+	}
+
+	.bpsc-dc-tick {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		margin-left: -1px;
+		opacity: 0.7;
+	}
+
+	// Ring
+	.bpsc-dc-ring {
+		display: flex;
+	}
+
+	.bpsc-dc-ring-box {
+		position: relative;
+		aspect-ratio: 1;
+		// Lets the centre text size itself relative to the ring (cqi units).
+		container-type: inline-size;
+	}
+
+	// Centre text never wraps or spills over the ring (see fitInRing in DonationParts.js).
+	.bpsc-dc-fit {
+		display: inline-block;
+		white-space: nowrap;
+		line-height: 1.1;
+	}
+
+	.bpsc-dc-ring-box svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.bpsc-dc-ring-center {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 2px;
+		text-align: center;
+		padding: 14%;
+	}
+
+	.bpsc-dc-ring-goal {
+		font-size: 13px;
+		font-weight: 600;
+		margin-top: 4px;
+	}
+
+	.bpsc-dc-meter-ring .bpsc-dc-raised {
+		line-height: 1.05;
+	}
+
+	.bpsc-dc-reached {
+		margin: 0;
+		font-weight: 700;
+		font-size: 14px;
+	}
+
+	// ==========================================
+	// Stats
+	// ==========================================
+	.bpsc-dc-stats {
+		display: flex;
+		margin: 0;
+		padding: 18px 0 0;
+	}
+
+	.bpsc-dc-stat {
+		flex: 1 1 0;
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 4px;
+		padding: 0 16px;
+		min-width: 0;
+
+		&:first-child {
+			padding-left: 0;
+		}
+	}
+
+	.bpsc-dc-stat dt,
+	.bpsc-dc-stat dd {
+		margin: 0;
+	}
+
+	.bpsc-dc-card.bpsc-dc-centered .bpsc-dc-stat {
+		align-items: center;
+		text-align: center;
+	}
+
+	// ==========================================
+	// Donate panel
+	// ==========================================
+	.bpsc-dc-donate {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.bpsc-dc-toggle {
+		display: inline-flex;
+		align-self: flex-start;
+		padding: 4px;
+		border-radius: 999px;
+		gap: 4px;
+	}
+
+	.bpsc-dc-toggle-btn {
+		border: 0;
+		border-radius: 999px;
+		padding: 8px 18px;
+		cursor: pointer;
+		font-family: inherit;
+		background: transparent;
+		transition: background-color 0.15s ease, color 0.15s ease;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	.bpsc-dc-amounts {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.bpsc-dc-amounts-label {
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.bpsc-dc-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.bpsc-dc-chip {
+		position: relative;
+		min-width: 76px;
+		padding: 12px 18px;
+		cursor: pointer;
+		font-family: inherit;
+		transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	.bpsc-dc-popular {
+		position: absolute;
+		top: -9px;
+		right: -6px;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 11px;
+		line-height: 1;
+	}
+
+	.bpsc-dc-custom {
+		position: relative;
+		width: 100%;
+		max-width: 260px;
+	}
+
+	.bpsc-dc-custom-currency {
+		position: absolute;
+		left: 16px;
+		top: 50%;
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+
+	.bpsc-dc-input {
+		width: 100%;
+		margin: 0;
+		padding: 0 16px 0 36px;
+		font-family: inherit;
+		outline: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.bpsc-dc-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.bpsc-dc-btn,
+	.bpsc-dc-btn-secondary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		cursor: pointer;
+		font-family: inherit;
+		text-align: center;
+		transition: background-color 0.15s ease, color 0.15s ease;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+	}
+
+	.bpsc-dc-btn {
+		flex: 1 1 auto;
+		border: 0;
+	}
+
+	.bpsc-dc-btn-secondary {
+		padding: 0 24px;
+		background: transparent;
+	}
+
+	.bpsc-dc-btn-icon {
+		display: inline-flex;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	// ==========================================
+	// Supporters
+	// ==========================================
+	.bpsc-dc-supporters {
+		padding-top: 18px;
+	}
+
+	.bpsc-dc-supporters-title {
+		margin: 0 0 8px;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.bpsc-dc-supporter-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.bpsc-dc-supporter {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 0;
+		margin: 0;
+	}
+
+	.bpsc-dc-supporter-avatar {
+		flex: 0 0 auto;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.bpsc-dc-supporter-text {
+		flex: 1 1 auto;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.bpsc-dc-supporter-name {
+		font-weight: 600;
+	}
+
+	.bpsc-dc-supporter-meta {
+		font-size: 0.85em;
+	}
+
+	.bpsc-dc-supporter-amount {
+		font-weight: 700;
+	}
+
+	// ==========================================
+	// Style 1 - Photo & card
+	// ==========================================
+	.bpsc-dc-split {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 40px;
+		align-items: stretch;
+
+		&.has-image {
+			grid-template-columns: 1fr 1.05fr;
+		}
+	}
+
+	.bpsc-dc-image {
+		position: relative;
+		overflow: hidden;
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	.bpsc-dc-image-placeholder {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: rgba(255, 255, 255, 0.9);
+
+		svg {
+			width: 84px;
+			height: 84px;
+		}
+	}
+
+	// ==========================================
+	// Style 2 - Banner
+	// ==========================================
+	.bpsc-dc-banner {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 56px;
+		align-items: center;
+	}
+
+	.bpsc-dc-banner-main,
+	.bpsc-dc-banner-side {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		min-width: 0;
+	}
+
+	// ==========================================
+	// Style 3 / 4
+	// ==========================================
+	.bpsc-dc-centered {
+		.bpsc-dc-toggle {
+			align-self: center;
+		}
+	}
+
+	.bpsc-dc-compact {
+		gap: 20px;
+	}
+
+	// ==========================================
+	// Responsive
+	// ==========================================
+	@media (max-width: 900px) {
+		.bpsc-dc-split.has-image {
+			grid-template-columns: 1fr;
+		}
+
+		.bpsc-dc-image {
+			min-height: 240px !important;
+		}
+
+		.bpsc-dc-banner {
+			grid-template-columns: 1fr;
+			gap: 32px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.bpsc-dc-btn,
+		.bpsc-dc-btn-secondary {
+			width: 100%;
+		}
+
+		.bpsc-dc-stat {
+			padding: 0 10px;
+		}
+
+		.bpsc-dc-chip {
+			flex: 1 1 calc(50% - 10px);
+		}
+
+		.bpsc-dc-custom {
+			max-width: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bpsc-dc-chip,
+		.bpsc-dc-toggle-btn,
+		.bpsc-dc-btn,
+		.bpsc-dc-btn-secondary,
+		.bpsc-dc-input {
+			transition: none;
+		}
+	}
+}
+
+// Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
+@import "../utils/theme-link-reset";
+@include bpsc-theme-link-reset( '.wp-block-bpsc-donation-campaign-section', (), () );

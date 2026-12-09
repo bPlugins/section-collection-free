@@ -1,0 +1,94 @@
+
+
+.bBlocksInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+}
+
+.wp-block-bpsc-multi-tab-timeline-section{
+	.selectHelp{
+		color: #616063;
+	}
+
+	/* Editor-specific overrides:
+	   The Gutenberg editor wraps the block in elements that can interfere with
+	   the timeline's centering. These rules ensure the timeline still renders
+	   correctly inside the editor canvas. */
+	.multi-tab-timeline,
+	.container,
+	.timeline {
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+
+	.timeline {
+		max-width: 1100px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.timeline-item {
+		width: 100% !important;
+		max-width: 100% !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		align-self: center;
+		float: none !important;
+		left: auto !important;
+		right: auto !important;
+	}
+}
+
+.bpl-sc-mfaq-question-delete-btn{
+	width: 80px;
+	padding: 8px 6px;
+	background: rgb(255, 193, 193);
+	color: rgb(255, 44, 44);
+	font-size: 14px;
+	border-radius: 6px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: rgb(255, 156, 156);
+		color: rgb(255, 0, 0);
+		transition-duration: 0.5s;
+	 }
+}
+.bpl-sc-mfaq-question-copy-btn{
+	width: 80px;
+	padding: 8px 6px;
+	background: rgba(171, 255, 173, 0.826);
+	color: rgb(8, 152, 17);
+	font-size: 14px;
+	border-radius: 6px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: rgb(147, 255, 149);
+		color: rgb(2, 158, 13);
+		transition-duration: 0.5s;
+	 }
+}
+.bpl-sc-mfaq-question-add-btn{
+	padding: 8px 6px;
+	width: 100%;
+	background: #82b4ffca;
+	color: #1d78ff;
+	font-size: 14px;
+	border-radius: 3px;
+	border: none;
+	transition-duration: 0.5s;
+	 &:hover{
+		cursor: pointer;
+		background: #74aafcf0;
+		color: #0669ff;
+		transition-duration: 0.5s;
+	 }
+}

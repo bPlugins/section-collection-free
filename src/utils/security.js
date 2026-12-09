@@ -1,0 +1,153 @@
+/**
+ * Shared output-sanitising helpers.
+ *
+ * Every section renders its saved attributes through React in the BROWSER — the
+ * 58 dynamic blocks' render.php only emit a hydration `<div data-attributes>` and
+ * view.js draws the rest — so sanitising here covers the editor AND the public
+ * front end from one place.
+ *
+ * Both helpers are deliberately PERMISSIVE about anything legitimate: existing
+ * posts already contain icons and links saved by real users, and those must keep
+ * rendering exactly as before. They only remove what can execute script.
+ */
+
+/** URL schemes a link may use. Anything else is replaced with '#'. */
+const ALLOWED_SCHEMES = [ 'http', 'https', 'mailto', 'tel', 'sms', 'ftp', 'ftps' ];
+
+/**
+ * Sanitise a user-supplied URL before it reaches an `href`.
+ *
+ * Tabs/newlines/carriage returns are stripped BEFORE the scheme test: browsers
+ * ignore them inside a URL, so `java&#9;script:` would otherwise slip past a
+ * naive prefix check and still execute. Relative, root-relative and same-page
+ * anchors are always allowed, so ordinary links are untouched.
+ *
+ * @param {string} url      Raw attribute value.
+ * @param {string} fallback Returned when the value is empty or unsafe.
+ * @return {string} A URL that is safe to place in an href.
+ */
+export const safeHref = ( url, fallback = '#' ) => {
+	if ( ! url ) return fallback;
+
+	// Strip control characters and the zero-width / BOM code points browsers
+	// ignore inside a URL — written as char codes so no invisible bytes end up
+	// in this source file.
+	const trimmed = String( url )
+		.split( '' )
+		.filter( ( ch ) => {
+			const c = ch.charCodeAt( 0 );
+			return ! ( c < 32 || 127 === c || ( c >= 0x200b && c <= 0x200d ) || 0xfeff === c );
+		} )
+		.join( '' )
+		.trim();
+	if ( '' === trimmed ) return fallback;
+
+	// Relative / root-relative / query / same-page anchor — no scheme to abuse.
+	if ( /^(\/|\.|#|\?)/.test( trimmed ) ) return trimmed;
+
+	const scheme = trimmed.match( /^([a-zA-Z][a-zA-Z0-9+.-]*):/ );
+	// No scheme at all (e.g. "example.com/page") — treat as relative.
+	if ( ! scheme ) return trimmed;
+
+	return ALLOWED_SCHEMES.includes( scheme[ 1 ].toLowerCase() ) ? trimmed : fallback;
+};
+
+// ─── Icon markup ──────────────────────────────────────────────────────────
+// Icons come from the bpl-tools icon picker (inline <svg>) or, for a few older
+// blocks, a small snippet of HTML. The allowlists below cover everything those
+// sources emit — the Bootstrap, Font Awesome and Lucide sets are all plain
+// path/shape SVG — so real icons survive untouched.
+
+const ALLOWED_ICON_TAGS = new Set( [
+	'svg', 'g', 'defs', 'symbol', 'use', 'title', 'desc',
+	'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
+	'text', 'tspan', 'textpath',
+	'lineargradient', 'radialgradient', 'stop', 'clippath', 'mask', 'pattern',
+	'filter', 'fegaussianblur', 'feoffset', 'feblend', 'femerge', 'femergenode',
+	'fecolormatrix', 'fecomposite', 'feflood',
+	// a handful of blocks store simple markup rather than an <svg>
+	'i', 'span', 'b', 'strong', 'em', 'small', 'br', 'div', 'p', 'img',
+] );
+
+// Attributes that cannot carry script. Everything else (notably every `on*`
+// handler) is dropped. Presentation attributes are kept so icons keep their
+// exact appearance.
+const ALLOWED_ICON_ATTRS = new Set( [
+	'viewbox', 'xmlns', 'xmlns:xlink', 'version', 'width', 'height', 'class', 'id',
+	'fill', 'fill-rule', 'fill-opacity', 'clip-rule', 'clip-path',
+	'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity',
+	'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit',
+	'd', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry',
+	'transform', 'transform-origin', 'opacity', 'offset', 'stop-color', 'stop-opacity',
+	'gradientunits', 'gradienttransform', 'patternunits', 'maskunits', 'clippathunits',
+	'preserveaspectratio', 'aria-hidden', 'aria-label', 'role', 'focusable',
+	'style', 'font-size', 'font-family', 'font-weight', 'text-anchor', 'dominant-baseline',
+	'mix-blend-mode', 'vector-effect', 'paint-order', 'shape-rendering',
+	'alt', 'src', 'title', 'data-name', 'xml:space',
+] );
+
+/** `style="…"` values that try to execute script or pull in remote content. */
+const UNSAFE_STYLE = /(expression|javascript:|vbscript:|@import|behaviou?r\s*:|-moz-binding|url\s*\(\s*['"]?\s*(javascript|data):)/i;
+
+/**
+ * Sanitise icon markup before it is passed to dangerouslySetInnerHTML.
+ *
+ * A contributor or author can save arbitrary markup into an icon attribute; when
+ * an editor or administrator later opens that post, unsanitised markup would run
+ * under the site's wp-admin origin. This strips anything executable while leaving
+ * genuine icon SVG byte-for-byte intact.
+ *
+ * Falls back to returning an empty string if no DOM is available (SSR), rather
+ * than passing the raw value through.
+ *
+ * @param {string} html Raw icon markup from a block attribute.
+ * @return {string} Markup that is safe to inject.
+ */
+export const safeIcon = ( html ) => {
+	if ( ! html ) return '';
+	const raw = String( html );
+
+	// No DOM (server-side render / unit test) — never emit unchecked markup.
+	if ( 'undefined' === typeof window || ! window.DOMParser ) return '';
+
+	let doc;
+	try {
+		doc = new window.DOMParser().parseFromString( `<div>${ raw }</div>`, 'text/html' );
+	} catch ( e ) {
+		return '';
+	}
+
+	const root = doc.body.firstChild;
+	if ( ! root ) return '';
+
+	// Walk a static list: we mutate the tree as we go.
+	const nodes = Array.from( root.querySelectorAll( '*' ) );
+	for ( const node of nodes ) {
+		const tag = node.tagName.toLowerCase();
+
+		if ( ! ALLOWED_ICON_TAGS.has( tag ) ) {
+			node.remove();
+			continue;
+		}
+
+		for ( const attr of Array.from( node.attributes ) ) {
+			const name = attr.name.toLowerCase();
+
+			// Every event handler, and anything not explicitly allowed.
+			if ( name.startsWith( 'on' ) || ! ALLOWED_ICON_ATTRS.has( name ) ) {
+				node.removeAttribute( attr.name );
+				continue;
+			}
+			// href/src/xlink:href are not in the allowlist except `src` on <img>;
+			// still guard the ones that are, plus inline style payloads.
+			if ( 'src' === name && '#' === safeHref( attr.value ) ) {
+				node.removeAttribute( attr.name );
+			}
+			if ( 'style' === name && UNSAFE_STYLE.test( attr.value ) ) {
+				node.removeAttribute( attr.name );
+			}
+		}
+	}
+
+	return root.innerHTML;
+};

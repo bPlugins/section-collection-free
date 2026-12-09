@@ -1,0 +1,444 @@
+// Blog Posts Section.
+// Every rule is nested under the block root class but only ever targets DESCENDANTS
+// (never the root itself). Visual values come from --bpsc-lp-* custom properties
+// written on .bpsc-lp-wrap by render.php (front end) and PostsGrid.js (editor).
+// No text-transform anywhere: capitals are written into the text.
+
+@mixin bpsc-lp-typo($p, $fs, $fw, $lh, $ls) {
+	font-size: var(--bpsc-lp-#{$p}-fs, #{$fs});
+	font-weight: var(--bpsc-lp-#{$p}-fw, #{$fw});
+	line-height: var(--bpsc-lp-#{$p}-lh, #{$lh});
+	letter-spacing: var(--bpsc-lp-#{$p}-ls, #{$ls});
+	font-style: var(--bpsc-lp-#{$p}-st, normal);
+	text-transform: var(--bpsc-lp-#{$p}-tt, none);
+	text-decoration: var(--bpsc-lp-#{$p}-td, none);
+
+	@media (max-width: 1024px) {
+		font-size: var(--bpsc-lp-#{$p}-fs-t, #{$fs});
+	}
+
+	@media (max-width: 767px) {
+		font-size: var(--bpsc-lp-#{$p}-fs-m, #{$fs});
+	}
+}
+
+.wp-block-bpsc-latest-posts-section {
+	.bpsc-lp-wrap {
+		position: relative;
+		box-sizing: border-box;
+		margin: var(--bpsc-lp-margin, 0);
+		padding: var(--bpsc-lp-pad, 80px 32px);
+		background: var(--bpsc-lp-bg, #fff);
+		overflow: hidden;
+
+		@media (max-width: 1024px) {
+			margin: var(--bpsc-lp-margin-t, 0);
+			padding: var(--bpsc-lp-pad-t, 64px 24px);
+		}
+
+		@media (max-width: 767px) {
+			margin: var(--bpsc-lp-margin-m, 0);
+			padding: var(--bpsc-lp-pad-m, 48px 16px);
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		// Theme resets: zero margins on text, no underlines or shadows on links.
+		h1,
+		h2,
+		h3,
+		h4,
+		p {
+			margin: 0;
+			padding: 0;
+		}
+
+		a {
+			text-decoration: none;
+			box-shadow: none;
+			border-bottom: 0;
+
+			&:focus-visible {
+				outline: 2px solid var(--bpsc-lp-accent, #1f4e8c);
+				outline-offset: 2px;
+			}
+		}
+
+		img {
+			display: block;
+			max-width: 100%;
+			height: 100%;
+		}
+	}
+
+	.bpsc-lp-inner {
+		width: 100%;
+		max-width: var(--bpsc-lp-maxw-d, 1200px);
+		margin-inline: auto;
+
+		@media (max-width: 1024px) {
+			max-width: var(--bpsc-lp-maxw-t, 100%);
+		}
+
+		@media (max-width: 767px) {
+			max-width: var(--bpsc-lp-maxw-m, 100%);
+		}
+	}
+
+	// ---- Header ----
+	.bpsc-lp-head {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-bottom: 40px;
+		max-width: 720px;
+
+		@media (max-width: 767px) {
+			margin-bottom: 28px;
+		}
+	}
+
+	.bpsc-lp-head-center .bpsc-lp-head {
+		margin-inline: auto;
+		align-items: center;
+		text-align: center;
+	}
+
+	.bpsc-lp-head-left .bpsc-lp-head {
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.bpsc-lp-eyebrow {
+		color: var(--bpsc-lp-eb-color, #1f4e8c);
+		@include bpsc-lp-typo(eb, 13px, 600, 1.4, 0.02em);
+	}
+
+	.bpsc-lp-heading {
+		color: var(--bpsc-lp-he-color, #14233a);
+		@include bpsc-lp-typo(he, 38px, 700, 1.2, -0.01em);
+	}
+
+	.bpsc-lp-desc {
+		color: var(--bpsc-lp-de-color, #4b5a6b);
+		max-width: 640px;
+		@include bpsc-lp-typo(de, 17px, 400, 1.6, 0);
+	}
+
+	.bpsc-lp-empty {
+		padding: 24px 0;
+		text-align: center;
+		color: var(--bpsc-lp-de-color, #4b5a6b);
+		@include bpsc-lp-typo(de, 17px, 400, 1.6, 0);
+	}
+
+	// ---- Grid ----
+	.bpsc-lp-grid {
+		display: grid;
+		grid-template-columns: repeat(var(--bpsc-lp-cols-d, 3), minmax(0, 1fr));
+		gap: var(--bpsc-lp-gap-d, 28px);
+		align-items: start;
+
+		@media (max-width: 1024px) {
+			grid-template-columns: repeat(var(--bpsc-lp-cols-t, 2), minmax(0, 1fr));
+			gap: var(--bpsc-lp-gap-t, 24px);
+		}
+
+		@media (max-width: 767px) {
+			grid-template-columns: repeat(var(--bpsc-lp-cols-m, 1), minmax(0, 1fr));
+			gap: var(--bpsc-lp-gap-m, 20px);
+		}
+	}
+
+	.bpsc-lp-equal .bpsc-lp-grid {
+		align-items: stretch;
+	}
+
+	// ---- Card ----
+	.bpsc-lp-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		background: var(--bpsc-lp-card-bg, #fff);
+		border: var(--bpsc-lp-card-bw, 0) var(--bpsc-lp-card-bs, solid) var(--bpsc-lp-card-bc, transparent);
+		border-radius: var(--bpsc-lp-card-radius, 14px);
+		box-shadow: var(--bpsc-lp-card-shadow, none);
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.bpsc-lp-card {
+			transition: box-shadow 0.25s ease, transform 0.25s ease;
+		}
+
+		.bpsc-lp-media .bpsc-lp-img,
+		.bpsc-lp-media .bpsc-lp-ph {
+			transition: transform 0.45s ease;
+		}
+
+		.bpsc-lp-zoom .bpsc-lp-card:hover .bpsc-lp-img,
+		.bpsc-lp-zoom .bpsc-lp-card:hover .bpsc-lp-ph {
+			transform: scale(1.05);
+		}
+
+		.bpsc-lp-lift .bpsc-lp-card:hover {
+			transform: translateY(-4px);
+		}
+	}
+
+	.bpsc-lp-card:hover {
+		box-shadow: var(--bpsc-lp-card-hshadow, var(--bpsc-lp-card-shadow, none));
+	}
+
+	.bpsc-lp-media {
+		position: relative;
+		display: block;
+		flex: 0 0 auto;
+		aspect-ratio: var(--bpsc-lp-ratio, 16 / 10);
+		overflow: hidden;
+		border-radius: var(--bpsc-lp-card-imgr, 0);
+		background: rgba(127, 127, 127, 0.12);
+
+		.bpsc-lp-img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	// Placeholder: accent-tinted block with the first letter of the title.
+	.bpsc-lp-ph {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, rgba(127, 127, 127, 0.2), rgba(127, 127, 127, 0.06));
+		color: var(--bpsc-lp-accent, #1f4e8c);
+		font-size: 56px;
+		font-weight: 700;
+		line-height: 1;
+
+		@supports (background: color-mix(in srgb, red 10%, white)) {
+			background: linear-gradient(135deg, color-mix(in srgb, var(--bpsc-lp-accent, #1f4e8c) 24%, transparent), color-mix(in srgb, var(--bpsc-lp-accent, #1f4e8c) 8%, transparent));
+		}
+	}
+
+	.bpsc-lp-body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+		padding: var(--bpsc-lp-card-pad, 22px);
+		min-width: 0;
+
+		@media (max-width: 1024px) {
+			padding: var(--bpsc-lp-card-pad-t, 20px);
+		}
+
+		@media (max-width: 767px) {
+			padding: var(--bpsc-lp-card-pad-m, 18px);
+		}
+	}
+
+	.bpsc-lp-cats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.bpsc-lp-cat {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: var(--bpsc-lp-ca-radius, 999px);
+		background: var(--bpsc-lp-ca-bg, transparent);
+		color: var(--bpsc-lp-ca-color, #1f4e8c);
+		@include bpsc-lp-typo(ca, 12px, 600, 1.2, 0.01em);
+
+		&:hover {
+			filter: brightness(0.95);
+		}
+	}
+
+	.bpsc-lp-title {
+		color: var(--bpsc-lp-ti-color, #14233a);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		@include bpsc-lp-typo(ti, 21px, 700, 1.3, -0.005em);
+
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--bpsc-lp-ti-hover, #1f4e8c);
+			}
+		}
+	}
+
+	.bpsc-lp-excerpt {
+		color: var(--bpsc-lp-ex-color, #4b5a6b);
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		@include bpsc-lp-typo(ex, 15px, 400, 1.6, 0);
+	}
+
+	.bpsc-lp-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		color: var(--bpsc-lp-me-color, #5f6b7a);
+		@include bpsc-lp-typo(me, 13px, 500, 1.4, 0);
+
+		.bpsc-lp-sep {
+			opacity: 0.7;
+		}
+	}
+
+	.bpsc-lp-more {
+		color: var(--bpsc-lp-mo-color, #1f4e8c);
+		@include bpsc-lp-typo(mo, 14px, 600, 1.2, 0);
+
+		&:hover {
+			color: var(--bpsc-lp-mo-hover, #173b6b);
+		}
+	}
+
+	// Equal height: author/date and read more sit at the bottom of every card,
+	// whatever the title/excerpt length (read more alone when meta is off).
+	.bpsc-lp-equal .bpsc-lp-meta,
+	.bpsc-lp-equal .bpsc-lp-more {
+		margin-top: auto;
+	}
+
+	.bpsc-lp-equal .bpsc-lp-meta ~ .bpsc-lp-more {
+		margin-top: 0;
+	}
+
+	// ---- Footer button ----
+	.bpsc-lp-foot {
+		display: flex;
+		justify-content: center;
+		margin-top: 40px;
+
+		@media (max-width: 767px) {
+			margin-top: 28px;
+		}
+	}
+
+	.bpsc-lp-btn {
+		display: inline-block;
+		padding: var(--bpsc-lp-bt-pad, 12px 24px);
+		border-radius: var(--bpsc-lp-bt-radius, 10px);
+		background: var(--bpsc-lp-bt-bg, #1f4e8c);
+		color: var(--bpsc-lp-bt-color, #fff);
+		text-align: center;
+		@include bpsc-lp-typo(bt, 15px, 600, 1.2, 0);
+
+		@media (max-width: 1024px) {
+			padding: var(--bpsc-lp-bt-pad-t, 12px 22px);
+		}
+
+		@media (max-width: 767px) {
+			padding: var(--bpsc-lp-bt-pad-m, 11px 20px);
+		}
+
+		&:hover {
+			background: var(--bpsc-lp-bt-hbg, #173b6b);
+			color: var(--bpsc-lp-bt-hcolor, #fff);
+		}
+	}
+
+	// ---- Style 2 - Minimal: plain coloured category, underlined title on hover ----
+	.bpsc-lp-style-2 {
+		.bpsc-lp-cat {
+			padding: 0;
+		}
+
+		.bpsc-lp-title a:hover {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	// ---- Style 3 - Soft: category chip sits on the image ----
+	.bpsc-lp-style-3 {
+		.bpsc-lp-cats {
+			position: absolute;
+			top: 14px;
+			left: 14px;
+			z-index: 2;
+		}
+
+		.bpsc-lp-cat {
+			padding: 5px 12px;
+			box-shadow: 0 2px 8px rgba(16, 24, 40, 0.14);
+		}
+
+		// Without an image the chip joins the body flow again.
+		.bpsc-lp-no-media .bpsc-lp-cats {
+			position: static;
+		}
+
+		.bpsc-lp-no-media .bpsc-lp-cat {
+			box-shadow: none;
+		}
+	}
+
+	// ---- Style 4 - Dark: chips are dark text on amber ----
+	.bpsc-lp-style-4 {
+		.bpsc-lp-cat {
+			padding: 4px 10px;
+		}
+
+		.bpsc-lp-media {
+			background: rgba(255, 255, 255, 0.06);
+		}
+	}
+}
+
+// ---- Theme-proof link reset ----
+// Some themes underline every content link with very specific selectors, e.g. OceanWP:
+// `.page:not(.elementor-page):not(.woocommerce-page) .entry a:not(.wp-block-button__link)…` (6 classes).
+// `:not(#bpsc-lp-x)` matches every block but adds ID weight, so these resets win without !important.
+// The section's own typography setting (--bpsc-lp-*-td) and the Minimal style's hover underline still apply.
+.wp-block-bpsc-latest-posts-section:not(#bpsc-lp-x) .bpsc-lp-wrap {
+	a {
+		text-decoration: none;
+		box-shadow: none;
+		border-bottom: 0;
+	}
+
+	.bpsc-lp-cat {
+		text-decoration: var(--bpsc-lp-ca-td, none);
+	}
+
+	.bpsc-lp-title a {
+		text-decoration: var(--bpsc-lp-ti-td, none);
+	}
+
+	.bpsc-lp-more {
+		text-decoration: var(--bpsc-lp-mo-td, none);
+	}
+
+	.bpsc-lp-btn {
+		text-decoration: var(--bpsc-lp-bt-td, none);
+	}
+
+	&.bpsc-lp-style-2 .bpsc-lp-title a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 2px;
+	}
+}

@@ -1,0 +1,11 @@
+.wp-block-bpsc-donation-campaign-section {
+	.bpsc-dc-section {
+		width: 100%;
+	}
+
+	// Links and the donate button never navigate in the editor.
+	.bpsc-dc-btn,
+	.bpsc-dc-btn-secondary {
+		cursor: default;
+	}
+}
