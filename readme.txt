@@ -94,6 +94,7 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Inner Page Banner Section - [Live Demo](https://sectionswp.com/demo/inner-page-banner-section/) | [Demo Video](https://youtu.be/5PHT6fCNAss)
 - Blog Posts Section - [Live Demo](https://sectionswp.com/demo/latest-posts-section/) | [Demo Video](https://youtu.be/gSk7nieJ7Kk)
 - Gallery Section - [Live Demo](https://sectionswp.com/demo/gallery-section/) | [Demo Video](https://youtu.be/NH3m_huTZrs)
+- Review Summary Section
 - Product Grid Section (needs WooCommerce) - [Live Demo](https://sectionswp.com/demo/product-grid-section/)
 - Stacking Cards Scroll Deck (Pro) - [Live Demo](https://sectionswp.com/demo/stacking-cards/) | [Demo Video](https://youtu.be/BiUR0Wz--PU)
 - Kinetic Text Manifesto (Pro) - [Live Demo](https://sectionswp.com/demo/kinetic-text-manifesto/) | [Demo Video](https://youtu.be/IxvdpX_idFU)
@@ -289,6 +290,9 @@ Learn how to get the most out of Section Collection.
 Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
+
+= 2.1.1 - Unreleased =
+* Added a new Review Summary section (free): your average rating with star bars from 5 to 1, a "recommend" line, optional rating by aspect (quality, service, value…) and badges for review platforms such as Google or Trustpilot, next to review cards with photo or initials, stars, date, title and a Verified badge. Visitors click a star bar to read only those reviews (it works in the editor too), and a "Show more" button pages long lists. The average works itself out from the number of reviews per star, or you type it in. Four layouts (split, stacked, compact strip, dashboard), card or quote design, masonry, and five styles. Every review is printed by the server, so search engines see them.
 
 = 2.1.0 - 9 December, 2026 =
 * Improved security: style values from section settings (colours, sizes, fonts and similar) are checked before they are written into the page, so an invalid value can no longer break out of the section's CSS.

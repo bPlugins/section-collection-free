@@ -187,6 +187,14 @@ export default [
 				docs: ``,
 				status: 'published'
 			},
+			{
+				name: 'bpsc/review-summary-section',
+				title: 'Review Summary Section',
+				icon: blockIcons['bpsc/review-summary-section'] || sectionIcon,
+				demo: ``,
+				docs: ``,
+				status: 'published'
+			},
 		]
 	},
 	{
