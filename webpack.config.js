@@ -14,25 +14,14 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
-// wordpress.org: no Pro-lock styling in the free plugin. The shared bpl-tools
-// stylesheet carries rules for the "Pro" label next to locked controls and the
-// premium notice; this plugin never renders those classes, so their selectors
-// are dropped from the built CSS (a rule left with no selector is removed).
-// Same approach as Alert Box Block, until bpl-tools itself changes.
+// wordpress.org: no Pro-lock styling in the free plugin. bpl-tools 2.3.0 keeps
+// .labelPro and the Pro badges inside ProControls (not used here), but its
+// Components/Notice/style.scss still carries .bPlNotice.premium. This plugin
+// never renders that class, so its selectors are dropped from the built CSS
+// (a rule left with no selector is removed). The notice-hiding and Google
+// Fonts @import parts this step used to have were removed: bpl-tools 2.0.1+
+// no longer ships either. Remove this step once bpl-tools drops the rule.
 const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge)\b|\.bPlNotice\.premium\b/;
-// wordpress.org: the dashboard must not hide other plugins' or core admin
-// notices. bpl-tools/Admin/style.scss hides every .notice (and the Freemius
-// ones) on any page that loads the dashboard CSS. Only these exact, unscoped
-// selectors go; notice styling scoped inside the dashboard stays.
-const HIDE_NOTICES_SELECTOR = /^(\.notice|\.fs-notice|\.fs-has-title|\.fs_notice_board|div\.fs-notice\.(promotion|success|updated))$/;
-const STRIP_SELECTOR = (sel) => PRO_LOCK_SELECTOR.test(sel) || HIDE_NOTICES_SELECTOR.test(sel.trim());
-// wordpress.org: the admin screens load no fonts from Google that the user
-// never chose. bpl-tools/Admin/style.scss starts with an @import of Lato and
-// Roboto from fonts.googleapis.com; drop remote @imports from the admin CSS
-// (admin-*.css) so the dashboard uses the system fonts in its font stacks
-// (same as Alert Box and Parallax). Block stylesheets are not touched here.
-const REMOTE_IMPORT = /^(url\()?\s*['"]?(https?:)?\/\//i;
-const isAdminCss = (name) => /(^|\/)admin-[^/]*\.css$/.test(name);
 class StripProLockCSS {
   apply(compiler) {
     const { Compilation, sources } = compiler.webpack;
@@ -44,25 +33,14 @@ class StripProLockCSS {
           for (const name of Object.keys(assets)) {
             if (!name.endsWith(".css")) continue;
             const css = assets[name].source().toString();
-            if (!PRO_LOCK_SELECTOR.test(css) && !/notice/.test(css) && !(isAdminCss(name) && /@import/.test(css))) continue;
+            if (!PRO_LOCK_SELECTOR.test(css)) continue;
             const root = postcss.parse(css);
-            let changed = false;
-            if (isAdminCss(name)) {
-              root.walkAtRules("import", (at) => {
-                if (REMOTE_IMPORT.test(at.params.trim())) {
-                  at.remove();
-                  changed = true;
-                }
-              });
-            }
             root.walkRules((rule) => {
-              const keep = rule.selectors.filter((sel) => !STRIP_SELECTOR(sel));
+              const keep = rule.selectors.filter((sel) => !PRO_LOCK_SELECTOR.test(sel));
               if (keep.length === rule.selectors.length) return;
-              changed = true;
               if (!keep.length) rule.remove();
               else rule.selectors = keep;
             });
-            if (!changed) continue;
             root.walkAtRules((at) => {
               if (at.nodes && !at.nodes.length) at.remove();
             });
