@@ -38,6 +38,7 @@ import { blockIcon as i_inner_page_banner_section } from '../../../inner-page-ba
 import { blockIcon as i_latest_posts_section } from '../../../latest-posts-section/utils/icons';
 import { blockIcon as i_gallery_section } from '../../../gallery-section/utils/icons';
 import { blockIcon as i_review_summary_section } from '../../../review-summary-section/utils/icons';
+import { blockIcon as i_comparison_table_section } from '../../../comparison-table-section/utils/icons';
 import { blockIcon as i_product_grid_section } from '../../../product-grid-section/utils/icons';
 import { blockIcon as i_donation_campaign_section } from '../../../donation-campaign-section/utils/icons';
 import { blockIcon as i_pro_horizontal_scroll_story_section } from '../../../utils/proBlockIcons/horizontal-scroll-story-section';
@@ -122,6 +123,7 @@ const blockIcons = {
 	'bpsc/latest-posts-section': i_latest_posts_section,
 	'bpsc/gallery-section': i_gallery_section,
 	'bpsc/review-summary-section': i_review_summary_section,
+	'bpsc/comparison-table-section': i_comparison_table_section,
 	'bpsc/product-grid-section': i_product_grid_section,
 	'bpsc/donation-campaign-section': i_donation_campaign_section,
 	'bpsc/horizontal-scroll-story-section': i_pro_horizontal_scroll_story_section,

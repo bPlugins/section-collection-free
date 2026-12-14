@@ -1,0 +1,66 @@
+@import "../utils/settings-spacing";
+
+.wp-block-bpsc-comparison-table-section {
+	// Links never navigate inside the editor.
+	.bpsc-ct-btn {
+		cursor: default;
+	}
+
+	.bpsc-ct-eyebrow[contenteditable],
+	.bpsc-ct-heading[contenteditable],
+	.bpsc-ct-desc[contenteditable] {
+		min-width: 40px;
+	}
+}
+
+// ── Settings sidebar ───────────────────────────────────────────────────────
+.bpsc-ct-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bpsc-ct-items .itemsPanelBody {
+	padding-bottom: 8px;
+}
+
+.bpsc-ct-item-settings {
+	> * + * {
+		margin-top: 12px;
+	}
+
+	.components-base-control {
+		margin-bottom: 0;
+	}
+}
+
+// One column's value inside a row: the type and its text read as one setting.
+.bpsc-ct-cell-settings {
+	padding: 10px 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+
+	> * + * {
+		margin-top: 8px;
+	}
+}
+
+// No blue frame / focus ring after a mouse click in the sidebar; keyboard users keep it.
+// The blue border bpl-tools draws around an opened panel is the plugin's design: KEEP it.
+.bpsc-ct-settings {
+	button,
+	a,
+	[role="button"],
+	.components-button {
+		&:focus:not(:focus-visible) {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+}
+
+// Space between every setting (General + Style tabs) — see src/utils/_settings-spacing.scss.
+.bpsc-ct-settings {
+	@include bpsc-settings-spacing;
+}

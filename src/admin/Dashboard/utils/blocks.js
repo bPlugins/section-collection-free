@@ -246,6 +246,14 @@ export default [
 				status: 'published'
 			},
 			{
+				name: 'bpsc/comparison-table-section',
+				title: 'Comparison Table Section',
+				icon: blockIcons['bpsc/comparison-table-section'] || sectionIcon,
+				demo: ``,
+				docs: ``,
+				status: 'published'
+			},
+			{
 				name: 'scmfaqs/money-back-guarantee-card',
 				title: 'Money Back Guarantee Card',
 				icon: blockIcons['scmfaqs/money-back-guarantee-card'] || sectionIcon,
