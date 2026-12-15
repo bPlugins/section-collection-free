@@ -298,19 +298,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
 
     function initialize_opt_in()
     {
-        // Only where enqueue_assets() loaded the opt-in form.
-        if (!$this->opt_in_assets_loaded) {
-            return;
-        }
-?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                if (typeof bpscBsdkOptInFormHandler === 'function') {
-                    bpscBsdkOptInFormHandler('<?php echo esc_html($this->prefix) ?>');
-                }
-            });
-        </script>
-        <?php
+        // Kept for older callers; the start-up script is now added with wp_add_inline_script() in enqueue_assets().
     }
 
 
@@ -396,9 +384,13 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                         wp_enqueue_script("bpsc-bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
                     }
 
-                    if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {
+                    // The opt-in screen, and the Plugins screen where this plugin's Opt In / Opt Out link opens the
+                    // form; only for users who can answer it (the AJAX needs manage_options).
+                    $is_opt_in_page = $hook === "admin_page_" . dirname($this->base_name) . '-opt-in';
+                    if (($hook === 'plugins.php' && current_user_can('manage_options')) || $is_opt_in_page) {
                         $this->opt_in_assets_loaded = true;
                         wp_enqueue_script("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                        wp_add_inline_script("bpsc-bsdk-opt-in", 'document.addEventListener("DOMContentLoaded",function(){if(typeof bpscBsdkOptInFormHandler==="function"){bpscBsdkOptInFormHandler(' . wp_json_encode($this->prefix) . ');}});');
                         wp_enqueue_style("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
                         wp_enqueue_style("bpsc-bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
                     }

@@ -54,7 +54,7 @@ if ( class_exists( 'BPSCContactNotify' ) ) {
 	$bpsc_cf_config['dropdown']['label']   = isset( $bpsc_cf_fields['dropdown']['label'] ) ? (string) $bpsc_cf_fields['dropdown']['label'] : '';
 	$bpsc_cf_config['notify']              = [
 		'enabled'   => ! empty( $bpsc_cf_notify['enabled'] ),
-		'recipient' => isset( $bpsc_cf_notify['recipient'] ) ? (string) $bpsc_cf_notify['recipient'] : '',
+		'recipient' => isset( $bpsc_cf_notify['recipient'] ) && BPSCContactNotify::canUseRecipient( $bpsc_cf_post_id ) ? (string) $bpsc_cf_notify['recipient'] : '',
 		'subject'   => isset( $bpsc_cf_notify['subject'] ) ? (string) $bpsc_cf_notify['subject'] : '',
 	];
 

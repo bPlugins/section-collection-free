@@ -55,16 +55,6 @@ if (!class_exists('BPSC_BPluginsFSLite')) {
             return $this->is_premium();
         }
 
-        function set_basename($is_premium, $__FILE__)
-        {
-            $basename = basename($__FILE__);
-            if (is_plugin_active($this->config->slug . '/' . $basename)) {
-                deactivate_plugins($this->config->slug . '/' . $basename);
-            }
-            if (is_plugin_active($this->config->slug . '-pro/' . $basename)) {
-                deactivate_plugins($this->config->slug . '-pro/' . $basename);
-            }
-        }
     }
 }
 

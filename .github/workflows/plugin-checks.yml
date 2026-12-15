@@ -1,0 +1,85 @@
+# WordPress.org checks on every push and pull request.
+#
+# build/ is committed, so no build step is needed (building needs ../bpl-tools
+# next to the plugin). Plugin Check runs on the real WordPress.org zip made by
+# bin/plugin-zip.sh, under the real slug "section-collection" (the repo name
+# "section-collection-free" is not the slug). This folder never ships.
+
+name: Plugin checks
+
+on:
+  push:
+    branches: [ main, development, '2.*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 7.1 = "Requires PHP" in the plugin header; 8.3 = a current release.
+        php: [ '7.1', '8.3' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: php -l on every PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || status=1
+          done < <(find . -name '*.php' -not -path './node_modules/*' -print0)
+          exit $status
+
+  php-compatibility:
+    name: PHPCompatibilityWP (PHP 7.1+)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+      - name: Install PHPCS and PHPCompatibilityWP
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:"^3.10" \
+            phpcompatibility/phpcompatibility-wp:"*" \
+            dealerdirect/phpcodesniffer-composer-installer:"^1.0"
+      - name: Run PHPCS
+        run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" \
+            --standard=PHPCompatibilityWP --runtime-set testVersion 7.1- \
+            --runtime-set ignore_warnings_on_exit 1 \
+            --extensions=php --ignore=node_modules/* -p -s .
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the WordPress.org zip and unpack it
+        run: |
+          bash bin/plugin-zip.sh
+          mkdir -p "$RUNNER_TEMP/wporg"
+          unzip -q manual-deployment/section-collection.zip -d "$RUNNER_TEMP/wporg"
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ${{ runner.temp }}/wporg/section-collection
+          slug: section-collection

@@ -17,63 +17,6 @@ const FilterableShowcaseSection = ({
 
   const { data = [], sectionHeading, options } = attributes || {};
 
-  // const data = [
-  //   {
-  //     title: "Portfolio Website",
-  //     desc: "Modern personal portfolio with smooth animations and responsive layout.",
-  //     category: "web",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-1.webp",
-  //   },
-  //   {
-  //     title: "Mobile App UI",
-  //     desc: "Clean mobile UI design focused on user experience and usability.",
-  //     category: "app",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-2.webp",
-  //   },
-  //   {
-  //     title: "Landing Page",
-  //     desc: "High-converting landing page for startups and digital products.",
-  //     category: "web",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-3.webp",
-  //   },
-  //   {
-  //     title: "Dashboard Design",
-  //     desc: "Analytics dashboard with modern charts and clean data display.",
-  //     category: "design",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-4.webp",
-  //   },
-  //   {
-  //     title: "Ecommerce UI",
-  //     desc: "Elegant product showcase with modern shopping experience.",
-  //     category: "design",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-5.webp",
-  //   },
-  //   {
-  //     title: "Chat App",
-  //     desc: "Real-time messaging app with smooth and fast interactions.",
-  //     category: "app",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-6.webp",
-  //   },
-  //   {
-  //     title: "Admin Panel",
-  //     desc: "Powerful dashboard for managing users, content, and analytics.",
-  //     category: "web",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-7.webp",
-  //   },
-  //   {
-  //     title: "Brand Design",
-  //     desc: "Creative branding system with logo and identity design.",
-  //     category: "design",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-8.webp",
-  //   },
-  //   {
-  //     title: "Fitness App",
-  //     desc: "Health tracking app with progress insights and modern UI.",
-  //     category: "app",
-  //     img: "bpsc-asset:images/defaults/picsum-400-300-9.webp",
-  //   },
-  // ];
-
   // ✅ Dynamic categories
   const categories = useMemo(() => {
     const unique = new Set(data.map((item) => item.category));

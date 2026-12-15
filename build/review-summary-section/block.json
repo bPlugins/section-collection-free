@@ -1,0 +1,576 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/review-summary-section",
+  "version": "1.0.0",
+  "title": "Review Summary Section",
+  "category": "section-collection",
+  "description": "Your average rating with star bars, rating by aspect, review platforms and review cards that visitors can filter by stars, in five styles.",
+  "keywords": [
+    "reviews",
+    "rating",
+    "stars",
+    "testimonials",
+    "feedback",
+    "trust",
+    "section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "themeStyle": {
+      "type": "object",
+      "default": {
+        "theme": "style-1"
+      }
+    },
+    "sectionTag": {
+      "type": "string",
+      "default": "section"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "content": {
+      "type": "object",
+      "default": {
+        "eyebrow": "CUSTOMER REVIEWS",
+        "heading": "Loved by the people who use it every day",
+        "headingTag": "h2",
+        "desc": "Real feedback from real customers. Click a rating to read only those reviews.",
+        "basedOn": "Based on %s reviews",
+        "recommend": "%s% of customers recommend us",
+        "filterNote": "Showing %s-star reviews",
+        "showAll": "Show all",
+        "emptyText": "No reviews with this rating yet.",
+        "verifiedText": "Verified",
+        "perPage": 6,
+        "loadMoreText": "Show more reviews",
+        "btnText": "Write a review",
+        "btnUrl": "",
+        "btnNewTab": false,
+        "linkText": "Read all reviews",
+        "linkUrl": "",
+        "linkNewTab": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "default": {
+        "mode": "auto",
+        "counts": {
+          "s5": 1068,
+          "s4": 124,
+          "s3": 32,
+          "s2": 14,
+          "s1": 10
+        },
+        "average": 4.8,
+        "total": 1248,
+        "recommend": 96,
+        "barValue": "percent"
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isEyebrow": true,
+        "isHeading": true,
+        "isDesc": true,
+        "isRecommend": true,
+        "isAspects": false,
+        "isPlatforms": false,
+        "isReviews": true,
+        "isAvatar": true,
+        "isDate": true,
+        "isReviewTitle": true,
+        "isVerified": true,
+        "isSource": false,
+        "isFilter": true,
+        "isLoadMore": true,
+        "isButton": true,
+        "isLink": false
+      }
+    },
+    "aspects": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Quality",
+          "score": 4.9
+        },
+        {
+          "label": "Customer service",
+          "score": 4.7
+        },
+        {
+          "label": "Value for money",
+          "score": 4.6
+        },
+        {
+          "label": "Ease of use",
+          "score": 4.8
+        }
+      ]
+    },
+    "platforms": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Google",
+          "score": 4.8,
+          "count": "612 reviews",
+          "url": ""
+        },
+        {
+          "name": "Trustpilot",
+          "score": 4.7,
+          "count": "420 reviews",
+          "url": ""
+        },
+        {
+          "name": "Capterra",
+          "score": 4.9,
+          "count": "216 reviews",
+          "url": ""
+        }
+      ]
+    },
+    "reviews": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Maya Rodrigues",
+          "meta": "Bakery owner, Lisbon",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-44.webp"
+          },
+          "rating": 5,
+          "date": "2 weeks ago",
+          "title": "Set up our shop in one afternoon",
+          "text": "I am not technical at all and still had the whole site ready before dinner. When I got stuck, support answered in minutes.",
+          "verified": true,
+          "source": "Google"
+        },
+        {
+          "name": "Daniel Okafor",
+          "meta": "Music teacher",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-12.webp"
+          },
+          "rating": 5,
+          "date": "1 month ago",
+          "title": "My students book lessons themselves now",
+          "text": "Bookings used to live in my inbox. Now everything is in one place and I spend my evenings playing music, not answering emails.",
+          "verified": true,
+          "source": "Trustpilot"
+        },
+        {
+          "name": "Lena Fischer",
+          "meta": "Photographer, Berlin",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-32.webp"
+          },
+          "rating": 4,
+          "date": "1 month ago",
+          "title": "Beautiful, with room to grow",
+          "text": "The galleries look stunning on phones. I would love a few more layout options, but it already does everything I need.",
+          "verified": true,
+          "source": "Google"
+        },
+        {
+          "name": "Marcus Bell",
+          "meta": "Festival organiser",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-51.webp"
+          },
+          "rating": 5,
+          "date": "2 months ago",
+          "title": "Handled our ticket rush without a hiccup",
+          "text": "Two thousand visitors in the first hour and the page never slowed down. The team checked in on us during the launch.",
+          "verified": true,
+          "source": "Capterra"
+        },
+        {
+          "name": "Walter Hughes",
+          "meta": "Retired engineer",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-17.webp"
+          },
+          "rating": 3,
+          "date": "2 months ago",
+          "title": "Good, once you find your way",
+          "text": "It took me a while to understand the settings. The video guides helped, and now I manage my club's site on my own.",
+          "verified": false,
+          "source": "Google"
+        },
+        {
+          "name": "Sofia Marin",
+          "meta": "Dance studio founder",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-36.webp"
+          },
+          "rating": 5,
+          "date": "3 months ago",
+          "title": "Our class schedule finally looks good",
+          "text": "Parents tell us the new site is so easy to use. Changing the timetable takes me two minutes, even from my phone.",
+          "verified": true,
+          "source": "Trustpilot"
+        },
+        {
+          "name": "Amara Diallo",
+          "meta": "Documentary producer",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-49.webp"
+          },
+          "rating": 4,
+          "date": "4 months ago",
+          "title": "Great for showing our films",
+          "text": "The video sections are exactly what we needed for our premiere page. A small learning curve, but worth it.",
+          "verified": true,
+          "source": "Google"
+        },
+        {
+          "name": "Tomás Vega",
+          "meta": "Café manager",
+          "avatar": {
+            "id": 0,
+            "url": "bpsc-asset:images/defaults/avatar-120-img-8.webp"
+          },
+          "rating": 2,
+          "date": "5 months ago",
+          "title": "Menu editing could be simpler",
+          "text": "Support fixed my problem quickly, but changing prices on the menu still takes more clicks than I would like.",
+          "verified": true,
+          "source": "Capterra"
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "type": "split",
+        "columns": {
+          "desktop": 2,
+          "tablet": 2,
+          "mobile": 1
+        },
+        "gap": {
+          "desktop": "20px",
+          "tablet": "16px",
+          "mobile": "14px"
+        },
+        "contentMaxWidth": {
+          "desktop": "1200px",
+          "tablet": "100%",
+          "mobile": "100%"
+        },
+        "headAlign": "center",
+        "cardDesign": "card",
+        "masonry": false
+      }
+    },
+    "sectionPadding": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "88px",
+          "right": "32px",
+          "bottom": "88px",
+          "left": "32px"
+        },
+        "tablet": {
+          "top": "68px",
+          "right": "24px",
+          "bottom": "68px",
+          "left": "24px"
+        },
+        "mobile": {
+          "top": "52px",
+          "right": "16px",
+          "bottom": "52px",
+          "left": "16px"
+        }
+      }
+    },
+    "sectionMargin": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "tablet": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "mobile": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "default": {
+        "type": "solid",
+        "color": "#FBF8F3",
+        "gradient": "linear-gradient(135deg, #FBF8F3 0%, #F2EADF 100%)",
+        "overlayColor": "rgba(0,0,0,0)",
+        "image": {
+          "url": ""
+        },
+        "position": "center center",
+        "repeat": "no-repeat",
+        "size": "cover"
+      }
+    },
+    "accent": {
+      "type": "string",
+      "default": "#9A5B13"
+    },
+    "panel": {
+      "type": "object",
+      "default": {
+        "bg": "#FFFFFF",
+        "radius": 18,
+        "shadow": "sm",
+        "border": {
+          "width": 1,
+          "style": "solid",
+          "color": "#EDE4D6"
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "default": {
+        "bg": "#FFFFFF",
+        "radius": 16,
+        "shadow": "none",
+        "border": {
+          "width": 1,
+          "style": "solid",
+          "color": "#EDE4D6"
+        }
+      }
+    },
+    "starStyle": {
+      "type": "object",
+      "default": {
+        "color": "#D99A22",
+        "emptyColor": "#E9DFCF"
+      }
+    },
+    "barStyle": {
+      "type": "object",
+      "default": {
+        "color": "#D99A22",
+        "track": "#F1EADF",
+        "height": 8,
+        "radius": 99
+      }
+    },
+    "scoreStyle": {
+      "type": "object",
+      "default": {
+        "color": "#2A2118",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 800,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 64,
+            "tablet": 56,
+            "mobile": 48
+          },
+          "lineHeight": "1",
+          "textTransform": "none",
+          "letterSpace": "-0.02em"
+        }
+      }
+    },
+    "eyebrowStyle": {
+      "type": "object",
+      "default": {
+        "color": "#9A5B13",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 12
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0.08em"
+        }
+      }
+    },
+    "headingStyle": {
+      "type": "object",
+      "default": {
+        "color": "#2A2118",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 40,
+            "tablet": 34,
+            "mobile": 28
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "-0.01em"
+        }
+      }
+    },
+    "descStyle": {
+      "type": "object",
+      "default": {
+        "color": "#5C5045",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 17,
+            "tablet": 17,
+            "mobile": 16
+          },
+          "lineHeight": "1.6",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "nameStyle": {
+      "type": "object",
+      "default": {
+        "color": "#2A2118",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 16,
+            "tablet": 16,
+            "mobile": 15
+          },
+          "lineHeight": "1.35",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "default": {
+        "color": "#5C5045",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "lineHeight": "1.65",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "metaStyle": {
+      "type": "object",
+      "default": {
+        "color": "#807366"
+      }
+    },
+    "buttonStyle": {
+      "type": "object",
+      "default": {
+        "color": "#FFFFFF",
+        "bg": "#9A5B13",
+        "hoverColor": "#FFFFFF",
+        "hoverBg": "#7A4710",
+        "radius": 10,
+        "padding": {
+          "desktop": {
+            "top": "13px",
+            "right": "26px",
+            "bottom": "13px",
+            "left": "26px"
+          },
+          "tablet": {
+            "top": "12px",
+            "right": "24px",
+            "bottom": "12px",
+            "left": "24px"
+          },
+          "mobile": {
+            "top": "12px",
+            "right": "22px",
+            "bottom": "12px",
+            "left": "22px"
+          }
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

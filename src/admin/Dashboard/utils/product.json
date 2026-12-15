@@ -1,0 +1,183 @@
+{
+	"id": "32173",
+	"slug": "section-collection",
+	"title": "Section Collection",
+	"plans": [
+		{
+			"id": "52794",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Core ready-made section blocks (55 standard sections)",
+					"description": null
+				},
+				{
+					"title": "Theme / style preset switcher per section",
+					"description": null
+				},
+				{
+					"title": "Admin section manager (enable / disable any block)",
+					"description": null
+				},
+				{
+					"title": "Gutenberg native block patterns library",
+					"description": null
+				},
+				{
+					"title": "Editor toolbar template library browser",
+					"description": null
+				},
+				{
+					"title": "Responsive device controls (Desktop, Tablet, Mobile)",
+					"description": null
+				},
+				{
+					"title": "Performance conditional asset loading (zero-bloat view scripts)",
+					"description": null
+				},
+				{
+					"title": "Newsletter signup section with local DB submissions storage",
+					"description": null
+				},
+				{
+					"title": "External newsletter integrations (Mailchimp, ConvertKit, Brevo, ",
+					"description": null
+				},
+				{
+					"title": "GDPR data export & erase tools for form submissions",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "52795",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"monthly": 5.99,
+					"annual": 59.88,
+					"lifetime": 179.99
+				},
+				{
+					"licenses": 3,
+					"monthly": 10.99,
+					"annual": 107.88,
+					"lifetime": 329.99
+				},
+				{
+					"licenses": null,
+					"monthly": 39.99,
+					"annual": 383.88,
+					"lifetime": 999.99
+				}
+			],
+			"features": [
+				{
+					"title": "Core ready-made section blocks (55 standard sections)",
+					"description": null
+				},
+				{
+					"title": "Theme / style preset switcher per section",
+					"description": null
+				},
+				{
+					"title": "Admin section manager (enable / disable any block)",
+					"description": null
+				},
+				{
+					"title": "Gutenberg native block patterns library",
+					"description": null
+				},
+				{
+					"title": "Editor toolbar template library browser",
+					"description": null
+				},
+				{
+					"title": "Responsive device controls (Desktop, Tablet, Mobile)",
+					"description": null
+				},
+				{
+					"title": "Performance conditional asset loading (zero-bloat view scripts)",
+					"description": null
+				},
+				{
+					"title": "Newsletter signup section with local DB submissions storage",
+					"description": null
+				},
+				{
+					"title": "External newsletter integrations (Mailchimp, ConvertKit, Brevo, ",
+					"description": null
+				},
+				{
+					"title": "GDPR data export & erase tools for form submissions",
+					"description": null
+				},
+				{
+					"title": "Dedicated Pro section blocks (19 advanced interactive blocks)",
+					"description": null
+				},
+				{
+					"title": "Image Hotspots section (interactive pins & reveal tooltips)",
+					"description": null
+				},
+				{
+					"title": "Video Scrollytelling Showcase (scroll-pinned video with synced c",
+					"description": null
+				},
+				{
+					"title": "Video Showcase Wall (streaming-style hover preview & lightbox)",
+					"description": null
+				},
+				{
+					"title": "Video Slider section (touch-friendly carousel & autoplay preview",
+					"description": null
+				},
+				{
+					"title": "Video Timeline Gallery section (chronological milestone video ca",
+					"description": null
+				},
+				{
+					"title": "Sticky Feature Steps section (scroll-pinned visual with animated",
+					"description": null
+				},
+				{
+					"title": "Interactive Spotlight Feature Cards (3D cursor tilt & radial glo",
+					"description": null
+				},
+				{
+					"title": "Morphing Persona Showcase (role-switcher with morphing animation",
+					"description": null
+				},
+				{
+					"title": "Spin-to-Win Reward Wheel (gamified physics spin, confetti & rewa",
+					"description": null
+				},
+				{
+					"title": "Drag-to-Sort Gamified Challenge (interactive sorting bins & live",
+					"description": null
+				},
+				{
+					"title": "Horizontal Scroll Story Gallery (vertical scroll drives sideways",
+					"description": null
+				},
+				{
+					"title": "Journey Roadmap Path section (animated SVG winding curve on scro",
+					"description": null
+				},
+				{
+					"title": "Cinematic Expanding Panels (accordion panels with hover & tap ex",
+					"description": null
+				},
+				{
+					"title": "Interactive 3D Page-Flip Lookbook (realistic page-turn drag & ra",
+					"description": null
+				}
+			]
+		}
+	]
+}
