@@ -601,7 +601,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 * One new free section: Product Grid Section (WooCommerce product grid, five style presets; only appears when WooCommerce is active).
 
 = 2.0.18 - 29 November, 2026 =
-* Two new free sections: Blog Posts Section (latest posts as a card grid, four style presets; add, edit and trash posts right from the editor) and Gallery Section (grid, masonry, justified or featured photo gallery with a lightbox, filter tabs and load more, five style presets). Buttons and links no longer get underlined by themes such as OceanWP.
+* Two new free sections: Blog Posts Section (latest posts as cards; add, edit and trash posts from the editor) and Gallery Section (grid, masonry or justified gallery with lightbox, filters and load more). Buttons and links no longer get underlined by themes such as OceanWP.
 
 = 2.0.17 - 28 November, 2026 =
 * One new free section: Inner Page Banner Section (page title band with a breadcrumb trail, five style presets).
@@ -625,8 +625,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 * One new free section: Donation Campaign Section (goal meter, preset amounts and a Donate button linking to your payment page, four style presets; no payments handled or data stored).
 
 = 2.0.10 - 8 October, 2026 =
-* One new free section: Newsletter Section (email signup saved to Section Collection > Newsletters, optional admin notification, external provider mode, five style presets).
-* Text now displays exactly as typed: sections no longer force uppercase with CSS. Labels that relied on the automatic uppercase may need retyping in capitals.
+* One new free section: Newsletter Section (email signup saved to Section Collection > Newsletters, five style presets). Text now shows exactly as typed: sections no longer force uppercase, so labels that relied on it may need retyping in capitals.
 
 = 2.0.9 - 4 October, 2026 =
 * One new Pro section: Hover Reveal Index (oversized hover list with a cursor-chasing image preview, tap-to-expand on touch, five style presets).
@@ -638,18 +637,16 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 * One new Pro section: Zoom Explorer (GSAP Flip shared-element zoom from a collection grid into a full detail pane with a jump-between filmstrip, five style presets).
 
 = 2.0.6 - 16 September, 2026 =
-* One new Pro section: Interactive Page-Flip Lookbook (hand-rolled 3D drag-to-turn book with hinge shading, edge/thumbnail navigation, a zoom-and-pan overlay, full keyboard/touch/reduced-motion parity, five style presets).
-* Section Collection blocks now sit in their own inserter category instead of sharing one with another plugin. Existing content is unaffected.
+* One new Pro section: Interactive Page-Flip Lookbook (3D drag-to-turn book with thumbnails, zoom and full keyboard/touch support, five style presets). Section Collection blocks now have their own inserter category; existing content is unaffected.
 
 = 2.0.5 - 12 September, 2026 =
-* Two new Pro sections: Cinematic Expanding Panels (hover/tap expand-and-squeeze panel row with autoplay, keyboard nav and five style presets) and Split-Flap Reveal Board (mechanical departure-board character-flip tiles with category tabs, arrows, auto-rotate and five style presets).
-* Removed three Pro sections: Swipeable 3D Card Deck, Ripple Cascade Reveal Grid and Interactive Product Configurator.
+* Two new Pro sections: Cinematic Expanding Panels and Split-Flap Reveal Board, each with five style presets. Removed three Pro sections: Swipeable 3D Card Deck, Ripple Cascade Reveal Grid and Interactive Product Configurator.
 
 = 2.0.4 - 03 August, 2026 =
 * One new Pro section: Interactive Product Configurator (swatch-driven build-your-own configurator with live image crossfade and a running price total).
 
 = 2.0.3 - 25 July, 2026 =
-* Two new Pro sections: Journey Roadmap Path (scroll-synced SVG path with a travelling marker and milestone cards, five style presets) and Ripple Cascade Reveal Grid (proximity-ripple 3D flip tile grid with a click-to-lock spotlight overlay, five style presets). Also updated the Freemius SDK to the latest version.
+* Two new Pro sections: Journey Roadmap Path (scroll-synced path with milestone cards) and Ripple Cascade Reveal Grid (3D flip tile grid with a spotlight overlay), five style presets each. Also updated the Freemius SDK to the latest version.
 
 = 2.0.2 - 21 July, 2026 =
 * Two new Pro sections: Drag-to-Sort Gamified Challenge (drag-and-drop sorting game with scoring, confetti and an email-gated reward) and Horizontal Scroll Story Gallery (pinned scroll-driven horizontal story strip with a native touch swipe fallback).
