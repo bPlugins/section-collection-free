@@ -501,7 +501,7 @@
     "metaStyle": {
       "type": "object",
       "default": {
-        "color": "#7B827E"
+        "color": "#6A706C"
       }
     },
     "buttonStyle": {

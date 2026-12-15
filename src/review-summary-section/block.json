@@ -355,7 +355,7 @@
 		},
 		"metaStyle": {
 			"type": "object",
-			"default": { "color": "#8A7C6E" }
+			"default": { "color": "#807366" }
 		},
 		"buttonStyle": {
 			"type": "object",

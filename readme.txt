@@ -3,13 +3,13 @@ Contributors: bplugins, abuhayat, sojibislam9878
 Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, templates, landing page, page builder
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 2.1.0
+Tested up to: 7.2
+Stable tag: 2.1.1
 Requires PHP: 7.1
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-60+ ready-made Gutenberg section templates and block patterns. Build landing pages fast with hero, pricing, FAQ and testimonial sections, no code.
+60+ ready-made Gutenberg sections. Build landing pages fast with hero, pricing, FAQ and testimonial sections, no code.
 
 == Description ==
 
@@ -97,14 +97,19 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Review Summary Section
 - Comparison Table Section
 - Product Grid Section (needs WooCommerce) - [Live Demo](https://sectionswp.com/demo/product-grid-section/)
+
+This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
+
+=== Section Collection Pro ===
+
+Section Collection Pro is a separate plugin. It adds these premium sections; everything listed above stays free.
+
 - Stacking Cards Scroll Deck (Pro) - [Live Demo](https://sectionswp.com/demo/stacking-cards/) | [Demo Video](https://youtu.be/BiUR0Wz--PU)
 - Kinetic Text Manifesto (Pro) - [Live Demo](https://sectionswp.com/demo/kinetic-text-manifesto/) | [Demo Video](https://youtu.be/IxvdpX_idFU)
 - Hover Reveal Index (Pro) - [Live Demo](https://sectionswp.com/demo/hover-reveal-index/) | [Demo Video](https://youtu.be/WzN79T4RxcE)
 - Zoom Explorer (Pro) - [Live Demo](https://sectionswp.com/demo/zoom-explorer/) | [Demo Video](https://youtu.be/R89YgnCPMsE)
 - Interactive Page-Flip Lookbook (Pro) - [Live Demo](https://sectionswp.com/demo/page-flip-lookbook/) | [Demo Video](https://youtu.be/arFnOMZb72o)
 - Split-Flap Reveal Board (Pro) - [Live Demo](https://sectionswp.com/demo/split-flap-reveal-board/) | [Demo Video](https://youtu.be/YV5A9-u_GQ4)
-
-This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
 
 === How to Use ===
 
@@ -201,15 +206,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source code ==
 
-The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source is included in the plugin itself, in the `src` folder, together with the build files `package.json`, `webpack.config.js` and the build helpers in `bin` and `build-tools`.
+The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from commit 4f63ee38fec0034621560829b70966cdf3fb2592).
+* Source for this release (2.1.1): https://github.com/bPlugins/section-collection-free/tree/v2.1.1
+* Repository: https://github.com/bPlugins/section-collection-free
+
+The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
+
+Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from tag v2.3.1, commit 5e007c556effbd06b347a8d557c5407b3c9d8524).
 
 To build the plugin yourself (Node.js 18 or newer):
 
-1. Put the `section-collection` folder and bpl-tools side by side in the same folder, for example `wp-content/plugins`:
-   `git clone https://github.com/bPlugins/bpl-tools.git`
-   `git -C bpl-tools checkout 4f63ee38fec0034621560829b70966cdf3fb2592`
+1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
+   `git clone --branch v2.1.1 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `section-collection` folder, run `npm install` and then `npm run build`.
 
 The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `section-collection`.
@@ -221,7 +231,7 @@ Most services below are used only in wp-admin, when an administrator opens a scr
 
 = Google Fonts (fonts.googleapis.com, fonts.gstatic.com) =
 
-Only when you choose a Google font in a block's Typography settings. The visitor's browser (and the editor) then loads the font from Google on pages with that block, so Google receives the visitor's IP address and browser details. The default fonts (Manrope, Archivo, Plus Jakarta Sans, Open Sans; SIL Open Font License 1.1) are included and load from your site.
+Only when you pick a Google font yourself in a block's Typography settings; nothing loads from Google otherwise. The visitor's browser (and the editor) then loads that font from Google on pages with that block, so Google receives the visitor's IP address and browser details. Pages built with earlier versions keep the fonts you picked. The default fonts (Manrope, Archivo, Plus Jakarta Sans, Open Sans; SIL Open Font License 1.1) are included and load from your site.
 [Terms](https://policies.google.com/terms), [Privacy policy](https://policies.google.com/privacy).
 
 = Map tiles (OpenStreetMap, Esri, OpenTopoMap) =
@@ -238,16 +248,6 @@ The Video Showcase can play a YouTube (www.youtube-nocookie.com) or Vimeo (playe
 
 If you set the Newsletter section to "External provider", the visitor's browser sends the form fields (such as the email address) directly to the provider address you enter, under that provider's terms and privacy policy. Section Collection stores nothing then. By default submissions stay in your site (see Privacy).
 
-= Template Library (templates.bplugins.com) =
-
-When an administrator opens, pages, filters or searches the Template Library, the plugin requests the template list (category, search words, page number; WordPress adds your site address, as it does for every HTTP API request). Thumbnails load in the administrator's browser from the same server. Importing a template downloads its pictures into your Media Library.
-Run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
-
-= bPlugins product API (api.bplugins.com) =
-
-Shows Pro plans and prices when an administrator opens the dashboard's Pricing page. The request contains only the product ID (and, like any request, the browser's IP address).
-Run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy policy](https://bplugins.com/privacy-policy/).
-
 = Usage data opt-in (api.bplugins.com and Freemius) =
 
 After activation the plugin asks whether you want to share usage data; nothing is sent unless you opt in. If you do, it sends your name and email, the site name and address, the admin address, WordPress, PHP and plugin versions and your marketing-email choice, plus a short notice on activation, deactivation or deletion, to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), which bPlugins uses to manage licences.
@@ -257,11 +257,6 @@ After activation the plugin asks whether you want to share usage data; nothing i
 
 Opens only when an administrator clicks a Buy button to purchase Section Collection Pro. It receives the product ID, plan, licence count and any coupon; the name, email and payment details you enter go to Freemius, which processes the payment.
 [Freemius terms](https://freemius.com/terms/), [Freemius privacy](https://freemius.com/privacy/).
-
-= WordPress.org (api.wordpress.org) =
-
-The dashboard's Our Plugins page asks WordPress.org for plugins by the author "bplugins" when an administrator opens it. Installing a plugin from there, or the free bBlocks plugin the Template Library needs, downloads it from WordPress.org just like the Plugins screen.
-[WordPress.org privacy policy](https://wordpress.org/about/privacy/).
 
 = Live demos (sectionswp.com) =
 
@@ -292,9 +287,18 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
 
-= 2.1.1 - Unreleased =
+= 2.1.1 - 15 December, 2026 =
 * Added a new Review Summary section (free): your average rating with star bars from 5 to 1, a "recommend" line, optional rating by aspect (quality, service, value…) and badges for review platforms such as Google or Trustpilot, next to review cards with photo or initials, stars, date, title and a Verified badge. Visitors click a star bar to read only those reviews (it works in the editor too), and a "Show more" button pages long lists. The average works itself out from the number of reviews per star, or you type it in. Four layouts (split, stacked, compact strip, dashboard), card or quote design, masonry, and five styles. Every review is printed by the server, so search engines see them.
 * Added a new Comparison Table section (free): compare your product with others, or the old way with the new, in columns with ticks, crosses, "partly" dashes or your own text, rows grouped under headings, short explanations under each feature, a highlighted column with a badge, and a button per column. Column names can stay visible while scrolling. On phones the rows turn into small cards, or the table scrolls sideways with the feature names kept in view. Table or side-by-side cards layout and five styles. It is a real HTML table printed by the server, so screen readers and search engines read it properly.
+* Improved: Google fonts load only for a font you pick in a block's Typography settings. The Team section's Open Sans now comes from the plugin itself, never from Google. Fonts picked in earlier versions keep working.
+* Improved: About Us pictures. The style 4 "mission" pictures and the presets' mountain photo are replaced with pictures we can share under the GPL. Pages that use the old ones show the new ones automatically.
+* Removed: the Template Library from the free plugin. Its templates are built with the bBlocks plugin, which is no longer on WordPress.org, and the free plugin no longer installs other plugins. Sites with bBlocks keep its own Template Library; pages you already built from templates do not change.
+* Security: Contact Form and Newsletter notifications go to a custom recipient only from published pages; drafts and previews use the site admin email.
+* Security: section descriptions and gallery and post images are escaped when they are printed.
+* Improved: the dashboard Pricing and Feature Comparison pages show plan data that ships with the plugin; your browser no longer contacts api.bplugins.com to show them.
+* Fixed: the readme and the dashboard now match the plugin: 60+ sections, no block patterns, Pro sections listed separately, every outside service described.
+* Removed: unused files and code (old translation files, unused pictures, the unused upgrade pop-up and helper class, unused build packages).
+* Changed: the plugin download now holds only the compiled plugin. The source code (with build steps) is public on GitHub, tagged for each release (see the Source code section).
 
 = 2.1.0 - 9 December, 2026 =
 * Improved security: style values from section settings (colours, sizes, fonts and similar) are checked before they are written into the page, so an invalid value can no longer break out of the section's CSS.
@@ -586,6 +590,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 
 == Upgrade Notice ==
+
+= 2.1.1 - 15 December, 2026 =
+* Two new free sections (Review Summary and Comparison Table), plus security and privacy fixes. The Template Library is removed from the free plugin; pages built from it keep working.
 
 = 2.1.0 - 9 December, 2026 =
 * Security and privacy update: safer style values, images bundled with the plugin, full translation support. Pro sections now come from the separate Section Collection Pro plugin.

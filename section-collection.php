@@ -2,11 +2,13 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.1.0
+ * Version: 2.1.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * Requires at least: 6.2
+ * Requires PHP: 7.1
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: section-collection
  */
 
@@ -32,10 +34,11 @@ if ( defined( 'BPSC_PLUGIN_VERSION' ) ) {
 // Constant
 $bpsc_host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
 $bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpsc_host ) || preg_match( '/\.(local|test)(:\d+)?$/', $bpsc_host ) );
-// Real plugin version (for display). BPSC_VERSION is the asset cache-bust
-// token — it becomes time() locally so dev builds always reload.
-define( 'BPSC_PLUGIN_VERSION', '2.1.0' );
-define( 'BPSC_VERSION', $bpsc_is_local ? (string) time() : BPSC_PLUGIN_VERSION );
+// Real plugin version (for display). BPSC_VERSION is the asset cache-bust token: the plugin version, or on a
+// local dev host the time of the last build (the build folder is recreated by every build), so browsers
+// reload changed builds there and keep caching otherwise.
+define( 'BPSC_PLUGIN_VERSION', '2.1.1' );
+define( 'BPSC_VERSION', $bpsc_is_local && is_dir( __DIR__ . '/build' ) ? BPSC_PLUGIN_VERSION . '.' . filemtime( __DIR__ . '/build' ) : BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -128,8 +131,6 @@ new BPSCContactNotify();
 new BPSCSiteBanner();
 register_activation_hook( __FILE__, [ 'BPSCEntries', 'install' ] );
 
-// Template Library (editor toolbar browser + bBlocks dependency manager).
-require_once BPSC_DIR_PATH . 'includes/Templates/Templates.php';
 
 if( !class_exists( 'BPSCPlugin' ) ){
 	class BPSCPlugin{
@@ -221,9 +222,9 @@ if( !class_exists( 'BPSCPlugin' ) ){
 		}
 
 		function enqueueAssets(){
-			wp_enqueue_style( 'bndl-style', BPSC_DIR_URL . 'build/index.css', [], BPSC_VERSION );
-			wp_enqueue_script( 'bndl-script', BPSC_DIR_URL . 'build/index.js', ['wp-blocks', 'wp-i18n'], BPSC_VERSION, true );
-			wp_set_script_translations( 'bndl-script', 'section-collection', BPSC_DIR_PATH . 'languages' );
+			wp_enqueue_style( 'bpsc-style', BPSC_DIR_URL . 'build/index.css', [], BPSC_VERSION );
+			wp_enqueue_script( 'bpsc-script', BPSC_DIR_URL . 'build/index.js', ['wp-blocks', 'wp-i18n'], BPSC_VERSION, true );
+			wp_set_script_translations( 'bpsc-script', 'section-collection' );
 
 			// Expose the disabled-blocks list to the editor. Every block bundle
 			// (build/index.js) registers all of its blocks client-side, so the server-side register_block_type skip
@@ -254,49 +255,11 @@ if( !class_exists( 'BPSCPlugin' ) ){
 				'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
 				'after'
 			);
-
-			$this->enqueueTemplateLibrary();
 		}
 
-		// Template Library: editor toolbar browser + bBlocks dependency manager.
-		function enqueueTemplateLibrary(){
-			$bblocks = \SectionCollection\Inc\Templates\Templates::status_array();
-
-			// When bBlocks is active it renders its own Template Library button.
-			// Don't load ours too — that would show a duplicate button. (Our
-			// library exists mainly to bootstrap bBlocks when it's missing.)
-			if ( ! empty( $bblocks['active'] ) ) {
-				return;
-			}
-
-			$asset_file = BPSC_DIR_PATH . 'build/template-library.asset.php';
-			$asset      = file_exists( $asset_file ) ? require $asset_file : [ 'dependencies' => [], 'version' => BPSC_VERSION ];
-
-			// wp.ajax (imperative AJAX) is a global, not an import, so webpack
-			// won't list wp-util/jquery — add the runtime globals explicitly.
-			$deps = array_values( array_unique( array_merge(
-				$asset['dependencies'],
-				[ 'wp-util', 'wp-data', 'wp-dom-ready', 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-i18n', 'jquery' ]
-			) ) );
-
-			wp_enqueue_script( 'bpsc-template-library', BPSC_DIR_URL . 'build/template-library.js', $deps, $asset['version'], false );
-			wp_set_script_translations( 'bpsc-template-library', 'section-collection', BPSC_DIR_PATH . 'languages' );
-
-			if ( file_exists( BPSC_DIR_PATH . 'build/template-library.css' ) ) {
-				wp_enqueue_style( 'bpsc-template-library', BPSC_DIR_URL . 'build/template-library.css', [], $asset['version'] );
-			}
-
-			wp_localize_script( 'bpsc-template-library', 'scTemplateLibrary', [
-				'nonce'      => wp_create_nonce( 'wp_ajax' ),
-				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-				'pricingUrl' => admin_url( 'admin.php?page=section-collection#/pricing' ),
-				'logo'       => BPSC_DIR_URL . 'assets/logo.svg',
-				'bblocks'    => $bblocks,
-			] );
-		}
 
 		function enqueueScripts(){
-			wp_enqueue_script( 'bndl-advanced-script', BPSC_DIR_URL . 'build/advanced.js', [], BPSC_VERSION, true );
+			wp_enqueue_script( 'bpsc-advanced-script', BPSC_DIR_URL . 'build/advanced.js', [], BPSC_VERSION, true );
 		}
 
 		function registerCategories( $categories ){
@@ -324,7 +287,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 
 				if ( file_exists( $leaflet_css ) ) {
 					wp_enqueue_style(
-						'leaflet',
+						'bpsc-leaflet',
 						BPSC_DIR_URL . 'assets/leaflet/leaflet.css',
 						[],
 						'1.9.4'
@@ -332,7 +295,7 @@ if( !class_exists( 'BPSCPlugin' ) ){
 				}
 				if ( file_exists( $leaflet_js ) ) {
 					wp_enqueue_script(
-						'leaflet',
+						'bpsc-leaflet',
 						BPSC_DIR_URL . 'assets/leaflet/leaflet.js',
 						[],
 						'1.9.4',

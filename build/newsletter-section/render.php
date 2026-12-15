@@ -35,7 +35,7 @@ if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) ) {
 	BPSCNewsletterNotify::register(
 		$bpsc_nl_form_id,
 		! empty( $bpsc_nl_notify['enabled'] ),
-		isset( $bpsc_nl_notify['recipient'] ) ? (string) $bpsc_nl_notify['recipient'] : '',
+		isset( $bpsc_nl_notify['recipient'] ) && BPSCNewsletterNotify::canUseRecipient( $bpsc_nl_post_id ) ? (string) $bpsc_nl_notify['recipient'] : '',
 		isset( $bpsc_nl_notify['subject'] ) ? (string) $bpsc_nl_notify['subject'] : ''
 	);
 }

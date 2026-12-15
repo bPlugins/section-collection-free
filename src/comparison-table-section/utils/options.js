@@ -96,13 +96,13 @@ const border = ( width, color ) => ( { width, style: 'solid', color } );
 export const PRESET_PALETTES = {
 	'style-1': {
 		section: '#F6F4EF', accent: '#0F766E', accentHover: '#0B5C56', onAccent: '#FFFFFF',
-		heading: '#1F2421', text: '#4A524E', meta: '#7B827E',
+		heading: '#1F2421', text: '#4A524E', meta: '#6A706C',
 		table: '#FFFFFF', head: 'transparent', zebra: '#FAF8F4', line: '#EFEAE1', tableBorder: '#E7E2D8',
 		hl: '#E8F3F1', yes: '#0F766E', no: '#B4442C', partial: '#C98A1B',
 	},
 	'style-2': {
 		section: '#FFFFFF', accent: '#1D4ED8', accentHover: '#1A3FAE', onAccent: '#FFFFFF',
-		heading: '#0F172A', text: '#475569', meta: '#64748B',
+		heading: '#0F172A', text: '#475569', meta: '#606F85',
 		table: '#FFFFFF', head: '#F1F5F9', zebra: '#F8FAFC', line: '#E2E8F0', tableBorder: '#E2E8F0',
 		hl: '#EEF3FF', yes: '#1D4ED8', no: '#94A3B8', partial: '#D97706',
 	},
@@ -114,13 +114,13 @@ export const PRESET_PALETTES = {
 	},
 	'style-4': {
 		section: '#FBF4EE', accent: '#B4442C', accentHover: '#93361F', onAccent: '#FFFFFF',
-		heading: '#2B1A14', text: '#5E4840', meta: '#8E776E',
+		heading: '#2B1A14', text: '#5E4840', meta: '#79655E',
 		table: '#F5EAE0', head: 'transparent', zebra: '#F2E5DA', line: '#EBDCCF', tableBorder: '#EBDCCF',
 		hl: '#FFFFFF', yes: '#2F7D5B', no: '#B4442C', partial: '#C98A1B',
 	},
 	'style-5': {
 		section: '#FFFFFF', accent: '#6D28D9', accentHover: '#5B21B6', onAccent: '#FFFFFF',
-		heading: '#1C1530', text: '#4B4560', meta: '#7D7790',
+		heading: '#1C1530', text: '#4B4560', meta: '#777189',
 		table: 'transparent', head: 'transparent', zebra: '#FAF8FE', line: '#E9E5F2', tableBorder: '#E9E5F2',
 		hl: '#F5F1FD', yes: '#6D28D9', no: '#A8A2B8', partial: '#9F7AEA',
 	},

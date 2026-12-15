@@ -87,11 +87,11 @@ const border = ( width, color ) => ( { width, style: 'solid', color } );
 export const PRESET_PALETTES = {
 	'style-1': {
 		section: '#FBF8F3', accent: '#9A5B13', accentHover: '#7A4710', onAccent: '#FFFFFF', star: '#D99A22', starEmpty: '#E9DFCF', track: '#F1EADF',
-		heading: '#2A2118', text: '#5C5045', meta: '#8A7C6E', panel: '#FFFFFF', panelBorder: '#EDE4D6', card: '#FFFFFF', cardBorder: '#EDE4D6',
+		heading: '#2A2118', text: '#5C5045', meta: '#807366', panel: '#FFFFFF', panelBorder: '#EDE4D6', card: '#FFFFFF', cardBorder: '#EDE4D6',
 	},
 	'style-2': {
 		section: '#F3F6FB', accent: '#1E4FA3', accentHover: '#173E80', onAccent: '#FFFFFF', star: '#2F6BD1', starEmpty: '#D9E2F1', track: '#E4EAF5',
-		heading: '#0F1E3A', text: '#46546B', meta: '#7A879C', panel: '#FFFFFF', panelBorder: '#DCE4F0', card: '#FFFFFF', cardBorder: '#E3E9F3',
+		heading: '#0F1E3A', text: '#46546B', meta: '#6A7588', panel: '#FFFFFF', panelBorder: '#DCE4F0', card: '#FFFFFF', cardBorder: '#E3E9F3',
 	},
 	'style-3': {
 		section: '#0E1A1B', accent: '#2FA79B', accentHover: '#46BDB1', onAccent: '#04211E', star: '#3CC0B3', starEmpty: '#2A4143', track: '#1C2D2F',
@@ -99,11 +99,11 @@ export const PRESET_PALETTES = {
 	},
 	'style-4': {
 		section: '#FFFFFF', accent: '#A8392A', accentHover: '#87281C', onAccent: '#FFFFFF', star: '#B8432F', starEmpty: '#EED9D4', track: '#F1E2DE',
-		heading: '#2B1714', text: '#5E4743', meta: '#8E7672', panel: '#FBF3F1', panelBorder: '#F1E2DE', card: '#FFFFFF', cardBorder: '#EFDFDB',
+		heading: '#2B1714', text: '#5E4743', meta: '#7E6965', panel: '#FBF3F1', panelBorder: '#F1E2DE', card: '#FFFFFF', cardBorder: '#EFDFDB',
 	},
 	'style-5': {
 		section: '#F4F5F7', accent: '#9C5B07', accentHover: '#7C4805', onAccent: '#FFFFFF', star: '#E39B17', starEmpty: '#DDE1E7', track: '#E6E9EE',
-		heading: '#18212F', text: '#4A5566', meta: '#7C8696', panel: '#FFFFFF', panelBorder: '#E2E6EC', card: '#FFFFFF', cardBorder: '#E2E6EC',
+		heading: '#18212F', text: '#4A5566', meta: '#6C7583', panel: '#FFFFFF', panelBorder: '#E2E6EC', card: '#FFFFFF', cardBorder: '#E2E6EC',
 	},
 };
 

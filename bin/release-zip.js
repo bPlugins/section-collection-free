@@ -104,7 +104,7 @@ if ( ! php ) {
 			}
 		}
 	};
-	[ 'includes', 'src', 'vendor', 'languages' ].forEach( ( d ) => walk( path.join( ROOT, d ) ) );
+	[ 'includes', 'src', 'vendor' ].forEach( ( d ) => walk( path.join( ROOT, d ) ) );
 	const bad = [];
 	for ( const f of files ) {
 		const r = spawnSync( php, [ '-l', f ], { encoding: 'utf8' } );
@@ -121,6 +121,8 @@ if ( ! php ) {
 
 // ── 4. Clean build ──────────────────────────────────────────────────────────
 step( 4, 'Clean build' );
+// Refresh the bundled Pricing / Feature Comparison data (keeps the saved copy if offline).
+run( process.execPath, [ path.join( __dirname, 'product-data.js' ) ], 'Product data' );
 fs.rmSync( path.join( ROOT, 'build' ), { recursive: true, force: true } );
 run( 'npm', [ 'run', 'build' ], 'Build' );
 
@@ -129,7 +131,7 @@ step( 5, 'Build check' );
 const BUILD = path.join( ROOT, 'build' );
 const required = [
 	'index.js', 'index.asset.php', 'index.css',
-	'admin-dashboard.js', 'admin-dashboard.css', 'admin-submissions.js', 'template-library.js',
+	'admin-dashboard.js', 'admin-dashboard.css', 'admin-submissions.js',
 	'lead-quiz-section/index.js',
 ];
 // Every block section-collection.php registers must have its block.json.
@@ -174,6 +176,11 @@ for ( const e of fs.readdirSync( BUILD, { withFileTypes: true, recursive: true }
 		// CSS uses the bundled fonts in assets/fonts (WPORG-AUDIT items 11 and 20).
 		if ( /@import\s+(url\()?\s*['"]?(https?:)?\/\//i.test( text ) ) {
 			problems.push( `${ rel }: imports a remote stylesheet (Google Fonts, ...)` );
+		}
+		// No font or stylesheet from Google's servers in any form, e.g. an @font-face
+		// src url() pointing at fonts.gstatic.com (WP.org REM-1).
+		if ( /fonts\.(gstatic|googleapis)\.com/i.test( text ) ) {
+			problems.push( `${ rel }: loads a font from Google's servers (use assets/fonts instead)` );
 		}
 		// Pro-lock styling (see PRO_LOCK_SELECTOR in webpack.config.js) must not ship.
 		if ( /\.(labelPro|labelProActive|bplProIdentifier|bPlProBadge)\b|\.bPlNotice\.premium\b/.test( text ) ) {

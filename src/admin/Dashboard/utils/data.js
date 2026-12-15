@@ -18,7 +18,7 @@ export const dashboardInfo = (info) => {
 		info,
 		displayOurPlugins: true,
 		tagline:
-			'Build beautiful pages faster with 70+ ready-made, fully responsive Gutenberg sections, and growing — no code required.',
+			'Build beautiful pages faster with 60+ ready-made, fully responsive Gutenberg sections, and growing — no code required.',
 		layoutsLabel: 'Popular Sections',
 		layouts: ['Hero', 'Pricing', 'Testimonials', 'FAQ', 'Team', 'Counter', 'Timeline'],
 		gettingStartedTabs: [
@@ -30,26 +30,6 @@ export const dashboardInfo = (info) => {
 					{ num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want to add a section.' },
 					{ num: 2, title: 'Insert a Section', body: 'Click <strong>+</strong> (Add block), search for the section name (e.g. <code>Hero</code>, <code>Pricing</code>), and insert it.' },
 					{ num: 3, title: 'Customize Inline', body: 'Tune content and styling from the sidebar — every change previews live in the editor.' },
-				],
-			},
-			{
-				key: 'template-library',
-				label: 'Template Library',
-				icon: gsIcons.shortcode,
-				steps: [
-					{ num: 1, title: 'Open the Template Library', body: 'In the editor toolbar, click the <strong>Template Library</strong> button to browse ready-made templates.' },
-					{ num: 2, title: 'Preview &amp; Import', body: 'Preview any full-page or section template, then click <strong>Import</strong> to drop it into your page.' },
-					{ num: 3, title: 'Make It Yours', body: 'Swap the placeholder text and images for your own content — every section stays fully editable.' },
-				],
-			},
-			{
-				key: 'patterns',
-				label: 'Patterns',
-				icon: gsIcons.theme,
-				steps: [
-					{ num: 1, title: 'Open the Inserter', body: 'In the editor, click <strong>+</strong> and switch to the <strong>Patterns</strong> tab.' },
-					{ num: 2, title: 'Pick a Section Pattern', body: 'Browse the Section Collection pattern category and choose a ready-made layout.' },
-					{ num: 3, title: 'Insert & Edit', body: 'Click to insert the pattern, then replace the placeholder content with your own.' },
 				],
 			},
 		],
@@ -77,9 +57,8 @@ export const dashboardInfo = (info) => {
 		proFeatures: [
 			'Premium section blocks added regularly.',
 			'Advanced layout, animation and styling controls.',
-			'Pro patterns and full-page templates.',
+			'A Template Library with ready-made page and section templates.',
 			'Priority email support.',
-			'Regular updates and new sections.',
 		],
 		startButton: {
 			label: 'Start Now',

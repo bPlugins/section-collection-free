@@ -7,9 +7,11 @@
 # no Pro or licence code: Section Collection Pro is a separate plugin built from
 # its own repository (section-collection-pro).
 #
-# SOURCE CODE (wordpress.org guideline 4): the human-readable source ships too —
-# src/, package.json, webpack.config.js and the build
-# helpers in bin/ and build-tools/ — so anyone can rebuild build/ (see "Source code" in readme.txt).
+# SOURCE CODE (wordpress.org guideline 4): the zip ships only the compiled build/.
+# The human-readable source (src/, package.json, webpack.config.js, bin/, build-tools/)
+# is in the PUBLIC repository https://github.com/bPlugins/section-collection-free,
+# tagged vX.Y.Z for every release; readme.txt "Source code" links to that tag.
+# So: push and tag the release BEFORE uploading the zip to SVN.
 #
 # ALLOWLIST: only the paths in SHIP are copied. Anything else in the repo (local
 # tooling, design files, notes, secrets) can never end up in the zip by accident.
@@ -33,15 +35,7 @@ SHIP=(
 	assets
 	build
 	includes
-	languages
 	vendor
-	src
-	bin/bundle-leaflet.js
-	bin/json-object-loader.js
-	build-tools/add-text-domain-loader.js
-	build-tools/strip-premium-loader.js
-	package.json
-	webpack.config.js
 )
 
 cd "$ROOT"
@@ -69,7 +63,9 @@ fi
 if grep -rIlE 'sk_[A-Za-z0-9<>]{20,}' "$STAGE" >/dev/null 2>&1; then
 	fail "a Freemius secret key (sk_…) is in the zip: $(grep -rIlE 'sk_[A-Za-z0-9<>]{20,}' "$STAGE" | head -3 | tr '\n' ' ')"
 fi
-[ -f "$STAGE/src/index.js" ] && [ -f "$STAGE/webpack.config.js" ] && [ -f "$STAGE/package.json" ] || fail "source files missing from the zip"
+# Source lives in the public repo (see SOURCE CODE above), not in the zip.
+[ -e "$STAGE/src" ] && fail "src/ must not ship: the source is linked from readme.txt (public repo)"
+grep -q "github.com/bPlugins/section-collection-free" "$STAGE/readme.txt" || fail "readme.txt \"Source code\" must link the public source repo"
 # wordpress.org: no pictures or videos loaded from other servers. Default and
 # preset media ship in assets/ (see src/utils/assets.js). The only remote media
 # addresses allowed are in render.php lines that turn an OLD saved address

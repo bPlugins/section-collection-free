@@ -2,6 +2,47 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const path = require("path");
+const webpack = require("webpack");
+
+// WP.org REM-1: every import of bpl-tools/utils/getCSS.js (ours and bpl-tools' own) gets
+// src/utils/safeGetCSS.js instead, which never makes a Google Fonts link for a generic family
+// such as "sans-serif". bpl-tools is not edited; only safeGetCSS.js itself imports the original.
+const SAFE_GET_CSS = path.resolve(__dirname, "src/utils/safeGetCSS.js");
+const safeGetCSS = new webpack.NormalModuleReplacementPlugin(
+  /bpl-tools[\\/]utils[\\/]getCSS\.js$/,
+  (resource) => {
+    const issuer = (resource.contextInfo && resource.contextInfo.issuer) || "";
+    if (path.resolve(issuer).toLowerCase() === SAFE_GET_CSS.toLowerCase() || !resource.createData || !resource.createData.resource) {
+      return;
+    }
+    const d = resource.createData;
+    const orig = d.resource;
+    // webpack identifies a module by its request strings, so swap those too (keeps any loaders in front).
+    ["request", "userRequest"].forEach((k) => {
+      if (typeof d[k] === "string") d[k] = d[k].split(orig).join(SAFE_GET_CSS);
+    });
+    d.resource = SAFE_GET_CSS;
+    d.context = path.dirname(SAFE_GET_CSS);
+  }
+);
+
+// bpl-tools 2.x turns Google Fonts OFF unless the plugin turns them on, separately in every bundle.
+// Put src/utils/googleFontsOn.js at the START of every entry (editor bundles, each block's view script,
+// and any bundle added later), so a Google font the user picked keeps loading as it did up to 2.1.0.
+// Same as section-collection-pro.
+const GOOGLE_FONTS_ON = "./src/utils/googleFontsOn.js";
+const withGoogleFonts = (entries) =>
+  Object.fromEntries(
+    Object.entries(entries).map(([name, value]) => {
+      if (typeof value === "string") return [name, [GOOGLE_FONTS_ON, value]];
+      if (Array.isArray(value)) return [name, [GOOGLE_FONTS_ON, ...value]];
+      if (value && value.import) {
+        const imp = Array.isArray(value.import) ? value.import : [value.import];
+        return [name, { ...value, import: [GOOGLE_FONTS_ON, ...imp] }];
+      }
+      return [name, value];
+    })
+  );
 
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
@@ -142,7 +183,7 @@ module.exports = {
         },
       },
       // wordpress.org: no premium/licence branches in this plugin. The bpl-tools
-      // dashboard components (and the dashboard/Template Library code that
+      // dashboard components (and the dashboard code that
       // feeds them) branch on an `isPremium` flag that is always false here;
       // the loader makes it a constant so the minifier drops those branches
       // (build-tools/strip-premium-loader.js, same as Alert Box Block).
@@ -161,18 +202,17 @@ module.exports = {
       },
     ],
   },
-  entry: {
+  entry: withGoogleFonts({
     ...defaultConfig.entry(),
     advanced: "../bpl-tools/Advanced/style.js",
     "admin-dashboard": "./src/admin/dashboard.js",
     "admin-submissions": "./src/admin/Submissions/index.js",
-    "template-library": "./src/backend/template-library.js",
     // Lead Quiz is a FREE section with its own self-contained editor bundle
     // (kept out of the shared `index` bundle so its quiz-engine code only loads
     // on pages that use it). Builds to build/lead-quiz-section/.
     "lead-quiz-section/index": "./src/lead-quiz-section/index.js",
-  },
-  plugins: [...plugins, new ESLintPlugin(), new StripProLockCSS(), new GuardAssetPhp()],
+  }),
+  plugins: [...plugins, safeGetCSS, new ESLintPlugin(), new StripProLockCSS(), new GuardAssetPhp()],
   // DO NOT add a global splitChunks maxSize here to satisfy the wordpress.org
   // automated review (it caps a JS source LINE at 90,000 tokens). It was tried:
   // wp-scripts sets cacheGroups.default = false, so a global maxSize splits the

@@ -468,7 +468,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -480,7 +480,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -492,7 +492,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -680,7 +680,7 @@ export const themes = {
         images: {
           desktop: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -694,7 +694,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -707,7 +707,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -720,7 +720,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -735,7 +735,7 @@ export const themes = {
           ],
           tablet: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -749,7 +749,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -762,7 +762,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -775,7 +775,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -790,7 +790,7 @@ export const themes = {
           ],
           mobile: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -804,7 +804,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -817,7 +817,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -830,7 +830,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -866,7 +866,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -878,7 +878,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -890,7 +890,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1137,7 +1137,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1149,7 +1149,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1161,7 +1161,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1379,7 +1379,7 @@ export const themes = {
         images: {
           desktop: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1393,7 +1393,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1406,7 +1406,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1419,7 +1419,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1434,7 +1434,7 @@ export const themes = {
           ],
           tablet: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1448,7 +1448,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1461,7 +1461,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1474,7 +1474,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1489,7 +1489,7 @@ export const themes = {
           ],
           mobile: [
             {
-              url: assetUrl( 'images/defaults/mission-img-1-33e0a47a-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-1.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1503,7 +1503,7 @@ export const themes = {
             },
 
             {
-              url: assetUrl( 'images/defaults/mission-img-2-f0fd6777-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-2.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1516,7 +1516,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-3-bde6cb09-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-3.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1529,7 +1529,7 @@ export const themes = {
               imageGap: 15,
             },
             {
-              url: assetUrl( 'images/defaults/mission-img-4-203a62d4-3.webp' ),
+              url: assetUrl( 'images/defaults/about-mission-art-4.webp' ),
               alt: "About Us",
               width: "300",
               height: "225",
@@ -1573,7 +1573,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1585,7 +1585,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1597,7 +1597,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-premium-photo-1672116453118-59.webp' ),
+            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
