@@ -1,0 +1,570 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bpsc/comparison-table-section",
+  "version": "1.0.0",
+  "title": "Comparison Table Section",
+  "category": "section-collection",
+  "description": "Compare your offer with others or the old way with the new: columns, ticks and crosses, grouped rows, a highlighted column and buttons, in five styles.",
+  "keywords": [
+    "comparison",
+    "compare",
+    "versus",
+    "vs",
+    "table",
+    "features",
+    "section"
+  ],
+  "textdomain": "section-collection",
+  "attributes": {
+    "themeStyle": {
+      "type": "object",
+      "default": {
+        "theme": "style-1"
+      }
+    },
+    "sectionTag": {
+      "type": "string",
+      "default": "section"
+    },
+    "ariaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "content": {
+      "type": "object",
+      "default": {
+        "eyebrow": "COMPARE",
+        "heading": "Why people switch to Lumen",
+        "headingTag": "h2",
+        "desc": "Everything you need to launch a beautiful website, without the agency bill or the weekend of fiddling.",
+        "featureLabel": "What you get",
+        "yesText": "Included",
+        "noText": "Not included",
+        "partialText": "Partly",
+        "note": "Prices and features checked in December 2026."
+      }
+    },
+    "elements": {
+      "type": "object",
+      "default": {
+        "isEyebrow": true,
+        "isHeading": true,
+        "isDesc": true,
+        "isLogo": false,
+        "isBadge": true,
+        "isRowDesc": true,
+        "isButtons": true,
+        "isNote": true
+      }
+    },
+    "columns": {
+      "type": "array",
+      "default": [
+        {
+          "id": "c1",
+          "name": "Lumen",
+          "logo": {
+            "id": 0,
+            "url": ""
+          },
+          "badge": "Best value",
+          "highlight": true,
+          "btnText": "Start free",
+          "btnUrl": "",
+          "btnNewTab": false
+        },
+        {
+          "id": "c2",
+          "name": "Typical agency",
+          "logo": {
+            "id": 0,
+            "url": ""
+          },
+          "badge": "",
+          "highlight": false,
+          "btnText": "",
+          "btnUrl": "",
+          "btnNewTab": false
+        },
+        {
+          "id": "c3",
+          "name": "DIY builder",
+          "logo": {
+            "id": 0,
+            "url": ""
+          },
+          "badge": "",
+          "highlight": false,
+          "btnText": "",
+          "btnUrl": "",
+          "btnNewTab": false
+        }
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "default": [
+        {
+          "type": "group",
+          "label": "Getting started",
+          "desc": "",
+          "cells": {}
+        },
+        {
+          "type": "row",
+          "label": "Time to launch",
+          "desc": "From sign-up to a live website.",
+          "cells": {
+            "c1": {
+              "type": "text",
+              "text": "1 day"
+            },
+            "c2": {
+              "type": "text",
+              "text": "4–6 weeks"
+            },
+            "c3": {
+              "type": "text",
+              "text": "2–3 weeks"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "label": "No coding needed",
+          "desc": "",
+          "cells": {
+            "c1": {
+              "type": "yes",
+              "text": ""
+            },
+            "c2": {
+              "type": "yes",
+              "text": ""
+            },
+            "c3": {
+              "type": "partial",
+              "text": "Some"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "label": "Ready-made sections",
+          "desc": "Headers, pricing, reviews, forms and more.",
+          "cells": {
+            "c1": {
+              "type": "yes",
+              "text": "60+"
+            },
+            "c2": {
+              "type": "no",
+              "text": ""
+            },
+            "c3": {
+              "type": "partial",
+              "text": "Few"
+            }
+          }
+        },
+        {
+          "type": "group",
+          "label": "Design",
+          "desc": "",
+          "cells": {}
+        },
+        {
+          "type": "row",
+          "label": "Looks right on phones",
+          "desc": "",
+          "cells": {
+            "c1": {
+              "type": "yes",
+              "text": ""
+            },
+            "c2": {
+              "type": "yes",
+              "text": ""
+            },
+            "c3": {
+              "type": "partial",
+              "text": ""
+            }
+          }
+        },
+        {
+          "type": "row",
+          "label": "Change colours and fonts yourself",
+          "desc": "",
+          "cells": {
+            "c1": {
+              "type": "yes",
+              "text": ""
+            },
+            "c2": {
+              "type": "no",
+              "text": ""
+            },
+            "c3": {
+              "type": "yes",
+              "text": ""
+            }
+          }
+        },
+        {
+          "type": "group",
+          "label": "Support and price",
+          "desc": "",
+          "cells": {}
+        },
+        {
+          "type": "row",
+          "label": "A real person answers within an hour",
+          "desc": "",
+          "cells": {
+            "c1": {
+              "type": "yes",
+              "text": ""
+            },
+            "c2": {
+              "type": "partial",
+              "text": "Office hours"
+            },
+            "c3": {
+              "type": "no",
+              "text": ""
+            }
+          }
+        },
+        {
+          "type": "row",
+          "label": "Price per month",
+          "desc": "",
+          "cells": {
+            "c1": {
+              "type": "text",
+              "text": "$19"
+            },
+            "c2": {
+              "type": "text",
+              "text": "$1,200+"
+            },
+            "c3": {
+              "type": "text",
+              "text": "$29"
+            }
+          }
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "default": {
+        "type": "table",
+        "mobile": "stack",
+        "sticky": true,
+        "zebra": false,
+        "icons": "circle",
+        "firstColWidth": 34,
+        "headAlign": "center",
+        "gap": {
+          "desktop": "20px",
+          "tablet": "18px",
+          "mobile": "16px"
+        },
+        "contentMaxWidth": {
+          "desktop": "1080px",
+          "tablet": "100%",
+          "mobile": "100%"
+        }
+      }
+    },
+    "sectionPadding": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "88px",
+          "right": "32px",
+          "bottom": "88px",
+          "left": "32px"
+        },
+        "tablet": {
+          "top": "68px",
+          "right": "24px",
+          "bottom": "68px",
+          "left": "24px"
+        },
+        "mobile": {
+          "top": "52px",
+          "right": "16px",
+          "bottom": "52px",
+          "left": "16px"
+        }
+      }
+    },
+    "sectionMargin": {
+      "type": "object",
+      "default": {
+        "desktop": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "tablet": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        },
+        "mobile": {
+          "top": "0px",
+          "right": "0px",
+          "bottom": "0px",
+          "left": "0px"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "default": {
+        "type": "solid",
+        "color": "#F6F4EF",
+        "gradient": "linear-gradient(135deg, #F6F4EF 0%, #ECE7DD 100%)",
+        "overlayColor": "rgba(0,0,0,0)",
+        "image": {
+          "url": ""
+        },
+        "position": "center center",
+        "repeat": "no-repeat",
+        "size": "cover"
+      }
+    },
+    "accent": {
+      "type": "string",
+      "default": "#0F766E"
+    },
+    "tableStyle": {
+      "type": "object",
+      "default": {
+        "bg": "#FFFFFF",
+        "headBg": "transparent",
+        "zebraBg": "#FAF8F4",
+        "lineColor": "#EFEAE1",
+        "radius": 18,
+        "shadow": "sm",
+        "border": {
+          "width": 1,
+          "style": "solid",
+          "color": "#E7E2D8"
+        }
+      }
+    },
+    "highlightStyle": {
+      "type": "object",
+      "default": {
+        "bg": "#E8F3F1",
+        "border": "#0F766E",
+        "badgeBg": "#0F766E",
+        "badgeColor": "#FFFFFF"
+      }
+    },
+    "iconStyle": {
+      "type": "object",
+      "default": {
+        "yes": "#0F766E",
+        "no": "#B4442C",
+        "partial": "#C98A1B"
+      }
+    },
+    "eyebrowStyle": {
+      "type": "object",
+      "default": {
+        "color": "#0F766E",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 13,
+            "tablet": 13,
+            "mobile": 12
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0.08em"
+        }
+      }
+    },
+    "headingStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F2421",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 40,
+            "tablet": 34,
+            "mobile": 28
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "-0.01em"
+        }
+      }
+    },
+    "descStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4A524E",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 400,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 17,
+            "tablet": 17,
+            "mobile": 16
+          },
+          "lineHeight": "1.6",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "colNameStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F2421",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 700,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 17,
+            "tablet": 16,
+            "mobile": 15
+          },
+          "lineHeight": "1.3",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "labelStyle": {
+      "type": "object",
+      "default": {
+        "color": "#1F2421",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "cellStyle": {
+      "type": "object",
+      "default": {
+        "color": "#4A524E",
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 500,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 14
+          },
+          "lineHeight": "1.4",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "metaStyle": {
+      "type": "object",
+      "default": {
+        "color": "#6A706C"
+      }
+    },
+    "buttonStyle": {
+      "type": "object",
+      "default": {
+        "color": "#FFFFFF",
+        "bg": "#0F766E",
+        "hoverColor": "#FFFFFF",
+        "hoverBg": "#0B5C56",
+        "radius": 10,
+        "padding": {
+          "desktop": {
+            "top": "12px",
+            "right": "22px",
+            "bottom": "12px",
+            "left": "22px"
+          },
+          "tablet": {
+            "top": "11px",
+            "right": "20px",
+            "bottom": "11px",
+            "left": "20px"
+          },
+          "mobile": {
+            "top": "11px",
+            "right": "18px",
+            "bottom": "11px",
+            "left": "18px"
+          }
+        },
+        "typo": {
+          "fontCategory": "sans-serif",
+          "fontFamily": "Default",
+          "fontWeight": 600,
+          "isUploadFont": true,
+          "fontSize": {
+            "desktop": 15,
+            "tablet": 15,
+            "mobile": 15
+          },
+          "lineHeight": "1.2",
+          "textTransform": "none",
+          "letterSpace": "0"
+        }
+      }
+    },
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "html": false
+  },
+  "example": {
+    "attributes": {}
+  },
+  "editorScript": "file:../index.js",
+  "style": "file:./view.css",
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

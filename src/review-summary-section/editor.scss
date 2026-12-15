@@ -1,0 +1,57 @@
+@import "../utils/settings-spacing";
+
+.wp-block-bpsc-review-summary-section {
+	// Links never navigate inside the editor.
+	.bpsc-rs-btn,
+	.bpsc-rs-link,
+	.bpsc-rs-platform {
+		cursor: default;
+	}
+
+	.bpsc-rs-eyebrow[contenteditable],
+	.bpsc-rs-heading[contenteditable],
+	.bpsc-rs-desc[contenteditable] {
+		min-width: 40px;
+	}
+}
+
+// ── Settings sidebar ───────────────────────────────────────────────────────
+.bpsc-rs-help {
+	margin: 0;
+	color: #757575;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bpsc-rs-items .itemsPanelBody {
+	padding-bottom: 8px;
+}
+
+.bpsc-rs-item-settings {
+	> * + * {
+		margin-top: 12px;
+	}
+
+	.components-base-control {
+		margin-bottom: 0;
+	}
+}
+
+// No blue frame / focus ring after a mouse click in the sidebar; keyboard users keep it.
+// The blue border bpl-tools draws around an opened panel is the plugin's design: KEEP it.
+.bpsc-rs-settings {
+	button,
+	a,
+	[role="button"],
+	.components-button {
+		&:focus:not(:focus-visible) {
+			outline: none !important;
+			box-shadow: none !important;
+		}
+	}
+}
+
+// Space between every setting (General + Style tabs) — see src/utils/_settings-spacing.scss.
+.bpsc-rs-settings {
+	@include bpsc-settings-spacing;
+}

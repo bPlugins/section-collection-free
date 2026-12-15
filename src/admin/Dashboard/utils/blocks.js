@@ -187,6 +187,14 @@ export default [
 				docs: ``,
 				status: 'published'
 			},
+			{
+				name: 'bpsc/review-summary-section',
+				title: 'Review Summary Section',
+				icon: blockIcons['bpsc/review-summary-section'] || sectionIcon,
+				demo: ``,
+				docs: ``,
+				status: 'published'
+			},
 		]
 	},
 	{
@@ -233,6 +241,14 @@ export default [
 				name: 'bpsc/pricing-toggle-section',
 				title: 'Pricing Toggle Section',
 				icon: blockIcons['bpsc/pricing-toggle-section'] || sectionIcon,
+				demo: ``,
+				docs: ``,
+				status: 'published'
+			},
+			{
+				name: 'bpsc/comparison-table-section',
+				title: 'Comparison Table Section',
+				icon: blockIcons['bpsc/comparison-table-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
 				status: 'published'

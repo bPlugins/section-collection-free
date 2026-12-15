@@ -11,8 +11,11 @@ import { Toaster } from 'react-hot-toast';
 // import { freemius, pricingInfo } from './utils/data2';
 // import Settings from './Pages/Settings/Settings';
 import Layout from './Layout/Layout';
-import Pricing from '../../../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
+// The Base components take the plan data as a prop: the WordPress.org build ships it
+// (utils/product.json, refreshed by bin/product-data.js) instead of fetching it from api.bplugins.com.
+import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+import product from './utils/product.json';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Blocks from '../../../../bpl-tools/Admin/Blocks';
 // Own copy of the bpl-tools Demos page: demos open in a new tab, nothing is framed.
@@ -23,7 +26,6 @@ import { pricingInfo, demoInfo } from './utils/data';
 import { useEffect, useRef, useState } from 'react';
 import { useWPAjax, useWPOptionQuery } from '../../../../bpl-tools/hooks';
 import blocks from './utils/blocks';
-import ProModal from '../Components/ProModal';
 import ProBlocks from './Pages/ProBlocks/ProBlocks';
 
 const dataFetched = new CustomEvent('dataFetched');
@@ -127,15 +129,14 @@ const Dashboard = (props) => {
 				<Route path='welcome' element={<Welcome {...props} allBlocks={allBlocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />} />
 				<Route path='blocks' element={<>
 					<Blocks {...props} pageTitle={`All Sections (${totalBlocksCount})`} allBlocks={allBlocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
-					<ProModal />
 				</>} />
 				<Route path='demos' element={<Demos {...props} demoInfo={demoInfo} />} />
 				<Route path='pro-blocks' element={<ProBlocks {...props} />} />
 				<Route
 					path="feature-comparison"
-					element={<FeatureCompare plans={["free", "pro"]} {...props} />}
+					element={<FeatureCompare plans={["free", "pro"]} {...props} product={product} />}
 				/>
-				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} />} />
+				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={product} />} />
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 				{/* <Route path='*' element={<Navigate to='welcome' replace />} /> */}

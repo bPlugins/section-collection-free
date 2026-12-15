@@ -358,7 +358,7 @@ if ( ! class_exists( 'BPSCSiteBanner' ) ) {
 				$selector = self::default_selector();
 			}
 			// Hidden until moved under the header, so it never jumps; shown in place if the header is not found or JS is off.
-			echo '<div id="bpsc-ipb-site" class="bpsc-ipb-site" style="display:none">' . $html . '</div><noscript><style>#bpsc-ipb-site{display:block!important}</style></noscript>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output, escaped in render.php.
+			echo '<div id="bpsc-ipb-site" class="bpsc-ipb-site" style="display:none">' . $html . '</div><noscript><style>#bpsc-ipb-site{display:block!important}</style></noscript>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_block() output of this plugin's own dynamic block (like the_content): every value is escaped late in src/inner-page-banner-section/render.php; it holds a style tag, SVG icons and JSON-LD that kses would strip.
 			// Move it the moment the parser creates the header element (MutationObserver callbacks run before the
 			// next paint), so the page never renders without it and nothing shifts. The parser then adds the rest
 			// of the page after the banner. DOMContentLoaded is only the fallback (header not found: show in place).

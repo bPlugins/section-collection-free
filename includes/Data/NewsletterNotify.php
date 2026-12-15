@@ -33,6 +33,23 @@ if ( ! class_exists( 'BPSCNewsletterNotify' ) ) {
 		}
 
 		/**
+		 * Whether a block on this post may send notifications to its own custom recipient.
+		 * Only a published (or private) post qualifies: only users who may publish can put a post
+		 * there, so a draft or a preview by e.g. a Contributor can never point the mail elsewhere;
+		 * it falls back to the site admin. Non-post contexts (site templates, widgets) are kept.
+		 *
+		 * @param int $post_id Post the block renders in (0 = none).
+		 * @return bool
+		 */
+		public static function canUseRecipient( $post_id ) {
+			$post = $post_id ? get_post( (int) $post_id ) : null;
+			if ( ! $post || in_array( $post->post_type, [ 'wp_template', 'wp_template_part' ], true ) ) {
+				return true;
+			}
+			return in_array( $post->post_status, [ 'publish', 'private' ], true );
+		}
+
+		/**
 		 * Store (or drop) the notification settings for a form. Called from the
 		 * block's render.php; writes only when something changed.
 		 *

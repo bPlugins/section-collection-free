@@ -67,6 +67,8 @@ import './contact-form-section'
 import './inner-page-banner-section'
 import './latest-posts-section'
 import './gallery-section'
+import './review-summary-section'
+import './comparison-table-section'
 import './product-grid-section'
 import './donation-campaign-section'
 

@@ -2,6 +2,47 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const path = require("path");
+const webpack = require("webpack");
+
+// WP.org REM-1: every import of bpl-tools/utils/getCSS.js (ours and bpl-tools' own) gets
+// src/utils/safeGetCSS.js instead, which never makes a Google Fonts link for a generic family
+// such as "sans-serif". bpl-tools is not edited; only safeGetCSS.js itself imports the original.
+const SAFE_GET_CSS = path.resolve(__dirname, "src/utils/safeGetCSS.js");
+const safeGetCSS = new webpack.NormalModuleReplacementPlugin(
+  /bpl-tools[\\/]utils[\\/]getCSS\.js$/,
+  (resource) => {
+    const issuer = (resource.contextInfo && resource.contextInfo.issuer) || "";
+    if (path.resolve(issuer).toLowerCase() === SAFE_GET_CSS.toLowerCase() || !resource.createData || !resource.createData.resource) {
+      return;
+    }
+    const d = resource.createData;
+    const orig = d.resource;
+    // webpack identifies a module by its request strings, so swap those too (keeps any loaders in front).
+    ["request", "userRequest"].forEach((k) => {
+      if (typeof d[k] === "string") d[k] = d[k].split(orig).join(SAFE_GET_CSS);
+    });
+    d.resource = SAFE_GET_CSS;
+    d.context = path.dirname(SAFE_GET_CSS);
+  }
+);
+
+// bpl-tools 2.x turns Google Fonts OFF unless the plugin turns them on, separately in every bundle.
+// Put src/utils/googleFontsOn.js at the START of every entry (editor bundles, each block's view script,
+// and any bundle added later), so a Google font the user picked keeps loading as it did up to 2.1.0.
+// Same as section-collection-pro.
+const GOOGLE_FONTS_ON = "./src/utils/googleFontsOn.js";
+const withGoogleFonts = (entries) =>
+  Object.fromEntries(
+    Object.entries(entries).map(([name, value]) => {
+      if (typeof value === "string") return [name, [GOOGLE_FONTS_ON, value]];
+      if (Array.isArray(value)) return [name, [GOOGLE_FONTS_ON, ...value]];
+      if (value && value.import) {
+        const imp = Array.isArray(value.import) ? value.import : [value.import];
+        return [name, { ...value, import: [GOOGLE_FONTS_ON, ...imp] }];
+      }
+      return [name, value];
+    })
+  );
 
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
@@ -14,25 +55,14 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
-// wordpress.org: no Pro-lock styling in the free plugin. The shared bpl-tools
-// stylesheet carries rules for the "Pro" label next to locked controls and the
-// premium notice; this plugin never renders those classes, so their selectors
-// are dropped from the built CSS (a rule left with no selector is removed).
-// Same approach as Alert Box Block, until bpl-tools itself changes.
+// wordpress.org: no Pro-lock styling in the free plugin. bpl-tools 2.3.0 keeps
+// .labelPro and the Pro badges inside ProControls (not used here), but its
+// Components/Notice/style.scss still carries .bPlNotice.premium. This plugin
+// never renders that class, so its selectors are dropped from the built CSS
+// (a rule left with no selector is removed). The notice-hiding and Google
+// Fonts @import parts this step used to have were removed: bpl-tools 2.0.1+
+// no longer ships either. Remove this step once bpl-tools drops the rule.
 const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge)\b|\.bPlNotice\.premium\b/;
-// wordpress.org: the dashboard must not hide other plugins' or core admin
-// notices. bpl-tools/Admin/style.scss hides every .notice (and the Freemius
-// ones) on any page that loads the dashboard CSS. Only these exact, unscoped
-// selectors go; notice styling scoped inside the dashboard stays.
-const HIDE_NOTICES_SELECTOR = /^(\.notice|\.fs-notice|\.fs-has-title|\.fs_notice_board|div\.fs-notice\.(promotion|success|updated))$/;
-const STRIP_SELECTOR = (sel) => PRO_LOCK_SELECTOR.test(sel) || HIDE_NOTICES_SELECTOR.test(sel.trim());
-// wordpress.org: the admin screens load no fonts from Google that the user
-// never chose. bpl-tools/Admin/style.scss starts with an @import of Lato and
-// Roboto from fonts.googleapis.com; drop remote @imports from the admin CSS
-// (admin-*.css) so the dashboard uses the system fonts in its font stacks
-// (same as Alert Box and Parallax). Block stylesheets are not touched here.
-const REMOTE_IMPORT = /^(url\()?\s*['"]?(https?:)?\/\//i;
-const isAdminCss = (name) => /(^|\/)admin-[^/]*\.css$/.test(name);
 class StripProLockCSS {
   apply(compiler) {
     const { Compilation, sources } = compiler.webpack;
@@ -44,25 +74,14 @@ class StripProLockCSS {
           for (const name of Object.keys(assets)) {
             if (!name.endsWith(".css")) continue;
             const css = assets[name].source().toString();
-            if (!PRO_LOCK_SELECTOR.test(css) && !/notice/.test(css) && !(isAdminCss(name) && /@import/.test(css))) continue;
+            if (!PRO_LOCK_SELECTOR.test(css)) continue;
             const root = postcss.parse(css);
-            let changed = false;
-            if (isAdminCss(name)) {
-              root.walkAtRules("import", (at) => {
-                if (REMOTE_IMPORT.test(at.params.trim())) {
-                  at.remove();
-                  changed = true;
-                }
-              });
-            }
             root.walkRules((rule) => {
-              const keep = rule.selectors.filter((sel) => !STRIP_SELECTOR(sel));
+              const keep = rule.selectors.filter((sel) => !PRO_LOCK_SELECTOR.test(sel));
               if (keep.length === rule.selectors.length) return;
-              changed = true;
               if (!keep.length) rule.remove();
               else rule.selectors = keep;
             });
-            if (!changed) continue;
             root.walkAtRules((at) => {
               if (at.nodes && !at.nodes.length) at.remove();
             });
@@ -101,6 +120,16 @@ class GuardAssetPhp {
 
 module.exports = {
   ...defaultConfig,
+  // Never bundle a copy of React's JSX runtime (Plugin Check error
+  // "inlines react/jsx-runtime"): send it to wp.element instead. See the shim.
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: {
+      ...( defaultConfig.resolve && defaultConfig.resolve.alias ),
+      "react/jsx-runtime$": path.resolve(__dirname, "build-tools/jsx-runtime-shim.js"),
+      "react/jsx-dev-runtime$": path.resolve(__dirname, "build-tools/jsx-runtime-shim.js"),
+    },
+  },
   // Let webpack tree-shake UNUSED bpl-tools COMPONENTS out of each bundle. The
   // shared library has no `sideEffects` field, so webpack otherwise keeps every
   // component (e.g. the heavy Ace-based CustomCodeEditor) even in bundles that
@@ -164,7 +193,7 @@ module.exports = {
         },
       },
       // wordpress.org: no premium/licence branches in this plugin. The bpl-tools
-      // dashboard components (and the dashboard/Template Library code that
+      // dashboard components (and the dashboard code that
       // feeds them) branch on an `isPremium` flag that is always false here;
       // the loader makes it a constant so the minifier drops those branches
       // (build-tools/strip-premium-loader.js, same as Alert Box Block).
@@ -183,18 +212,17 @@ module.exports = {
       },
     ],
   },
-  entry: {
+  entry: withGoogleFonts({
     ...defaultConfig.entry(),
     advanced: "../bpl-tools/Advanced/style.js",
     "admin-dashboard": "./src/admin/dashboard.js",
     "admin-submissions": "./src/admin/Submissions/index.js",
-    "template-library": "./src/backend/template-library.js",
     // Lead Quiz is a FREE section with its own self-contained editor bundle
     // (kept out of the shared `index` bundle so its quiz-engine code only loads
     // on pages that use it). Builds to build/lead-quiz-section/.
     "lead-quiz-section/index": "./src/lead-quiz-section/index.js",
-  },
-  plugins: [...plugins, new ESLintPlugin(), new StripProLockCSS(), new GuardAssetPhp()],
+  }),
+  plugins: [...plugins, safeGetCSS, new ESLintPlugin(), new StripProLockCSS(), new GuardAssetPhp()],
   // DO NOT add a global splitChunks maxSize here to satisfy the wordpress.org
   // automated review (it caps a JS source LINE at 90,000 tokens). It was tried:
   // wp-scripts sets cacheGroups.default = false, so a global maxSize splits the

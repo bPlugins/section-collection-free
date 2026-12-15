@@ -2,19 +2,33 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $id = wp_unique_id( 'bBlocksAboutUs-' );
 
-// 2.0.15: Style 4's pictures pointed at another site (pixellyo.com) where they no longer exist, so the page showed
-// broken images — pages that saved those addresses now get the same pictures, bundled with the plugin.
-$bpsc_about_images = array(
-	'https://pixellyo.com/nextai/html/assets/img/mission-img-1.png' => BPSC_DIR_URL . 'assets/images/defaults/mission-img-1-33e0a47a-3.webp',
-	'https://pixellyo.com/nextai/html/assets/img/mission-img-2.png' => BPSC_DIR_URL . 'assets/images/defaults/mission-img-2-f0fd6777-3.webp',
-	'https://pixellyo.com/nextai/html/assets/img/mission-img-3.png' => BPSC_DIR_URL . 'assets/images/defaults/mission-img-3-bde6cb09-3.webp',
-	'https://pixellyo.com/nextai/html/assets/img/mission-img-4.png' => BPSC_DIR_URL . 'assets/images/defaults/mission-img-4-203a62d4-3.webp',
+// Pictures that were replaced, matched by the end of the saved address so it works on any site URL:
+// - Style 4's "mission" pictures first pointed at another site (pixellyo.com, gone; bundled in 2.0.15). They came
+//   from a commercial HTML template, so 2.1.1 replaces them with our own drawings.
+// - 2.1.1: the presets' mountain background was an Unsplash+ photo (paid licence, can't ship).
+$bpsc_about_replaced = array(
+	'assets/img/mission-img-1.png'                                        => 'assets/images/defaults/about-mission-art-1.webp',
+	'assets/img/mission-img-2.png'                                        => 'assets/images/defaults/about-mission-art-2.webp',
+	'assets/img/mission-img-3.png'                                        => 'assets/images/defaults/about-mission-art-3.webp',
+	'assets/img/mission-img-4.png'                                        => 'assets/images/defaults/about-mission-art-4.webp',
+	'assets/images/defaults/mission-img-1-33e0a47a-3.webp'                => 'assets/images/defaults/about-mission-art-1.webp',
+	'assets/images/defaults/mission-img-2-f0fd6777-3.webp'                => 'assets/images/defaults/about-mission-art-2.webp',
+	'assets/images/defaults/mission-img-3-bde6cb09-3.webp'                => 'assets/images/defaults/about-mission-art-3.webp',
+	'assets/images/defaults/mission-img-4-203a62d4-3.webp'                => 'assets/images/defaults/about-mission-art-4.webp',
+	'assets/images/defaults/unsplash-premium-photo-1672116453118-59.webp' => 'assets/images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp',
 );
 array_walk_recursive(
 	$attributes,
-	function ( &$value ) use ( $bpsc_about_images ) {
-		if ( is_string( $value ) && isset( $bpsc_about_images[ $value ] ) ) {
-			$value = $bpsc_about_images[ $value ];
+	function ( &$value ) use ( $bpsc_about_replaced ) {
+		if ( ! is_string( $value ) ) {
+			return;
+		}
+		foreach ( $bpsc_about_replaced as $bpsc_old => $bpsc_new ) {
+			$bpsc_len = strlen( $bpsc_old );
+			if ( strlen( $value ) >= $bpsc_len && substr( $value, -$bpsc_len ) === $bpsc_old ) {
+				$value = BPSC_DIR_URL . $bpsc_new;
+				return;
+			}
 		}
 	}
 );

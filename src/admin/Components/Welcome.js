@@ -3,7 +3,7 @@ import { withSelect } from '@wordpress/data';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
-import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
+import ProAds from './ProAds';
 import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
