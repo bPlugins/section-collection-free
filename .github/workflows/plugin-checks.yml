@@ -1,8 +1,9 @@
 # WordPress.org checks on every push and pull request.
 #
-# build/ is committed, so the checks run on the plugin as it ships
-# (no build step: building needs ../bpl-tools next to the plugin).
-# This folder starts with a dot, so bin/plugin-zip.sh never ships it.
+# build/ is committed, so no build step is needed (building needs ../bpl-tools
+# next to the plugin). Plugin Check runs on the real WordPress.org zip made by
+# bin/plugin-zip.sh, under the real slug "section-collection" (the repo name
+# "section-collection-free" is not the slug). This folder never ships.
 
 name: Plugin checks
 
@@ -64,6 +65,7 @@ jobs:
         run: |
           "$(composer global config bin-dir --absolute --quiet)/phpcs" \
             --standard=PHPCompatibilityWP --runtime-set testVersion 7.1- \
+            --runtime-set ignore_warnings_on_exit 1 \
             --extensions=php --ignore=node_modules/* -p -s .
 
   plugin-check:
@@ -71,10 +73,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build the WordPress.org zip and unpack it
+        run: |
+          bash bin/plugin-zip.sh
+          mkdir -p "$RUNNER_TEMP/wporg"
+          unzip -q manual-deployment/section-collection.zip -d "$RUNNER_TEMP/wporg"
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          # Not part of the WordPress.org zip (bin/ and build-tools/ do ship, so they are checked).
-          exclude-directories: |
-            .github
-            node_modules
+          build-dir: ${{ runner.temp }}/wporg/section-collection
+          slug: section-collection

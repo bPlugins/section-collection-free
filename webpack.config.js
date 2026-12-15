@@ -120,6 +120,16 @@ class GuardAssetPhp {
 
 module.exports = {
   ...defaultConfig,
+  // Never bundle a copy of React's JSX runtime (Plugin Check error
+  // "inlines react/jsx-runtime"): send it to wp.element instead. See the shim.
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: {
+      ...( defaultConfig.resolve && defaultConfig.resolve.alias ),
+      "react/jsx-runtime$": path.resolve(__dirname, "build-tools/jsx-runtime-shim.js"),
+      "react/jsx-dev-runtime$": path.resolve(__dirname, "build-tools/jsx-runtime-shim.js"),
+    },
+  },
   // Let webpack tree-shake UNUSED bpl-tools COMPONENTS out of each bundle. The
   // shared library has no `sideEffects` field, so webpack otherwise keeps every
   // component (e.g. the heavy Ace-based CustomCodeEditor) even in bundles that
