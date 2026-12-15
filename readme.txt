@@ -94,8 +94,8 @@ Section Collection includes a variety of commonly used page building blocks and 
 - Inner Page Banner Section - [Live Demo](https://sectionswp.com/demo/inner-page-banner-section/) | [Demo Video](https://youtu.be/5PHT6fCNAss)
 - Blog Posts Section - [Live Demo](https://sectionswp.com/demo/latest-posts-section/) | [Demo Video](https://youtu.be/gSk7nieJ7Kk)
 - Gallery Section - [Live Demo](https://sectionswp.com/demo/gallery-section/) | [Demo Video](https://youtu.be/NH3m_huTZrs)
-- Review Summary Section
-- Comparison Table Section
+- Review Summary Section - [Live Demo](https://sectionswp.com/demo/review-summary-section/)
+- Comparison Table Section - [Live Demo](https://sectionswp.com/demo/comparison-table-section/)
 - Product Grid Section (needs WooCommerce) - [Live Demo](https://sectionswp.com/demo/product-grid-section/)
 
 This collection works as a simple WordPress section block library, helping you add reusable structures to any layout.
