@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, templates, landing page, page builder
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -208,7 +208,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-* Source for this release (2.1.1): https://github.com/bPlugins/section-collection-free/tree/v2.1.1
+* Source for this release (2.1.2): https://github.com/bPlugins/section-collection-free/tree/v2.1.2
 * Repository: https://github.com/bPlugins/section-collection-free
 
 The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
@@ -218,7 +218,7 @@ Some editor controls and dashboard components come from bpl-tools, our shared op
 To build the plugin yourself (Node.js 18 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.1 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone --branch v2.1.2 https://github.com/bPlugins/section-collection-free.git section-collection`
    `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `section-collection` folder, run `npm install` and then `npm run build`.
 
@@ -286,6 +286,9 @@ Learn how to get the most out of Section Collection.
 Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
+
+= 2.1.2 - 17 December, 2026 =
+* Fixed: gradient backgrounds with a photo in them (for example a dark overlay on a picture) show again. Since 2.1.1 the whole background of such a section disappeared; the photo address is now checked on its own and the background is kept. Comparison Table, Gallery, Product Grid and Review Summary now show such backgrounds on the published page too, the same as in the editor.
 
 = 2.1.1 - 15 December, 2026 =
 * Added a new Review Summary section (free): your average rating with star bars from 5 to 1, a "recommend" line, optional rating by aspect (quality, service, value…) and badges for review platforms such as Google or Trustpilot, next to review cards with photo or initials, stars, date, title and a Verified badge. Visitors click a star bar to read only those reviews (it works in the editor too), and a "Show more" button pages long lists. The average works itself out from the number of reviews per star, or you type it in. Four layouts (split, stacked, compact strip, dashboard), card or quote design, masonry, and five styles. Every review is printed by the server, so search engines see them.
@@ -590,6 +593,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 
 == Upgrade Notice ==
+
+= 2.1.2 - 17 December, 2026 =
+* Bug fix: gradient backgrounds with a photo in them show again.
 
 = 2.1.1 - 15 December, 2026 =
 * Two new free sections (Review Summary and Comparison Table), plus security and privacy fixes. The Template Library is removed from the free plugin; pages built from it keep working.

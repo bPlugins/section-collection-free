@@ -9,6 +9,13 @@
 // Fix / Fixed / Remove.
 export const changeLog = [
 	{
+		version: '2.1.2 - 17 December, 2026',
+		type: 'update',
+		list: [
+			'<strong>Fixed:</strong> Gradient backgrounds with a photo in them (such as a dark overlay on a picture) show again.'
+		],
+	},
+	{
 		version: '2.1.1 - 15 December, 2026',
 		type: 'new',
 		list: [
@@ -29,13 +36,5 @@ export const changeLog = [
 			'<strong>Improve:</strong> The dashboard no longer hides other admin notices or loads Google Fonts, and demos open in a new tab.',
 			'<strong>Remove:</strong> The Black Friday deal page, offer card and Plugins-page link (the sale has ended).'
 		],
-	},
-	{
-		version: '2.0.19 - 2 December, 2026',
-		type: 'new',
-		list: [
-			'<strong>New:</strong> Product Grid Section (free, needs WooCommerce) — shows your store products as a card grid with image (optional hover image), sale and out-of-stock badges, category, title, star rating, price, short description and a working Add to cart button. Pick latest, featured, on sale, best selling, top rated, a category or hand-picked products, set columns per device, and choose from five styles. The section only appears when WooCommerce is active.',
-			'<strong>New:</strong> Black Friday deal page under Section Collection (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied.'
-		],
-	},
+	}
 ];

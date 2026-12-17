@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/background-helpers.php';
+
 /** Accept hex / rgb(a) / hsl(a) / named colours / theme palette variables only. */
 function bpsc_ct_color( $value, $fallback = '' ) {
 	$value = is_scalar( $value ) ? trim( (string) $value ) : '';
@@ -167,7 +169,9 @@ function bpsc_ct_background_css( $bg ) {
 		if ( preg_match( '/^(repeating-)?(linear|radial|conic)-gradient\([a-z0-9#%.,()\s-]+\)$/i', $gradient ) ) {
 			return 'background:' . $gradient . ';';
 		}
-		return '';
+		// A gradient with a photo in it (e.g. a dark overlay on a picture), checked url by url.
+		$with_images = bpsc_gradient_with_images( $gradient );
+		return '' !== $with_images ? 'background:' . $with_images . ';' : '';
 	}
 
 	if ( 'image' === $type ) {
