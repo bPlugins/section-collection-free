@@ -289,6 +289,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 = 2.1.2 - 17 December, 2026 =
 * Fixed: gradient backgrounds with a photo in them (for example a dark overlay on a picture) show again. Since 2.1.1 the whole background of such a section disappeared; the photo address is now checked on its own and the background is kept. Comparison Table, Gallery, Product Grid and Review Summary now show such backgrounds on the published page too, the same as in the editor.
+* Security: links in Awards & Recognition, Food Menu, Press Mentions, Project Portfolio, ROI Calculator and Tabbed Feature Showcase accept only web, email, phone and relative links (no javascript: or data: links, also when hidden with tabs or line breaks).
 
 = 2.1.1 - 15 December, 2026 =
 * Added a new Review Summary section (free): your average rating with star bars from 5 to 1, a "recommend" line, optional rating by aspect (quality, service, value…) and badges for review platforms such as Google or Trustpilot, next to review cards with photo or initials, stars, date, title and a Verified badge. Visitors click a star bar to read only those reviews (it works in the editor too), and a "Show more" button pages long lists. The average works itself out from the number of reviews per star, or you type it in. Four layouts (split, stacked, compact strip, dashboard), card or quote design, masonry, and five styles. Every review is printed by the server, so search engines see them.
@@ -595,7 +596,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 == Upgrade Notice ==
 
 = 2.1.2 - 17 December, 2026 =
-* Bug fix: gradient backgrounds with a photo in them show again.
+* Bug fix: gradient backgrounds with a photo in them show again. Security: safer links in six sections.
 
 = 2.1.1 - 15 December, 2026 =
 * Two new free sections (Review Summary and Comparison Table), plus security and privacy fixes. The Template Library is removed from the free plugin; pages built from it keep working.

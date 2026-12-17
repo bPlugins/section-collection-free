@@ -12,7 +12,8 @@ export const changeLog = [
 		version: '2.1.2 - 17 December, 2026',
 		type: 'update',
 		list: [
-			'<strong>Fixed:</strong> Gradient backgrounds with a photo in them (such as a dark overlay on a picture) show again.'
+			'<strong>Fixed:</strong> Gradient backgrounds with a photo in them (such as a dark overlay on a picture) show again.',
+			'<strong>Fixed:</strong> Security: links in six sections accept only web, email, phone and relative links.'
 		],
 	},
 	{

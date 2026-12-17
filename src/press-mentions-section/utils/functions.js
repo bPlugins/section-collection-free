@@ -30,9 +30,6 @@ export const genId = ( prefix = 'item' ) =>
 /**
  * Sanitise a href value — block javascript: protocol URLs.
  */
-export const safeHref = ( url ) => {
-	if ( ! url ) return '#';
-	const trimmed = url.trim().toLowerCase();
-	if ( trimmed.startsWith( 'javascript:' ) ) return '#';
-	return url;
-};
+// Shared link check (src/utils/security.js): only http, https, mailto, tel or relative links;
+// javascript:, data: and the like (also with hidden tabs or newlines) become '#'.
+export { safeHref } from '../../utils/security';
