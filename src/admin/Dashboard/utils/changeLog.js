@@ -9,9 +9,10 @@
 // Fix / Fixed / Remove.
 export const changeLog = [
 	{
-		version: '2.1.2 - 17 December, 2026',
+		version: '2.1.2 - 18 December, 2026',
 		type: 'update',
 		list: [
+			'<strong>Improve:</strong> Footer section links (such as Privacy Policy and Refund Policy) are now in the page HTML, so search engines and AI shopping crawlers find them.',
 			'<strong>Fixed:</strong> Gradient backgrounds with a photo in them (such as a dark overlay on a picture) show again.',
 			'<strong>Fixed:</strong> Security: links in six sections accept only web, email, phone and relative links.'
 		],

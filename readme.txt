@@ -287,7 +287,8 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
 
-= 2.1.2 - 17 December, 2026 =
+= 2.1.2 - 18 December, 2026 =
+* Improved: the Footer section's links and text are now also in the page HTML sent by the server, so search engines, AI shopping crawlers and tools such as WooCommerce's store checker find links like Privacy Policy and Refund Policy. The footer looks and works exactly as before.
 * Fixed: gradient backgrounds with a photo in them (for example a dark overlay on a picture) show again. Since 2.1.1 the whole background of such a section disappeared; the photo address is now checked on its own and the background is kept. Comparison Table, Gallery, Product Grid and Review Summary now show such backgrounds on the published page too, the same as in the editor.
 * Security: links in Awards & Recognition, Food Menu, Press Mentions, Project Portfolio, ROI Calculator and Tabbed Feature Showcase accept only web, email, phone and relative links (no javascript: or data: links, also when hidden with tabs or line breaks).
 
@@ -595,7 +596,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Upgrade Notice ==
 
-= 2.1.2 - 17 December, 2026 =
+= 2.1.2 - 18 December, 2026 =
 * Bug fix: gradient backgrounds with a photo in them show again. Security: safer links in six sections.
 
 = 2.1.1 - 15 December, 2026 =
