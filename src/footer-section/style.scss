@@ -407,3 +407,19 @@
 // Theme-proof link reset (OceanWP and other themes underline every content link) — see src/utils/_theme-link-reset.scss.
 @import "../utils/theme-link-reset";
 @include bpsc-theme-link-reset( '.wp-block-bpsc-footer-section', (), () );
+
+// Plain-HTML copy of the footer's text and links, printed by render.php for
+// crawlers that do not run JavaScript. React replaces it on mount; until then it
+// is visually hidden (not display:none) so nothing flashes or shifts.
+.wp-block-bpsc-footer-section .bpsc-footer-ssr {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
