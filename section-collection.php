@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires at least: 6.2
@@ -37,7 +37,7 @@ $bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])
 // Real plugin version (for display). BPSC_VERSION is the asset cache-bust token: the plugin version, or on a
 // local dev host the time of the last build (the build folder is recreated by every build), so browsers
 // reload changed builds there and keep caching otherwise.
-define( 'BPSC_PLUGIN_VERSION', '2.1.1' );
+define( 'BPSC_PLUGIN_VERSION', '2.1.2' );
 define( 'BPSC_VERSION', $bpsc_is_local && is_dir( __DIR__ . '/build' ) ? BPSC_PLUGIN_VERSION . '.' . filemtime( __DIR__ . '/build' ) : BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );

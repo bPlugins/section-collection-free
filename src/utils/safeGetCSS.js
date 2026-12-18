@@ -7,7 +7,16 @@
 //
 // webpack.config.js points every import of bpl-tools/utils/getCSS.js (from our code and from bpl-tools
 // itself) at this file; bpl-tools is never edited. Only this file imports the original.
-import { getTypoCSS as bplGetTypoCSS } from '../../../bpl-tools/utils/getCSS';
+//
+// It also fixes getBackgroundCSS for gradients that contain image url()s (2.1.2). bpl-tools 2.3.1 cleans
+// every CSS value and drops any value that contains url(). A gradient background such as
+//   linear-gradient(…), url(https://…/photo.jpg) center / cover no-repeat
+// (a dark overlay on a photo) was saved by real users and worked up to 2.1.0; with 2.3.1 the whole
+// background disappeared. Here each url() is checked on its own (http, https or relative only; quotes,
+// brackets and backslashes removed), the rest of the value still goes through the bpl-tools cleaner, and
+// the safe urls are put back. Anything else is left to bpl-tools as it is. Same fix as Pro 2.1.1.
+import { getTypoCSS as bplGetTypoCSS, getBackgroundCSS as bplGetBackgroundCSS } from '../../../bpl-tools/utils/getCSS';
+import { sanitizeCSSValue, sanitizeURL } from '../../../bpl-tools/utils/common';
 
 export * from '../../../bpl-tools/utils/getCSS';
 
@@ -26,4 +35,46 @@ export const getTypoCSS = ( selector, typo, isFamily = true ) => {
 	}
 
 	return css;
+};
+
+const safeImageUrl = ( raw ) => {
+	const url = sanitizeURL( String( raw || '' ), [ 'http:', 'https:' ] );
+	if ( ! url || ( /^[a-z][a-z0-9+.-]*:/i.test( url ) && ! /^https?:/i.test( url ) ) ) {
+		return '';
+	}
+	return url.replace( /['"()\\\s]/g, '' );
+};
+
+// A gradient value with image url()s, cleaned; '' when it can't be kept.
+export const cleanGradientWithImages = ( value ) => {
+	if ( 'string' !== typeof value || ! /url\s*\(/i.test( value ) ) {
+		return '';
+	}
+	const urls = [];
+	const masked = value.replace( /url\(\s*(['"]?)([^'"()]*)\1\s*\)/gi, ( match, quote, url ) => {
+		const safe = safeImageUrl( url );
+		if ( ! safe ) {
+			return 'none';
+		}
+		urls.push( safe );
+		return `bpscimg${ urls.length - 1 }x`;
+	} );
+	const clean = sanitizeCSSValue( masked );
+	if ( ! clean ) {
+		return '';
+	}
+	return clean.replace( /bpscimg(\d+)x/g, ( match, i ) => `url('${ urls[ i ] }')` );
+};
+
+export const getBackgroundCSS = ( bg, isSolid = true, isGradient = true, isImage = true ) => {
+	const { type = 'solid', gradient } = bg || {};
+
+	if ( 'gradient' === type && isGradient ) {
+		const withImages = cleanGradientWithImages( gradient );
+		if ( withImages ) {
+			return `background: ${ withImages };`;
+		}
+	}
+
+	return bplGetBackgroundCSS( bg, isSolid, isGradient, isImage );
 };
