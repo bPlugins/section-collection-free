@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, templates, landing page, page builder
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -208,7 +208,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-* Source for this release (2.1.2): https://github.com/bPlugins/section-collection-free/tree/v2.1.2
+* Source for this release (2.1.3): https://github.com/bPlugins/section-collection-free/tree/v2.1.3
 * Repository: https://github.com/bPlugins/section-collection-free
 
 The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
@@ -218,7 +218,7 @@ Some editor controls and dashboard components come from bpl-tools, our shared op
 To build the plugin yourself (Node.js 18 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.2 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone --branch v2.1.3 https://github.com/bPlugins/section-collection-free.git section-collection`
    `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `section-collection` folder, run `npm install` and then `npm run build`.
 
@@ -286,6 +286,11 @@ Learn how to get the most out of Section Collection.
 Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
+
+= 2.1.3 - 19 December, 2026 =
+* Improved: every section that is drawn in the browser now also puts its headings, text and links in the page HTML sent by the server, the same as the Footer in 2.1.2. Search engines, AI shopping crawlers and link checkers now read the whole section. Sections look and work exactly as before, and existing pages get this without being saved again.
+* Fixed: Carousel Testimonial and Money Back Guarantee Card no longer show "This block contains unexpected or invalid content" after a user who may not post raw HTML (for example an Author, or an Editor on multisite) saves the page. Pages saved with earlier versions stay valid.
+* Security: the Storytelling and Resource Download section headings are cleaned before they are shown.
 
 = 2.1.2 - 18 December, 2026 =
 * Improved: the Footer section's links and text are now also in the page HTML sent by the server, so search engines, AI shopping crawlers and tools such as WooCommerce's store checker find links like Privacy Policy and Refund Policy. The footer looks and works exactly as before.
@@ -595,6 +600,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 
 == Upgrade Notice ==
+
+= 2.1.3 - 19 December, 2026 =
+* Search engines and AI crawlers now read the text and links of every section, and an editor fix for Authors.
 
 = 2.1.2 - 18 December, 2026 =
 * Bug fix: gradient backgrounds with a photo in them show again. Security: safer links in six sections.

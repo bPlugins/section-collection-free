@@ -12,6 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
 
 $bpsc_dc_id    = wp_unique_id( 'bpscDonationCampaignSection-' );
 $bpsc_dc_attrs = is_array( $attributes ) ? $attributes : [];
@@ -65,5 +66,52 @@ foreach ( [ 'raised', 'goal', 'donors', 'daysLeft' ] as $bpsc_dc_key ) {
 		$bpsc_dc_attrs['content'][ $bpsc_dc_key ] = max( 0, (float) $bpsc_dc_attrs['content'][ $bpsc_dc_key ] );
 	}
 }
+
+// 2.1.3: plain-HTML copy of the Donation Campaign for crawlers (React replaces it on mount).
+$bpsc_ssr_map = array(
+	array( 'tag' => 'p', 'text' => 'content.eyebrow', 'if' => 'elements.isEyebrow' ),
+	array( 'tag' => 'h2', 'text' => 'content.heading', 'if' => 'elements.isHeading' ),
+	array( 'tag' => 'p', 'text' => 'content.description', 'if' => 'elements.isDescription' ),
+	array(
+		'if'    => 'elements.isMeter',
+		'nodes' => array(
+			array( 'tag' => 'p', 'text' => array( 'content.currency', 'content.raised', 'content.raisedLabel' ), 'if' => 'content.currencyPosition!=after' ),
+			array( 'tag' => 'p', 'text' => array( 'content.raised', 'content.currency', 'content.raisedLabel' ), 'if' => 'content.currencyPosition=after' ),
+			array( 'tag' => 'p', 'text' => array( 'content.goalLabel', 'content.currency', 'content.goal' ), 'if' => 'content.currencyPosition!=after' ),
+			array( 'tag' => 'p', 'text' => array( 'content.goalLabel', 'content.goal', 'content.currency' ), 'if' => 'content.currencyPosition=after' ),
+		),
+	),
+	array(
+		'if'    => 'elements.isStats',
+		'nodes' => array(
+			array( 'tag' => 'p', 'text' => array( 'content.donorsLabel', 'content.donors' ), 'if' => 'elements.isDonors' ),
+			array( 'tag' => 'p', 'text' => array( 'content.daysLabel', 'content.daysLeft' ), 'if' => 'elements.isDaysLeft' ),
+		),
+	),
+	array( 'tag' => 'p', 'text' => array( 'content.onceLabel', 'content.monthlyLabel' ), 'if' => 'elements.isFrequencyToggle' ),
+	array(
+		'if'    => 'elements.isAmounts',
+		'nodes' => array(
+			array( 'tag' => 'p', 'text' => 'content.amountsLabel' ),
+			array(
+				'each'  => 'amounts',
+				'nodes' => array(
+					array( 'tag' => 'p', 'text' => array( '/content.currency', 'value' ), 'if' => array( 'value', '/content.currencyPosition!=after' ) ),
+					array( 'tag' => 'p', 'text' => array( 'value', '/content.currency' ), 'if' => array( 'value', '/content.currencyPosition=after' ) ),
+				),
+			),
+		),
+	),
+	array( 'tag' => 'a', 'url' => 'content.donateUrl', 'text' => 'content.buttonText', 'tab' => 'content.newTab' ),
+	array( 'tag' => 'a', 'url' => 'content.secondaryUrl', 'text' => 'content.secondaryText', 'tab' => 'content.newTab', 'if' => 'elements.isSecondaryButton' ),
+	array( 'tag' => 'p', 'text' => 'content.finePrint', 'if' => 'elements.isFinePrint' ),
+	array(
+		'if'    => array( 'themeStyle.theme=style-4', 'elements.isSupporters' ),
+		'nodes' => array(
+			array( 'tag' => 'h3', 'text' => 'content.supportersTitle' ),
+			array( 'each' => 'supporters', 'nodes' => array( array( 'tag' => 'p', 'text' => array( 'name', 'time' ) ) ) ),
+		),
+	),
+);
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_dc_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_dc_attrs ) ); ?>'></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_dc_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_dc_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_dc_attrs, $bpsc_ssr_map ); ?></div>

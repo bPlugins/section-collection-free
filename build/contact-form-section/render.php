@@ -14,6 +14,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
 
 $bpsc_cf_id      = wp_unique_id( 'bpscContactForm-' );
 $bpsc_cf_attrs   = is_array( $attributes ) ? $attributes : [];
@@ -127,5 +128,59 @@ $bpsc_cf_attrs['runtime'] = [
 	'formId'   => $bpsc_cf_form_id,
 	'sourceId' => $bpsc_cf_post_id,
 ];
+
+// 2.1.3: plain-HTML copy of the Contact Form Section for crawlers (React replaces it on mount).
+// Printed from the cleaned $bpsc_cf_attrs. Styles 1/3/4: info panel (heading + contact details) then the form;
+// styles 2/5: heading, form, then the contact details. Form: title, field labels and the button text only.
+$bpsc_ssr_heading = array(
+	array( 'tag' => 'p', 'text' => 'content.eyebrow', 'if' => 'elements.isEyebrow' ),
+	array( 'tag' => 'h2', 'text' => 'content.heading', 'if' => 'elements.isHeading' ),
+	array( 'tag' => 'p', 'text' => 'content.text', 'if' => 'elements.isText' ),
+);
+$bpsc_ssr_info    = array(
+	array( 'tag' => 'p', 'text' => array( 'info.phoneLabel', 'info.phone' ), 'if' => array( 'elements.isPhone', 'info.phone' ) ),
+	array( 'tag' => 'p', 'text' => array( 'info.emailLabel', 'info.email' ), 'if' => array( 'elements.isEmail', 'info.email' ) ),
+	array( 'tag' => 'p', 'text' => array( 'info.addressLabel', 'info.address' ), 'if' => array( 'elements.isAddress', 'info.address' ) ),
+	array( 'tag' => 'p', 'text' => 'info.hoursLabel', 'if' => array( 'elements.isHours', 'hours' ) ),
+	array(
+		'if'    => 'elements.isHours',
+		'each'  => 'hours',
+		'nodes' => array( array( 'tag' => 'p', 'text' => array( 'day', 'time' ) ) ),
+	),
+);
+$bpsc_ssr_form    = array(
+	array( 'tag' => 'h3', 'text' => 'content.formTitle', 'if' => 'elements.isFormTitle' ),
+	array( 'tag' => 'p', 'text' => 'fields.name.label', 'if' => 'fields.name.on' ),
+	array( 'tag' => 'p', 'text' => 'fields.email.label' ),
+	array( 'tag' => 'p', 'text' => 'fields.phone.label', 'if' => 'fields.phone.on' ),
+	array( 'tag' => 'p', 'text' => 'fields.subject.label', 'if' => 'fields.subject.on' ),
+	array( 'tag' => 'p', 'text' => 'fields.dropdown.label', 'if' => array( 'fields.dropdown.on', 'dropdownOptions' ) ),
+	array( 'tag' => 'p', 'text' => 'fields.message.label', 'if' => 'fields.message.on' ),
+	array( 'tag' => 'p', 'text' => 'content.buttonText' ),
+	array( 'tag' => 'p', 'text' => 'content.finePrint', 'if' => 'elements.isFinePrint' ),
+);
+$bpsc_ssr_map     = array(
+	array(
+		'if'    => 'themeStyle.theme!=style-2|style-5',
+		'nodes' => array(
+			array(
+				'if'    => 'elements.isInfoPanel',
+				'nodes' => array_merge( $bpsc_ssr_heading, $bpsc_ssr_info ),
+			),
+			array( 'nodes' => $bpsc_ssr_form ),
+		),
+	),
+	array(
+		'if'    => 'themeStyle.theme=style-2|style-5',
+		'nodes' => array(
+			array( 'nodes' => $bpsc_ssr_heading ),
+			array( 'nodes' => $bpsc_ssr_form ),
+			array(
+				'if'    => 'elements.isInfoPanel',
+				'nodes' => $bpsc_ssr_info,
+			),
+		),
+	),
+);
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_cf_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_cf_attrs ) ); ?>'></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_cf_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_cf_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_cf_attrs, $bpsc_ssr_map ); ?></div>

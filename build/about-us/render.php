@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
 $id = wp_unique_id( 'bBlocksAboutUs-' );
 
 // Pictures that were replaced, matched by the end of the saved address so it works on any site URL:
@@ -32,5 +33,27 @@ array_walk_recursive(
 		}
 	}
 );
+
+// 2.1.3: plain-HTML copy of the About Us section for crawlers (React replaces it on mount). Mirrors what each style shows.
+$bpsc_ssr_map = array(
+	array( 'tag' => 'p', 'text' => 'about.heading.button.text' ),
+	array( 'tag' => 'h3', 'text' => 'about.heading.title', 'if' => 'themeSl!=themeTwo' ),
+	array( 'tag' => 'h4', 'text' => 'about.heading.title', 'if' => 'themeSl=themeTwo' ),
+	array( 'tag' => 'p', 'text' => 'about.heading.description', 'if' => 'themeSl=themeThree|themeFour' ),
+	array(
+		'if'    => 'themeSl=themeOne|themeTwo',
+		'each'  => 'about.items',
+		'nodes' => array( array( 'tag' => 'h6', 'text' => 'title' ), array( 'tag' => 'p', 'text' => 'description' ) ),
+	),
+	array(
+		'if'    => 'themeSl=themeThree',
+		'nodes' => array( array( 'tag' => 'h6', 'text' => 'about.item.title' ), array( 'tag' => 'p', 'text' => 'about.item.description' ) ),
+	),
+	array(
+		'if'    => 'themeSl=themeFour',
+		'each'  => 'about.items',
+		'nodes' => array( array( 'tag' => 'h6', 'text' => array( 'title', 'description' ) ) ),
+	),
+);
 ?>
-<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'></div>
+<div <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'><?php bpsc_ssr_print( $attributes, $bpsc_ssr_map ); ?></div>

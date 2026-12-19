@@ -9,6 +9,15 @@
 // Fix / Fixed / Remove.
 export const changeLog = [
 	{
+		version: '2.1.3 - 19 December, 2026',
+		type: 'update',
+		list: [
+			'<strong>Improve:</strong> Every section\'s headings, text and links are now in the page HTML, so search engines and AI crawlers read them (not only the Footer).',
+			'<strong>Fixed:</strong> Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves the page.',
+			'<strong>Fixed:</strong> Security: Storytelling and Resource Download headings are cleaned before they are shown.'
+		],
+	},
+	{
 		version: '2.1.2 - 18 December, 2026',
 		type: 'update',
 		list: [
@@ -28,15 +37,4 @@ export const changeLog = [
 			'<strong>Remove:</strong> The Template Library (its templates need the bBlocks plugin, which is no longer on WordPress.org). Pages you already built do not change.'
 		],
 	},
-	{
-		version: '2.1.0 - 9 December, 2026',
-		type: 'update',
-		list: [
-			'<strong>Improve:</strong> Safer styles — colours, sizes, fonts and other style values from section settings are checked before they go into the page.',
-			'<strong>Improve:</strong> Default and preset images, and the default fonts of six sections, now ship with the plugin instead of loading from other websites.',
-			'<strong>Improve:</strong> Every text in the editor and this dashboard can now be translated.',
-			'<strong>Improve:</strong> The dashboard no longer hides other admin notices or loads Google Fonts, and demos open in a new tab.',
-			'<strong>Remove:</strong> The Black Friday deal page, offer card and Plugins-page link (the sale has ended).'
-		],
-	}
 ];

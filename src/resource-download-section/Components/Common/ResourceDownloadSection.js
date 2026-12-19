@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { updateData } from "../../utils/functions";
 import { __ } from "@wordpress/i18n";
 import { safeHref, safeIcon } from '../../../utils/security';
+import { clean } from "../../../utils/RichTextLite";
 
 // RichTextComponent is passed in by the editor only: importing @wordpress/block-editor here loaded the whole
 // block editor on the front end (extra JS, a 401 users/me call and a script error for visitors).
@@ -61,11 +62,11 @@ const ResourceDownloadSection = ({attributes, setAttributes, isBackend = false, 
             ) : (
               <>
                 <h2
-                  dangerouslySetInnerHTML={{ __html: sectionHeading?.title }}
+                  dangerouslySetInnerHTML={{ __html: clean( sectionHeading?.title ) }}
                 />
                 <p
                   dangerouslySetInnerHTML={{
-                    __html: sectionHeading?.description,
+                    __html: clean( sectionHeading?.description ),
                   }}
                 />
               </>
