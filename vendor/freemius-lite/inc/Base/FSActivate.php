@@ -152,7 +152,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
         $api = $this->event_hook();
         if ($api) {
             register_uninstall_hook($this->__FILE__, [__CLASS__, 'uninstall_hook']);
-            $api->plugin_deactivated('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
+            $api->plugin_deactivated('?sdk_ver=' . static::FS_VERSION . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
 
@@ -203,7 +203,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
     {
         $api = $this->event_hook();
         if ($api) {
-            $api->plugin_uninstall('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
+            $api->plugin_uninstall('?sdk_ver=' . static::FS_VERSION . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
 
@@ -384,10 +384,13 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                         wp_enqueue_script("bpsc-bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
                     }
 
-                    // The opt-in screen, and the Plugins screen where this plugin's Opt In / Opt Out link opens the
-                    // form; only for users who can answer it (the AJAX needs manage_options).
+                    // The opt-in screen. On the Plugins screen only when this site has opted in: then the plugin's
+                    // "Opt Out" link opens the opt-out dialog (bound to .optInBtn.<slug>). Otherwise the link is a
+                    // plain link to the opt-in screen and the Plugins screen loads nothing. Only for users who can
+                    // answer it (the AJAX needs manage_options).
                     $is_opt_in_page = $hook === "admin_page_" . dirname($this->base_name) . '-opt-in';
-                    if (($hook === 'plugins.php' && current_user_can('manage_options')) || $is_opt_in_page) {
+                    $opted_in       = $hook === 'plugins.php' && current_user_can('manage_options') && null !== $this->get_is_all_tracking_allowed();
+                    if ($opted_in || $is_opt_in_page) {
                         $this->opt_in_assets_loaded = true;
                         wp_enqueue_script("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
                         wp_add_inline_script("bpsc-bsdk-opt-in", 'document.addEventListener("DOMContentLoaded",function(){if(typeof bpscBsdkOptInFormHandler==="function"){bpscBsdkOptInFormHandler(' . wp_json_encode($this->prefix) . ');}});');
@@ -405,7 +408,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                 function opt_in_modal()
                 {
                     $screen = \get_current_screen();
-                    if ($screen->base === 'plugins') {
+                    if ($screen && $screen->base === 'plugins') {
         ?>
             <div
                 id="<?php echo esc_attr($this->prefix) ?>OptInModal"

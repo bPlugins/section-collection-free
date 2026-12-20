@@ -14,9 +14,9 @@ const BEFORE_FILTERS = {
 //   {
 //     id: "card-1",
 //     beforeSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1500530855697-b586d89ba3.webp",
+//       "bpsc-asset:images/defaults/cc0-desert-road.webp",
 //     afterSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp",
+//       "bpsc-asset:images/defaults/cc0-turquoise-lake.webp",
 //     beforeAlt: "Before",
 //     afterAlt: "After",
 //     title: "Detail Cleanup",
@@ -28,9 +28,9 @@ const BEFORE_FILTERS = {
 //   {
 //     id: "card-2",
 //     beforeSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1500530855697-b586d89ba3.webp",
+//       "bpsc-asset:images/defaults/cc0-desert-road.webp",
 //     afterSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp",
+//       "bpsc-asset:images/defaults/cc0-turquoise-lake.webp",
 //     beforeAlt: "Before",
 //     afterAlt: "After",
 //     title: "Detail Cleanup",
@@ -42,9 +42,9 @@ const BEFORE_FILTERS = {
 //   {
 //     id: "card-3",
 //     beforeSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1500530855697-b586d89ba3.webp",
+//       "bpsc-asset:images/defaults/cc0-desert-road.webp",
 //     afterSrc:
-//       "bpsc-asset:images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp",
+//       "bpsc-asset:images/defaults/cc0-turquoise-lake.webp",
 //     beforeAlt: "Before",
 //     afterAlt: "After",
 //     title: "Detail Cleanup",

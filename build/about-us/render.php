@@ -16,7 +16,7 @@ $bpsc_about_replaced = array(
 	'assets/images/defaults/mission-img-2-f0fd6777-3.webp'                => 'assets/images/defaults/about-mission-art-2.webp',
 	'assets/images/defaults/mission-img-3-bde6cb09-3.webp'                => 'assets/images/defaults/about-mission-art-3.webp',
 	'assets/images/defaults/mission-img-4-203a62d4-3.webp'                => 'assets/images/defaults/about-mission-art-4.webp',
-	'assets/images/defaults/unsplash-premium-photo-1672116453118-59.webp' => 'assets/images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp',
+	'assets/images/defaults/unsplash-premium-photo-1672116453118-59.webp' => 'assets/images/defaults/cc0-turquoise-lake.webp',
 );
 array_walk_recursive(
 	$attributes,

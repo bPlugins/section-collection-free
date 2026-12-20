@@ -4,7 +4,10 @@ class BPSC_FS_Lite
 {
     protected const FS_VERSION = '2.12.0';
     protected const ACCOUNTS_KEY = 'fs_lite_accounts';
-    protected const UNIQUE_ID_KEY = 'unique_id';
+    // wordpress.org: prefixed option name. Older copies used the unprefixed 'unique_id'; it is still
+    // read (never deleted) so a site keeps the same anonymous id.
+    protected const UNIQUE_ID_KEY = 'fs_lite_unique_id';
+    protected const OLD_UNIQUE_ID_KEY = 'unique_id';
 
     protected $prefix = '';
     protected $config = null;
@@ -24,7 +27,8 @@ class BPSC_FS_Lite
         $this->__FILE__ = $__FILE__;
         $this->base_name = plugin_basename($this->__FILE__);
         $this->dir = __DIR__;
-        $this->path = $this->config->slug . '/' . basename($this->__FILE__);
+        // The real folder/file, also when the folder is not named after the slug.
+        $this->path = $this->base_name;
 
         $this->loadDependencies();
         add_action('init', [$this, 'init']);
@@ -45,18 +49,20 @@ class BPSC_FS_Lite
     {
         $plugin_data = \get_plugin_data($this->__FILE__);
         $this->plugin_name = $plugin_data['Name'];
-        $this->version = $this->isLocalhost() ? time() : $plugin_data['Version'];
-    }
-
-    protected function isLocalhost(): bool
-    {
-        return isset($_SERVER['HTTP_HOST']) &&
-            sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) === 'localhost';
+        // wordpress.org: asset versions are the plugin version, never time().
+        $this->version = $plugin_data['Version'];
     }
 
     public function get_anonymous_id(?int $blog_id = null): string
     {
-        $unique_id = get_option(self::UNIQUE_ID_KEY, null, $blog_id);
+        $unique_id = get_option(self::UNIQUE_ID_KEY, null);
+        if (empty($unique_id) || !is_string($unique_id)) {
+            $old_id = get_option(self::OLD_UNIQUE_ID_KEY, null);
+            if (!empty($old_id) && is_string($old_id)) {
+                $unique_id = $old_id;
+                update_option(self::UNIQUE_ID_KEY, $unique_id);
+            }
+        }
 
         if (empty($unique_id) || !is_string($unique_id)) {
             $unique_id = $this->generateUniqueId();

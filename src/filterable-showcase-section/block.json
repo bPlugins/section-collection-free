@@ -18,7 +18,7 @@
           "title": "Portfolio Website",
           "description": "Modern personal portfolio with smooth animations and responsive layout.",
           "category": "web",
-          "image": "bpsc-asset:images/defaults/pexels-285814.webp",
+          "image": "bpsc-asset:images/defaults/cc0-laptop-website.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -28,7 +28,7 @@
           "title": "Mobile App UI",
           "description": "Clean mobile UI design focused on user experience and usability.",
           "category": "app",
-          "image": "bpsc-asset:images/defaults/pexels-3850263.webp",
+          "image": "bpsc-asset:images/defaults/cc0-phone-keyboard.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -38,7 +38,7 @@
           "title": "Landing Page",
           "description": "High-converting landing page for startups and digital products.",
           "category": "web",
-          "image": "bpsc-asset:images/defaults/pexels-326514.webp",
+          "image": "bpsc-asset:images/defaults/cc0-laptop-dark.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -48,7 +48,7 @@
           "title": "Dashboard Design",
           "description": "Analytics dashboard with modern charts and clean data display.",
           "category": "design",
-          "image": "bpsc-asset:images/defaults/pexels-12902944.webp",
+          "image": "bpsc-asset:images/defaults/cc0-laptop-screen.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -58,7 +58,7 @@
           "title": "Ecommerce UI",
           "description": "Elegant product showcase with modern shopping experience.",
           "category": "design",
-          "image": "bpsc-asset:images/defaults/pexels-6893890.webp",
+          "image": "bpsc-asset:images/defaults/cc0-backlit-keyboard.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -68,7 +68,7 @@
           "title": "Chat App",
           "description": "Real-time messaging app with smooth and fast interactions.",
           "category": "app",
-          "image": "bpsc-asset:images/defaults/pexels-694424.webp",
+          "image": "bpsc-asset:images/defaults/cc0-phone-red-case.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -78,7 +78,7 @@
           "title": "Admin Panel",
           "description": "Powerful dashboard for managing users, content, and analytics.",
           "category": "web",
-          "image": "bpsc-asset:images/defaults/pexels-14553720.webp",
+          "image": "bpsc-asset:images/defaults/cc0-code-monitor.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -88,7 +88,7 @@
           "title": "Brand Design",
           "description": "Creative branding system with logo and identity design.",
           "category": "design",
-          "image": "bpsc-asset:images/defaults/pexels-7661590.webp",
+          "image": "bpsc-asset:images/defaults/cc0-design-flatlay.webp",
           "btn": {
             "text": "View",
             "link": "#"
@@ -98,7 +98,7 @@
           "title": "Fitness App",
           "description": "Health tracking app with progress insights and modern UI.",
           "category": "app",
-          "image": "bpsc-asset:images/defaults/pexels-12876446.webp",
+          "image": "bpsc-asset:images/defaults/cc0-phone-in-hand.webp",
           "btn": {
             "text": "View",
             "link": "#"

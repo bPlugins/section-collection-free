@@ -1,6 +1,6 @@
 import { getBackgroundCSS, getBorderCSS, getBoxCSS, getColorsCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
 import { getTypoCSS } from "../../../utils/localFonts";
-import { generateCSS } from "../../../../../bpl-tools/Advanced/generateCSS";
+import { generateCSS } from "../../../utils/advancedGenerateCSS";
 import {
   mobileBreakpoint,
   tabBreakpoint,

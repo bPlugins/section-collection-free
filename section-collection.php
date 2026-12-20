@@ -5,7 +5,7 @@
  * Version: 2.1.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * Requires at least: 6.2
+ * Requires at least: 6.3
  * Requires PHP: 7.1
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -32,18 +32,14 @@ if ( defined( 'BPSC_PLUGIN_VERSION' ) ) {
 }
 
 // Constant
-$bpsc_host     = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-$bpsc_is_local = $bpsc_host && ( preg_match( '/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $bpsc_host ) || preg_match( '/\.(local|test)(:\d+)?$/', $bpsc_host ) );
-// Real plugin version (for display). BPSC_VERSION is the asset cache-bust token: the plugin version, or on a
-// local dev host the time of the last build (the build folder is recreated by every build), so browsers
-// reload changed builds there and keep caching otherwise.
+// BPSC_PLUGIN_VERSION is the real plugin version; BPSC_VERSION is the asset version (the same value).
 define( 'BPSC_PLUGIN_VERSION', '2.1.3' );
-define( 'BPSC_VERSION', $bpsc_is_local && is_dir( __DIR__ . '/build' ) ? BPSC_PLUGIN_VERSION . '.' . filemtime( __DIR__ . '/build' ) : BPSC_PLUGIN_VERSION );
+define( 'BPSC_VERSION', BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-// Freemius lite SDK (opt-in usage data only, no licensing). Defines sc_fs().
-if ( ! function_exists( 'sc_fs' ) ) {
+// Freemius lite SDK (opt-in usage data only, no licensing). Defines bpsc_fs().
+if ( ! function_exists( 'bpsc_fs' ) ) {
 	require_once BPSC_DIR_PATH . 'includes/fs-lite.php';
 
 	// Remove the Freemius "Add-Ons" item (admin.php?page=section-collection-addons)
@@ -64,33 +60,8 @@ if ( ! function_exists( 'sc_fs' ) ) {
 	}, PHP_INT_MAX );
 }
 
-// sc_can_use_pro / sc_can_use_section (and their filters) were public API in
-// earlier versions; site code may call them or hook `add_filter( 'sc_can_use_pro', … )`,
-// so they stay defined. This plugin has no paid features: the answer is false.
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
-if ( ! function_exists( 'sc_can_use_pro' ) ) {
-	/**
-	 * Kept for backward compatibility. False unless a filter says otherwise.
-	 *
-	 * @return bool
-	 */
-	function sc_can_use_pro() {
-		return (bool) apply_filters( 'sc_can_use_pro', false );
-	}
-}
-
-if ( ! function_exists( 'sc_can_use_section' ) ) {
-	/**
-	 * Kept for backward compatibility. False unless a filter says otherwise.
-	 *
-	 * @param int|string $addon_id Passed to the filter.
-	 * @return bool
-	 */
-	function sc_can_use_section( $addon_id = 0 ) {
-		return (bool) apply_filters( 'sc_can_use_section', false, $addon_id );
-	}
-}
-// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals
+// 2.1.3: pages saved with the old stock default pictures show their CC0 replacements.
+require_once BPSC_DIR_PATH . 'includes/ReplacedAssets.php';
 
 // Admin dashboard (top-level menu + React SPA).
 require_once BPSC_DIR_PATH . 'includes/Dashboard.php';
@@ -139,7 +110,6 @@ if( !class_exists( 'BPSCPlugin' ) ){
 			add_filter( 'block_type_metadata', [ $this, 'versionBlockAssets' ] );
 			add_filter( 'block_editor_settings_all', [ $this, 'addLeafletEditorIframeStyle' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueAssets' ] );
-			add_action( 'wp_enqueue_scripts', [ $this, 'enqueueScripts' ] );
 			add_action( 'wp_enqueue_scripts', [ $this, 'enqueueLeaflet' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueLeaflet' ] );
 			add_filter( 'block_categories_all', [$this, 'registerCategories'] );
@@ -255,11 +225,6 @@ if( !class_exists( 'BPSCPlugin' ) ){
 				'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
 				'after'
 			);
-		}
-
-
-		function enqueueScripts(){
-			wp_enqueue_script( 'bpsc-advanced-script', BPSC_DIR_URL . 'build/advanced.js', [], BPSC_VERSION, true );
 		}
 
 		function registerCategories( $categories ){

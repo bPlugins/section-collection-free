@@ -298,7 +298,7 @@ onChange={(value) => setAttributes({ themeTwoLogoBorder: updateData(themeTwoLogo
 
 <Background  value={puslerBgColor} onChange={(value)=>{
   setAttributes({ puslerBgColor: value })
-}}  label={__(` ${themeTwoLogo?.type ==="image"?"Image":"Icon"} Background Color`,"section-collection")} />
+}}  label={themeTwoLogo?.type === "image" ? __("Image Background Color", "section-collection") : __("Icon Background Color", "section-collection")} />
 
       <PanelRow>
          <Label>{__("Symbol Container Width","section-collection")} </Label>

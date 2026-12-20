@@ -229,9 +229,9 @@ const General = ({ attributes, setAttributes, device }) => {
           arrKey="cards"
           newItem={{
             beforeSrc:
-              assetUrl( 'images/defaults/unsplash-photo-1500530855697-b586d89ba3.webp' ),
+              assetUrl( 'images/defaults/cc0-desert-road.webp' ),
             afterSrc:
-              assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+              assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
             title: "Detail Cleanup",
             text: "Multiple sliders on one page are supported.",
             initialValue: 50,

@@ -10,43 +10,35 @@
 			"description": null,
 			"features": [
 				{
-					"title": "Core ready-made section blocks (55 standard sections)",
+					"title": "60+ ready-made section blocks",
 					"description": null
 				},
 				{
-					"title": "Theme / style preset switcher per section",
+					"title": "Style presets for every section",
 					"description": null
 				},
 				{
-					"title": "Admin section manager (enable / disable any block)",
+					"title": "Section manager (turn any section on or off)",
 					"description": null
 				},
 				{
-					"title": "Gutenberg native block patterns library",
+					"title": "Responsive controls (desktop, tablet, mobile)",
 					"description": null
 				},
 				{
-					"title": "Editor toolbar template library browser",
+					"title": "Section scripts load only on pages that use them",
 					"description": null
 				},
 				{
-					"title": "Responsive device controls (Desktop, Tablet, Mobile)",
+					"title": "Newsletter and contact form entries saved in your site",
 					"description": null
 				},
 				{
-					"title": "Performance conditional asset loading (zero-bloat view scripts)",
+					"title": "Newsletter services (Mailchimp, ConvertKit, Brevo, MailerLite and others)",
 					"description": null
 				},
 				{
-					"title": "Newsletter signup section with local DB submissions storage",
-					"description": null
-				},
-				{
-					"title": "External newsletter integrations (Mailchimp, ConvertKit, Brevo, ",
-					"description": null
-				},
-				{
-					"title": "GDPR data export & erase tools for form submissions",
+					"title": "Privacy tools: export and erase form entries",
 					"description": null
 				}
 			]
@@ -78,43 +70,35 @@
 			],
 			"features": [
 				{
-					"title": "Core ready-made section blocks (55 standard sections)",
+					"title": "60+ ready-made section blocks",
 					"description": null
 				},
 				{
-					"title": "Theme / style preset switcher per section",
+					"title": "Style presets for every section",
 					"description": null
 				},
 				{
-					"title": "Admin section manager (enable / disable any block)",
+					"title": "Section manager (turn any section on or off)",
 					"description": null
 				},
 				{
-					"title": "Gutenberg native block patterns library",
+					"title": "Responsive controls (desktop, tablet, mobile)",
 					"description": null
 				},
 				{
-					"title": "Editor toolbar template library browser",
+					"title": "Section scripts load only on pages that use them",
 					"description": null
 				},
 				{
-					"title": "Responsive device controls (Desktop, Tablet, Mobile)",
+					"title": "Newsletter and contact form entries saved in your site",
 					"description": null
 				},
 				{
-					"title": "Performance conditional asset loading (zero-bloat view scripts)",
+					"title": "Newsletter services (Mailchimp, ConvertKit, Brevo, MailerLite and others)",
 					"description": null
 				},
 				{
-					"title": "Newsletter signup section with local DB submissions storage",
-					"description": null
-				},
-				{
-					"title": "External newsletter integrations (Mailchimp, ConvertKit, Brevo, ",
-					"description": null
-				},
-				{
-					"title": "GDPR data export & erase tools for form submissions",
+					"title": "Privacy tools: export and erase form entries",
 					"description": null
 				},
 				{
@@ -126,7 +110,7 @@
 					"description": null
 				},
 				{
-					"title": "Video Scrollytelling Showcase (scroll-pinned video with synced c",
+					"title": "Video Scrollytelling Showcase",
 					"description": null
 				},
 				{
@@ -134,47 +118,47 @@
 					"description": null
 				},
 				{
-					"title": "Video Slider section (touch-friendly carousel & autoplay preview",
+					"title": "Video Slider section",
 					"description": null
 				},
 				{
-					"title": "Video Timeline Gallery section (chronological milestone video ca",
+					"title": "Video Timeline Gallery section",
 					"description": null
 				},
 				{
-					"title": "Sticky Feature Steps section (scroll-pinned visual with animated",
+					"title": "Sticky Feature Steps section",
 					"description": null
 				},
 				{
-					"title": "Interactive Spotlight Feature Cards (3D cursor tilt & radial glo",
+					"title": "Interactive Spotlight Feature Cards",
 					"description": null
 				},
 				{
-					"title": "Morphing Persona Showcase (role-switcher with morphing animation",
+					"title": "Morphing Persona Showcase",
 					"description": null
 				},
 				{
-					"title": "Spin-to-Win Reward Wheel (gamified physics spin, confetti & rewa",
+					"title": "Spin-to-Win Reward Wheel",
 					"description": null
 				},
 				{
-					"title": "Drag-to-Sort Gamified Challenge (interactive sorting bins & live",
+					"title": "Drag-to-Sort Gamified Challenge",
 					"description": null
 				},
 				{
-					"title": "Horizontal Scroll Story Gallery (vertical scroll drives sideways",
+					"title": "Horizontal Scroll Story Gallery",
 					"description": null
 				},
 				{
-					"title": "Journey Roadmap Path section (animated SVG winding curve on scro",
+					"title": "Journey Roadmap Path section",
 					"description": null
 				},
 				{
-					"title": "Cinematic Expanding Panels (accordion panels with hover & tap ex",
+					"title": "Cinematic Expanding Panels",
 					"description": null
 				},
 				{
-					"title": "Interactive 3D Page-Flip Lookbook (realistic page-turn drag & ra",
+					"title": "Interactive 3D Page-Flip Lookbook",
 					"description": null
 				}
 			]

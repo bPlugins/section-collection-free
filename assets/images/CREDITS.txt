@@ -1,0 +1,154 @@
+Section Collection: picture credits
+===================================
+
+The default photos below come from the WordPress Photo Directory (https://wordpress.org/photos/).
+Every photo there is released under CC0 1.0 (public domain dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+They were resized and saved as WebP for the plugin.
+
+File (assets/images/defaults/)            Source
+cc0-orange-flower.webp                    https://wordpress.org/photos/photo/4536b2542c/
+cc0-city-skyline.webp                     https://wordpress.org/photos/photo/8766a7044c/
+cc0-rocky-coast.webp                      https://wordpress.org/photos/photo/4366af66f7/
+cc0-forest-stream.webp                    https://wordpress.org/photos/photo/3206b09203/
+cc0-phone-in-hand.webp                    https://wordpress.org/photos/photo/2086a2ac94/
+cc0-laptop-screen.webp                    https://wordpress.org/photos/photo/96467ade67/
+cc0-grand-library.webp                    https://wordpress.org/photos/photo/880693d181/
+cc0-sand-dunes.webp                       https://wordpress.org/photos/photo/3596a7eaf0/
+cc0-mountain-lake.webp                    https://wordpress.org/photos/photo/1966b0db5c/
+cc0-old-street.webp                       https://wordpress.org/photos/photo/8696b15cdb/
+cc0-city-lights-night.webp                https://wordpress.org/photos/photo/47565b81dc/
+cc0-code-monitor.webp                     https://wordpress.org/photos/photo/61365be1f7/
+cc0-green-valley.webp                     https://wordpress.org/photos/photo/8766afd333/
+cc0-laptop-website.webp                   https://wordpress.org/photos/photo/736669aaa5/
+cc0-laptop-dark.webp                      https://wordpress.org/photos/photo/46566f5c6b/
+cc0-milky-way.webp                        https://wordpress.org/photos/photo/512693d15a/
+cc0-phone-keyboard.webp                   https://wordpress.org/photos/photo/207689af51/
+cc0-backlit-keyboard.webp                 https://wordpress.org/photos/photo/97463fc292/
+cc0-art-supplies.webp                     https://wordpress.org/photos/photo/674696a85c/
+cc0-phone-red-case.webp                   https://wordpress.org/photos/photo/6165be4287/
+cc0-design-flatlay.webp                   https://wordpress.org/photos/photo/851696a875/
+cc0-clock-face.webp                       https://wordpress.org/photos/photo/7226af3b6d/
+cc0-tropical-pool.webp                    https://wordpress.org/photos/photo/9726b22452/
+cc0-snowman.webp                          https://wordpress.org/photos/photo/697679a0f5/
+cc0-blue-sky.webp                         https://wordpress.org/photos/photo/7286b25dd0/
+cc0-old-town-street.webp                  https://wordpress.org/photos/photo/118664f23b/
+cc0-bright-office.webp                    https://wordpress.org/photos/photo/8806a27c64/
+cc0-red-classic-car.webp                  https://wordpress.org/photos/photo/3876b22b9b/
+cc0-coffee-cup.webp                       https://wordpress.org/photos/photo/2166b0e958/
+cc0-desert-road.webp                      https://wordpress.org/photos/photo/9965e9611f/
+cc0-turquoise-lake.webp                   https://wordpress.org/photos/photo/6026b0e5df/
+cc0-code-laptop.webp                      https://wordpress.org/photos/photo/1496361f37/
+cc0-office-building.webp                  https://wordpress.org/photos/photo/6106afdc71/
+cc0-code-dark-laptop.webp                 https://wordpress.org/photos/photo/73767bff47/
+cc0-colorful-balls.webp                   https://wordpress.org/photos/photo/5986aa7acf/
+cc0-color-markers.webp                    https://wordpress.org/photos/photo/8576968324/
+cc0-stationery.webp                       https://wordpress.org/photos/photo/57467d1217/
+berries-in-baske.webp                     https://wordpress.org/photos/photo/4806b17fd2/
+c-6.webp                                  https://wordpress.org/photos/photo/674696a85c/
+coffee.webp                               https://wordpress.org/photos/photo/9536a23129/
+colorful-flower.webp                      https://wordpress.org/photos/photo/7276b25426/
+colorful-flower-bw.webp                   https://wordpress.org/photos/photo/7276b25426/ (black-and-white copy)
+storytelling1.webp                        https://wordpress.org/photos/photo/130637b07e/
+n-30.webp                                 https://wordpress.org/photos/photo/7056b1170f/
+n8bbzie.webp                              https://wordpress.org/photos/photo/9336abf90f/
+japay-bg.webp                             https://wordpress.org/photos/photo/14568e4010/
+
+Our own artwork (bPlugins, released with the plugin under GPLv3 or later):
+about-2-icon-1.webp
+about-2-icon-2.webp
+about-2-icon-3.webp
+about-2-icon-4.webp
+about-img-1-5ac99ec5-4.webp
+about-img-2-09c2e399-3.webp
+about-img-3-0548fdb3-3.webp
+feature-img-46.webp
+feature-img-47.webp
+feature-img-48.webp
+feature-img-49.webp
+feature-img-50.webp
+feature-img-51.webp
+streamcast-demo-ultimate-1.webp
+values-img-b33ad005-3.webp
+screenshot-2025-10-13-213258.webp
+b8c7db38-e0e0-4bc3-b0b3-b058cbead4a4.webp
+stack-img-1.webp
+2-min.webp
+about-mission-art-1.webp
+about-mission-art-2.webp
+about-mission-art-3.webp
+about-mission-art-4.webp
+section-collection-bg-cta-tomor.webp (background gradient)
+section-collection-plugin-bg-1.webp (background gradient)
+screenshot-2025-05-05-153010-photoroom-min.webp (background gradient)
+screenshot-tool-20250428123944.webp (background gradient)
+screenshot-tool-20250428124335-1.webp (background gradient)
+timeline-block-13-04-25.webp (background gradient)
+../inner-page-banner/scene-1.svg, ../inner-page-banner/scene-2.svg
+../team-card-shape.png, ../testimonials/card-glow.png
+../ticker/icon-star-1.webp ... icon-star-6.webp
+../../logo.svg (Section Collection logo)
+../../welcome-video.jpg (dashboard poster, built from the screenshots below)
+../../videos/flower.mp4 (a slow zoom made from cc0-orange-flower.webp above)
+../../../build/images/support.*.png and banner.*.png (dashboard pictures)
+   (source files in the public repository: src/admin/images/support.png, src/feature-details/assets/banner.png)
+
+Illustrated people (our own drawings; no real person is shown):
+about-2-img-mobile-40704995-4.webp
+avatar-120-img-11.webp
+avatar-120-img-12.webp
+avatar-120-img-13.webp
+avatar-120-img-14.webp
+avatar-120-img-15.webp
+avatar-120-img-17.webp
+avatar-120-img-18.webp
+avatar-120-img-20.webp
+avatar-120-img-21.webp
+avatar-120-img-23.webp
+avatar-120-img-25.webp
+avatar-120-img-26.webp
+avatar-120-img-29.webp
+avatar-120-img-3.webp
+avatar-120-img-32.webp
+avatar-120-img-33.webp
+avatar-120-img-36.webp
+avatar-120-img-38.webp
+avatar-120-img-4.webp
+avatar-120-img-41.webp
+avatar-120-img-44.webp
+avatar-120-img-45.webp
+avatar-120-img-47.webp
+avatar-120-img-48.webp
+avatar-120-img-49.webp
+avatar-120-img-51.webp
+avatar-120-img-7.webp
+avatar-120-img-8.webp
+f-3.webp
+p-18.webp
+p-2.webp
+p-25.webp
+p-28.webp
+p-29.webp
+p-3.webp
+p-31.webp
+p-32.webp
+p-33.webp
+p.webp
+team-member-1.webp
+team-member-2.webp
+team-member-3.webp
+woman.webp
+
+Style previews (screenshots of the plugin's own blocks with the pictures above):
+team-1.webp
+team-3.webp
+screenshot-28.webp
+default-theme.webp, themetwo.webp, theme-three.webp, theme-four.webp (About Us)
+image-2.webp, image-3.webp, image-4.webp (FAQ)
+1-min.webp, 3-min.webp, 4-min.webp (Info List)
+horizatioal-pricing2-copy.webp, minimal-pricing1-copy.webp (Pricing)
+
+Other bundled files:
+../../leaflet/images/*.png: Leaflet 1.9.4, BSD-2-Clause (https://leafletjs.com)
+../../fonts/*: Manrope, Archivo, Plus Jakarta Sans and Open Sans, SIL Open Font License 1.1 (see OFL.txt)

@@ -89,10 +89,6 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 			);
 
 			wp_set_script_translations( 'bpsc-dashboard-script', 'section-collection' );
-
-			wp_localize_script( 'bpsc-dashboard-script', 'pluginAction', [
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-			] );
 		}
 
 		public function dashboardPage() {
@@ -101,6 +97,7 @@ if ( ! class_exists( 'BPSCDashboard' ) ) {
 				'version'            => BPSC_PLUGIN_VERSION,
 				'nonce'              => wp_create_nonce( 'bpsc_ajax' ),
 				'dirUrl'             => BPSC_DIR_URL,
+				'newPageUrl'         => admin_url( 'post-new.php?post_type=page' ),
 			] ) ); ?>'></div>
 		<?php }
 

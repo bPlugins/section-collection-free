@@ -31,7 +31,8 @@ if ( ! isset( $GLOBALS['bpsc_nl_positions'] ) || ! is_array( $GLOBALS['bpsc_nl_p
 $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] = ( isset( $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] ) ? (int) $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ] : 0 ) + 1;
 $bpsc_nl_position = $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ];
 
-if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) ) {
+// A REST render (the core block-renderer endpoint, edit_posts only) never stores form settings.
+if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 	$bpsc_nl_form_id = BPSCNewsletterNotify::formId( $bpsc_nl_post_id, $bpsc_nl_position );
 	BPSCNewsletterNotify::register(
 		$bpsc_nl_form_id,

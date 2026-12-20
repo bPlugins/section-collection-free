@@ -62,7 +62,7 @@ const plugins = defaultConfig.plugins.filter((p) => {
 // (a rule left with no selector is removed). The notice-hiding and Google
 // Fonts @import parts this step used to have were removed: bpl-tools 2.0.1+
 // no longer ships either. Remove this step once bpl-tools drops the rule.
-const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge)\b|\.bPlNotice\.premium\b/;
+const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge|blockProBadge|bpscProActive|bpscProPrice)\b|\.bPlNotice\.premium\b|\.isUnlocked\b/;
 class StripProLockCSS {
   apply(compiler) {
     const { Compilation, sources } = compiler.webpack;
@@ -214,7 +214,6 @@ module.exports = {
   },
   entry: withGoogleFonts({
     ...defaultConfig.entry(),
-    advanced: "../bpl-tools/Advanced/style.js",
     "admin-dashboard": "./src/admin/dashboard.js",
     "admin-submissions": "./src/admin/Submissions/index.js",
     // Lead Quiz is a FREE section with its own self-contained editor bundle

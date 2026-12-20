@@ -32,7 +32,8 @@ if ( ! isset( $GLOBALS['bpsc_cf_positions'] ) || ! is_array( $GLOBALS['bpsc_cf_p
 $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] = ( isset( $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] ) ? (int) $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ] : 0 ) + 1;
 $bpsc_cf_position = $GLOBALS['bpsc_cf_positions'][ $bpsc_cf_post_id ];
 
-if ( class_exists( 'BPSCContactNotify' ) ) {
+// A REST render (the core block-renderer endpoint, edit_posts only) never stores form settings.
+if ( class_exists( 'BPSCContactNotify' ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 	// Server-trusted configuration: the only thing submissions are validated against.
 	$bpsc_cf_config = [];
 	foreach ( [ 'name', 'phone', 'subject', 'dropdown', 'message', 'consent' ] as $bpsc_cf_key ) {

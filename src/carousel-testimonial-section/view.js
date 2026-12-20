@@ -1,6 +1,6 @@
 import "./style.scss";
 /**
- * Frontend script for the Premium Testimonial Carousel block.
+ * Frontend script for the Testimonial Carousel block.
  * Handles navigation, autoplay, keyboard, and touch swipe interactions.
  * No React dependency — pure vanilla JavaScript.
  */

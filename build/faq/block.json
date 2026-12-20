@@ -362,56 +362,56 @@
         "faqItems": {
           "general": [
             {
-              "question": "Does BTCPayServer cost extra?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Is there a free plan?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "Does my Voltage Lightning Node connect to BTC Server automatically?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Does my account connect to my website automatically?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "Can I accept payments on chain?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Can I accept online payments?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "What is BTC Pay Server?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "What is included in the setup?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
               "question": "How to did handle my data",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
               "question": "How doesit generate responses",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             }
           ],
           "generalTwo": [
             {
-              "question": "Does my Voltage Lightning Node connect to BTC Server?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Does my account connect to my website?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "Can I accept payments on chain?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Can I accept online payments?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "What is BTC Pay Server?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "What is included in the setup?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             }
           ],
           "support": [
             {
-              "question": "Does my Voltage Lightning Node connect to BTC Server?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Does my account connect to my website?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "Can I accept payments on chain?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "Can I accept online payments?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             },
             {
-              "question": "What is BTC Pay Server?",
-              "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+              "question": "What is included in the setup?",
+              "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
             }
           ],
           "titleOne": "General FAQ",
@@ -424,16 +424,16 @@
       "type": "array",
       "default": [
         {
-          "question": "Does BTCPayServer cost extra?",
-          "answer": "No, BTCPayServer is completely free and open-source software."
+          "question": "Is there a free plan?",
+          "answer": "Yes. The free plan has all the basic features, and you can upgrade at any time."
         },
         {
-          "question": "Does my Voltage Lightning Node connect to BTC Server automatically?",
-          "answer": "Yes. After you deploy your Lightning Node, you can click the BTCPayServer icon on the node dashboard to easily start your BTCPayServer which connects to your node automatically."
+          "question": "Does my account connect to my website automatically?",
+          "answer": "Yes. After you create your account, click Connect on your dashboard and your website is linked automatically."
         },
         {
-          "question": "Can I accept payments on chain?",
-          "answer": "Yes, you can accept both on-chain and Lightning payments through the platform."
+          "question": "Can I accept online payments?",
+          "answer": "Yes, you can accept card and bank payments through the platform."
         }
       ]
     },

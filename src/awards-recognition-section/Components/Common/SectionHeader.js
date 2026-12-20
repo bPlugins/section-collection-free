@@ -23,7 +23,8 @@ const StatStrip = ( { stats = [], extraClass = '' } ) => {
 /**
  * Shared section header (badge, title, subtitle, stats, CTA).
  */
-const SectionHeader = ( { attributes, extraClass = '' } ) => {
+// hideStats: style 2 shows its stat strip below the marquee instead.
+const SectionHeader = ( { attributes, extraClass = '', hideStats = false } ) => {
 	const { content, elements, stats = [] } = attributes;
 	const {
 		badgeText,
@@ -56,7 +57,7 @@ const SectionHeader = ( { attributes, extraClass = '' } ) => {
 				<p className="bpsc-ars-subtitle">{ subtitle }</p>
 			) }
 
-			{ isStatStrip && stats.length > 0 && (
+			{ ! hideStats && isStatStrip && stats.length > 0 && (
 				<StatStrip stats={ stats } />
 			) }
 

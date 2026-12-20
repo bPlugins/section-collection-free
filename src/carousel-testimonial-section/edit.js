@@ -477,7 +477,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			{ testimonials.length === 0 ? (
 				<Placeholder
 					icon="testimonial"
-					label={ __( 'Premium Testimonial Carousel', 'section-collection' ) }
+					label={ __( 'Testimonial Carousel', 'section-collection' ) }
 					instructions={ __( 'Add your first testimonial to get started.', 'section-collection' ) }
 				>
 					<Button variant="primary" onClick={ addTestimonial }>

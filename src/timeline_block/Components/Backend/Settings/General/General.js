@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import { BoxControl, Device, Label  } from "../../../../../../../bpl-tools/Components";
 import {
   __experimentalUnitControl as UnitControl,
@@ -229,7 +229,7 @@ const General = ({ attributes, device, setAttributes }) => {
             <PanelBody
               key={index}
               className="bPlPanelBody"
-              title={__(` ${title} `, "section-collection")}
+              title={title}
               initialOpen={false}
             >
               <InputControl
@@ -302,7 +302,7 @@ const General = ({ attributes, device, setAttributes }) => {
                 <PanelBody
                   key={index}
                   className="bPlPanelBody"
-                  title={__(`Card-${index + 1} ( ${title} )`, "section-collection")}
+                  title={sprintf(/* translators: 1: card number, 2: card title */ __("Card-%1$d ( %2$s )", "section-collection"), index + 1, title)}
                   initialOpen={false}
                 >
                   <InputControl

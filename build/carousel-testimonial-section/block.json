@@ -6,7 +6,7 @@
   "title": " Carousel Testimonial Section",
   "category": "section-collection",
   "icon": "testimonial",
-  "description": "A super-premium testimonial carousel block with glassmorphism design, smooth animations, star ratings, autoplay, swipe support, and full editor controls.",
+  "description": "A testimonial carousel with a glassmorphism design, smooth animations, star ratings, autoplay, swipe support, and full editor controls.",
   "example": {},
   "attributes": {
     "testimonials": {
@@ -140,7 +140,6 @@
   },
   "textdomain": "section-collection",
   "editorScript": "file:../index.js",
-  "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "viewScript": "file:./view.js"
 }

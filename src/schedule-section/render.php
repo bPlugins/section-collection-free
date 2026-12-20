@@ -20,7 +20,8 @@ $bpsc_ssr_map = array(
 			array( 'tag' => 'p', 'text' => 'header.description' ),
 		),
 	),
-	// All events (React splits upcoming / past by the visitor's clock, which PHP can't mirror).
+	// Events. With "Past events: hide" the past ones are left out (see $bpsc_ssr_attrs below);
+	// otherwise all are listed (React splits upcoming / past by the visitor's clock).
 	array(
 		'each'  => 'events',
 		'nodes' => array(
@@ -33,5 +34,20 @@ $bpsc_ssr_map = array(
 		),
 	),
 );
+// Same rule as splitEvents() in utils/functions.js: an event without a valid date counts as upcoming.
+// Dates are saved without a time zone, so PHP reads them in the site's time zone.
+$bpsc_ssr_attrs = $attributes;
+if ( 'hide' === ( $attributes['pastEventsMode'] ?? 'archive' ) && ! empty( $attributes['events'] ) && is_array( $attributes['events'] ) ) {
+	$bpsc_now                 = time();
+	$bpsc_ssr_attrs['events'] = array_values(
+		array_filter(
+			$attributes['events'],
+			static function ( $event ) use ( $bpsc_now ) {
+				$when = is_array( $event ) && is_string( $event['datetime'] ?? null ) ? date_create( $event['datetime'], wp_timezone() ) : false;
+				return ! $when || $when->getTimestamp() >= $bpsc_now;
+			}
+		)
+	);
+}
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id="<?php echo esc_attr( $id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"><?php bpsc_ssr_print( $attributes, $bpsc_ssr_map ); ?></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id="<?php echo esc_attr( $id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"><?php bpsc_ssr_print( $bpsc_ssr_attrs, $bpsc_ssr_map ); ?></div>

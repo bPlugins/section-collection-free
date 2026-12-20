@@ -25,7 +25,7 @@ const Style = ({ attributes, setAttributes, device }) => {
     <>
       <PanelBody
         className="bPlPanelBody"
-        title={__(`${"Section"}`, "section-collection")}
+        title={__("Section", "section-collection")}
         initialOpen={false}
       >
         <Background
@@ -77,7 +77,7 @@ const Style = ({ attributes, setAttributes, device }) => {
 
       <PanelBody
         className="bPlPanelBody"
-        title={__(`${"Wrapper"}`, "section-collection")}
+        title={__("Wrapper", "section-collection")}
         initialOpen={false}
       >
         <PanelRow>

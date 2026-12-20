@@ -194,7 +194,7 @@ $primaryColor: #4527a4;
 }
 
 /* keyboard: the range input is invisible, so show focus on the handle */
-.sjib-compare-frame:focus-within .sjib-compare-handle-knob {
+.sjib-compare-frame:focus-within .sjib-compare-handle-knob:where(.wp-block-bpsc-image-comparison-section,.wp-block-bpsc-image-comparison-section *) {
   outline: 3px solid #fff;
   outline-offset: 2px;
   box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.35);

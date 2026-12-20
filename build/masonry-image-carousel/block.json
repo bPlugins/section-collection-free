@@ -12,17 +12,17 @@
       "images": [
         {
           "id": 1,
-          "url": "bpsc-asset:images/defaults/picsum-400-300.webp",
+          "url": "bpsc-asset:images/defaults/cc0-red-classic-car.webp",
           "alt": "Example image 1"
         },
         {
           "id": 2,
-          "url": "bpsc-asset:images/defaults/picsum-400-250.webp",
+          "url": "bpsc-asset:images/defaults/cc0-old-town-street.webp",
           "alt": "Example image 2"
         },
         {
           "id": 3,
-          "url": "bpsc-asset:images/defaults/picsum-400-350.webp",
+          "url": "bpsc-asset:images/defaults/cc0-coffee-cup.webp",
           "alt": "Example image 3"
         }
       ],
