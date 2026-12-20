@@ -98,7 +98,12 @@ function replaceReferences( scope, name ) {
 	}
 }
 
+// The bpl-tools block list points its switch label at the Pro modal's toggle
+// (`b-blocks-admin-pro-modal-toggle`). Free has no Pro modal: drop that link.
+const PRO_MODAL_FOR = /\{\s*htmlFor:\s*['"]b-blocks-admin-pro-modal-toggle['"]\s*\}/g;
+
 module.exports = function stripPremiumLoader( source, inputMap ) {
+	source = source.replace( PRO_MODAL_FOR, '{}' );
 	if ( ! source.includes( NAME ) ) {
 		return this.callback( null, source, inputMap );
 	}

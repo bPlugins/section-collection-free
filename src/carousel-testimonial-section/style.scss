@@ -1,3 +1,5 @@
+// Scoped to this block (zero specificity): its classes have no plugin prefix, so they must not style other elements.
+:where(.wp-block-bpsc-carousel-testimonial-section) {
 /**
  * Shared styles for the Premium Testimonial Carousel block.
  */
@@ -317,4 +319,6 @@
 	.ttc-stars {
 		justify-content: center;
 	}
+}
+
 }

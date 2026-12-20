@@ -297,12 +297,12 @@ const General = ({ attributes, setAttributes, device }) => {
           {...{ attributes, setAttributes }}
           arrKey="testimonials"
           newItem={{
-            name: "Kiss Dorka",
+            name: "Maya Lindqvist",
             designation: "Product Design &amp; UX Lead",
             image:
               assetUrl( 'images/defaults/p-32.webp' ),
             content:
-              "Started using @flowmapp to create some App and Website Sitempas. Really liking it. Easy to use. Good to see that user flows appear to be in the Product Roadmap as well.",
+              "We started using it to map out our app and website. Really easy to use, and the roadmap shows exactly what is coming next.",
             tags: ["uxdesign", "ux", "webdesing", "uidesign"],
           }}
           ItemSettings={Items}

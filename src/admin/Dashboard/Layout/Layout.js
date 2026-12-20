@@ -1,15 +1,16 @@
+import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
 // import Header from '../../../bpl-tools/Admin/Header/Header';
 import Header from '../../../../../bpl-tools/Admin/Header';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Sections', href: '/blocks' },
-	{ name: 'Pro Sections', href: '/pro-blocks' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: "Feature Comparison", href: "/feature-comparison" }
+	{ name: __( 'Welcome', 'section-collection' ), href: '/welcome' },
+	{ name: __( 'Sections', 'section-collection' ), href: '/blocks' },
+	{ name: __( 'Pro Sections', 'section-collection' ), href: '/pro-blocks' },
+	{ name: __( 'Demos', 'section-collection' ), href: '/demos' },
+	{ name: __( 'Pricing', 'section-collection' ), href: '/pricing' },
+	{ name: __( 'Feature Comparison', 'section-collection' ), href: "/feature-comparison" }
 ];
 
 const Layout = (props) => {

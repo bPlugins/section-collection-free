@@ -60,7 +60,7 @@ const Style2 = ( { attributes } ) => {
 	return (
 		<section className="bpsc-ars-section bpsc-ars-style-2">
 			<div className="bpsc-ars-container">
-				<SectionHeader attributes={ attributes } extraClass="bpsc-ars-header--center" />
+				<SectionHeader attributes={ attributes } extraClass="bpsc-ars-header--center" hideStats />
 			</div>
 
 			{ /* Marquee — full-width, outside container for edge-to-edge */ }

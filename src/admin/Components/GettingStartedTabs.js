@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import { safeHref } from '../../utils/security';
 
 
@@ -17,28 +18,7 @@ const ThemeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' wi
     <line x1='12' y1='19' x2='20' y2='19' />
 </svg>;
 
-const DEFAULT_TABS = [
-    {
-        key: 'shortcode',
-        label: 'ShortCode',
-        icon: ShortcodeIcon,
-        steps: [
-            { num: 1, title: 'Add a New Item', body: 'Create your saved entry from your plugin\'s admin list — set the source, options, and design.' },
-            { num: 2, title: 'Copy the Shortcode', body: 'Each saved entry exposes a shortcode you can copy from the list table.' },
-            { num: 3, title: 'Paste It Anywhere', body: 'Drop the shortcode into any post, page, widget area, or theme template to render it.' }
-        ]
-    },
-    {
-        key: 'gutenberg',
-        label: 'Gutenberg',
-        icon: GutenbergIcon,
-        steps: [
-            { num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want this plugin\'s output to appear.' },
-            { num: 2, title: 'Insert the Block', body: 'Click + (Add block), search for the plugin\'s block, and insert it.' },
-            { num: 3, title: 'Configure Inline', body: 'Tune options from the sidebar — every change previews live.' }
-        ]
-    }
-];
+// 2.1.3: the generic sample tabs (ShortCode / Gutenberg) were removed; Welcome.js passes its own tabs.
 
 /**
  * Admin2 GettingStartedTabs
@@ -59,9 +39,9 @@ const DEFAULT_TABS = [
 const GettingStartedTabs = ({
     pages,
     docsUrl,
-    title = 'Getting Started',
-    subtitle = "Pick how you'd like to embed your output — the steps below adapt to your editor.",
-    tabs = DEFAULT_TABS
+    title = __( 'Getting Started', 'section-collection' ),
+    subtitle = __( 'Pick how you would like to add a section — the steps below show the block editor way.', 'section-collection' ),
+    tabs = []
 }) => {
     const [active, setActive] = useState(0);
     const resolvedDocs = pages?.docs || docsUrl || 'https://bplugins.com/';
@@ -114,11 +94,11 @@ const GettingStartedTabs = ({
 
         <div className='bp3dGsDocs'>
             <div>
-                <h3>Read the Full Documentation</h3>
-                <p>Browse guides, settings reference, and examples for every feature.</p>
+                <h3>{ __( 'Read the Full Documentation', 'section-collection' ) }</h3>
+                <p>{ __( 'Browse guides, settings reference, and examples for every feature.', 'section-collection' ) }</p>
             </div>
 
-            <a className='bp3dGsDocsBtn' href={ safeHref( resolvedDocs ) } target='_blank' rel='noopener noreferrer'>Open Documentation →</a>
+            <a className='bp3dGsDocsBtn' href={ safeHref( resolvedDocs ) } target='_blank' rel='noopener noreferrer'>{ __( 'Open Documentation', 'section-collection' ) } →</a>
         </div>
     </div>;
 };

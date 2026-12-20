@@ -189,12 +189,12 @@ const General = ({ attributes, setAttributes, device }) => {
           {...{ attributes, setAttributes }}
           arrKey="data"
           newItem={{
-            title: "Figma Smart Animate",
+            title: "Smart Animate Basics",
             description: "Advanced prototyping & interactions.",
             category: "design",
             rating: 1,
             image:
-              assetUrl( 'images/defaults/unsplash-photo-1581291518633-83b4ebd1d8.webp' ),
+              assetUrl( 'images/defaults/cc0-stationery.webp' ),
           }}
           ItemSettings={Items}
           title="title"

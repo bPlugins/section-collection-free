@@ -117,19 +117,19 @@
       "type": "array",
       "default": [
         {
-          "name": "Google",
+          "name": "ReviewHub",
           "score": 4.8,
           "count": "612 reviews",
           "url": ""
         },
         {
-          "name": "Trustpilot",
+          "name": "TrustScore",
           "score": 4.7,
           "count": "420 reviews",
           "url": ""
         },
         {
-          "name": "Capterra",
+          "name": "SoftPicks",
           "score": 4.9,
           "count": "216 reviews",
           "url": ""
@@ -151,7 +151,7 @@
           "title": "Set up our shop in one afternoon",
           "text": "I am not technical at all and still had the whole site ready before dinner. When I got stuck, support answered in minutes.",
           "verified": true,
-          "source": "Google"
+          "source": "ReviewHub"
         },
         {
           "name": "Daniel Okafor",
@@ -165,7 +165,7 @@
           "title": "My students book lessons themselves now",
           "text": "Bookings used to live in my inbox. Now everything is in one place and I spend my evenings playing music, not answering emails.",
           "verified": true,
-          "source": "Trustpilot"
+          "source": "TrustScore"
         },
         {
           "name": "Lena Fischer",
@@ -179,7 +179,7 @@
           "title": "Beautiful, with room to grow",
           "text": "The galleries look stunning on phones. I would love a few more layout options, but it already does everything I need.",
           "verified": true,
-          "source": "Google"
+          "source": "ReviewHub"
         },
         {
           "name": "Marcus Bell",
@@ -193,7 +193,7 @@
           "title": "Handled our ticket rush without a hiccup",
           "text": "Two thousand visitors in the first hour and the page never slowed down. The team checked in on us during the launch.",
           "verified": true,
-          "source": "Capterra"
+          "source": "SoftPicks"
         },
         {
           "name": "Walter Hughes",
@@ -207,7 +207,7 @@
           "title": "Good, once you find your way",
           "text": "It took me a while to understand the settings. The video guides helped, and now I manage my club's site on my own.",
           "verified": false,
-          "source": "Google"
+          "source": "ReviewHub"
         },
         {
           "name": "Sofia Marin",
@@ -221,7 +221,7 @@
           "title": "Our class schedule finally looks good",
           "text": "Parents tell us the new site is so easy to use. Changing the timetable takes me two minutes, even from my phone.",
           "verified": true,
-          "source": "Trustpilot"
+          "source": "TrustScore"
         },
         {
           "name": "Amara Diallo",
@@ -235,7 +235,7 @@
           "title": "Great for showing our films",
           "text": "The video sections are exactly what we needed for our premiere page. A small learning curve, but worth it.",
           "verified": true,
-          "source": "Google"
+          "source": "ReviewHub"
         },
         {
           "name": "Tomás Vega",
@@ -249,7 +249,7 @@
           "title": "Menu editing could be simpler",
           "text": "Support fixed my problem quickly, but changing prices on the menu still takes more clicks than I would like.",
           "verified": true,
-          "source": "Capterra"
+          "source": "SoftPicks"
         }
       ]
     },

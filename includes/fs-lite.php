@@ -1,21 +1,19 @@
 <?php
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-// `sc_` is this plugin's prefix; sc_fs() / $sc_fs / 'sc_fs_loaded' are the
-// standard Freemius SDK accessor names and are part of the established public
-// API (renaming them would break the integration and existing user code).
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+// 2.1.3: the SDK accessor is bpsc_fs() / $bpsc_fs (plugin prefix bpsc_). The old
+// 'sc_fs_loaded' action still fires, through do_action_deprecated(), for any code that used it.
 
-if ( ! function_exists( 'sc_fs' ) ) {
+if ( ! function_exists( 'bpsc_fs' ) ) {
 	// Create a helper function for easy SDK access.
-	function sc_fs() {
-		global $sc_fs;
+	function bpsc_fs() {
+		global $bpsc_fs;
 
-		if ( ! isset( $sc_fs ) ) {
+		if ( ! isset( $bpsc_fs ) ) {
 			// Include Freemius SDK (lite — ships in the free wordpress.org build).
 			require_once BPSC_DIR_PATH . 'vendor/freemius-lite/start.php';
 
-			$sc_fs = bpsc_fs_lite_dynamic_init( array(
+			$bpsc_fs = bpsc_fs_lite_dynamic_init( array(
 				'id'                  => '32173',
 				'slug'                => 'section-collection',
 				'__FILE__'            => BPSC_DIR_PATH . 'section-collection.php',
@@ -37,12 +35,13 @@ if ( ! function_exists( 'sc_fs' ) ) {
 			) );
 		}
 
-		return $sc_fs;
+		return $bpsc_fs;
 	}
 
 	// Init Freemius.
-	sc_fs();
+	bpsc_fs();
 
 	// Signal that SDK was initiated.
-	do_action( 'sc_fs_loaded' );
+	do_action( 'bpsc_fs_loaded' );
+	do_action_deprecated( 'sc_fs_loaded', array(), '2.1.3', 'bpsc_fs_loaded' );
 }

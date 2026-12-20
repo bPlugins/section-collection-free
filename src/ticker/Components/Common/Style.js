@@ -6,7 +6,7 @@ import {
   getBorderBoxCSS,
   isValidCSS,
 } from "../../../../../bpl-tools/utils/getCSS";
-import generateCSS from "../../../../../bpl-tools/Advanced/generateCSS";
+import generateCSS from "../../../utils/advancedGenerateCSS";
 import {
   mobileBreakpoint,
   tabBreakpoint,

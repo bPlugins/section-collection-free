@@ -88,7 +88,12 @@ if ( ! class_exists( 'BPSCContactNotify' ) ) {
 		 */
 		public static function canUseRecipient( $post_id ) {
 			$post = $post_id ? get_post( (int) $post_id ) : null;
-			if ( ! $post || in_array( $post->post_type, [ 'wp_template', 'wp_template_part' ], true ) ) {
+			if ( ! $post ) {
+				// No post: a front-end template or widget render. Never a REST render: the core
+				// block-renderer endpoint needs only edit_posts, so a Contributor could pick the recipient.
+				return ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+			}
+			if ( in_array( $post->post_type, [ 'wp_template', 'wp_template_part' ], true ) ) {
 				return true;
 			}
 			return in_array( $post->post_status, [ 'publish', 'private' ], true );

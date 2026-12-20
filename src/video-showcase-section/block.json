@@ -15,7 +15,7 @@
 			"type":"object",
 			"default":{
 				"videoURL":"bpsc-asset:videos/flower.mp4",
-				"thumbnail": "bpsc-asset:images/defaults/pexels-10047621.webp"
+				"thumbnail": "bpsc-asset:images/defaults/cc0-orange-flower.webp"
 			}
 		},
     "layout": {

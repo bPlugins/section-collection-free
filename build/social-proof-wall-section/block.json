@@ -57,8 +57,8 @@
           "authorCompany": "Acme Corp",
           "authorImage": "",
           "starRating": 5,
-          "platform": "g2",
-          "platformLabel": "G2",
+          "platform": "custom",
+          "platformLabel": "ReviewHub",
           "isVerified": true,
           "isFeatured": false
         },
@@ -71,8 +71,8 @@
           "authorCompany": "Stratos",
           "authorImage": "",
           "starRating": 5,
-          "platform": "capterra",
-          "platformLabel": "Capterra",
+          "platform": "custom",
+          "platformLabel": "SoftPicks",
           "isVerified": true,
           "isFeatured": true
         },
@@ -99,8 +99,8 @@
           "authorCompany": "Zeno AI",
           "authorImage": "",
           "starRating": 5,
-          "platform": "producthunt",
-          "platformLabel": "Product Hunt",
+          "platform": "custom",
+          "platformLabel": "LaunchDay",
           "isVerified": true,
           "isFeatured": false
         },
@@ -113,8 +113,8 @@
           "authorCompany": "BuildCraft",
           "authorImage": "",
           "starRating": 5,
-          "platform": "trustpilot",
-          "platformLabel": "Trustpilot",
+          "platform": "custom",
+          "platformLabel": "TrustScore",
           "isVerified": true,
           "isFeatured": false
         },
@@ -139,28 +139,28 @@
       "default": [
         {
           "id": "rb1",
-          "platform": "G2",
+          "platform": "REVIEWHUB",
           "score": "4.9",
           "reviewCount": "1,240",
           "outOf": "5"
         },
         {
           "id": "rb2",
-          "platform": "CAPTERRA",
+          "platform": "SOFTPICKS",
           "score": "4.8",
           "reviewCount": "930",
           "outOf": "5"
         },
         {
           "id": "rb3",
-          "platform": "TRUSTPILOT",
+          "platform": "TRUSTSCORE",
           "score": "4.7",
           "reviewCount": "3,100",
           "outOf": "5"
         },
         {
           "id": "rb4",
-          "platform": "PRODUCT HUNT",
+          "platform": "LAUNCHDAY",
           "score": "#1",
           "reviewCount": "680 upvotes",
           "outOf": ""

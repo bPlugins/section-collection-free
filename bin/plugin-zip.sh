@@ -32,6 +32,7 @@ STAGE="$OUT/$SLUG"
 SHIP=(
 	section-collection.php
 	readme.txt
+	changelog.txt
 	assets
 	build
 	includes

@@ -20,6 +20,7 @@ import './style.scss';
  */
 import Edit from './edit';
 import save from './save';
+import deprecated from './deprecated';
 import metadata from './block.json';
 import { blockIcon } from './utils/icons';
 
@@ -39,4 +40,7 @@ registerBlockType( metadata.name, {
 	 * @see ./save.js
 	 */
 	save,
+
+	// 2.1.3: blocks saved with the old default pictures stay valid and move to the new ones.
+	deprecated,
 } );

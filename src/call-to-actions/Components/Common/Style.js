@@ -1,4 +1,4 @@
-import { generateCSS } from '../../../../../bpl-tools/Advanced/generateCSS';
+import { generateCSS } from '../../../utils/advancedGenerateCSS';
 import { getBackgroundCSS, getBoxCSS, isValidCSS } from '../../../../../bpl-tools/utils/getCSS';
 import { getTypoCSS } from '../../../utils/localFonts';
 import { cssAttributes } from "../../../utils/cssSafe";

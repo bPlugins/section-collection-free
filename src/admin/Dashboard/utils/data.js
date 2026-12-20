@@ -1,35 +1,34 @@
+import { __ } from '@wordpress/i18n';
 import { changeLog } from './changeLog';
 import { gsIcons } from '../../Components/GettingStartedTabs';
 
 const slug = 'section-collection';
 
-export const pricingPage = `${location.origin}/wp-admin/admin.php?page=section-collection#/pricing`;
-
 export const dashboardInfo = (info) => {
-	const { version } = info;
+	const { version, newPageUrl } = info;
 
 	return {
 		name: 'Section Collection',
 		displayName: 'Section Collection - Ready-Made Gutenberg Section Blocks',
 		description:
-			'Section Collection is a versatile library of essential, ready-made section blocks for the WordPress block editor — heroes, pricing, testimonials, FAQs, teams and more — to craft impactful, engaging, user-centric pages without code.',
+			__( 'Section Collection is a versatile library of essential, ready-made section blocks for the WordPress block editor — heroes, pricing, testimonials, FAQs, teams and more — to craft impactful, engaging, user-centric pages without code.', 'section-collection' ),
 		slug,
 		version,
 		info,
 		displayOurPlugins: true,
 		tagline:
-			'Build beautiful pages faster with 60+ ready-made, fully responsive Gutenberg sections, and growing — no code required.',
-		layoutsLabel: 'Popular Sections',
-		layouts: ['Hero', 'Pricing', 'Testimonials', 'FAQ', 'Team', 'Counter', 'Timeline'],
+			__( 'Build beautiful pages faster with 60+ ready-made, fully responsive Gutenberg sections, and growing — no code required.', 'section-collection' ),
+		layoutsLabel: __( 'Popular Sections', 'section-collection' ),
+		layouts: [__( 'Hero', 'section-collection' ), __( 'Pricing', 'section-collection' ), __( 'Testimonials', 'section-collection' ), __( 'FAQ', 'section-collection' ), __( 'Team', 'section-collection' ), __( 'Counter', 'section-collection' ), __( 'Timeline', 'section-collection' )],
 		gettingStartedTabs: [
 			{
 				key: 'gutenberg',
-				label: 'Gutenberg',
+				label: __( 'Gutenberg', 'section-collection' ),
 				icon: gsIcons.gutenberg,
 				steps: [
-					{ num: 1, title: 'Open the Block Editor', body: 'Edit any post or page where you want to add a section.' },
-					{ num: 2, title: 'Insert a Section', body: 'Click <strong>+</strong> (Add block), search for the section name (e.g. <code>Hero</code>, <code>Pricing</code>), and insert it.' },
-					{ num: 3, title: 'Customize Inline', body: 'Tune content and styling from the sidebar — every change previews live in the editor.' },
+					{ num: 1, title: __( 'Open the Block Editor', 'section-collection' ), body: __( 'Edit any post or page where you want to add a section.', 'section-collection' ) },
+					{ num: 2, title: __( 'Insert a Section', 'section-collection' ), body: __( 'Click <strong>+</strong> (Add block), search for the section name (e.g. <code>Hero</code>, <code>Pricing</code>), and insert it.', 'section-collection' ) },
+					{ num: 3, title: __( 'Customize Inline', 'section-collection' ), body: __( 'Tune content and styling from the sidebar — every change previews live in the editor.', 'section-collection' ) },
 				],
 			},
 		],
@@ -40,7 +39,7 @@ export const dashboardInfo = (info) => {
 			thumbnail: `${info?.dirUrl || ''}assets/welcome-video.jpg`,
 			video: 'https://youtu.be/hYAPbj4sXxY',
 			isYoutube: true,
-			videoCaption: 'Watch the intro · 2:32',
+			videoCaption: __( 'Watch the intro · 2:32', 'section-collection' ),
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -55,111 +54,112 @@ export const dashboardInfo = (info) => {
 		},
 		changelogs: changeLog,
 		proFeatures: [
-			'Premium section blocks added regularly.',
-			'Advanced layout, animation and styling controls.',
-			'A Template Library with ready-made page and section templates.',
-			'Priority email support.',
+			__( 'Premium section blocks added regularly.', 'section-collection' ),
+			__( '19 premium interactive sections (scroll, video and game effects).', 'section-collection' ),
+			__( 'A Template Library with ready-made page and section templates.', 'section-collection' ),
+			__( 'Priority email support.', 'section-collection' ),
 		],
 		startButton: {
-			label: 'Start Now',
-			url: `wp-admin/post-new.php?post_type=page`,
+			label: __( 'Start Now', 'section-collection' ),
+			// Built by WordPress (admin_url) in includes/Dashboard.php: right on sub-directory installs and multisite.
+			url: newPageUrl,
 		},
 	};
 };
 
 export const demoInfo = {
-	allInOneLabel: 'See All Demos',
+	allInOneLabel: __( 'See All Demos', 'section-collection' ),
 	allInOneLink: 'https://sectionswp.com',
 	demos: [
 		{
-			title: 'Hero & Call To Action',
+			title: __( 'Hero & Call To Action', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Hero Section', url: 'https://sectionswp.com/demo/hero-section' },
-				{ icon: '', title: 'Call to Action', url: 'https://sectionswp.com/demo/call-to-actions-theme-1' },
-				{ icon: '', title: 'Floating CTA Section', url: 'https://sectionswp.com/demo/floating-cta-section' },
-				{ icon: '', title: 'Announcement Bar Section', url: 'https://sectionswp.com/demo/announcement-bar-section' },
+				{ icon: '', title: __( 'Hero Section', 'section-collection' ), url: 'https://sectionswp.com/demo/hero-section' },
+				{ icon: '', title: __( 'Call to Action', 'section-collection' ), url: 'https://sectionswp.com/demo/call-to-actions-theme-1' },
+				{ icon: '', title: __( 'Floating CTA Section', 'section-collection' ), url: 'https://sectionswp.com/demo/floating-cta-section' },
+				{ icon: '', title: __( 'Announcement Bar Section', 'section-collection' ), url: 'https://sectionswp.com/demo/announcement-bar-section' },
 			],
 		},
 		{
-			title: 'Features & Services',
+			title: __( 'Features & Services', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Feature Details Section', url: 'https://sectionswp.com/demo/feature-details' },
-				{ icon: '', title: 'Flip Box Section', url: 'https://sectionswp.com/demo/flip-box-section' },
-				{ icon: '', title: 'Feature Overview Section', url: 'https://sectionswp.com/demo/feature-overview-section' },
-				{ icon: '', title: 'Info Grid Section', url: 'https://sectionswp.com/demo/info-grid-section' },
-				{ icon: '', title: 'Info List Section', url: 'https://sectionswp.com/demo/info-list-section-theme-1' },
-				{ icon: '', title: 'Service Section', url: 'https://sectionswp.com/demo/service-section' },
-				{ icon: '', title: 'Tabbed Feature Showcase Section', url: 'https://sectionswp.com/demo/tabbed-feature-showcase-section' },
-				{ icon: '', title: 'How It Works Section', url: 'https://sectionswp.com/demo/how-it-works-section' },
-				{ icon: '', title: 'Mission And Vision', url: 'https://sectionswp.com/demo/mission-and-vision-section' },
+				{ icon: '', title: __( 'Feature Details Section', 'section-collection' ), url: 'https://sectionswp.com/demo/feature-details' },
+				{ icon: '', title: __( 'Flip Box Section', 'section-collection' ), url: 'https://sectionswp.com/demo/flip-box-section' },
+				{ icon: '', title: __( 'Feature Overview Section', 'section-collection' ), url: 'https://sectionswp.com/demo/feature-overview-section' },
+				{ icon: '', title: __( 'Info Grid Section', 'section-collection' ), url: 'https://sectionswp.com/demo/info-grid-section' },
+				{ icon: '', title: __( 'Info List Section', 'section-collection' ), url: 'https://sectionswp.com/demo/info-list-section-theme-1' },
+				{ icon: '', title: __( 'Service Section', 'section-collection' ), url: 'https://sectionswp.com/demo/service-section' },
+				{ icon: '', title: __( 'Tabbed Feature Showcase Section', 'section-collection' ), url: 'https://sectionswp.com/demo/tabbed-feature-showcase-section' },
+				{ icon: '', title: __( 'How It Works Section', 'section-collection' ), url: 'https://sectionswp.com/demo/how-it-works-section' },
+				{ icon: '', title: __( 'Mission And Vision', 'section-collection' ), url: 'https://sectionswp.com/demo/mission-and-vision-section' },
 			],
 		},
 		{
-			title: 'Social Proof',
+			title: __( 'Social Proof', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Testimonials Section', url: 'https://sectionswp.com/demo/testimonials-section-theme-1' },
-				{ icon: '', title: 'Carousel Testimonial Section', url: 'https://sectionswp.com/demo/carousel-testimonial-section' },
-				{ icon: '', title: 'Social Proof Wall Section', url: 'https://sectionswp.com/demo/social-proof-wall-section' },
-				{ icon: '', title: 'Awards & Recognition Section', url: 'https://sectionswp.com/demo/awards-recognition-section' },
-				{ icon: '', title: 'Press / Media Mentions Section', url: 'https://sectionswp.com/demo/press-media-mentions-section/' },
-				{ icon: '', title: 'Brand Sponsor Section', url: 'https://sectionswp.com/demo/brand-sponsor-section' },
-				{ icon: '', title: 'Recommendation Section', url: 'https://sectionswp.com/demo/recommendation-section' },
+				{ icon: '', title: __( 'Testimonials Section', 'section-collection' ), url: 'https://sectionswp.com/demo/testimonials-section-theme-1' },
+				{ icon: '', title: __( 'Carousel Testimonial Section', 'section-collection' ), url: 'https://sectionswp.com/demo/carousel-testimonial-section' },
+				{ icon: '', title: __( 'Social Proof Wall Section', 'section-collection' ), url: 'https://sectionswp.com/demo/social-proof-wall-section' },
+				{ icon: '', title: __( 'Awards & Recognition Section', 'section-collection' ), url: 'https://sectionswp.com/demo/awards-recognition-section' },
+				{ icon: '', title: __( 'Press / Media Mentions Section', 'section-collection' ), url: 'https://sectionswp.com/demo/press-media-mentions-section/' },
+				{ icon: '', title: __( 'Brand Sponsor Section', 'section-collection' ), url: 'https://sectionswp.com/demo/brand-sponsor-section' },
+				{ icon: '', title: __( 'Recommendation Section', 'section-collection' ), url: 'https://sectionswp.com/demo/recommendation-section' },
 			],
 		},
 		{
-			title: 'Team & Careers',
+			title: __( 'Team & Careers', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Team Section', url: 'https://sectionswp.com/demo/team-section-theme-1' },
-				{ icon: '', title: 'Orbiting Team Section', url: 'https://sectionswp.com/demo/orbiting-team-section' },
-				{ icon: '', title: 'Open Positions Section', url: 'https://sectionswp.com/demo/open-positions-section' },
+				{ icon: '', title: __( 'Team Section', 'section-collection' ), url: 'https://sectionswp.com/demo/team-section-theme-1' },
+				{ icon: '', title: __( 'Orbiting Team Section', 'section-collection' ), url: 'https://sectionswp.com/demo/orbiting-team-section' },
+				{ icon: '', title: __( 'Open Positions Section', 'section-collection' ), url: 'https://sectionswp.com/demo/open-positions-section' },
 			],
 		},
 		{
-			title: 'Pricing',
+			title: __( 'Pricing', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Pricing Table Section', url: 'https://sectionswp.com/demo/pricing-table-section-theme-1' },
-				{ icon: '', title: 'Pricing Toggle Section', url: 'https://sectionswp.com/demo/pricing-toggle-section' },
-				{ icon: '', title: 'Money Back Guarantee Card Section', url: 'https://sectionswp.com/demo/money-back-guarantee-card-theme-1' },
+				{ icon: '', title: __( 'Pricing Table Section', 'section-collection' ), url: 'https://sectionswp.com/demo/pricing-table-section-theme-1' },
+				{ icon: '', title: __( 'Pricing Toggle Section', 'section-collection' ), url: 'https://sectionswp.com/demo/pricing-toggle-section' },
+				{ icon: '', title: __( 'Money Back Guarantee Card Section', 'section-collection' ), url: 'https://sectionswp.com/demo/money-back-guarantee-card-theme-1' },
 			],
 		},
 		{
-			title: 'Content & Media',
+			title: __( 'Content & Media', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'About Us Section', url: 'https://sectionswp.com/demo/about-us-section-theme-1' },
-				{ icon: '', title: 'Ticker Section', url: 'https://sectionswp.com/demo/ticker-section-theme-1' },
-				{ icon: '', title: 'Timeline Section', url: 'https://sectionswp.com/demo/timeline-section' },
-				{ icon: '', title: 'Multi Tab Timeline Section', url: 'https://sectionswp.com/demo/132/' },
-				{ icon: '', title: 'Slider Section', url: 'https://sectionswp.com/demo/102' },
-				{ icon: '', title: 'Masonry Image Carousel', url: 'https://sectionswp.com/demo/masonry-image-carousel' },
-				{ icon: '', title: 'Image Comparison Section', url: 'https://sectionswp.com/demo/image-comparison-section' },
-				{ icon: '', title: 'Video Showcase Section', url: 'https://sectionswp.com/demo/video-showcase-section' },
-				{ icon: '', title: 'Storytelling Section', url: 'https://sectionswp.com/demo/storytelling-section' },
-				{ icon: '', title: 'Fancy Image Box Section', url: 'https://sectionswp.com/demo/fancy-image-box-section' },
-				{ icon: '', title: 'Floating Image Section', url: 'https://sectionswp.com/demo/floating-image-section' },
-				{ icon: '', title: 'Filterable Showcase Section', url: 'https://sectionswp.com/demo/filterable-showcase-section' },
-				{ icon: '', title: 'Project Portfolio Section', url: 'https://sectionswp.com/demo/project-portfolio-section' },
-				{ icon: '', title: 'Food & Restaurant Menu Section', url: 'https://sectionswp.com/demo/food-restaurant-menu-section' },
+				{ icon: '', title: __( 'About Us Section', 'section-collection' ), url: 'https://sectionswp.com/demo/about-us-section-theme-1' },
+				{ icon: '', title: __( 'Ticker Section', 'section-collection' ), url: 'https://sectionswp.com/demo/ticker-section-theme-1' },
+				{ icon: '', title: __( 'Timeline Section', 'section-collection' ), url: 'https://sectionswp.com/demo/timeline-section' },
+				{ icon: '', title: __( 'Multi Tab Timeline Section', 'section-collection' ), url: 'https://sectionswp.com/demo/132/' },
+				{ icon: '', title: __( 'Slider Section', 'section-collection' ), url: 'https://sectionswp.com/demo/102' },
+				{ icon: '', title: __( 'Masonry Image Carousel', 'section-collection' ), url: 'https://sectionswp.com/demo/masonry-image-carousel' },
+				{ icon: '', title: __( 'Image Comparison Section', 'section-collection' ), url: 'https://sectionswp.com/demo/image-comparison-section' },
+				{ icon: '', title: __( 'Video Showcase Section', 'section-collection' ), url: 'https://sectionswp.com/demo/video-showcase-section' },
+				{ icon: '', title: __( 'Storytelling Section', 'section-collection' ), url: 'https://sectionswp.com/demo/storytelling-section' },
+				{ icon: '', title: __( 'Fancy Image Box Section', 'section-collection' ), url: 'https://sectionswp.com/demo/fancy-image-box-section' },
+				{ icon: '', title: __( 'Floating Image Section', 'section-collection' ), url: 'https://sectionswp.com/demo/floating-image-section' },
+				{ icon: '', title: __( 'Filterable Showcase Section', 'section-collection' ), url: 'https://sectionswp.com/demo/filterable-showcase-section' },
+				{ icon: '', title: __( 'Project Portfolio Section', 'section-collection' ), url: 'https://sectionswp.com/demo/project-portfolio-section' },
+				{ icon: '', title: __( 'Food & Restaurant Menu Section', 'section-collection' ), url: 'https://sectionswp.com/demo/food-restaurant-menu-section' },
 			],
 		},
 		{
-			title: 'FAQ & Resources',
+			title: __( 'FAQ & Resources', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'FAQ Section', url: 'https://sectionswp.com/demo/faq-section-theme-1' },
-				{ icon: '', title: 'FAQ Section (including search & filter)', url: 'https://sectionswp.com/demo/faq-with-search-filter' },
-				{ icon: '', title: 'Resource Download Section', url: 'https://sectionswp.com/demo/resource-download-section' },
-				{ icon: '', title: 'Snippet Copy Section', url: 'https://sectionswp.com/demo/snippet-copy-section' },
+				{ icon: '', title: __( 'FAQ Section', 'section-collection' ), url: 'https://sectionswp.com/demo/faq-section-theme-1' },
+				{ icon: '', title: __( 'FAQ Section (including search & filter)', 'section-collection' ), url: 'https://sectionswp.com/demo/faq-with-search-filter' },
+				{ icon: '', title: __( 'Resource Download Section', 'section-collection' ), url: 'https://sectionswp.com/demo/resource-download-section' },
+				{ icon: '', title: __( 'Snippet Copy Section', 'section-collection' ), url: 'https://sectionswp.com/demo/snippet-copy-section' },
 			],
 		},
 		{
-			title: 'Interactive & Data',
+			title: __( 'Interactive & Data', 'section-collection' ),
 			children: [
-				{ icon: '', title: 'Counter Section', url: 'https://sectionswp.com/demo/counter-sectoin' },
-				{ icon: '', title: 'Chart Section', url: 'https://sectionswp.com/demo/chart-section' },
-				{ icon: '', title: 'Progress Section', url: 'https://sectionswp.com/demo/progress-section' },
-				{ icon: '', title: 'ROI / Savings Calculator Section', url: 'https://sectionswp.com/demo/roi-savings-calculator-section' },
-				{ icon: '', title: 'Lead Quiz Section', url: 'https://sectionswp.com/demo/lead-quiz-section' },
-				{ icon: '', title: 'Map Section', url: 'https://sectionswp.com/demo/map-section' },
-				{ icon: '', title: 'Schedule Section', url: 'https://sectionswp.com/demo/schedule-section' },
+				{ icon: '', title: __( 'Counter Section', 'section-collection' ), url: 'https://sectionswp.com/demo/counter-sectoin' },
+				{ icon: '', title: __( 'Chart Section', 'section-collection' ), url: 'https://sectionswp.com/demo/chart-section' },
+				{ icon: '', title: __( 'Progress Section', 'section-collection' ), url: 'https://sectionswp.com/demo/progress-section' },
+				{ icon: '', title: __( 'ROI / Savings Calculator Section', 'section-collection' ), url: 'https://sectionswp.com/demo/roi-savings-calculator-section' },
+				{ icon: '', title: __( 'Lead Quiz Section', 'section-collection' ), url: 'https://sectionswp.com/demo/lead-quiz-section' },
+				{ icon: '', title: __( 'Map Section', 'section-collection' ), url: 'https://sectionswp.com/demo/map-section' },
+				{ icon: '', title: __( 'Schedule Section', 'section-collection' ), url: 'https://sectionswp.com/demo/schedule-section' },
 			],
 		},
 	],
@@ -181,7 +181,7 @@ export const pricingInfo = {
 	planId: 52795,
 	licenses: [1, 3, null],
 	button: {
-		label: 'Buy Now ➜',
+		label: __( 'Buy Now', 'section-collection' ) + ' ➜',
 	},
 	featured: {
 		selected: 3,

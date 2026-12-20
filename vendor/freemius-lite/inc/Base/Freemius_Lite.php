@@ -11,6 +11,7 @@ if (!class_exists('BPSC_Freemius_Lite')) {
         private $_scope = null;
         private $headers = [];
         private $base_endpoint;
+        private $api_endpoint; // declared: a dynamic property is deprecated on PHP 8.2+.
 
         public function __construct($scope = null, $id = null, $public_key = null, $secret_key = null)
         {

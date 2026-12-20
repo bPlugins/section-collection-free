@@ -13,7 +13,7 @@
       "type": "array",
       "default": [
         {
-          "image": "bpsc-asset:images/defaults/pexels-brunxs-37779331-1-scaled.webp",
+          "image": "bpsc-asset:images/defaults/cc0-tropical-pool.webp",
           "heading": "Slide 1",
           "content": "Holisticly reconceptualize long-term high-impact technologies after reliable information. Synergistically reintermediate.",
 					"button":{
@@ -25,7 +25,7 @@
           "bgColor": "#fff"
         },
         {
-          "image": "bpsc-asset:images/defaults/pexels-sergeispas-1151756-36295083-scaled.webp",
+          "image": "bpsc-asset:images/defaults/cc0-blue-sky.webp",
           "heading": "Slide 2",
           "content": "Compellingly provide access to granular leadership without client-centric bandwidth. Intrinsicly create error-free.",
           "button": {
@@ -37,7 +37,7 @@
           "bgColor": "#fff"
         },
         {
-          "image": "bpsc-asset:images/defaults/pexels-jorge-runnacles-320379648-13681633-scaled.webp",
+          "image": "bpsc-asset:images/defaults/cc0-snowman.webp",
           "heading": "Slide 3",
           "content": "Phosfluorescently expedite clicks-and-mortar initiatives and intuitive total linkage. Assertively expedite ",
           "button": {

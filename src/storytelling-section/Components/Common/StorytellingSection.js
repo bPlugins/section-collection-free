@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { updateData } from '../../utils/functions';
 import { __ } from "@wordpress/i18n";
+import { clean } from "../../../utils/RichTextLite";
 // RichTextComponent is passed in by the editor only: importing @wordpress/block-editor here loaded the whole
 // block editor on the front end for visitors.
 const StorytellingSection = ({attributes, setAttributes, isBackend = false, RichTextComponent = null}) => {
@@ -206,8 +207,8 @@ const StorytellingSection = ({attributes, setAttributes, isBackend = false, Rich
             </>
           ) : (
             <>
-              <h2 dangerouslySetInnerHTML={{ __html: heading?.title }} />
-              <p dangerouslySetInnerHTML={{ __html: heading?.description }} />
+              <h2 dangerouslySetInnerHTML={{ __html: clean( heading?.title ) }} />
+              <p dangerouslySetInnerHTML={{ __html: clean( heading?.description ) }} />
             </>
           )}
           {options?.isDownArrow && <div className="scroll-indicator" aria-hidden="true">↓</div>}
