@@ -63,7 +63,7 @@ const General = ({ attributes, setAttributes, device }) => {
         <>
           <PanelBody
             className="bPlPanelBody"
-            title={__(`${faqs?.faqItems?.titleOne}`, "section-collection")}
+            title={faqs?.faqItems?.titleOne}
             initialOpen={false}
           >
             <TextControl
@@ -108,7 +108,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
           <PanelBody
             className="bPlPanelBody"
-            title={__(`${faqs?.faqItems?.titleTwo}`, "section-collection")}
+            title={faqs?.faqItems?.titleTwo}
             initialOpen={false}
           >
             <TextControl
@@ -152,7 +152,7 @@ const General = ({ attributes, setAttributes, device }) => {
           </PanelBody>
           <PanelBody
             className="bPlPanelBody"
-            title={__(`${faqs?.faqItems?.titleThree}`, "section-collection")}
+            title={faqs?.faqItems?.titleThree}
             initialOpen={false}
           >
             <TextControl
@@ -198,7 +198,7 @@ const General = ({ attributes, setAttributes, device }) => {
       ) : (
         <PanelBody
           className="bPlPanelBody"
-          title={__(`FAQS!`, "section-collection")}
+          title={__("FAQS!", "section-collection")}
           initialOpen={false}
         >
           <ItemsPanel

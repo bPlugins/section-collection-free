@@ -92,7 +92,7 @@ const Style = ({ attributes, setAttributes }) => {
       </PanelBody>
       {/* <PanelBody
         className="bPlPanelBody"
-        title={__(`Style Of Slider No ${slectedSlider + 1}`, "section-collection")}
+        title={sprintf(__("Style Of Slider No %d", "section-collection"), slectedSlider + 1)}
         initialOpen={false}
       >
         <PanelBody

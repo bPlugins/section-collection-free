@@ -175,7 +175,7 @@ const General = ({ attributes, setAttributes, device }) => {
           newItem={{
             tag: __("Tag", "section-collection"),
             title: __("Card title", "section-collection"),
-            image: assetUrl( 'images/defaults/pexels-6893890.webp' ),
+            image: assetUrl( 'images/defaults/cc0-backlit-keyboard.webp' ),
             url: "",
           }}
           ItemSettings={Items}

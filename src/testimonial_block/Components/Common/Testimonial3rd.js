@@ -94,6 +94,8 @@ const Testimonial3rd = ({ attributes, setAttributes, from }) => {
                   disableOnInteraction: false,
                 }}
                 effect={"fade"}
+                // 2.1.3: crossFade hides the previous quote (its slide has no background, so the quotes overlapped).
+                fadeEffect={{ crossFade: true }}
                 keyboard={{
                   enabled: options.keyboardControl,
                 }}

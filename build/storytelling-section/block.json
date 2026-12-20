@@ -19,7 +19,7 @@
           "title": "The Forgotten Library",
           "description": "Beneath the roots of an ancient oak, a library slumbered. Its books did not collect dust — they collected forgotten dreams. Elara stumbled upon a hidden trapdoor while chasing a firefly, and the scent of old parchment and rain embraced her.",
           "quote": "\"Every volume whispered a story no living soul remembered. But the oldest one called her name.\"",
-          "imageUrl": "bpsc-asset:images/defaults/pexels-13061431.webp",
+          "imageUrl": "bpsc-asset:images/defaults/cc0-grand-library.webp",
           "alt": "Forgotten Library",
           "overlay": "✦ ancient archives ✦"
         },
@@ -28,7 +28,7 @@
           "title": "The Clockwork Heart",
           "description": "In a city suspended between clouds, a lonely inventor crafted a heart of brass and ruby. It ticked not with time, but with longing. When the city's harmony fractured, only the heart's rhythm could mend the mechanical symphony.",
           "quote": "\"It beat once for every person who had ever felt invisible. And then — it found its echo.\"",
-          "imageUrl": "bpsc-asset:images/defaults/pexels-8327684.webp",
+          "imageUrl": "bpsc-asset:images/defaults/cc0-clock-face.webp",
           "alt": "Clockwork City",
           "overlay": "⚙️ harmonic resonance ⚙️"
         },
@@ -37,7 +37,7 @@
           "title": "The Starlight Weaver",
           "description": "Lyra could pluck the glow from dying stars and weave cloaks of twilight. But one evening, a falling star carried a plea: a realm of eternal dusk needed a single sunrise. With threads of aurora, she began her most dangerous creation.",
           "quote": "\"The loom hummed ancient melodies — and somewhere, a new dawn flickered.\"",
-          "imageUrl": "bpsc-asset:images/defaults/pexels-36633067.webp",
+          "imageUrl": "bpsc-asset:images/defaults/cc0-milky-way.webp",
           "alt": "Starlight Weaver",
           "overlay": "✨ cosmic threads ✨"
         }

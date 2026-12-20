@@ -18,8 +18,17 @@ $bpsc_button_style        = $attributes['buttonStyle'] ?? 'rounded';
 $bpsc_font_size           = absint( $attributes['fontSize'] ?? 14 );
 $bpsc_show_line_numbers   = ! empty( $attributes['showLineNumbers'] );
 $bpsc_show_traffic_lights = isset( $attributes['showTrafficLights'] ) ? (bool) $attributes['showTrafficLights'] : true;
-$bpsc_snippet_max_width   = $attributes['snippetMaxWidth'] ?? '';
-$bpsc_snippet_gap         = $attributes['snippetGap'] ?? '1rem';
+// Both values go into a <style> tag: only a number with a CSS unit (or a preset variable) is
+// printed; anything else falls back to the default. The saved value is never changed.
+$bpsc_css_len             = static function ( $value, $fallback ) {
+	$value = is_scalar( $value ) ? trim( (string) $value ) : '';
+	if ( preg_match( '/^(\d*\.?\d+(px|em|rem|%|vw|vh|ch)|0)$/', $value ) || preg_match( '/^var\(--wp--preset--[a-z0-9-]+\)$/', $value ) ) {
+		return $value;
+	}
+	return $fallback;
+};
+$bpsc_snippet_max_width   = $bpsc_css_len( $attributes['snippetMaxWidth'] ?? '', '' );
+$bpsc_snippet_gap         = $bpsc_css_len( $attributes['snippetGap'] ?? '1rem', '1rem' );
 $bpsc_snippets            = $attributes['snippets'] ?? array();
 
 $bpsc_extra_classes = sprintf( 'theme-%s button-style-%s', esc_attr( $bpsc_theme_style ), esc_attr( $bpsc_button_style ) );

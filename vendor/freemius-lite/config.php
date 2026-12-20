@@ -9,7 +9,7 @@ if (! defined('BPSC_FS_LITE_SLUG')) {
 }
 
 if (! defined('BPSC_FS_LITE_VERSION')) {
-    define('BPSC_FS_LITE_VERSION', time());
+    define('BPSC_FS_LITE_VERSION', '2.12.0'); // wordpress.org: a fixed version, never time().
 }
 
 if (! defined('BPSC_FS_LITE_DIR')) {

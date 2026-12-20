@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { __, sprintf } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
@@ -6,7 +7,8 @@ import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
 import ProAds from './ProAds';
 import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
 import GettingStartedTabs from './GettingStartedTabs';
-import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
+// Own drawing (the bpl-tools picture is a stock-style illustration).
+import supportThumbnail from '../images/support.png';
 import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
 import { overviewBlocks } from '../Dashboard/utils/blocks';
 import { safeHref } from '../../utils/security';
@@ -39,32 +41,34 @@ const FACEBOOK_ICON = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 292 5
  * Default `helpItems` factory — used when the consumer doesn't pass its own.
  * Mirrors the four CTAs every bPlugins V4 dashboard ships with.
  */
-const defaultHelpItems = ({ slug, name = 'this plugin' }) => [
+const defaultHelpItems = ({ slug, name = __( 'this plugin', 'section-collection' ) }) => [
     {
-        title: 'Need any Assistance?',
-        description: 'Our Expert Support Team is always ready to help you out promptly.',
+        title: __( 'Need any Assistance?', 'section-collection' ),
+        description: __( 'Our Expert Support Team is always ready to help you out promptly.', 'section-collection' ),
         link: 'https://bplugins.com/support',
-        linkText: 'Contact Support',
+        linkText: __( 'Contact Support', 'section-collection' ),
         image: supportThumbnail
     },
     {
         titleIcon: FACEBOOK_ICON,
-        title: 'Join Our Community',
-        description: 'Get tutorials, plugin updates, feature announcements, and support from other WordPress users.',
+        title: __( 'Join Our Community', 'section-collection' ),
+        description: __( 'Get tutorials, plugin updates, feature announcements, and support from other WordPress users.', 'section-collection' ),
         link: 'https://facebook.com/groups/1828495198556137',
-        linkText: 'Join Now →'
+        linkText: __( 'Join Now →', 'section-collection' )
     },
     {
-        title: 'Request A Feature',
-        description: `Have an idea that would make ${name} even better? Let us know — we love hearing from you.`,
+        title: __( 'Request A Feature', 'section-collection' ),
+        /* translators: %s: plugin name */
+        description: sprintf( __( 'Have an idea that would make %s even better? Let us know — we love hearing from you.', 'section-collection' ), name ),
         link: 'https://bplugins.com/support/',
-        linkText: 'Submit Request →'
+        linkText: __( 'Submit Request →', 'section-collection' )
     },
     {
-        title: `Loving ${name}? ⭐`,
-        description: "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏",
+        /* translators: %s: plugin name */
+        title: sprintf( __( 'Loving %s? ⭐', 'section-collection' ), name ),
+        description: __( "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏", 'section-collection' ),
         link: slug ? `https://wordpress.org/support/plugin/${slug}/reviews/#new-post` : '',
-        linkText: 'Leave a Review'
+        linkText: __( 'Leave a Review', 'section-collection' )
     }
 ];
 
@@ -83,25 +87,25 @@ const Welcome = (props) => {
         media,
         pages,
         startButton,
-        primaryCtaLabel = 'Get Started',
+        primaryCtaLabel = __( 'Get Started', 'section-collection' ),
         tagline,
         layouts,
-        layoutsLabel = 'Layouts',
+        layoutsLabel = __( 'Layouts', 'section-collection' ),
         gettingStartedTabs,
         helpItems,
         children,
-        site,
         currentUser
     } = props;
 
-    const { thumbnail, video, isYoutube, videoCaption = 'Watch quick start' } = media || {};
+    const { thumbnail, video, isYoutube, videoCaption = __( 'Watch quick start', 'section-collection' ) } = media || {};
 
     const [showVideo, setShowVideo] = useState(false);
 
     const firstName = currentUser?.name ? currentUser.name.split(/\s+/)[0] : '';
 
     const resolvedTagline = (() => {
-        const fallback = `Build faster in WordPress with ${name || 'this plugin'} — no code required.`;
+        /* translators: %s: plugin name */
+        const fallback = sprintf( __( 'Build faster in WordPress with %s — no code required.', 'section-collection' ), name || __( 'this plugin', 'section-collection' ) );
         const template = tagline || fallback;
         return template.replace('{firstName}', firstName);
     })();
@@ -117,16 +121,17 @@ const Welcome = (props) => {
                     <div className='bp3dWelcomeStatusRow'>
                         <span className='bp3dWelcomeStatus'>
                             <span className='bp3dWelcomeStatusDot' aria-hidden='true' />
-                            Plugin active
+                            {__( 'Plugin active', 'section-collection' )}
                         </span>
 
                         {version && <span className='bp3dWelcomeVer'>v{version}</span>}
                     </div>
 
-                    {name && <h2>Welcome to {name}</h2>}
+                    {/* translators: %s: plugin name */}
+                    {name && <h2>{sprintf( __( 'Welcome to %s', 'section-collection' ), name )}</h2>}
 
                     <p className='bp3dWelcomeTagline'>
-                        {firstName ? <>Hi <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
+                        {firstName ? <>{__( 'Hi', 'section-collection' )} <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
                     </p>
 
                     {thumbnail && <div className='bp3dWelcomeBanner'>
@@ -135,10 +140,10 @@ const Welcome = (props) => {
                         {/* wordpress.org: no remote page is framed in wp-admin, so a
                             YouTube video opens on YouTube in a new tab. A bundled
                             video file still plays in the modal below. */}
-                        {video && isYoutube && <a className='playButton' href={ safeHref( video ) } target='_blank' rel='noopener noreferrer' aria-label={`Play the ${name || 'plugin'} intro video on YouTube (opens in a new tab)`}>
+                        {video && isYoutube && <a className='playButton' href={ safeHref( video ) } target='_blank' rel='noopener noreferrer' aria-label={sprintf( /* translators: %s: plugin name */ __( 'Play the %s intro video on YouTube (opens in a new tab)', 'section-collection' ), name || __( 'plugin', 'section-collection' ) )}>
                             {playIcon}
                         </a>}
-                        {video && !isYoutube && <button className='playButton' onClick={() => setShowVideo(true)} aria-label={`Play the ${name || 'plugin'} intro video`}>
+                        {video && !isYoutube && <button className='playButton' onClick={() => setShowVideo(true)} aria-label={sprintf( /* translators: %s: plugin name */ __( 'Play the %s intro video', 'section-collection' ), name || __( 'plugin', 'section-collection' ) )}>
                             {playIcon}
                         </button>}
 
@@ -153,7 +158,7 @@ const Welcome = (props) => {
                     <div className='bp3dWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
                             className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
-                            href={ safeHref( site?.url ? `${site.url}/${startButton.url}` : startButton.url ) }
+                            href={ safeHref( startButton.url ) }
                             target='_blank'
                             rel='noopener noreferrer'
                         >
@@ -163,12 +168,12 @@ const Welcome = (props) => {
 
                         <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
-                            View Demos
+                            {__( 'View Demos', 'section-collection' )}
                         </Button>
 
                         <a className='bp3dWelcomeBtnGhost' href='#pricing'>
                             <CrownIcon />
-                            Upgrade to Pro
+                            {__( 'Upgrade to Pro', 'section-collection' )}
                             <ArrowRightIcon />
                         </a>
                     </div>
@@ -177,7 +182,7 @@ const Welcome = (props) => {
         </div>
 
         <div className='bp3dExtraRow'>
-            <BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} cardTitle='Sections' />
+            <BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} cardTitle={__( 'Sections', 'section-collection' )} />
             {children}
         </div>
 
@@ -202,7 +207,7 @@ const Welcome = (props) => {
 
         {showVideo && video && !isYoutube && <div className='bPlVideoModal'>
             <div className='bPlVideoModalContent'>
-                <button className='closeModal' onClick={() => setShowVideo(false)} aria-label='Close video'>
+                <button className='closeModal' onClick={() => setShowVideo(false)} aria-label={__( 'Close video', 'section-collection' )}>
                     {closeIcon}
                 </button>
 
@@ -217,7 +222,6 @@ const Welcome = (props) => {
 export default withSelect((select) => {
     const core = select('core');
     return {
-        site: core.getSite?.(),
         currentUser: core.getCurrentUser?.()
     };
 })(Welcome);

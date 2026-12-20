@@ -5,81 +5,81 @@
   "version": "1.0.2",
   "title": "Testimonials Section",
   "category": "section-collection",
-  "description": "Showcase customer reviews beautifully with the WordPress Testimonials-Pro Plugin customizable, smooth, and responsive!",
-  "keywords": ["Testimonial Pro", "pro", "testimonials", "Testimonials", "section", "collection"],
+  "description": "Showcase customer reviews in a customizable, smooth and responsive testimonial section.",
+  "keywords": ["testimonial", "reviews", "testimonials", "Testimonials", "section", "collection"],
   "textdomain": "section-collection",
   "attributes": {
     "testimonials": {
       "type": "array",
       "default": [
         {
-          "name": "Kiss Dorka",
+          "name": "Maya Lindqvist",
           "designation": "Product Design &amp; UX Lead",
           "image": "bpsc-asset:images/defaults/p-32.webp",
-          "content": "Started using @flowmapp to create some App and Website Sitempas. Really liking it. Easy to use. Good to see that user flows appear to be in the Product Roadmap as well.",
+          "content": "We started using it to map out our app and website. Really easy to use, and the roadmap shows exactly what is coming next.",
           "tags": ["uxdesign", "ux", "webdesing", "uidesign"]
         },
         {
-          "name": "Outline2Design",
+          "name": "Studio Northwind",
           "designation": "Product Design &amp; UX Lead",
           "image": "bpsc-asset:images/defaults/p-31.webp",
-          "content": "The desing process of the site has been delay again? Absolutely not enough time? Burn down deadlines? We recommend an excellent service that facilitates the whole process of spliting",
+          "content": "Design deadlines slipping again? Not enough time? We recommend this service: it makes the whole process simple, from the first sketch to launch.",
           "tags": []
         },
         {
-          "name": "Tóth Kamilla",
-          "designation": "Infogenix",
+          "name": "Lucas Moreau",
+          "designation": "Marketing Lead",
           "image": "bpsc-asset:images/defaults/p-3.webp",
-          "content": "This a great tool to create architecture of the website this is one of the most important and the first steps before launching any product/website. Thanks, guys, for awesome app",
+          "content": "A great way to plan the structure of a website, one of the most important first steps before launching any product. Thanks for an awesome app!",
           "tags": []
         },
         {
-          "name": "Soós Annamária",
-          "designation": "AI Hope",
+          "name": "Priya Raman",
+          "designation": "Founder, Brightpath",
           "image": "bpsc-asset:images/defaults/p-18.webp",
-          "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
+          "content": "My favourite tool for planning websites and blogs. Clear, quick and easy to share with the whole team.",
           "tags": []
         },
         {
-          "name": "Veres Panna",
-          "designation": "Trello",
+          "name": "Daniel Okafor",
+          "designation": "Project Manager",
           "image": "bpsc-asset:images/defaults/p-25.webp",
-          "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
+          "content": "My favourite tool for planning websites and blogs. Clear, quick and easy to share with the whole team.",
           "tags": ["uxdesign", "ux", "webdesing", "uidesign"]
         },
         {
-          "name": "Kiss Dorka",
+          "name": "Maya Lindqvist",
           "designation": "Product Design &amp; UX Lead",
           "image": "bpsc-asset:images/defaults/p-29.webp",
-          "content": "Started using @flowmapp to create some App and Website Sitempas. Really liking it. Easy to use. Good to see that user flows appear to be in the Product Roadmap as well.",
+          "content": "We started using it to map out our app and website. Really easy to use, and the roadmap shows exactly what is coming next.",
           "tags": ["uxdesign", "ux", "webdesing", "uidesign"]
         },
         {
-          "name": "Outline2Design",
+          "name": "Studio Northwind",
           "designation": "Product Design &amp; UX Lead",
           "image": "bpsc-asset:images/defaults/p-28.webp",
-          "content": "The desing process of the site has been delay again? Absolutely not enough time? Burn down deadlines? We recommend an excellent service that facilitates the whole process of spliting",
+          "content": "Design deadlines slipping again? Not enough time? We recommend this service: it makes the whole process simple, from the first sketch to launch.",
           "tags": []
         },
         {
-          "name": "Tóth Kamilla",
-          "designation": "Infogenix",
+          "name": "Lucas Moreau",
+          "designation": "Marketing Lead",
           "image": "bpsc-asset:images/defaults/p-33.webp",
-          "content": "This a great tool to create architecture of the website this is one of the most important and the first steps before launching any product/website. Thanks, guys, for awesome app",
+          "content": "A great way to plan the structure of a website, one of the most important first steps before launching any product. Thanks for an awesome app!",
           "tags": []
         },
         {
-          "name": "Soós Annamária",
-          "designation": "AI Hope",
+          "name": "Priya Raman",
+          "designation": "Founder, Brightpath",
           "image": "bpsc-asset:images/defaults/p.webp",
-          "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
+          "content": "My favourite tool for planning websites and blogs. Clear, quick and easy to share with the whole team.",
           "tags": []
         },
         {
-          "name": "Veres Panna",
-          "designation": "Trello",
+          "name": "Daniel Okafor",
+          "designation": "Project Manager",
           "image": "bpsc-asset:images/defaults/p-2.webp",
-          "content": "@flowmapp ist mein absolutes Lieblingstool zur website und Blog-Planung. Gesnders gut - kostenfreie Nutzung bei einem Projekt.",
+          "content": "My favourite tool for planning websites and blogs. Clear, quick and easy to share with the whole team.",
           "tags": ["uxdesign", "ux", "webdesing", "uidesign"]
         }
       ]
@@ -239,7 +239,7 @@
         "sectionHeader": {
           "status": true,
           "title": "2500k People Using this AI",
-          "subtitle": "85% of buyers prefer visual offers. Flowmapp is built to boost your offer"
+          "subtitle": "85% of buyers prefer visual offers. Our platform is built to boost yours"
         },
         "sectionBody": {
           "margin": {

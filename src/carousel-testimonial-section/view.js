@@ -1,6 +1,6 @@
 import "./style.scss";
 /**
- * Frontend script for the Premium Testimonial Carousel block.
+ * Frontend script for the Testimonial Carousel block.
  * Handles navigation, autoplay, keyboard, and touch swipe interactions.
  * No React dependency — pure vanilla JavaScript.
  */
@@ -13,6 +13,14 @@ import "./style.scss";
     if (!carousel) {
       return;
     }
+    // 2.1.3: set here, not in the saved HTML (WordPress removes these when an Author saves).
+    carousel.setAttribute("aria-roledescription", "carousel");
+    carousel.querySelectorAll(".ttc-card").forEach(function (card) {
+      card.setAttribute("aria-roledescription", "slide");
+    });
+    carousel.querySelectorAll(".ttc-dot").forEach(function (dot, i) {
+      dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    });
 
     var cards = carousel.querySelectorAll(".ttc-card");
     var dots = carousel.querySelectorAll(".ttc-dot");

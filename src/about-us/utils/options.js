@@ -431,7 +431,7 @@ export const themes = {
           },
           title: "Brief",
           description:
-            "Create a future project brief directly in Flowmap to use for creating.",
+            "Create a future project brief directly in the app to use for creating.",
         },
         {
           id: 2,
@@ -468,7 +468,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -480,7 +480,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -492,7 +492,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -866,7 +866,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -878,7 +878,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -890,7 +890,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1137,7 +1137,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1149,7 +1149,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1161,7 +1161,7 @@ export const themes = {
           color: "#2B3035 !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1573,7 +1573,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1585,7 +1585,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",
@@ -1597,7 +1597,7 @@ export const themes = {
           color: "rgba(33,37,41, 1) !important",
           gradient: "linear-gradient(184deg, #2b3035 0%, #343a40 25.55%)",
           image: {
-            url: assetUrl( 'images/defaults/unsplash-photo-1501785888041-af3ef285b4.webp' ),
+            url: assetUrl( 'images/defaults/cc0-turquoise-lake.webp' ),
           },
           position: "center center",
           repeat: "no-repeat",

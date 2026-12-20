@@ -11,6 +11,22 @@ import { BplBlockPreview } from '../../../../../../bpl-tools/Components';
 import theme from "../../../theme.json"
 import { updateData } from '../../../utils/functions';
 
+// Advanced panel without "Animation": it needs the AOS library, which this plugin does not ship,
+// so the setting had no effect. Saved values are kept and still harmless.
+const ADVANCED_ENABLED = {
+	dimension: [ 'padding', 'margin', 'width' ],
+	floating: true,
+	motion: true,
+	position: true,
+	transform: true,
+	background: [ 'normal', 'hover', 'overlay' ],
+	borderShadow: [ 'normal', 'hover', 'border', 'shadow' ],
+	mask: true,
+	visibility: [ 'zIndex', 'overflow' ],
+	responsive: true,
+	css: true,
+};
+
 const Settings = ({ attributes, setAttributes,device,clientId}) => {
 	const { alignment,advanced } = attributes;
 
@@ -25,7 +41,7 @@ const Settings = ({ attributes, setAttributes,device,clientId}) => {
 
 						{'style' === tab.name && <Style device={device} attributes={attributes} setAttributes={setAttributes} />}
 
-						{'advanced' === tab.name && <Advanced advanced={advanced} onChange={val=>setAttributes({advanced:val})} isPremium={true}  />}
+						{'advanced' === tab.name && <Advanced advanced={advanced} onChange={val=>setAttributes({advanced:val})} enabled={ ADVANCED_ENABLED } isPremium={true}  />}
 					</>
 				}
 			</TabPanel>

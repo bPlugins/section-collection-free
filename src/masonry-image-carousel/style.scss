@@ -5,7 +5,7 @@
  
 // 2.0.15: no layout rules on the block wrapper itself (the theme sizes it); the old full-width rule used 100vw,
 // which runs under the scrollbar and made the page scroll sideways. The keyframes had a generic name.
-.telex-masonry-carousel {
+.telex-masonry-carousel:where(.wp-block-bpsc-masonry-image-carousel,.wp-block-bpsc-masonry-image-carousel *) {
 	.telex-masonry-rows {
 		display: flex;
 		flex-direction: column;

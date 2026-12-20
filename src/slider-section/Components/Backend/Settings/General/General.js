@@ -71,7 +71,7 @@ const General = ({ attributes, setAttributes }) => {
           arrKey="slides"
           newItem={{
             image:
-              assetUrl( 'images/defaults/pexels-brunxs-37779331-1-scaled.webp' ),
+              assetUrl( 'images/defaults/cc0-tropical-pool.webp' ),
             heading: "New Slide",
             content:
               "Holisticly reconceptualize long-term high-impact technologies after reliable information. Synergistically reintermediate.",
@@ -97,7 +97,7 @@ const General = ({ attributes, setAttributes }) => {
           return (
             <PanelBody
               key={index}
-              title={__(`slider ${index + 1}`, "section-collection")}
+              title={sprintf(__("slider %d", "section-collection"), index + 1)}
               initialOpen={false}
             >
               <InputControl

@@ -2,6 +2,7 @@
 // Each section shows its OWN icon (blockIcons.js re-exports the exact icon each
 // block registers with); sectionIcon below is only the fallback for the handful
 // of blocks that do not define one.
+import { __ } from '@wordpress/i18n';
 import blockIcons from './blockIcons';
 
 const sectionIcon = (
@@ -15,11 +16,11 @@ const sectionIcon = (
 
 export default [
 	{
-		title: 'Hero & Call To Action',
+		title: __( 'Hero & Call To Action', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/section-collection',
-				title: 'Hero Section',
+				title: __( 'Hero Section', 'section-collection' ),
 				icon: blockIcons['bpsc/section-collection'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -27,7 +28,7 @@ export default [
 			},
 			{
 				name: 'b-blocks/call-to-actions',
-				title: 'Call To Actions',
+				title: __( 'Call To Actions', 'section-collection' ),
 				icon: blockIcons['b-blocks/call-to-actions'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -35,7 +36,7 @@ export default [
 			},
 			{
 				name: 'bpsc/floating-cta-section',
-				title: 'Floating CTA Section',
+				title: __( 'Floating CTA Section', 'section-collection' ),
 				icon: blockIcons['bpsc/floating-cta-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -43,7 +44,7 @@ export default [
 			},
 			{
 				name: 'bpsc/announcement-bar-section',
-				title: 'Announcement Bar Section',
+				title: __( 'Announcement Bar Section', 'section-collection' ),
 				icon: blockIcons['bpsc/announcement-bar-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -52,11 +53,11 @@ export default [
 		]
 	},
 	{
-		title: 'Features & Services',
+		title: __( 'Features & Services', 'section-collection' ),
 		children: [
 			{
 				name: 'feature-details/feature-details',
-				title: 'Feature Details',
+				title: __( 'Feature Details', 'section-collection' ),
 				icon: blockIcons['feature-details/feature-details'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -64,7 +65,7 @@ export default [
 			},
 			{
 				name: 'scfbs/flip-box-section',
-				title: 'Flip Box Section',
+				title: __( 'Flip Box Section', 'section-collection' ),
 				icon: blockIcons['scfbs/flip-box-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -72,7 +73,7 @@ export default [
 			},
 			{
 				name: 'feature-overview/feature-overview-section',
-				title: 'Feature Overview Section',
+				title: __( 'Feature Overview Section', 'section-collection' ),
 				icon: blockIcons['feature-overview/feature-overview-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -80,7 +81,7 @@ export default [
 			},
 			{
 				name: 'info-grid/info-grid',
-				title: 'Info Grid',
+				title: __( 'Info Grid', 'section-collection' ),
 				icon: blockIcons['info-grid/info-grid'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -88,7 +89,7 @@ export default [
 			},
 			{
 				name: 'b-blocks/info-list',
-				title: 'Info List Section',
+				title: __( 'Info List Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/info-list'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -96,7 +97,7 @@ export default [
 			},
 			{
 				name: 'bpsc/service-section',
-				title: 'Service Section',
+				title: __( 'Service Section', 'section-collection' ),
 				icon: blockIcons['bpsc/service-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -104,7 +105,7 @@ export default [
 			},
 			{
 				name: 'bpsc/tabbed-feature-showcase-section',
-				title: 'Tabbed Feature Showcase Section',
+				title: __( 'Tabbed Feature Showcase Section', 'section-collection' ),
 				icon: blockIcons['bpsc/tabbed-feature-showcase-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -112,7 +113,7 @@ export default [
 			},
 			{
 				name: 'bpsc/how-it-works-section',
-				title: 'How It Works Section',
+				title: __( 'How It Works Section', 'section-collection' ),
 				icon: blockIcons['bpsc/how-it-works-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -120,7 +121,7 @@ export default [
 			},
 			{
 				name: 'bpsc/mission-and-vision-section',
-				title: 'Mission And Vision section',
+				title: __( 'Mission And Vision section', 'section-collection' ),
 				icon: blockIcons['bpsc/mission-and-vision-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -129,11 +130,11 @@ export default [
 		]
 	},
 	{
-		title: 'Social Proof',
+		title: __( 'Social Proof', 'section-collection' ),
 		children: [
 			{
 				name: 'b-blocks/testimonials-pro',
-				title: 'Testimonials Section',
+				title: __( 'Testimonials Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/testimonials-pro'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -141,7 +142,7 @@ export default [
 			},
 			{
 				name: 'bpsc/carousel-testimonial-section',
-				title: 'Carousel Testimonial Section',
+				title: __( 'Carousel Testimonial Section', 'section-collection' ),
 				icon: blockIcons['bpsc/carousel-testimonial-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -149,7 +150,7 @@ export default [
 			},
 			{
 				name: 'bpsc/social-proof-wall-section',
-				title: 'Social Proof Wall Section',
+				title: __( 'Social Proof Wall Section', 'section-collection' ),
 				icon: blockIcons['bpsc/social-proof-wall-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -157,7 +158,7 @@ export default [
 			},
 			{
 				name: 'bpsc/awards-recognition-section',
-				title: 'Awards & Recognition Section',
+				title: __( 'Awards & Recognition Section', 'section-collection' ),
 				icon: blockIcons['bpsc/awards-recognition-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -165,7 +166,7 @@ export default [
 			},
 			{
 				name: 'bpsc/press-mentions-section',
-				title: 'Press / Media Mentions Section',
+				title: __( 'Press / Media Mentions Section', 'section-collection' ),
 				icon: blockIcons['bpsc/press-mentions-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -173,7 +174,7 @@ export default [
 			},
 			{
 				name: 'bpsc/brand-sponsor-section',
-				title: 'Brand Sponsor Section',
+				title: __( 'Brand Sponsor Section', 'section-collection' ),
 				icon: blockIcons['bpsc/brand-sponsor-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -181,7 +182,7 @@ export default [
 			},
 			{
 				name: 'bpsc/recommendation-section',
-				title: 'Recommendation Section',
+				title: __( 'Recommendation Section', 'section-collection' ),
 				icon: blockIcons['bpsc/recommendation-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -189,7 +190,7 @@ export default [
 			},
 			{
 				name: 'bpsc/review-summary-section',
-				title: 'Review Summary Section',
+				title: __( 'Review Summary Section', 'section-collection' ),
 				icon: blockIcons['bpsc/review-summary-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -198,11 +199,11 @@ export default [
 		]
 	},
 	{
-		title: 'Team & Careers',
+		title: __( 'Team & Careers', 'section-collection' ),
 		children: [
 			{
 				name: 'b-blocks/team-section',
-				title: 'Team Section',
+				title: __( 'Team Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/team-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -210,7 +211,7 @@ export default [
 			},
 			{
 				name: 'bpsc/orbiting-team-section',
-				title: 'Orbiting Team Section',
+				title: __( 'Orbiting Team Section', 'section-collection' ),
 				icon: blockIcons['bpsc/orbiting-team-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -218,7 +219,7 @@ export default [
 			},
 			{
 				name: 'bpsc/open-positions-section',
-				title: 'Open Positions Section',
+				title: __( 'Open Positions Section', 'section-collection' ),
 				icon: blockIcons['bpsc/open-positions-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -227,11 +228,11 @@ export default [
 		]
 	},
 	{
-		title: 'Pricing',
+		title: __( 'Pricing', 'section-collection' ),
 		children: [
 			{
 				name: 'bpptst/pricing-table-section',
-				title: 'Pricing Table Section',
+				title: __( 'Pricing Table Section', 'section-collection' ),
 				icon: blockIcons['bpptst/pricing-table-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -239,7 +240,7 @@ export default [
 			},
 			{
 				name: 'bpsc/pricing-toggle-section',
-				title: 'Pricing Toggle Section',
+				title: __( 'Pricing Toggle Section', 'section-collection' ),
 				icon: blockIcons['bpsc/pricing-toggle-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -247,7 +248,7 @@ export default [
 			},
 			{
 				name: 'bpsc/comparison-table-section',
-				title: 'Comparison Table Section',
+				title: __( 'Comparison Table Section', 'section-collection' ),
 				icon: blockIcons['bpsc/comparison-table-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -255,7 +256,7 @@ export default [
 			},
 			{
 				name: 'scmfaqs/money-back-guarantee-card',
-				title: 'Money Back Guarantee Card',
+				title: __( 'Money Back Guarantee Card', 'section-collection' ),
 				icon: blockIcons['scmfaqs/money-back-guarantee-card'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -264,11 +265,11 @@ export default [
 		]
 	},
 	{
-		title: 'Content & Media',
+		title: __( 'Content & Media', 'section-collection' ),
 		children: [
 			{
 				name: 'b-blocks/about-us',
-				title: 'About Us Section',
+				title: __( 'About Us Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/about-us'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -276,7 +277,7 @@ export default [
 			},
 			{
 				name: 'b-blocks/ticker-plugins',
-				title: 'Ticker Section',
+				title: __( 'Ticker Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/ticker-plugins'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -284,7 +285,7 @@ export default [
 			},
 			{
 				name: 'b-blocks/timeline-wpblock',
-				title: 'Timeline Section',
+				title: __( 'Timeline Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/timeline-wpblock'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -292,7 +293,7 @@ export default [
 			},
 			{
 				name: 'bpsc/multi-tab-timeline-section',
-				title: 'Multi Tab Timeline Section',
+				title: __( 'Multi Tab Timeline Section', 'section-collection' ),
 				icon: blockIcons['bpsc/multi-tab-timeline-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -300,7 +301,7 @@ export default [
 			},
 			{
 				name: 'bpsc/slider-section',
-				title: 'Slider Section',
+				title: __( 'Slider Section', 'section-collection' ),
 				icon: blockIcons['bpsc/slider-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -308,7 +309,7 @@ export default [
 			},
 			{
 				name: 'bpsc/masonry-image-carousel',
-				title: 'Masonry Image Carousel',
+				title: __( 'Masonry Image Carousel', 'section-collection' ),
 				icon: blockIcons['bpsc/masonry-image-carousel'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -316,7 +317,7 @@ export default [
 			},
 			{
 				name: 'bpsc/image-comparison-section',
-				title: 'Image Comparison Section',
+				title: __( 'Image Comparison Section', 'section-collection' ),
 				icon: blockIcons['bpsc/image-comparison-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -324,7 +325,7 @@ export default [
 			},
 			{
 				name: 'bpsc/video-showcase-section',
-				title: 'Video Showcase Section',
+				title: __( 'Video Showcase Section', 'section-collection' ),
 				icon: blockIcons['bpsc/video-showcase-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -332,7 +333,7 @@ export default [
 			},
 			{
 				name: 'bpsc/storytelling-section',
-				title: 'Story Telling Section',
+				title: __( 'Story Telling Section', 'section-collection' ),
 				icon: blockIcons['bpsc/storytelling-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -340,7 +341,7 @@ export default [
 			},
 			{
 				name: 'bpsc/fancy-image-box-section',
-				title: 'Fancy Image Box Section',
+				title: __( 'Fancy Image Box Section', 'section-collection' ),
 				icon: blockIcons['bpsc/fancy-image-box-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -348,7 +349,7 @@ export default [
 			},
 			{
 				name: 'bpsc/floating-image-section',
-				title: 'Floating Image Section',
+				title: __( 'Floating Image Section', 'section-collection' ),
 				icon: blockIcons['bpsc/floating-image-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -356,7 +357,7 @@ export default [
 			},
 			{
 				name: 'bpsc/filterable-showcase-section',
-				title: 'Filterable Showcase Section',
+				title: __( 'Filterable Showcase Section', 'section-collection' ),
 				icon: blockIcons['bpsc/filterable-showcase-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -364,7 +365,7 @@ export default [
 			},
 			{
 				name: 'bpsc/project-portfolio-section',
-				title: 'Project Portfolio Section',
+				title: __( 'Project Portfolio Section', 'section-collection' ),
 				icon: blockIcons['bpsc/project-portfolio-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -372,7 +373,7 @@ export default [
 			},
 			{
 				name: 'bpsc/food-menu-section',
-				title: 'Food & Restaurant Menu Section',
+				title: __( 'Food & Restaurant Menu Section', 'section-collection' ),
 				icon: blockIcons['bpsc/food-menu-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -381,11 +382,11 @@ export default [
 		]
 	},
 	{
-		title: 'FAQ & Resources',
+		title: __( 'FAQ & Resources', 'section-collection' ),
 		children: [
 			{
 				name: 'b-blocks/faq-blocks',
-				title: 'FAQ Section',
+				title: __( 'FAQ Section', 'section-collection' ),
 				icon: blockIcons['b-blocks/faq-blocks'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -393,7 +394,7 @@ export default [
 			},
 			{
 				name: 'scmfaqs/modern-faq-section',
-				title: 'FAQ with search & filter',
+				title: __( 'FAQ with search & filter', 'section-collection' ),
 				icon: blockIcons['scmfaqs/modern-faq-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -401,7 +402,7 @@ export default [
 			},
 			{
 				name: 'bpsc/resource-download-section',
-				title: 'Resource Download Section',
+				title: __( 'Resource Download Section', 'section-collection' ),
 				icon: blockIcons['bpsc/resource-download-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -409,7 +410,7 @@ export default [
 			},
 			{
 				name: 'bpsc/snippet-copy-section',
-				title: 'Snippet Copy section',
+				title: __( 'Snippet Copy section', 'section-collection' ),
 				icon: blockIcons['bpsc/snippet-copy-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -418,11 +419,11 @@ export default [
 		]
 	},
 	{
-		title: 'Interactive & Data',
+		title: __( 'Interactive & Data', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/counter-section',
-				title: 'Counter Sectoin',
+				title: __( 'Counter Sectoin', 'section-collection' ),
 				icon: blockIcons['bpsc/counter-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -430,7 +431,7 @@ export default [
 			},
 			{
 				name: 'bpsc/chart-section',
-				title: 'Chart Section',
+				title: __( 'Chart Section', 'section-collection' ),
 				icon: blockIcons['bpsc/chart-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -438,7 +439,7 @@ export default [
 			},
 			{
 				name: 'bpsc/progress-section',
-				title: 'Progress Section',
+				title: __( 'Progress Section', 'section-collection' ),
 				icon: blockIcons['bpsc/progress-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -446,7 +447,7 @@ export default [
 			},
 			{
 				name: 'bpsc/roi-calculator-section',
-				title: 'ROI / Savings Calculator Section',
+				title: __( 'ROI / Savings Calculator Section', 'section-collection' ),
 				icon: blockIcons['bpsc/roi-calculator-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -454,7 +455,7 @@ export default [
 			},
 			{
 				name: 'bpsc/lead-quiz-section',
-				title: 'Lead Quiz Section',
+				title: __( 'Lead Quiz Section', 'section-collection' ),
 				icon: blockIcons['bpsc/lead-quiz-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -462,7 +463,7 @@ export default [
 			},
 			{
 				name: 'bpsc/map-section',
-				title: 'Map Section',
+				title: __( 'Map Section', 'section-collection' ),
 				icon: blockIcons['bpsc/map-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -470,7 +471,7 @@ export default [
 			},
 			{
 				name: 'bpsc/schedule-section',
-				title: 'Schedule Section',
+				title: __( 'Schedule Section', 'section-collection' ),
 				icon: blockIcons['bpsc/schedule-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -479,11 +480,11 @@ export default [
 		]
 	},
 	{
-		title: 'Header',
+		title: __( 'Header', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/header-section',
-				title: 'Header Section',
+				title: __( 'Header Section', 'section-collection' ),
 				icon: blockIcons['bpsc/header-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -492,11 +493,11 @@ export default [
 		]
 	},
 	{
-		title: 'Page Header',
+		title: __( 'Page Header', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/inner-page-banner-section',
-				title: 'Inner Page Banner Section',
+				title: __( 'Inner Page Banner Section', 'section-collection' ),
 				icon: blockIcons['bpsc/inner-page-banner-section'] || sectionIcon,
 				demo: `https://sectionswp.com/demo/inner-page-banner-section/`,
 				docs: ``,
@@ -505,11 +506,11 @@ export default [
 		]
 	},
 	{
-		title: 'Blog',
+		title: __( 'Blog', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/latest-posts-section',
-				title: 'Blog Posts Section',
+				title: __( 'Blog Posts Section', 'section-collection' ),
 				icon: blockIcons['bpsc/latest-posts-section'] || sectionIcon,
 				demo: `https://sectionswp.com/demo/latest-posts-section/`,
 				docs: ``,
@@ -518,11 +519,11 @@ export default [
 		]
 	},
 	{
-		title: 'Gallery',
+		title: __( 'Gallery', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/gallery-section',
-				title: 'Gallery Section',
+				title: __( 'Gallery Section', 'section-collection' ),
 				icon: blockIcons['bpsc/gallery-section'] || sectionIcon,
 				demo: `https://sectionswp.com/demo/gallery-section/`,
 				docs: ``,
@@ -531,11 +532,11 @@ export default [
 		]
 	},
 	{
-		title: 'WooCommerce',
+		title: __( 'WooCommerce', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/product-grid-section',
-				title: 'Product Grid Section',
+				title: __( 'Product Grid Section', 'section-collection' ),
 				icon: blockIcons['bpsc/product-grid-section'] || sectionIcon,
 				demo: `https://sectionswp.com/demo/product-grid-section/`,
 				docs: ``,
@@ -546,11 +547,11 @@ export default [
 		]
 	},
 	{
-		title: 'Footer',
+		title: __( 'Footer', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/footer-section',
-				title: 'Footer Section',
+				title: __( 'Footer Section', 'section-collection' ),
 				icon: blockIcons['bpsc/footer-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -559,11 +560,11 @@ export default [
 		]
 	},
 	{
-		title: 'Newsletter',
+		title: __( 'Newsletter', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/newsletter-section',
-				title: 'Newsletter Section',
+				title: __( 'Newsletter Section', 'section-collection' ),
 				icon: blockIcons['bpsc/newsletter-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -572,11 +573,11 @@ export default [
 		]
 	},
 	{
-		title: 'Contact',
+		title: __( 'Contact', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/contact-form-section',
-				title: 'Contact Form Section',
+				title: __( 'Contact Form Section', 'section-collection' ),
 				icon: blockIcons['bpsc/contact-form-section'] || sectionIcon,
 				demo: `https://sectionswp.com/demo/contact-form-section/`,
 				docs: ``,
@@ -585,11 +586,11 @@ export default [
 		]
 	},
 	{
-		title: 'Donation Campaign',
+		title: __( 'Donation Campaign', 'section-collection' ),
 		children: [
 			{
 				name: 'bpsc/donation-campaign-section',
-				title: 'Donation Campaign Section',
+				title: __( 'Donation Campaign Section', 'section-collection' ),
 				icon: blockIcons['bpsc/donation-campaign-section'] || sectionIcon,
 				demo: ``,
 				docs: ``,
@@ -602,7 +603,7 @@ export default [
 export const overviewBlocks = [
 	{
 		name: 'bpsc/section-collection',
-		title: 'Hero Section',
+		title: __( 'Hero Section', 'section-collection' ),
 		icon: blockIcons['bpsc/section-collection'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -610,7 +611,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'b-blocks/call-to-actions',
-		title: 'Call To Actions',
+		title: __( 'Call To Actions', 'section-collection' ),
 		icon: blockIcons['b-blocks/call-to-actions'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -618,7 +619,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'bpsc/floating-cta-section',
-		title: 'Floating CTA Section',
+		title: __( 'Floating CTA Section', 'section-collection' ),
 		icon: blockIcons['bpsc/floating-cta-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -626,7 +627,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'bpsc/announcement-bar-section',
-		title: 'Announcement Bar Section',
+		title: __( 'Announcement Bar Section', 'section-collection' ),
 		icon: blockIcons['bpsc/announcement-bar-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -634,7 +635,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'feature-details/feature-details',
-		title: 'Feature Details',
+		title: __( 'Feature Details', 'section-collection' ),
 		icon: blockIcons['feature-details/feature-details'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -642,7 +643,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'feature-overview/feature-overview-section',
-		title: 'Feature Overview Section',
+		title: __( 'Feature Overview Section', 'section-collection' ),
 		icon: blockIcons['feature-overview/feature-overview-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -650,7 +651,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'info-grid/info-grid',
-		title: 'Info Grid',
+		title: __( 'Info Grid', 'section-collection' ),
 		icon: blockIcons['info-grid/info-grid'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -658,7 +659,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'b-blocks/info-list',
-		title: 'Info List Section',
+		title: __( 'Info List Section', 'section-collection' ),
 		icon: blockIcons['b-blocks/info-list'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -666,7 +667,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'bpsc/service-section',
-		title: 'Service Section',
+		title: __( 'Service Section', 'section-collection' ),
 		icon: blockIcons['bpsc/service-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -674,7 +675,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'bpsc/tabbed-feature-showcase-section',
-		title: 'Tabbed Feature Showcase Section',
+		title: __( 'Tabbed Feature Showcase Section', 'section-collection' ),
 		icon: blockIcons['bpsc/tabbed-feature-showcase-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,
@@ -682,7 +683,7 @@ export const overviewBlocks = [
 	},
 	{
 		name: 'bpsc/how-it-works-section',
-		title: 'How It Works Section',
+		title: __( 'How It Works Section', 'section-collection' ),
 		icon: blockIcons['bpsc/how-it-works-section'] || sectionIcon,
 		demo: ``,
 		docs: ``,

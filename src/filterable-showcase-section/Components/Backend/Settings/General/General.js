@@ -220,7 +220,7 @@ const General = ({ attributes, setAttributes, device }) => {
             description:
               "Modern personal portfolio with smooth animations and responsive layout.",
             category: "web",
-            image: assetUrl( 'images/defaults/picsum-400-300-1.webp' ),
+            image: assetUrl( 'images/defaults/cc0-bright-office.webp' ),
             btn: {
               text: "View",
               link: "#",

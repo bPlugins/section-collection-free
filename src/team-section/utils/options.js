@@ -34,7 +34,7 @@ export const styleItems = {
           name: "Peter Parker",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-1.webp' ),
+            assetUrl( 'images/defaults/p-32.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M16 5c0 .742.733 1.85 1.475 2.78c.954 1.2 2.094 2.247 3.401 3.046C21.856 11.425 23.044 12 24 12m0 0c-.956 0-2.145.575-3.124 1.174c-1.307.8-2.447 1.847-3.401 3.045C16.733 17.15 16 18.26 16 19m8-7H0"></path></svg>',
@@ -43,7 +43,7 @@ export const styleItems = {
           name: "Marty Byrde",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-1.webp' ),
+            assetUrl( 'images/defaults/p-28.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M16 5c0 .742.733 1.85 1.475 2.78c.954 1.2 2.094 2.247 3.401 3.046C21.856 11.425 23.044 12 24 12m0 0c-.956 0-2.145.575-3.124 1.174c-1.307.8-2.447 1.847-3.401 3.045C16.733 17.15 16 18.26 16 19m8-7H0"></path></svg>',
@@ -52,7 +52,7 @@ export const styleItems = {
           name: "Ben Davis",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-1.webp' ),
+            assetUrl( 'images/defaults/p-18.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M16 5c0 .742.733 1.85 1.475 2.78c.954 1.2 2.094 2.247 3.401 3.046C21.856 11.425 23.044 12 24 12m0 0c-.956 0-2.145.575-3.124 1.174c-1.307.8-2.447 1.847-3.401 3.045C16.733 17.15 16 18.26 16 19m8-7H0"></path></svg>',
@@ -296,7 +296,7 @@ export const styleItems = {
           name: "Peter Parker",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-18.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -331,7 +331,7 @@ export const styleItems = {
           name: "Marty Byrde",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-33.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -366,7 +366,7 @@ export const styleItems = {
           name: "Ben Davis",
           role: "Project Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-29.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -401,7 +401,7 @@ export const styleItems = {
           name: "Lorem Ipsum",
           role: "Team Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-25.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -436,7 +436,7 @@ export const styleItems = {
           name: "Lorem Ipsum",
           role: "Team Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-31.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -467,7 +467,7 @@ export const styleItems = {
           name: "Lorem Ipsum",
           role: "Team Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-28.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -498,7 +498,7 @@ export const styleItems = {
           name: "Lorem Ipsum",
           role: "Team Manager",
           image:
-            assetUrl( 'images/defaults/team-member-2.webp' ),
+            assetUrl( 'images/defaults/p-32.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           isSocialLinksNewTab: false,
@@ -774,7 +774,7 @@ export const styleItems = {
           name: "Bernard Ramos",
           role: "Co-founder",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-32.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -804,7 +804,7 @@ export const styleItems = {
           name: "Michael Alexander",
           role: "Co-founder",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-25.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -834,7 +834,7 @@ export const styleItems = {
           name: "Herman Mach",
           role: "Software Developer",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-29.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -864,7 +864,7 @@ export const styleItems = {
           name: "Joyce Wagner",
           role: "Designer",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-33.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -894,7 +894,7 @@ export const styleItems = {
           name: "Donald Speth",
           role: "Account manager",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-18.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -924,7 +924,7 @@ export const styleItems = {
           name: "Frank McGuire",
           role: "Programmer",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-28.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -954,7 +954,7 @@ export const styleItems = {
           name: "William Miley",
           role: "Journalist",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-31.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [
@@ -984,7 +984,7 @@ export const styleItems = {
           name: "Lavona Smith",
           role: "Photographer",
           image:
-            assetUrl( 'images/defaults/team-member-3.webp' ),
+            assetUrl( 'images/defaults/p-2.webp' ),
           portfoloLink: "https://",
           isOpenNewTab: false,
           socialLinks: [

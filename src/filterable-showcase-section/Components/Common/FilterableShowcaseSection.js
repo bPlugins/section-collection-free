@@ -15,7 +15,10 @@ const FilterableShowcaseSection = ({
   const [search, setSearch] = useState("");
   const [currentFilter, setCurrentFilter] = useState("all");
 
-  const { data = [], sectionHeading, options } = attributes || {};
+  const { data = [], sectionHeading } = attributes || {};
+  // "options" is saved as the string "center" (block.json default), never an object:
+  // read it only when it is one, so the link settings cannot break.
+  const options = attributes?.options && "object" === typeof attributes.options ? attributes.options : {};
 
   // ✅ Dynamic categories
   const categories = useMemo(() => {

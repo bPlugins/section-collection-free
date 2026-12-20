@@ -36,7 +36,7 @@
       "default": [
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-138903.webp",
+          "url": "bpsc-asset:images/defaults/cc0-mountain-lake.webp",
           "width": 1200,
           "height": 800,
           "alt": "Green lake below rocky mountains",
@@ -46,7 +46,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-10717590.webp",
+          "url": "bpsc-asset:images/defaults/cc0-rocky-coast.webp",
           "width": 1200,
           "height": 1800,
           "alt": "Waves breaking on a rocky coast under a grey sky",
@@ -56,7 +56,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-10325024.webp",
+          "url": "bpsc-asset:images/defaults/cc0-city-skyline.webp",
           "width": 1200,
           "height": 1444,
           "alt": "Quiet city street between tall buildings in morning light",
@@ -66,7 +66,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-12779583.webp",
+          "url": "bpsc-asset:images/defaults/cc0-forest-stream.webp",
           "width": 1200,
           "height": 1600,
           "alt": "Waterfall running down a green mountain into a rocky river",
@@ -76,7 +76,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-13620670.webp",
+          "url": "bpsc-asset:images/defaults/cc0-sand-dunes.webp",
           "width": 1200,
           "height": 674,
           "alt": "Smooth sand dune in warm evening light",
@@ -86,7 +86,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-14388759.webp",
+          "url": "bpsc-asset:images/defaults/cc0-old-street.webp",
           "width": 1200,
           "height": 2132,
           "alt": "Narrow cobbled street between old stone buildings",
@@ -96,7 +96,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-15617534.webp",
+          "url": "bpsc-asset:images/defaults/cc0-green-valley.webp",
           "width": 1200,
           "height": 800,
           "alt": "Green valley with forested hills under a blue sky",
@@ -106,7 +106,7 @@
         },
         {
           "id": 0,
-          "url": "bpsc-asset:images/defaults/pexels-1449455.webp",
+          "url": "bpsc-asset:images/defaults/cc0-city-lights-night.webp",
           "width": 1200,
           "height": 510,
           "alt": "City lights reflected in a harbour at night",

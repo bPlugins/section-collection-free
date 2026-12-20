@@ -82,7 +82,8 @@ if (!function_exists('bpsc_fs_lite_dynamic_init')) {
             $fs = new BPSC_BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {
-            throw $th->getMessage();
+            // Re-throw the error itself (throwing its message string is a fatal error on PHP 7+).
+            throw $th;
         }
     }
 }

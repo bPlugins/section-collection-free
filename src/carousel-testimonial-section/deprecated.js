@@ -1,5 +1,18 @@
 import metadata from './block.json';
-import save from './save';
+import saveV212 from './save-v212';
+
+/**
+ * v2 — the markup saved up to 2.1.2 (rgba() colours, aria-roledescription in the HTML).
+ * 2.1.3 saves hex colours and sets aria-roledescription from view.js, because WordPress
+ * removed those parts when a user without unfiltered_html saved, and the block then showed
+ * "This block contains unexpected or invalid content". This entry keeps older posts valid;
+ * the editor moves them to the new markup the next time they are saved.
+ */
+const v2 = {
+	attributes: metadata.attributes,
+	supports: metadata.supports,
+	save: saveV212,
+};
 
 /**
  * v1 — before 2.0.10 the default tags were saved as "Top Client", "Verified" and "Featured"
@@ -19,7 +32,7 @@ const v1 = {
 		},
 	},
 	supports: metadata.supports,
-	save,
+	save: saveV212,
 };
 
-export default [ v1 ];
+export default [ v2, v1 ];

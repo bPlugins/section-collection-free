@@ -13,7 +13,7 @@
       "type": "object",
       "default": {
         "badge": "Timeline",
-        "header": "Duo-lingo empowers its engineers to be force multipliers for expertise with Autometa AI Code spaces.",
+        "header": "Our team empowers its engineers to be force multipliers for expertise with AI-powered workspaces.",
         "button": {
           "title": "Read Documentation",
           "link": "#"
@@ -24,11 +24,11 @@
           "cards": [
             {
               "title": "~25%",
-              "description": "increase in developer speed with Autometa"
+              "description": "increase in developer speed"
             },
             {
               "title": "1m",
-              "description": "set-up time for largest repo with Codespaces"
+              "description": "set-up time for the largest project"
             }
           ],
           "photo": "url",
@@ -38,12 +38,12 @@
           {
             "time": "2020",
             "title": "Problem",
-            "description": "Inconsistent standards and workflows limited developer mobility and efficiency, limiting Duolingo’s ability to expand its content and deliver on its core mission"
+            "description": "Inconsistent standards and workflows limited developer mobility and efficiency, limiting the team’s ability to expand its content and deliver on its core mission"
           },
           {
             "time": "2020",
             "title": "Solution",
-            "description": "NextAi Copilot, Codespaces, and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers"
+            "description": "An AI assistant, cloud workspaces and custom API integrations enforce code consistency, accelerate developer speed, and remove the barriers"
           },
           {
             "time": "2020",

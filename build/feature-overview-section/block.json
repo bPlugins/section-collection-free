@@ -16,12 +16,12 @@
       "default": {
         "image": "bpsc-asset:images/defaults/screenshot-2025-10-13-213258.webp",
         "middleConts": {
-          "title": "3D Viewer",
-          "description": "Display interactive 3D models in posts, pages, or WooCommerce with full control over lighting, rotation, and layout. Supports major 3D formats, popular page builders, and Gutenberg blocks.",
+          "title": "Photo Showcase",
+          "description": "Show your photos in clean, fast galleries on any post or page, with full control over layout, spacing and captions. Works with the block editor and popular page builders.",
           "lists": [
-            "Supports GLB, GLTF, OBJ, and STL 3D files",
-            "WooCommerce-ready for 3D product previews",
-            "Work with external model URLs (Amazon S3, Google Drive,etc.)"
+            "Grid, masonry and slider layouts",
+            "Lightbox with captions and keyboard support",
+            "Lazy loading for faster pages"
           ]
         },
         "rightConts": {

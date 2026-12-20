@@ -2,15 +2,25 @@
  * WordPress dependencies
  */
 import { useBlockProps } from '@wordpress/block-editor';
+import { toHex } from '../utils/ksesColor';
 
 /**
  * The save function defines the way in which the different attributes should
  * be combined into the final markup, which is then serialized by the block
  * editor into `post_content`.
  *
+ * 2.1.3: WordPress removes rgb()/rgba() colours, aria-roledescription and aria-selected from saved HTML when
+ * the user lacks the unfiltered_html capability (Author, Contributor, Editor on multisite), so
+ * the block came back "invalid" after their save. Colours are now saved as hex (utils/ksesColor)
+ * and the two aria attributes are added by view.js. Older saves: deprecated.js.
+ *
  * @return {Element} Element to render.
  */
-export default function save( { attributes } ) {
+export default function save( { attributes: raw } ) {
+	const attributes = { ...raw };
+	[ 'cardBgColor', 'accentColor', 'textColor', 'nameColor', 'roleColor', 'companyColor', 'ratingColor' ].forEach( ( key ) => {
+		attributes[ key ] = toHex( attributes[ key ] );
+	} );
 	const {
 		testimonials,
 		autoplay,
@@ -39,7 +49,7 @@ export default function save( { attributes } ) {
 	const cardStyle = {
 		background: cardBgColor,
 		borderRadius: cardBorderRadius + 'px',
-		boxShadow: `0 ${ shadowVal }px ${ shadowVal * 2 }px rgba(0,0,0,${ 0.04 * shadowIntensity })`,
+		boxShadow: `0 ${ shadowVal }px ${ shadowVal * 2 }px ${ toHex( `rgba(0,0,0,${ Math.min( 1, Math.max( 0, 0.04 * shadowIntensity ) ) })` ) }`,
 		textAlign,
 	};
 
@@ -83,7 +93,7 @@ export default function save( { attributes } ) {
 
 	return (
 		<div { ...blockProps } style={ cleanedStyle }>
-			<div className="ttc-carousel-container" style={ mergedContainerStyle } { ...dataAttrs } aria-roledescription="carousel" aria-label="Testimonials">
+			<div className="ttc-carousel-container" style={ mergedContainerStyle } { ...dataAttrs } aria-label="Testimonials">
 				<div className="ttc-track">
 					{ testimonials.map( ( t, i ) => {
 						const initials = t.name
@@ -96,7 +106,6 @@ export default function save( { attributes } ) {
                 className={`ttc-card ${i === 0 ? "is-active" : ""}`}
                 style={cardStyle}
                 role="group"
-                aria-roledescription="slide"
                 aria-label={`Testimonial ${i + 1} of ${testimonials.length}`}
                 data-index={i}
               >
@@ -204,8 +213,7 @@ export default function save( { attributes } ) {
 								style={ i === 0 ? { background: accentColor } : {} }
 								data-index={ i }
 								data-accent={ accentColor }
-								role="tab"
-								aria-selected={ i === 0 ? 'true' : 'false' }
+								role="tab"
 								aria-label={ `Go to testimonial ${ i + 1 }` }
 							/>
 						) ) }

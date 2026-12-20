@@ -1,5 +1,6 @@
 import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { __, sprintf } from '@wordpress/i18n';
 
 // import Welcome from './Pages/Welcome';
 // import Blocks from './Pages/Blocks';
@@ -27,6 +28,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useWPAjax, useWPOptionQuery } from '../../../../bpl-tools/hooks';
 import blocks from './utils/blocks';
 import ProBlocks from './Pages/ProBlocks/ProBlocks';
+
+// Plugins shown on the Our Plugins page (all live on WordPress.org; checked 2026-12-20).
+const OUR_PLUGIN_SLUGS = [ '3d-viewer', 'html5-video-player', 'pdf-poster', 'advance-custom-html', 'document-emberdder', 'b-carousel-block', 'embed-lottie-player' ];
 
 const dataFetched = new CustomEvent('dataFetched');
 
@@ -128,7 +132,7 @@ const Dashboard = (props) => {
 				<Route index element={<Navigate to='welcome' replace />} />
 				<Route path='welcome' element={<Welcome {...props} allBlocks={allBlocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />} />
 				<Route path='blocks' element={<>
-					<Blocks {...props} pageTitle={`All Sections (${totalBlocksCount})`} allBlocks={allBlocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
+					<Blocks {...props} pageTitle={sprintf( /* translators: %d: number of sections */ __( 'All Sections (%d)', 'section-collection' ), totalBlocksCount )} allBlocks={allBlocks} disabledBlocks={disableBlockName} status={status} onChange={handleCheckboxChange} />
 				</>} />
 				<Route path='demos' element={<Demos {...props} demoInfo={demoInfo} />} />
 				<Route path='pro-blocks' element={<ProBlocks {...props} />} />
@@ -138,7 +142,8 @@ const Dashboard = (props) => {
 				/>
 				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={product} />} />
 
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
+				{/* 2.1.3: only plugins that are live on WordPress.org (advanced-post-block, html5-audio-player, b-slider and b-blocks are closed there). */}
+				<Route path='our-plugins' element={<OurPlugins {...props} slugs={OUR_PLUGIN_SLUGS} />} />
 				{/* <Route path='*' element={<Navigate to='welcome' replace />} /> */}
 			</Route>
 			{/* <Route path='/welcome' element={<Overview {...props} />} /> */}

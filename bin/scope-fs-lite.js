@@ -14,6 +14,10 @@
  * ['FSActivate', '_uninstall_plugin'], a non-static method, which ends in a
  * fatal error when an opted-in site deletes the plugin.
  *
+ * It then re-applies our WordPress.org fixes (step 5: prefixed unique id option,
+ * no time() versions, no opt-in assets on the Plugins screen unless opted in,
+ * re-throw errors, declared property).
+ *
  * Usage (run on a fresh, unscoped SDK copy, e.g. after updating the SDK):
  *   node bin/scope-fs-lite.js <sdk dir> <prefix> <text domain>
  *   node bin/scope-fs-lite.js vendor/freemius-lite bpsc section-collection
@@ -166,5 +170,43 @@ $1function _uninstall_plugin()`,
 fa = sub( fa, /__\('(Opt Out|Opt In)', '[a-z0-9-]+'\)/g, `__('$1', '${ domain }')`, 'Opt In/Out label', 2 );
 fa = fa.replace( /this copy of the SDK ships in [a-z0-9-]+\)/, `this copy of the SDK ships in ${ domain })` );
 write( 'inc/Base/FSActivate.php', fa.replace( /\n/g, eol ) );
+
+// 5. WordPress.org fixes (2.1.3 review). Re-applied on every SDK update.
+function patch( rel, steps ) {
+	const raw = read( rel );
+	const eol2 = raw.includes( '\r\n' ) ? '\r\n' : '\n';
+	let s = raw.replace( /\r\n/g, '\n' );
+	for ( const [ re, to, label ] of steps ) {
+		s = sub( s, re, to, `${ rel }: ${ label }` );
+	}
+	write( rel, s.replace( /\n/g, eol2 ) );
+}
+// Prefixed option name; the old 'unique_id' is still read (never deleted) so a site keeps its id.
+// Asset version = plugin version (no time() on localhost). isLocalhost() goes with it.
+patch( 'inc/Base/FS_Lite.php', [
+	[ /protected const UNIQUE_ID_KEY = 'unique_id';/, "// wordpress.org: prefixed option name. Older copies used the unprefixed 'unique_id'; it is still\n    // read (never deleted) so a site keeps the same anonymous id.\n    protected const UNIQUE_ID_KEY = 'fs_lite_unique_id';\n    protected const OLD_UNIQUE_ID_KEY = 'unique_id';", 'UNIQUE_ID_KEY' ],
+	[ /\$this->version = \$this->isLocalhost\(\) \? time\(\) : \$plugin_data\['Version'\];/, "// wordpress.org: asset versions are the plugin version, never time().\n        $this->version = $plugin_data['Version'];", 'version' ],
+	[ /\n\n[ \t]*protected function isLocalhost\(\)[^{]*\{[^}]*\}/, '', 'isLocalhost()' ],
+	// path = the real folder/file (plugin_basename), not slug + file name.
+	[ /\$this->path = \$this->config->slug \. '\/' \. basename\(\$this->__FILE__\);/, "// The real folder/file, also when the folder is not named after the slug.\n        $this->path = $this->base_name;", 'path' ],
+	[ /\$unique_id = get_option\(self::UNIQUE_ID_KEY[^;]*;/, "$unique_id = get_option(self::UNIQUE_ID_KEY, null);\n        if (empty($unique_id) || !is_string($unique_id)) {\n            $old_id = get_option(self::OLD_UNIQUE_ID_KEY, null);\n            if (!empty($old_id) && is_string($old_id)) {\n                $unique_id = $old_id;\n                update_option(self::UNIQUE_ID_KEY, $unique_id);\n            }\n        }", 'get_anonymous_id' ],
+] );
+// No opt-in assets on the Plugins screen unless the site opted in; no fatal when there is no screen.
+patch( 'inc/Base/FSActivate.php', [
+	[ /\n([ \t]*)if \(\(?\$hook === 'plugins\.php'[^\n]*\|\| \$is_opt_in_page\) \{/, "\n$1// Plugins screen: only when this site has opted in (the Opt Out link opens the dialog).\n$1$opted_in = $hook === 'plugins.php' && current_user_can('manage_options') && null !== $this->get_is_all_tracking_allowed();\n$1if ($opted_in || $is_opt_in_page) {", 'plugins.php assets' ],
+	[ /if \(\$screen->base === 'plugins'\)/, "if ($screen && $screen->base === 'plugins')", 'opt_in_modal screen' ],
+	// $this->fs_version is never declared (PHP 8 "Undefined property" on deactivate/uninstall).
+	[ /'\?sdk_ver=' \. \$this->fs_version \./g, "'?sdk_ver=' . static::FS_VERSION .", 'sdk_ver' ],
+] );
+// A fixed SDK version constant, never time().
+patch( 'config.php', [
+	[ /define\('([A-Z0-9_]+)_FS_LITE_VERSION', time\(\)\);/, "define('$1_FS_LITE_VERSION', '2.12.0'); // wordpress.org: a fixed version, never time().", 'FS_LITE_VERSION' ],
+] );
+// Re-throw the error itself (throwing a string is a fatal error on PHP 7+).
+patch( 'start.php', [ [ /throw \$th->getMessage\(\);/, 'throw $th;', 'throw' ] ] );
+// Declared property (dynamic properties are deprecated on PHP 8.2+).
+patch( 'inc/Base/Freemius_Lite.php', [
+	[ /(\n([ \t]*)private \$base_endpoint;)/, "$1\n$2private $api_endpoint; // declared: a dynamic property is deprecated on PHP 8.2+.", 'api_endpoint' ],
+] );
 
 console.log( `Scoped ${ dir } with prefix "${ prefix }" (${ P }_…), text domain "${ domain }": ${ total } replacements.` );

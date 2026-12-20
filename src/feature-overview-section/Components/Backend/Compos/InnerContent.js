@@ -6,7 +6,7 @@ const InnerContent = () => {
         [
           "core/heading",
           {
-            content: "3D Viewer",
+            content: "Photo Showcase",
             level: 2,
             style: {
               spacing: { margin: "6px 0 19px 0" },
@@ -22,7 +22,7 @@ const InnerContent = () => {
           "core/paragraph",
           {
             content:
-              "Display interactive 3D models in posts, pages, or WooCommerce with full control over lighting, rotation, and layout. Supports major 3D formats, popular page builders, and Gutenberg blocks.",
+              "Show your photos in clean, fast galleries on any post or page, with full control over layout, spacing and captions. Works with the block editor and popular page builders.",
             style: {
               spacing: { margin: "12px 0" },
               typography: { fontSize: "16px", lineHeight: "1.55" },
@@ -34,7 +34,7 @@ const InnerContent = () => {
           "core/paragraph",
           {
             content:
-              "› Supports GLB, GLTF, OBJ, and STL 3D files <br>› WooCommerce-ready for 3D product previews <br>› Work with external model URLs (Amazon S3, Google Drive, etc.)",
+              "› Grid, masonry and slider layouts <br>› Lightbox with captions and keyboard support <br>› Lazy loading for faster pages",
             style: {
               spacing: { margin: "12px 0" },
               typography: { fontSize: "16px", lineHeight: "1.55" },

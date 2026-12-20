@@ -3,6 +3,7 @@
 // description and demo (falls back to the product page when empty). JSON can't
 // carry JSX, so each card's icon is attached here (proIcon is the fallback).
 
+import { __, sprintf } from '@wordpress/i18n';
 import data from './proBlocks.json';
 import blockIcons from './blockIcons';
 
@@ -17,7 +18,7 @@ const proIcon = (
 
 // Section Collection Pro checkout (Freemius).
 export const premiumPlan = {
-	priceLabel: 'From $59/yr',
+	priceLabel: sprintf( /* translators: %s: yearly price */ __( 'From %s/yr', 'section-collection' ), '$59' ),
 	freemius: { product_id: '32173', plan_id: '52795', public_key: 'pk_face61a1423f9128eaeb000f0b809' },
 };
 

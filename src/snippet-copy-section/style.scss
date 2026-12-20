@@ -1,3 +1,5 @@
+// Scoped to this block (zero specificity): its classes have no plugin prefix, so they must not style other elements.
+:where(.wp-block-bpsc-snippet-copy-section) {
 /**
  * Shared styles for the Snippet Copy Block.
  * Applied both in the editor and on the frontend.
@@ -476,4 +478,6 @@ $font-mono: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", Menlo, Co
 	.snippet-copy-block__line-numbers {
 		display: none;
 	}
+}
+
 }
