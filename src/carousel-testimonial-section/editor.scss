@@ -2,17 +2,17 @@
  * Editor-only styles for the Premium Testimonial Carousel.
  */
 
-.ttc-editor-wrapper {
+.bpsc-ttc-editor-wrapper {
 	border: none !important;
 	background: none !important;
 	box-sizing: border-box;
 
-	.ttc-preview-area {
+	.bpsc-ttc-preview-area {
 		width: 100%;
 	}
 }
 
-.ttc-edit-hint {
+.bpsc-ttc-edit-hint {
 	text-align: center;
 	font-size: 13px;
 	margin-top: 16px;
@@ -20,13 +20,13 @@
 	font-style: italic;
 }
 
-.ttc-testimonial-list {
+.bpsc-ttc-testimonial-list {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
 
-.ttc-testimonial-item {
+.bpsc-ttc-testimonial-item {
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -43,19 +43,19 @@
 	}
 }
 
-.ttc-edit-fields {
+.bpsc-ttc-edit-fields {
 	border-top: 1px solid #e2e8f0;
 	padding-top: 12px;
 }
 
 /* Ensure card is visible in editor preview */
-.ttc-editor-wrapper .ttc-card {
+.bpsc-ttc-editor-wrapper .ttc-card {
 	position: relative;
 	opacity: 1;
 	visibility: visible;
 }
 
 /* Button override in editor context */
-.ttc-editor-wrapper .ttc-nav-btn {
+.bpsc-ttc-editor-wrapper .ttc-nav-btn {
 	font-family: inherit;
 }

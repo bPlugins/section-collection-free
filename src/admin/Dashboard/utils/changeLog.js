@@ -11,21 +11,14 @@ import { __ } from '@wordpress/i18n';
 
 export const changeLog = [
 	{
-		version: '2.1.3 - 19 December, 2026',
+		version: '2.1.3 - 21 December, 2026',
 		type: 'update',
 		list: [
-			__( '<strong>Improve:</strong> Every section\'s headings, text and links are now in the page HTML, so search engines and AI crawlers read them (not only the Footer).', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves the page.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Security: Storytelling and Resource Download headings are cleaned before they are shown.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Security: Contact Form and Newsletter recipients can only be set on published pages; Snippet Copy sizes are checked.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> "Start Now" button on multisite, Feature Comparison data, and four missing editor style files.', 'section-collection' ),
-			__( '<strong>Improve:</strong> No unused script on every page; the opt-in loads nothing on the Plugins screen unless you opted in.', 'section-collection' ),
-			__( '<strong>Changed:</strong> Default stock photos and photos of people replaced by CC0 photos and our own drawings; pages that use them update automatically.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Awards style 2 stat strip shown twice, Schedule past events in the page HTML, Filterable Showcase new-tab setting, and an Animation setting in Ticker that did nothing.', 'section-collection' ),
-			__( '<strong>Improve:</strong> The dashboard can now be translated.', 'section-collection' ),
-			__( '<strong>Changed:</strong> The last third-party pictures and real company names in default text are replaced; text you changed is kept.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Five sections\' CSS now stays inside the section, Testimonials style 3 quotes overlapping, and a PHP warning when deactivating an opted-in site.', 'section-collection' ),
-			__( '<strong>Changed:</strong> Our Plugins lists only plugins on WordPress.org, more dashboard text can be translated, and Feature Overview sample text no longer describes another plugin.', 'section-collection' )
+			__( '<strong>Improve:</strong> Every section\'s headings, text and links are now in the page HTML, so search engines and AI crawlers read them.', 'section-collection' ),
+			__( '<strong>Fixed:</strong> Security: headings, chart and colour values, Snippet Copy sizes and form recipients are checked before use.', 'section-collection' ),
+			__( '<strong>Fixed:</strong> Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves; several section display fixes.', 'section-collection' ),
+			__( '<strong>Changed:</strong> Default photos and illustrations replaced by CC0 photos and our own drawings; your own pictures and text are kept.', 'section-collection' ),
+			__( '<strong>Improve:</strong> Faster editor (the script loads once); opt-in loads nothing on the Plugins screen; editor styles no longer touch other plugins.', 'section-collection' )
 		],
 	},
 	{

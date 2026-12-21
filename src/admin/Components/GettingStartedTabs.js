@@ -48,41 +48,41 @@ const GettingStartedTabs = ({
 
     if (!tabs?.length) return null;
 
-    return <div className='bp3dGettingStarted bp3dGsTabbed bPlDashboardCard'>
-        <div className='bp3dGsHeader'>
+    return <div className='bpscDashGettingStarted bpscDashGsTabbed bPlDashboardCard'>
+        <div className='bpscDashGsHeader'>
             <h2>{title}</h2>
             <p>{subtitle}</p>
         </div>
 
-        <div className='bp3dGsTabsNav' role='tablist'>
+        <div className='bpscDashGsTabsNav' role='tablist'>
             {tabs.map((tab, index) => (
                 <button
                     key={tab.key || index}
                     type='button'
                     role='tab'
                     aria-selected={active === index}
-                    className={`bp3dGsTab ${active === index ? 'isActive' : ''}`}
+                    className={`bpscDashGsTab ${active === index ? 'isActive' : ''}`}
                     onClick={() => setActive(index)}
                 >
-                    <span className='bp3dGsTabIcon'>{tab.icon}</span>
+                    <span className='bpscDashGsTabIcon'>{tab.icon}</span>
                     <span>{tab.label}</span>
                 </button>
             ))}
         </div>
 
-        <div className='bp3dGsTabsViewport'>
-            <div className='bp3dGsTabsTrack' style={{ transform: `translateX(-${active * 100}%)` }}>
+        <div className='bpscDashGsTabsViewport'>
+            <div className='bpscDashGsTabsTrack' style={{ transform: `translateX(-${active * 100}%)` }}>
                 {tabs.map((tab, tIdx) => (
-                    <div key={tab.key || tIdx} className='bp3dGsTabPanel' role='tabpanel' aria-hidden={active !== tIdx}>
-                        <div className='bp3dGsSteps'>
+                    <div key={tab.key || tIdx} className='bpscDashGsTabPanel' role='tabpanel' aria-hidden={active !== tIdx}>
+                        <div className='bpscDashGsSteps'>
                             {tab.steps?.map((step, sIdx) => (
-                                <div key={step.num || sIdx} className='bp3dGsStep'>
-                                    <span className='bp3dGsStepNum'>{step.num || sIdx + 1}</span>
+                                <div key={step.num || sIdx} className='bpscDashGsStep'>
+                                    <span className='bpscDashGsStepNum'>{step.num || sIdx + 1}</span>
 
-                                    <div className='bp3dGsStepBody'>
+                                    <div className='bpscDashGsStepBody'>
                                         <h3>{step.title}</h3>
                                         <p dangerouslySetInnerHTML={{ __html: step.body }} />
-                                        {step.link && <a className='bp3dGsLink' href={ safeHref( step.link.url ) }>{step.link.label} →</a>}
+                                        {step.link && <a className='bpscDashGsLink' href={ safeHref( step.link.url ) }>{step.link.label} →</a>}
                                     </div>
                                 </div>
                             ))}
@@ -92,13 +92,13 @@ const GettingStartedTabs = ({
             </div>
         </div>
 
-        <div className='bp3dGsDocs'>
+        <div className='bpscDashGsDocs'>
             <div>
                 <h3>{ __( 'Read the Full Documentation', 'section-collection' ) }</h3>
                 <p>{ __( 'Browse guides, settings reference, and examples for every feature.', 'section-collection' ) }</p>
             </div>
 
-            <a className='bp3dGsDocsBtn' href={ safeHref( resolvedDocs ) } target='_blank' rel='noopener noreferrer'>{ __( 'Open Documentation', 'section-collection' ) } →</a>
+            <a className='bpscDashGsDocsBtn' href={ safeHref( resolvedDocs ) } target='_blank' rel='noopener noreferrer'>{ __( 'Open Documentation', 'section-collection' ) } →</a>
         </div>
     </div>;
 };

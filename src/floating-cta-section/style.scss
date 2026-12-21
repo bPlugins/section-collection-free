@@ -112,8 +112,7 @@
 }
 
 .bpsc-fcs.floating-cta-wrapper.minimized .cta-text p,
-.bpsc-fcs.floating-cta-wrapper.minimized .cta-button span,
-.bpsc-fcs.floating-cta-wrapper.minimized .button-icon {
+.bpsc-fcs.floating-cta-wrapper.minimized .cta-button span {
   display: none;
 }
 
@@ -167,15 +166,6 @@
   animation: bpsc-fcs-pulse 2s infinite;
 }
 
-.bpsc-fcs .stat-counter {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 500;
-  color: #ffd93d;
-  backdrop-filter: blur(4px);
-}
 
 /* Actions Container */
 .bpsc-fcs .cta-actions {
@@ -207,15 +197,6 @@
   transform: translateY(0);
 }
 
-.bpsc-fcs .button-icon {
-  font-size: 16px;
-  transition: transform 0.2s ease;
-}
-
-.bpsc-fcs .cta-button:hover .button-icon {
-  transform: translateX(4px);
-}
-
 /* Minimize & Restore Buttons */
 .bpsc-fcs .cta-minimize,
 .bpsc-fcs .cta-restore {
@@ -237,10 +218,6 @@
   transform: scale(1.05);
 }
 
-.bpsc-fcs.floating-cta-wrapper[data-position*="top"] .cta-tooltip {
-  bottom: auto;
-  top: -30px;
-}
 
 /* Scroll Hide/Show Animations */
 .bpsc-fcs.floating-cta-wrapper.hide-cta {
@@ -335,11 +312,6 @@
     padding: 3px 8px;
   }
 
-  .bpsc-fcs .stat-counter {
-    font-size: 9px;
-    padding: 3px 8px;
-  }
-
   .bpsc-fcs .cta-button {
     padding: 8px 16px;
     font-size: 12px;
@@ -352,13 +324,6 @@
     font-size: 14px;
   }
 
-  .bpsc-fcs .cta-tooltip,
-  .bpsc-fcs .cta-tooltip-static {
-    font-size: 10px;
-    padding: 5px 10px;
-    white-space: nowrap;
-    bottom: -25px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -427,8 +392,7 @@
   .bpsc-fcs.floating-cta-wrapper,
   .bpsc-fcs .cta-banner,
   .bpsc-fcs .cta-button,
-  .bpsc-fcs .badge-discount,
-  .bpsc-fcs .cta-tooltip {
+  .bpsc-fcs .badge-discount {
     animation: none !important;
     transition: none !important;
   }

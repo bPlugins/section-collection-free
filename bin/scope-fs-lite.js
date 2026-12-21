@@ -209,4 +209,12 @@ patch( 'inc/Base/Freemius_Lite.php', [
 	[ /(\n([ \t]*)private \$base_endpoint;)/, "$1\n$2private $api_endpoint; // declared: a dynamic property is deprecated on PHP 8.2+.", 'api_endpoint' ],
 ] );
 
+// The free plugin has no premium licence dialog: drop its .fs-premium rules (wordpress.org TRL-4).
+// Also inside @media blocks; an @media left empty is removed.
+for ( const rel of [ 'build/style-opt-in-form.css', 'build/style-opt-in-form-rtl.css' ] ) {
+	if ( ! fs.existsSync( file( rel ) ) ) continue;
+	let css = read( rel );
+	css = css.replace( /[^{}]*\.fs-premium[^{}]*\{[^{}]*\}/g, '' ).replace( /@media[^{}]*\{\s*\}/g, '' );
+	write( rel, css );
+}
 console.log( `Scoped ${ dir } with prefix "${ prefix }" (${ P }_…), text domain "${ domain }": ${ total } replacements.` );

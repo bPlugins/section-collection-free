@@ -26,7 +26,7 @@ The plugin works entirely inside the block editor, offering a clean and efficien
 === Key Features ===
 
 - **One-click sections**: insert a complete section and edit its text and images. No coding.
-- **Several styles per section**: switch a section's style to match your site.
+- **Several styles for many sections**: switch a section's style to match your site.
 - **Responsive**: every section works on desktop, tablet and phone.
 - **Easy customization**: change colors, spacing, typography and other options in the settings panel.
 - **Native blocks**: built for the block editor, with no page builder to install.
@@ -272,12 +272,12 @@ All are bundled in the plugin (nothing loads from a CDN):
 * Swiper 11.2.10 (MIT), sliders. Swiper 12+ changed its API; the plugin stays on the latest 11.x release.
 * Ace 1.45.2 with react-ace 15.0.0 (BSD-3-Clause / MIT), code display
 * React Router 7.18.8 (MIT), dashboard pages
-* immer 10.2.0 and 11.2.14 (MIT), editor state
+* immer 11.2.15 (MIT), editor state
 * dnd-kit: core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2 (MIT), drag and drop in settings
 * react-hot-toast 2.6.1 (MIT), dashboard notices
 * react-icons 5.7.0 (MIT; icon sets under their own open licences, e.g. Font Awesome Free under CC BY 4.0)
 * Icon sets in the icon picker (from bpl-tools 2.3.1): Bootstrap Icons (MIT), Lucide (ISC), Font Awesome Free icons (CC BY 4.0)
-* goober 2.1.16 (MIT), dashboard notice styles (used by react-hot-toast)
+* goober 2.2.0 (MIT), dashboard notice styles (used by react-hot-toast)
 * freemius-lite 2.12.0 (bPlugins, GPLv2 or later like this plugin), usage-data opt-in and licence screens, in vendor/freemius-lite
 * Manrope, Archivo, Plus Jakarta Sans and Open Sans fonts (SIL Open Font License 1.1, see assets/fonts)
 
@@ -348,37 +348,17 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
 
-= 2.1.3 - 19 December, 2026 =
-* Improved: every section that is drawn in the browser now also puts its headings, text and links in the page HTML sent by the server, the same as the Footer in 2.1.2. Search engines, AI shopping crawlers and link checkers now read the whole section. Sections look and work exactly as before, and existing pages get this without being saved again.
-* Fixed: Carousel Testimonial and Money Back Guarantee Card no longer show "This block contains unexpected or invalid content" after a user who may not post raw HTML (for example an Author, or an Editor on multisite) saves the page. Pages saved with earlier versions stay valid.
-* Security: the Storytelling and Resource Download section headings are cleaned before they are shown.
-* Security: a Contact Form or Newsletter shown through the editor's block preview service can no longer change where the form's email notifications go. Published forms keep their recipient.
-* Security: the Snippet Copy width and gap settings accept only CSS sizes (such as 800px, 70% or 2rem); anything else uses the default.
-* Fixed: the dashboard's "Start Now" button opens Add New Page on sub-folder installs and multisite too.
-* Fixed: the Feature Comparison and Pricing pages now describe the free plugin correctly (60+ sections; no block patterns or template library in the free plugin).
-* Fixed: four sections (Carousel Testimonial, Hero, Multi Tab Timeline, Schedule) no longer ask the editor for a style file that does not exist.
-* Improved: a small unused script is no longer loaded on every page of your site (the file is no longer shipped).
-* Changed: the stock default photos (from Pexels, Unsplash and Lorem Picsum) are replaced by CC0 photos from the WordPress Photo Directory, listed in assets/images/CREDITS.txt. Pages that still use an old default photo show its replacement automatically, without saving them again, and Masonry Image Carousel blocks stay valid. Your own pictures are not changed.
-* Removed: the unused functions sc_can_use_pro() and sc_can_use_section() (and their filters). Section Collection Pro has its own copies.
-* Improved: the usage-data opt-in no longer loads files on the Plugins screen unless you opted in, uses a prefixed option name, and has no PHP 8.2 notices.
-* Changed: more default pictures are replaced. Nine photos of unknown origin are now CC0 photos from the WordPress Photo Directory, and fourteen illustrations that showed other companies' logos or products are now our own drawings. They keep their file names, so pages that use them update by themselves. All are listed in assets/images/CREDITS.txt.
-* Changed: the default photos of people (team, testimonial and review avatars) are replaced by our own illustrated portraits, under the same file names. The Team section presets now give each member a different portrait, and a new member in the Default style gets a portrait instead of the style preview picture.
-* Fixed: Awards & Recognition style 2 showed its stat strip twice; it now shows once, below the logo marquee.
-* Fixed: the Schedule section's page HTML for search engines no longer lists past events when "Past events" is set to Hide.
-* Fixed: the Filterable Showcase "open in a new tab" setting can no longer break because of an old saved value.
-* Fixed: the Ticker no longer shows an Animation setting that had no effect (it needs a library the plugin does not ship). Saved pages are not changed.
-* Improved: the dashboard (menu, Welcome page, getting-started steps and help cards) can now be translated.
-* Changed: the Testimonial Carousel placeholder no longer says "Premium".
-* Changed: readme cleanup: honest tags and feature list, "(Pro)" marks on Pro-only changelog items, a list of bundled libraries, matching screenshot captions, WordPress 6.3 or newer, and the 2.0.x and 1.x changelog moved to changelog.txt.
-* Changed: the last third-party pictures are replaced by our own drawings and screenshots (About Us, FAQ and Info List style previews, the About Us values chart, the Feature Overview, Feature Details and Resource Download pictures, the dashboard poster and support picture), and the Video Showcase sample clip is now made from a CC0 photo. Every bundled picture is listed in assets/images/CREDITS.txt.
-* Changed: default text no longer names real companies or people (FAQ, Testimonials, Timeline, Awards & Recognition, Press Mentions, Social Proof Wall, Review Summary, Recommendation, Resource Download, Ticker and Info List). Blocks that kept the default text show the new text; text you changed is not touched.
-* Fixed: the CSS of Carousel Testimonial, Money Back Guarantee Card, Snippet Copy, Image Comparison and Masonry Image Carousel now applies only inside those blocks, so it can no longer change other elements that use the same class names. They look the same.
-* Fixed: Testimonials style 3 showed the earlier quotes behind the current one; now only one quote shows at a time.
-* Fixed: a PHP warning when an opted-in site deactivated or deleted the plugin; asset versions are now always the plugin version.
-* Removed: two unused images, and the cut-off Pro feature names on the Feature Comparison page are fixed.
-* Changed: the dashboard's Our Plugins page lists only plugins that are available on WordPress.org, and more dashboard text (section names, release notes, Getting Started) can be translated.
-* Changed: the Feature Overview section's sample text no longer describes another plugin (new sections only; saved sections keep their text).
-* Changed: the opt-in helper is now called bpsc_fs() (prefixed); the old sc_fs_loaded action still fires. Unused code that started an animation library the plugin does not ship is removed.
+= 2.1.3 - 21 December, 2026 =
+* Improved: every section's headings, text and links are now in the page HTML, so search engines and AI crawlers can read them. Existing pages get this without being saved again.
+* Security: headings, chart and colour values, Snippet Copy sizes and Contact Form / Newsletter recipients are checked before they are used.
+* Fixed: Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves the page.
+* Fixed: the editor loads the plugin script once instead of once per section, and deleting the free plugin while Section Collection Pro is active no longer causes an error.
+* Fixed: deleting Section Collection or Section Collection Pro while the other one is still installed keeps the shared form entries and settings, even with "delete data on uninstall" on.
+* Fixed: Awards & Recognition style 2, Testimonials style 3, Schedule past events, the Filterable Showcase new-tab setting, an unused Ticker setting, the "Start Now" button on multisite and missing editor style files.
+* Changed: default photos and illustrations are replaced by CC0 photos and our own drawings (listed in assets/images/CREDITS.txt), and default text no longer names real companies. Pages update by themselves; your own pictures and text are kept.
+* Improved: the usage-data opt-in loads nothing on the Plugins screen, remembers when you skip it and has no PHP 8.2 notices.
+* Improved: editor styles and names use the plugin's own prefix and no longer affect other plugins; libraries updated (immer 11.2.15, goober 2.2.0); unused code, styles and files removed; the dashboard can be translated.
+* Changed: readme and dashboard cleanup (feature list, Pro marks, bundled libraries, WordPress 6.3 or newer, Our Plugins lists only WordPress.org plugins); the 2.0.x and 1.x changelog moved to changelog.txt.
 
 = 2.1.2 - 18 December, 2026 =
 * Improved: the Footer section's links and text are now also in the page HTML sent by the server, so search engines, AI shopping crawlers and tools such as WooCommerce's store checker find links like Privacy Policy and Refund Policy. The footer looks and works exactly as before.
@@ -415,7 +395,7 @@ Older versions (2.0.x and 1.x): see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
 
-= 2.1.3 - 19 December, 2026 =
+= 2.1.3 - 21 December, 2026 =
 * Search engines and AI crawlers now read the text and links of every section, and an editor fix for Authors.
 
 = 2.1.2 - 18 December, 2026 =

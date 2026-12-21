@@ -974,7 +974,7 @@
 			}
 
 			&:not( .no-motion ) {
-				animation: tfsFadeIn 0.3s ease;
+				animation: bpsc-tfsFadeIn 0.3s ease;
 			}
 
 			@media ( prefers-reduced-motion: reduce ) {
@@ -996,7 +996,7 @@
 			padding-top: 40px;
 		}
 
-		@keyframes tfsFadeIn {
+		@keyframes bpsc-tfsFadeIn {
 			from { opacity: 0; transform: translateY( 6px ); }
 			to   { opacity: 1; transform: translateY( 0 ); }
 		}

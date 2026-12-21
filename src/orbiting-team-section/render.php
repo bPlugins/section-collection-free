@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
-$id = wp_unique_id( 'bBlocksTestPurpose-' );
+$id = wp_unique_id( 'bpsc-section-' );
 
 // 2.1.3: plain-HTML copy of the Orbiting Team for crawlers (React replaces it on mount).
 // Each orbit is stored as { "one": [ members ] }, { "two": [ members ] }, and so on up to "ten" (the editor's orbit names).
