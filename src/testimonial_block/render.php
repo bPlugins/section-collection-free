@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
-$id = wp_unique_id( 'bBlocksTestPurpose-' );
+$id = wp_unique_id( 'bpsc-section-' );
 
 // 2.0.15: the card glow picture was loaded from an outside image host (i.ibb.co) on every visit —
 // the same picture now ships with the plugin, also for pages that already saved the old address.

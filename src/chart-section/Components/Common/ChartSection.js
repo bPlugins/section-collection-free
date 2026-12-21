@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { __, sprintf } from "@wordpress/i18n";
+import { safeColor } from "../../../utils/cssSafe";
 
 /*
  * Chart Section — draws a bar, line, pie or radar chart on a canvas from the block's data.
@@ -27,7 +28,8 @@ const ChartSection = ({ attributes }) => {
   const data = (Array.isArray(chartData) ? chartData : []).map((d) => ({
     label: String(d?.label ?? ""),
     value: toNum(d?.value),
-    color: d?.color || "#2f6a8a",
+    // WP.org SEC-4: only a real colour reaches the canvas and the legend swatch.
+    color: safeColor(d?.color, "#2f6a8a"),
   }));
 
   useEffect(() => {
@@ -38,7 +40,7 @@ const ChartSection = ({ attributes }) => {
     const labelColor = styles?.chart?.labelColor || "#a7b9e0";
     const valueColor = styles?.chart?.valueColor || "#d2defc";
     const gridColor = styles?.chart?.gridColor || "#303c54";
-    const lineColor = styles?.chart?.lineColor || data[0]?.color || "#2f6a8a";
+    const lineColor = safeColor(styles?.chart?.lineColor) || data[0]?.color || "#2f6a8a";
 
     const fontFamily = () => {
       const f = window.getComputedStyle(rootRef.current || canvas).fontFamily;

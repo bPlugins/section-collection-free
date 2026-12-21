@@ -112,29 +112,29 @@ const Welcome = (props) => {
 
     const resolvedHelpItems = helpItems || defaultHelpItems({ slug, name });
 
-    return <div className='bp3dWelcomeLayout bp3dWelcomeLayoutV3'>
-        <div className='bp3dHeroRow'>
+    return <div className='bpscDashWelcomeLayout bpscDashWelcomeLayoutV3'>
+        <div className='bpscDashHeroRow'>
             <GettingStartedTabs pages={pages} tabs={gettingStartedTabs} />
 
-            <div className='bp3dWelcomeCard bPlDashboardCard'>
-                <div className='bp3dWelcomeCardBody'>
-                    <div className='bp3dWelcomeStatusRow'>
-                        <span className='bp3dWelcomeStatus'>
-                            <span className='bp3dWelcomeStatusDot' aria-hidden='true' />
+            <div className='bpscDashWelcomeCard bPlDashboardCard'>
+                <div className='bpscDashWelcomeCardBody'>
+                    <div className='bpscDashWelcomeStatusRow'>
+                        <span className='bpscDashWelcomeStatus'>
+                            <span className='bpscDashWelcomeStatusDot' aria-hidden='true' />
                             {__( 'Plugin active', 'section-collection' )}
                         </span>
 
-                        {version && <span className='bp3dWelcomeVer'>v{version}</span>}
+                        {version && <span className='bpscDashWelcomeVer'>v{version}</span>}
                     </div>
 
                     {/* translators: %s: plugin name */}
                     {name && <h2>{sprintf( __( 'Welcome to %s', 'section-collection' ), name )}</h2>}
 
-                    <p className='bp3dWelcomeTagline'>
+                    <p className='bpscDashWelcomeTagline'>
                         {firstName ? <>{__( 'Hi', 'section-collection' )} <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
                     </p>
 
-                    {thumbnail && <div className='bp3dWelcomeBanner'>
+                    {thumbnail && <div className='bpscDashWelcomeBanner'>
                         <img src={thumbnail} alt={name} />
 
                         {/* wordpress.org: no remote page is framed in wp-admin, so a
@@ -147,17 +147,17 @@ const Welcome = (props) => {
                             {playIcon}
                         </button>}
 
-                        {video && <span className='bp3dWelcomeBannerCaption'>{videoCaption}</span>}
+                        {video && <span className='bpscDashWelcomeBannerCaption'>{videoCaption}</span>}
                     </div>}
 
-                    {layouts?.length > 0 && <div className='bp3dWelcomeFormats'>
-                        <span className='bp3dWelcomeFormatsLabel'>{layoutsLabel}</span>
-                        {layouts.map((f) => <span key={f} className='bp3dWelcomeFormat'>{f}</span>)}
+                    {layouts?.length > 0 && <div className='bpscDashWelcomeFormats'>
+                        <span className='bpscDashWelcomeFormatsLabel'>{layoutsLabel}</span>
+                        {layouts.map((f) => <span key={f} className='bpscDashWelcomeFormat'>{f}</span>)}
                     </div>}
 
-                    <div className='bp3dWelcomeButtons'>
+                    <div className='bpscDashWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
-                            className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
+                            className='bpscDashWelcomeBtn bpscDashWelcomeBtnPrimary'
                             href={ safeHref( startButton.url ) }
                             target='_blank'
                             rel='noopener noreferrer'
@@ -166,12 +166,12 @@ const Welcome = (props) => {
                             {primaryCtaLabel}
                         </Button>}
 
-                        <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
+                        <Button className='bpscDashWelcomeBtn bpscDashWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
                             {__( 'View Demos', 'section-collection' )}
                         </Button>
 
-                        <a className='bp3dWelcomeBtnGhost' href='#pricing'>
+                        <a className='bpscDashWelcomeBtnGhost' href='#pricing'>
                             <CrownIcon />
                             {__( 'Upgrade to Pro', 'section-collection' )}
                             <ArrowRightIcon />
@@ -181,18 +181,18 @@ const Welcome = (props) => {
             </div>
         </div>
 
-        <div className='bp3dExtraRow'>
+        <div className='bpscDashExtraRow'>
             <BlocksCard {...props} allBlocks={overviewBlocks} seeAllLink='#/blocks' visibleCount={9} cardTitle={__( 'Sections', 'section-collection' )} />
             {children}
         </div>
 
-        <div className='bp3dContentRow'>
+        <div className='bpscDashContentRow'>
             <Changelog {...props} />
             <ProAds {...props} />
         </div>
 
-        <div className='bp3dHelpRow'>
-            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bp3dHelpCard bPlDashboardCard'>
+        <div className='bpscDashHelpRow'>
+            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bpscDashHelpCard bPlDashboardCard'>
                 {item.image && <figure>
                     <img src={item.image} alt={item.title} />
                 </figure>}

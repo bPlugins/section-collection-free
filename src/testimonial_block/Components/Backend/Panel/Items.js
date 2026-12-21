@@ -65,7 +65,7 @@ const Items = ({
       />
 
       {
-        selectedTheme === "theme1" &&  <FormTokenField
+        selectedTheme === "theme1" && <div className="bpsc-testimonial-tags"><FormTokenField
         label={__("tags", "section-collection")}
         placeholder={__("tags...", "section-collection")}
         value={testimonials[index]?.tags}
@@ -74,7 +74,7 @@ const Items = ({
             testimonials: updateData(testimonials, value, index, "tags"),
           })
         }
-      />
+      /></div>
       }
 
       

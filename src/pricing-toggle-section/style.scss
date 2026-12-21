@@ -158,10 +158,10 @@
 		border-radius: 12px;
 		background-color: #dcfce7;
 		color: #16a34a;
-		animation: ptsBadgePop 0.25s ease both;
+		animation: bpsc-ptsBadgePop 0.25s ease both;
 	}
 
-	@keyframes ptsBadgePop {
+	@keyframes bpsc-ptsBadgePop {
 		from { transform: scale( 0.7 ); opacity: 0; }
 		to   { transform: scale( 1 );   opacity: 1; }
 	}

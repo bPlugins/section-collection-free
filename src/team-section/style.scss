@@ -20,7 +20,7 @@ $primaryColor: #4527a4;
     --bs-border-radius: 0.5rem;
     --bs-primary-bg-subtle: #140833;
     --bs-primary-text-emphasis: #a17eff;
-    --ff-1: "Plus Jakarta Sans", sans-serif;
+    --bpsc-about-ff: "Plus Jakarta Sans", sans-serif;
     --bs-light-bg-subtle: #343a40;
     --h3: clamp(1.8rem, 2.526vw + 0.5rem, 3rem);
     --bs-tertiary-bg-rgb: 43, 48, 53;
@@ -30,7 +30,7 @@ $primaryColor: #4527a4;
 
     color: var(--bs-body-color);
     font-weight: 400;
-    font-family: var(--ff-1);
+    font-family: var(--bpsc-about-ff);
 
     .w-100 {
       width: 100%;
@@ -379,7 +379,7 @@ $primaryColor: #4527a4;
 
     h3 {
       margin: 0 0 1rem;
-      font-family: var(--ff-1);
+      font-family: var(--bpsc-about-ff);
       font-weight: 700;
       line-height: 1.2;
     }
@@ -861,11 +861,6 @@ $primaryColor: #4527a4;
       transform: translateX(10px);
     }
 
-    .speaker-block-two .social-links li {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 10px;
-    }
 
     .speaker-block-three .social-links li a svg {
       position: relative;

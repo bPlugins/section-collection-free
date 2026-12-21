@@ -142,7 +142,7 @@ const General = ({ attributes, setAttributes }) => {
               </Flex>
               {slider.bgImgOn ? (
                 <>
-                  <Flex className="b-gen-flex" justify="center" align="end">
+                  <Flex className="bpsc-gen-flex" justify="center" align="end">
                     <FlexBlock>
                       <InputControl
                         label={__("Image", "section-collection")}

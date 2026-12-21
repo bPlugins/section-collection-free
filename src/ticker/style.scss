@@ -147,29 +147,8 @@ $primaryColor: #4527a4;
 	
 }
 
-.add-ticker-btn {
-	width: 100%; 
-	padding: 10px 20px; 
-	font-size: 1.125rem; 
-	cursor: pointer;
-	text-align: center; 
-	color: white; 
-	background: linear-gradient(90deg, #4c6ef5,  #4c6ef5);
-	border: none; 
-	border-radius: 0.75rem; 
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-	transition: transform 0.3s ease, background-color 0.3s ease; 
-  }
   
-  .add-ticker-btn:hover {
-	background: linear-gradient(90deg, #3a53d9, #3a53d9);
-	
-  }
   
-  .add-ticker-btn:focus {
-	outline: none; 
-	
-  }
   
   
 	@media (min-width:1600px)
@@ -204,15 +183,7 @@ $primaryColor: #4527a4;
 }
 
 }
-.bg-opacity-5
-{
-	--bs-bg-opacity:0.05
-}
-.text-opacity-70
-{
-	--bs-text-opacity:0.7
-}
-@keyframes scroll {
+@keyframes bpsc-scroll {
 	from {
 	  transform: translate(0);
 	}
@@ -267,7 +238,7 @@ $primaryColor: #4527a4;
         content:"";
         position:absolute;
         inset:0;
-        animation:multiplePulse 3s linear infinite;
+        animation:bpsc-multiplePulse 3s linear infinite;
         animation-delay:1s;
         border-radius:50%;
         z-index:-1;
@@ -279,21 +250,18 @@ $primaryColor: #4527a4;
         content:"";
         position:absolute;
         inset:0;
-        animation:multiplePulse 3s linear infinite;
+        animation:bpsc-multiplePulse 3s linear infinite;
         animation-delay:2s;
         border-radius:50%;
         z-index:-1;
         
     
     }
-	.bBlocksTestPurpose{
-		overflow: hidden;
-	}
 
       
     
         
-        @keyframes multiplePulse
+        @keyframes bpsc-multiplePulse
     {
         0%
     {
@@ -313,7 +281,7 @@ $primaryColor: #4527a4;
 /* Custom Styles with theme3Ticker Prefix */
 .theme3Ticker :is(h1, p.name) {
     margin: 0 0 1rem;
-    font-family: var(--ff-1);
+    font-family: var(--bpsc-about-ff);
     font-weight: 700;
     line-height: 1.2;
     font-size: var(--h1);
@@ -354,9 +322,6 @@ $primaryColor: #4527a4;
 
 
 
-.theme3Ticker.scroller-x__list > li {
-    flex-shrink: 0;
-}
 
 .theme3Ticker.section-space-top {
     padding-block-start: clamp(3.75rem, 6.5vw + 1rem, 7.5rem);
@@ -367,7 +332,7 @@ $primaryColor: #4527a4;
 }
 
 /* Keyframes for Animations with theme3Ticker Prefix */
-@keyframes theme3Ticker-scroll {
+@keyframes bpsc-theme3Ticker-scroll {
 	from {
 		transform: translate(0);
 	  }

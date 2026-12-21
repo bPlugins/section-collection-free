@@ -12,7 +12,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
 	return <>
 		<InspectorControls>
-			<div className='bBlocksInspectorInfo'>
+			<div className='bpscInspectorInfo'>
 			</div>
 
 			<TabPanel className='bPlTabPanel wp-block-b-blocks-test-purpose' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}

@@ -26,6 +26,26 @@ const safeGetCSS = new webpack.NormalModuleReplacementPlugin(
   }
 );
 
+// WP.org SEC-4: the bpl-tools SolidBackground colour control prints the saved value raw
+// into a <style> in the inspector. Every import of it gets src/utils/bpl/SolidBackground.js,
+// a copy that cleans the value first (bpl-tools is not edited; only the copy imports the
+// original's style.css).
+const SAFE_SOLID_BG = path.resolve(__dirname, "src/utils/bpl/SolidBackground.js");
+const safeSolidBackground = new webpack.NormalModuleReplacementPlugin(
+  /bpl-tools[\\/]Components[\\/]SolidBackground[\\/]SolidBackground(\.js)?$/,
+  (resource) => {
+    if (!resource.createData || !resource.createData.resource) return;
+    const d = resource.createData;
+    const orig = d.resource;
+    if (path.resolve(orig).toLowerCase() === SAFE_SOLID_BG.toLowerCase()) return;
+    ["request", "userRequest"].forEach((k) => {
+      if (typeof d[k] === "string") d[k] = d[k].split(orig).join(SAFE_SOLID_BG);
+    });
+    d.resource = SAFE_SOLID_BG;
+    d.context = path.dirname(SAFE_SOLID_BG);
+  }
+);
+
 // bpl-tools 2.x turns Google Fonts OFF unless the plugin turns them on, separately in every bundle.
 // Put src/utils/googleFontsOn.js at the START of every entry (editor bundles, each block's view script,
 // and any bundle added later), so a Google font the user picked keeps loading as it did up to 2.1.0.
@@ -62,7 +82,8 @@ const plugins = defaultConfig.plugins.filter((p) => {
 // (a rule left with no selector is removed). The notice-hiding and Google
 // Fonts @import parts this step used to have were removed: bpl-tools 2.0.1+
 // no longer ships either. Remove this step once bpl-tools drops the rule.
-const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge|blockProBadge|bpscProActive|bpscProPrice)\b|\.bPlNotice\.premium\b|\.isUnlocked\b/;
+// 2.1.3 (WP.org TRL-4): also bpl-tools' unused Pro plan / sale styles (.fcPlanPro, .bPlInspectorInfo .onSale).
+const PRO_LOCK_SELECTOR = /\.(labelPro|bplProIdentifier|bPlProBadge|blockProBadge|bpscProActive|bpscProPrice|fcPlanPro|onSale|bPlInspectorInfo|bp3dWelcomePlan|bPlDashboardProAds)\b|\.bPlNotice\.premium\b|\.isUnlocked\b|#apbDashboard\b/;
 class StripProLockCSS {
   apply(compiler) {
     const { Compilation, sources } = compiler.webpack;
@@ -93,6 +114,84 @@ class StripProLockCSS {
   }
 }
 
+// WP.org STD-7 / LIB-4 (2.1.3): bpl-tools ships some editor CSS with global names, and some
+// rules for screens this plugin never shows. bpl-tools is not edited; the built CSS is
+// adjusted here instead:
+// • dropped: block-icon recolouring (svg.bPlBlockIcon, affects every plugin's icons), the
+//   editor-canvas width override, and rules for classes nothing in this plugin renders
+//   (date picker, rate-us, licence pricing, dashboard demo gallery / buttons, video player);
+// • scoped to the editor's own panels (inspector, popovers, modals): the spacing utilities
+//   (.mt10, .gap5 …), .active, .panel-custom-*, and the icon-button dashicon rule;
+// • full-width alignment only for this plugin's own blocks (data-type = their block names).
+const BLOCK_NAMESPACES = [...new Set(
+  require("fs").readdirSync(path.resolve(__dirname, "src"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => path.resolve(__dirname, "src", d.name, "block.json"))
+    .filter((f) => require("fs").existsSync(f))
+    .map((f) => (JSON.parse(require("fs").readFileSync(f, "utf8")).name || "").split("/")[0])
+    .filter(Boolean)
+)];
+// Full names of this plugin's blocks, for src/utils/inspectorMarker.js (BPSC_BLOCK_NAMES).
+const BLOCK_NAMES = require("fs").readdirSync(path.resolve(__dirname, "src"), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => path.resolve(__dirname, "src", d.name, "block.json"))
+  .filter((f) => require("fs").existsSync(f))
+  .map((f) => JSON.parse(require("fs").readFileSync(f, "utf8")).name)
+  .filter(Boolean);
+const blockNames = new webpack.DefinePlugin({ BPSC_BLOCK_NAMES: JSON.stringify(BLOCK_NAMES) });
+const OWN_BLOCKS = BLOCK_NAMESPACES.map((ns) => `[data-type^="${ns}/"]`).join(", ");
+const LIB_DROP = /svg\.bPlBlockIcon|^\.edit-post-visual-editor \.editor-styles-wrapper$|\.(CalendarDay|DayPickerNavigation|rateUs|pricingLicense|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlVideoPlayer|pricingMultiPlanFeatures|pricingLoadingSpinner|pricingFeatureCheck|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner)/;
+const LIB_SCOPE = /^(\.(m[tblr]|gap)\d+\b|\.active\b|\.panel-custom-|\.components-button\.has-icon \.dashicon)/;
+// Only while one of this plugin's blocks is selected: src/utils/inspectorMarker.js puts an empty
+// .bpsc-inspector-marker in its inspector. :where() keeps the specificity of the original rule.
+const EDITOR_UI = ":where(body:has(.bpsc-inspector-marker)) :where(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+// bpl-tools keyframes with generic names get this plugin's prefix (with their uses in the same file).
+const LIB_KEYFRAMES = { open: "bpsc-open", toastSlideInUp: "bpsc-toastSlideInUp", bPlDeviceControlReveal: "bpsc-bPlDeviceControlReveal", bPlLoadingSpin: "bpsc-bPlLoadingSpin" };
+// Keyframes of dropped (unused) bpl-tools rules.
+const LIB_DROP_KEYFRAMES = /^(bplPricingSpin|bplFeatureCompareSpin)$/;
+const LIB_FULL_ALIGN = /^(\.wp-block|\.block-editor-block-list__block)\[data-align=["']?full["']?\]$/;
+class ScopeLibraryCSS {
+  apply(compiler) {
+    const { Compilation, sources } = compiler.webpack;
+    const postcss = require("postcss");
+    compiler.hooks.thisCompilation.tap("ScopeLibraryCSS", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        { name: "ScopeLibraryCSS", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 },
+        (assets) => {
+          for (const name of Object.keys(assets)) {
+            if (!name.endsWith(".css")) continue;
+            const root = postcss.parse(assets[name].source().toString());
+            let changed = false;
+            root.walkRules((rule) => {
+              if (rule.parent && rule.parent.type === "atrule" && /keyframes/i.test(rule.parent.name)) return;
+              const next = [];
+              for (const sel of rule.selectors) {
+                const s = sel.trim();
+                if (LIB_DROP.test(s)) { changed = true; continue; }
+                if (LIB_FULL_ALIGN.test(s)) { next.push(`${s}:where(${OWN_BLOCKS})`); changed = true; continue; }
+                if (LIB_SCOPE.test(s)) { next.push(`${EDITOR_UI} ${s}`); changed = true; continue; }
+                next.push(sel);
+              }
+              if (!next.length) rule.remove();
+              else rule.selectors = next;
+            });
+            root.walkAtRules((at) => {
+              if (/keyframes$/i.test(at.name) && LIB_DROP_KEYFRAMES.test(at.params.trim())) { at.remove(); changed = true; return; }
+              if (/keyframes$/i.test(at.name) && LIB_KEYFRAMES[at.params.trim()]) { at.params = LIB_KEYFRAMES[at.params.trim()]; changed = true; }
+            });
+            root.walkDecls(/^(-webkit-)?animation(-name)?$/i, (decl) => {
+              const v = decl.value.replace(/(^|[\s,])(open|toastSlideInUp|bPlDeviceControlReveal|bPlLoadingSpin)(?=$|[\s,])/g, (m, pre, k) => pre + LIB_KEYFRAMES[k]);
+              if (v !== decl.value) { decl.value = v; changed = true; }
+            });
+            root.walkAtRules((at) => { if (at.nodes && !at.nodes.length) at.remove(); });
+            if (changed) compilation.updateAsset(name, new sources.RawSource(root.toString()));
+          }
+        }
+      );
+    });
+  }
+}
+
 // WPORG-AUDIT item 14: wp-scripts writes build/**/*.asset.php with no ABSPATH
 // guard, so a direct request to one runs PHP outside WordPress. Add the guard
 // to every *.asset.php after the files exist (they are emitted at the ANALYSE
@@ -107,10 +206,18 @@ class GuardAssetPhp {
         (assets) => {
           for (const name of Object.keys(assets)) {
             if (!name.endsWith(".asset.php")) continue;
-            const php = assets[name].source().toString();
+            let php = assets[name].source().toString();
+            const before = php;
             if (php.startsWith("<?php") && !php.includes("ABSPATH")) {
-              compilation.updateAsset(name, new sources.RawSource(php.replace(/^<\?php\s*/, `<?php ${ABSPATH_GUARD} `)));
+              php = php.replace(/^<\?php\s*/, `<?php ${ABSPATH_GUARD} `);
             }
+            // build/index.js is every block.json's editorScript ("file:../index.js"). Without a shared
+            // handle WordPress registers it once per block and the editor prints it ~60 times; with
+            // 'handle' all blocks (and section-collection.php) use the one bpsc-script handle.
+            if (name === "index.asset.php" && !php.includes("'handle'")) {
+              php = php.replace("return array(", "return array('handle' => 'bpsc-script', ");
+            }
+            if (php !== before) compilation.updateAsset(name, new sources.RawSource(php));
           }
         }
       );
@@ -156,8 +263,8 @@ module.exports = {
       // node_modules only — never from a bpl-tools/node_modules folder. A clean
       // checkout of bpl-tools (no node_modules) then builds exactly like a dev
       // machine where bpl-tools happens to have its own install (readme "Source
-      // code"). bpl-tools uses immer 11 while our own src uses immer 10, so its
-      // `immer` points at the pinned copy installed as `immer-bpl`.
+      // code"). bpl-tools and our own src both use immer 11.2.15; bpl-tools gets its
+      // own pinned copy, installed as `immer-bpl`.
       {
         include: path.resolve(__dirname, "../bpl-tools"),
         resolve: {
@@ -221,7 +328,7 @@ module.exports = {
     // on pages that use it). Builds to build/lead-quiz-section/.
     "lead-quiz-section/index": "./src/lead-quiz-section/index.js",
   }),
-  plugins: [...plugins, safeGetCSS, new ESLintPlugin(), new StripProLockCSS(), new GuardAssetPhp()],
+  plugins: [...plugins, safeGetCSS, safeSolidBackground, blockNames, new ESLintPlugin(), new StripProLockCSS(), new ScopeLibraryCSS(), new GuardAssetPhp()],
   // DO NOT add a global splitChunks maxSize here to satisfy the wordpress.org
   // automated review (it caps a JS source LINE at 90,000 tokens). It was tried:
   // wp-scripts sets cacheGroups.default = false, so a global maxSize splits the

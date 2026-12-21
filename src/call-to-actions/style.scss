@@ -144,14 +144,6 @@ $primaryColor: #4527a4;
                   }
                 }
               }
-              .cta-svg {
-                pointer-events: none;
-                z-index: -1 !important;
-                transform: translateX(-50%) !important;
-                inset-inline-start: 50% !important;
-                inset-block-start: 0 !important;
-                position: absolute !important;
-              }
             }
             .cta-section-two{
               border-bottom: 0px solid rgba(230, 14, 14, 0.1) !important;

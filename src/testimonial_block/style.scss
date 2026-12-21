@@ -541,10 +541,6 @@
       width: 50%;
     }
 
-    .col-md-8 {
-      flex: 0 0 auto;
-      width: 66.66666667%;
-    }
   }
   @media (min-width: 992px) {
     .col-lg-4 {
@@ -577,7 +573,7 @@
 
   h3 {
     margin: 0 0 1rem;
-    font-family: var(--ff-1);
+    font-family: var(--bpsc-about-ff);
     font-weight: 700;
     line-height: 1.2;
   }
@@ -638,11 +634,11 @@
   }
 
   .b-blocks-glow-svg-path {
-    animation: animateFill 25s infinite linear alternate;
+    animation: bpsc-animateFill 25s infinite linear alternate;
   }
 
   /*! CSS Used keyframes */
-  @keyframes animateFill {
+  @keyframes bpsc-animateFill {
     0% {
       fill: red;
       fill-opacity: 0.35;

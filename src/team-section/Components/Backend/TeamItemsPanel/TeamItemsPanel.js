@@ -141,7 +141,7 @@ const TeamItemsPanel = ({
                 }}
               >
                 <span
-                  className="social-icon"
+                  className="bpsc-team-panel-social-icon"
                   dangerouslySetInnerHTML={{
                     __html: safeIcon( social?.platform ),
                   }}

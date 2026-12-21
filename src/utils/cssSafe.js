@@ -66,3 +66,8 @@ export const cssDeep = ( value ) => {
 
 // The attributes object a Style component builds its CSS from.
 export const cssAttributes = ( attributes ) => cssDeep( attributes || {} );
+
+// A colour value only: hex, rgb()/rgba()/hsl()/hsla() with numbers, a
+// var(--wp--preset--color--…) preset, or a colour name. Anything else gives `fallback`.
+const COLOR = /^(#[0-9a-f]{3,8}|(rgba?|hsla?)\(\s*[\d.%\s,/+-]+\)|var\(\s*--[\w-]+\s*\)|[a-z]{3,30})$/i;
+export const safeColor = ( value, fallback = '' ) => ( 'string' === typeof value && COLOR.test( value.trim() ) ? value.trim() : fallback );

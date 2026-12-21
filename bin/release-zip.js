@@ -134,12 +134,12 @@ const required = [
 	'admin-dashboard.js', 'admin-dashboard.css', 'admin-submissions.js',
 	'lead-quiz-section/index.js',
 ];
-// Every block section-collection.php registers must have its block.json.
-const pluginPhp = fs.readFileSync( path.join( ROOT, 'section-collection.php' ), 'utf8' );
+// Every block the plugin registers ($blocks in includes/Plugin.php; section-collection.php before 2.1.3) must have its block.json.
+const pluginPhp = [ 'includes/Plugin.php', 'section-collection.php' ].filter( ( f ) => fs.existsSync( path.join( ROOT, f ) ) ).map( ( f ) => fs.readFileSync( path.join( ROOT, f ), 'utf8' ) ).join( '\n' );
 const list = ( pluginPhp.match( /\$blocks\s*=\s*\[([^\]]+)\]/ ) || [] )[ 1 ] || '';
 const blocks = [ ...list.matchAll( /['"]([\w-]+)['"]/g ) ].map( ( m ) => m[ 1 ] );
 if ( ! blocks.length ) {
-	fail( 'Could not read the $blocks list from section-collection.php.' );
+	fail( 'Could not read the $blocks list from includes/Plugin.php.' );
 }
 blocks.forEach( ( b ) => required.push( `${ b }/block.json` ) );
 const missing = required.filter( ( f ) => ! fs.existsSync( path.join( BUILD, f ) ) );
