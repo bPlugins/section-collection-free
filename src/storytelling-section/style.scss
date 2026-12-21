@@ -41,12 +41,12 @@
 
 	.scroll-indicator {
 		margin-top: 3rem;
-		animation: bounceSoft 2s infinite;
+		animation: bpsc-bounceSoft 2s infinite;
 		font-size: 2rem;
 		color: #6c7a89;
 	}
 
-	@keyframes bounceSoft {
+	@keyframes bpsc-bounceSoft {
 		0%, 100% { transform: translateY(0); opacity: 0.7; }
 		50% { transform: translateY(10px); opacity: 1; }
 	}
@@ -189,42 +189,10 @@
 	}
 
 	/* Footer */
-	.story-footer {
-		text-align: center;
-		margin-top: 5rem;
-		padding: 2rem;
-		border-top: 1px solid rgba(0,0,0,0.08);
-		font-size: 0.9rem;
-		color: #8e9aaf;
-	}
 
 	/* Floating Reading Hint */
-	.reading-hint {
-		position: fixed;
-		bottom: 2rem;
-		right: 2rem;
-		background: rgba(30,30,42,0.85);
-		backdrop-filter: blur(12px);
-		padding: 0.6rem 1.2rem;
-		border-radius: 60px;
-		color: #f3ede8;
-		font-size: 0.85rem;
-		font-weight: 500;
-		pointer-events: none;
-		z-index: 99;
-		transition: opacity 0.3s;
-		box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-		border: 1px solid rgba(255,255,240,0.2);
-		font-family: monospace;
-	}
 
 	@media (max-width: 550px) {
-		.reading-hint {
-			bottom: 1rem;
-			right: 1rem;
-			font-size: 0.7rem;
-			padding: 0.4rem 1rem;
-		}
 	}
 
 	/* Lazy loading blur effect */

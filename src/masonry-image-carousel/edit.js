@@ -171,7 +171,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 					/>
 
-					<div style={{ marginBottom: '16px' }}>
+					<div className="bpsc-masonry-gap-color" style={{ marginBottom: '16px' }}>
 						<label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '11px', textTransform: 'uppercase' }}>
 							{ __( 'Gap Color', 'section-collection' ) }
 						</label>
@@ -235,7 +235,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Image Management', 'section-collection' ) }
 					initialOpen={ false }
 				>
-					<div className="telex-masonry-carousel-image-manager">
+					<div className="bpsc-telex-masonry-carousel-image-manager">
 						<div style={ { marginBottom: '16px' } }>
 							<MediaUploadCheck>
 								<MediaUpload
@@ -257,11 +257,11 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ __( 'Images in Carousel', 'section-collection' ) } ({ images.length })
 						</p>
 
-						<div className="telex-image-list">
+						<div className="bpsc-telex-image-list">
 							{ images.map( ( image ) => (
-								<div key={ image.id } className="telex-image-item">
+								<div key={ image.id } className="bpsc-telex-image-item">
 									<div
-										className="telex-image-preview"
+										className="bpsc-telex-image-preview"
 										style={ {
 											backgroundImage: `url(${ image.url })`,
 											cursor: 'pointer',
@@ -283,7 +283,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										aria-label={ __( 'Click to edit image', 'section-collection' ) }
 									/>
 									{ editingImageId === image.id && (
-										<div className="telex-image-editor">
+										<div className="bpsc-telex-image-editor">
 											<TextControl
 												label={ __( 'Alt Text', 'section-collection' ) }
 												value={ image.alt }

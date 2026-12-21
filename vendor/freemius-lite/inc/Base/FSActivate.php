@@ -71,10 +71,39 @@ class BPSC_FSActivate extends BPSC_FS_Lite
         return $fs_accounts['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
     }
 
+    /**
+     * True on this plugin's own admin screens only (its menu pages and the
+     * opt-in page). wordpress.org: nothing from the SDK loads anywhere else,
+     * the Plugins screen included.
+     */
+    function is_own_screen()
+    {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || empty($screen->id)) {
+            return false;
+        }
+        $dir = dirname($this->base_name);
+        return false !== strpos($screen->id, 'page_' . $dir) || 0 === strpos($screen->id, $dir . '_page_');
+    }
+
+    /**
+     * Dependencies + version of a built SDK file, from its .asset.php.
+     */
+    function asset($name)
+    {
+        $file = plugin_dir_path(__DIR__) . 'build/' . $name . '.asset.php';
+        $asset = is_readable($file) ? include $file : [];
+        return [
+            'dependencies' => $asset['dependencies'] ?? [],
+            'version' => $asset['version'] ?? $this->version,
+        ];
+    }
+
     function fs_admin_notice()
     {
         // Nothing to show: no empty placeholder (and no script, see enqueue_assets()).
-        $notice = $this->pending_notice();
+        // Shown only on this plugin's own screens.
+        $notice = $this->is_own_screen() ? $this->pending_notice() : [];
         if (!$notice) {
             return;
         }
@@ -104,8 +133,9 @@ class BPSC_FSActivate extends BPSC_FS_Lite
 
             if (isset($info['is_skip_activation']) && $info['is_skip_activation'] === 'true') {
                 $site = $this->get_data();
-                $secret_key = (bool) $site->secret_key;
-                $public_key = (bool) $site->public_key;
+                $site = is_array($site) ? (object) $site : $site;
+                $secret_key = is_object($site) && !empty($site->secret_key);
+                $public_key = is_object($site) && !empty($site->public_key);
                 if ($secret_key && $public_key) {
                     if (isset($fs_accounts['plugin_data'][$this->config->slug]['is_anonymous'])) {
                         unset($fs_accounts['plugin_data'][$this->config->slug]['is_anonymous']);
@@ -115,7 +145,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                 }
             } else {
                 if (isset($info['user_id']) && $info['user_id']) {
-                    $user_api = new BPSC_Freemius_Lite('user', $info['user_id'], $info['user_public_key'], $info['user_secret_key']);
+                    $user_api = new BPSC_Freemius_Lite('user', $info['user_id'], $info['user_public_key'] ?? '', $info['user_secret_key'] ?? '');
                     $site = (object) map_deep(wp_unslash(isset($_POST['site']) ? $_POST['site'] : []), 'sanitize_text_field');
                     $user_data = (array)$user_api->FS_Api('');
                     $fs_accounts = $this->get_fs_accounts($info['user_id'], $user_data, $site);
@@ -163,7 +193,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
         // activation, WP-CLI or an AJAX install, and never once the admin has
         // already answered the opt-in. maybe_redirect_to_opt_in() reads the flag.
         $bulk = isset($_POST['checked']) && is_array($_POST['checked']) && count($_POST['checked']) > 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- core verified the bulk-action nonce before activating.
-        if (!$network_wide && !$bulk && !$this->has_answered_opt_in() && !wp_doing_ajax() && !(defined('WP_CLI') && WP_CLI) && current_user_can('manage_options')) {
+        if (!$network_wide && !$bulk && !$this->has_answered_opt_in() && !get_option("$this->prefix-redirect") && !wp_doing_ajax() && !(defined('WP_CLI') && WP_CLI) && current_user_can('manage_options')) {
             set_transient("$this->prefix-opt-in-redirect", 1, 60);
         }
 
@@ -267,11 +297,12 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                 $plugin_data = $fs_accounts['plugin_data'][$this->config->slug];
             }
             if (isset($fs_accounts['sites'][$this->config->slug])) {
+                $stored = (object) $fs_accounts['sites'][$this->config->slug];
                 $site = [
                     'scope' => 'install',
-                    'id' => $fs_accounts['sites'][$this->config->slug]->install_id,
-                    'public_key' => $fs_accounts['sites'][$this->config->slug]->public_key,
-                    'secret_key' => $fs_accounts['sites'][$this->config->slug]->secret_key
+                    'id' => $stored->install_id ?? '',
+                    'public_key' => $stored->public_key ?? '',
+                    'secret_key' => $stored->secret_key ?? ''
                 ];
             }
         }
@@ -307,6 +338,14 @@ class BPSC_FSActivate extends BPSC_FS_Lite
      * (marked anonymous) for this plugin. The "-opt_in" option this class reads
      * into $this->status is never written, so it cannot tell.
      */
+    /**
+     * Whether this site has opted in (a site is stored for this plugin).
+     */
+    function is_opted_in()
+    {
+        return (bool) $this->get_data();
+    }
+
     function has_answered_opt_in()
     {
         $accounts = get_option('fs_lite_accounts', []);
@@ -328,7 +367,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
         }
         delete_transient("$this->prefix-opt-in-redirect");
 
-        if (wp_doing_ajax() || is_network_admin() || isset($_GET['activate-multi']) || $this->has_answered_opt_in() || !current_user_can('manage_options')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of core's redirect flag.
+        if (wp_doing_ajax() || is_network_admin() || isset($_GET['activate-multi']) || $this->has_answered_opt_in() || get_option("$this->prefix-redirect") || !current_user_can('manage_options')) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of core's redirect flag.
             return;
         }
 
@@ -338,11 +377,10 @@ class BPSC_FSActivate extends BPSC_FS_Lite
 
                 function opt_in_button($links)
                 {
-                    $classes = "optInBtn ";
+                    // A plain link: the Plugins screen loads no opt-in script. Opted-in sites manage or
+                    // withdraw their choice on the opt-in screen (see opt_in_form()).
+                    $classes = "optInBtn";
                     $this->marketing_allowed = $this->get_is_all_tracking_allowed();
-                    if ($this->marketing_allowed !== null) {
-                        $classes .= $this->config->slug;
-                    }
 
                     $opt_in_link =  admin_url("admin.php?page=" . dirname($this->base_name) . '-opt-in');
 
@@ -364,6 +402,16 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                     // Read only by older copies of this SDK (their JS redirect); kept so they do not redirect again.
                     update_option("$this->prefix-redirect", true);
                     $this->initialize_fs_accounts();
+                    if ($this->is_opted_in()) {
+                        ?>
+        <div class="wrap">
+            <h1><?php echo esc_html($this->plugin_name); ?></h1>
+            <p><?php esc_html_e('You have opted in to share usage data with us. You can change what you share, or opt out, at any time.', 'section-collection'); ?></p>
+            <p><a href="#" class="button button-primary optInBtn <?php echo esc_attr($this->config->slug); ?>"><?php esc_html_e('Manage data sharing', 'section-collection'); ?></a></p>
+        </div>
+        <?php
+                        return;
+                    }
                         ?>
 
         <div
@@ -380,22 +428,21 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                     // wordpress.org: no admin assets on screens that do not need them.
                     // admin-notice.js only renders the pending-activation notice, so it
                     // loads only while this plugin has one to show (see fs_admin_notice()).
-                    if ($this->pending_notice()) {
-                        wp_enqueue_script("bpsc-bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                    if ($this->is_own_screen() && $this->pending_notice()) {
+                        $a = $this->asset('admin-notice');
+                        wp_enqueue_script("bpsc-bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', array_unique(array_merge(['react', 'react-dom', 'wp-util'], $a['dependencies'])), $a['version'], true);
                     }
-
-                    // The opt-in screen. On the Plugins screen only when this site has opted in: then the plugin's
-                    // "Opt Out" link opens the opt-out dialog (bound to .optInBtn.<slug>). Otherwise the link is a
-                    // plain link to the opt-in screen and the Plugins screen loads nothing. Only for users who can
-                    // answer it (the AJAX needs manage_options).
+                    // Only on this plugin's opt-in screen, reached from the plain "Opt In" / "Opt Out" link on the
+                    // Plugins screen (which loads nothing). It shows the opt-in form or, for a site that has
+                    // opted in, the dialog to change or withdraw the choice.
                     $is_opt_in_page = $hook === "admin_page_" . dirname($this->base_name) . '-opt-in';
-                    $opted_in       = $hook === 'plugins.php' && current_user_can('manage_options') && null !== $this->get_is_all_tracking_allowed();
-                    if ($opted_in || $is_opt_in_page) {
+                    if ($is_opt_in_page) {
                         $this->opt_in_assets_loaded = true;
-                        wp_enqueue_script("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                        $a = $this->asset('opt-in-form');
+                        wp_enqueue_script("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', array_unique(array_merge(['react', 'react-dom', 'wp-util'], $a['dependencies'])), $a['version'], true);
                         wp_add_inline_script("bpsc-bsdk-opt-in", 'document.addEventListener("DOMContentLoaded",function(){if(typeof bpscBsdkOptInFormHandler==="function"){bpscBsdkOptInFormHandler(' . wp_json_encode($this->prefix) . ');}});');
-                        wp_enqueue_style("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
-                        wp_enqueue_style("bpsc-bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
+                        wp_enqueue_style("bpsc-bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $a['version']);
+                        wp_enqueue_style("bpsc-bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $a['version']);
                     }
                 }
 
@@ -407,8 +454,9 @@ class BPSC_FSActivate extends BPSC_FS_Lite
 
                 function opt_in_modal()
                 {
+                    // The manage / opt-out dialog, on the opt-in screen of a site that has opted in.
                     $screen = \get_current_screen();
-                    if ($screen && $screen->base === 'plugins') {
+                    if ($screen && $screen->id === 'admin_page_' . dirname($this->base_name) . '-opt-in' && current_user_can('manage_options') && $this->is_opted_in()) {
         ?>
             <div
                 id="<?php echo esc_attr($this->prefix) ?>OptInModal"
@@ -423,7 +471,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                 function get_is_all_tracking_allowed()
                 {
                     $fs_accounts = $this->get_fs_accounts();
-                    $plugin_data = (object) $fs_accounts['plugin_data'][$this->config->slug] ?? null;
+                    $plugin_data = isset($fs_accounts['plugin_data'][$this->config->slug]) ? (object) $fs_accounts['plugin_data'][$this->config->slug] : null;
 
                     if (
                         !$plugin_data ||
@@ -433,9 +481,9 @@ class BPSC_FSActivate extends BPSC_FS_Lite
                         return null;
                     }
 
-                    return $plugin_data->is_user_tracking_allowed &&
-                        $plugin_data->is_site_tracking_allowed &&
-                        $plugin_data->is_events_tracking_allowed &&
-                        $plugin_data->is_extensions_tracking_allowed;
+                    return !empty($plugin_data->is_user_tracking_allowed) &&
+                        !empty($plugin_data->is_site_tracking_allowed) &&
+                        !empty($plugin_data->is_events_tracking_allowed) &&
+                        !empty($plugin_data->is_extensions_tracking_allowed);
                 }
             }

@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
-$id = wp_unique_id( 'filterableShowcaseSection-' );
+$id = wp_unique_id( 'bpscFilterableShowcaseSection-' );
 
 // 2.1.3: plain-HTML copy of the Filterable Showcase for crawlers (React replaces it on mount). Every project card (the "All" view).
 $bpsc_ssr_map = array(

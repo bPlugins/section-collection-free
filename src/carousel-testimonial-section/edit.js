@@ -125,7 +125,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const [ previewMode, setPreviewMode ] = useState( false );
 	const [ previewIndex, setPreviewIndex ] = useState( 0 );
 	const [ editingIndex, setEditingIndex ] = useState( 0 );
-	const blockProps = useBlockProps( { className: 'ttc-editor-wrapper' } );
+	const blockProps = useBlockProps( { className: 'bpsc-ttc-editor-wrapper' } );
 
 	// Move padding from the outer wrapper to the carousel container
 	const outerStyle = blockProps.style || {};
@@ -361,9 +361,9 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody title={ __( 'Testimonials', 'section-collection' ) } initialOpen={ true }>
-					<div className="ttc-testimonial-list">
+					<div className="bpsc-ttc-testimonial-list">
 						{ testimonials.map( ( t, i ) => (
-							<div key={ i } className={ `ttc-testimonial-item ${ i === editingIndex ? 'is-active' : '' }` }>
+							<div key={ i } className={ `bpsc-ttc-testimonial-item ${ i === editingIndex ? 'is-active' : '' }` }>
 								<Button
 									variant={ i === editingIndex ? 'primary' : 'secondary' }
 									onClick={ () => setEditingIndex( i ) }
@@ -405,7 +405,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					{ typeof Divider !== 'undefined' && <Divider /> }
 
-					<div className="ttc-edit-fields" style={ { marginTop: '16px' } }>
+					<div className="bpsc-ttc-edit-fields" style={ { marginTop: '16px' } }>
 						<p><strong>{ __( 'Editing:', 'section-collection' ) } { current.name || __( 'Testimonial', 'section-collection' ) + ' ' + ( editingIndex + 1 ) }</strong></p>
 						<TextControl
 							label={ __( 'Name', 'section-collection' ) }
@@ -485,7 +485,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</Button>
 				</Placeholder>
 			) : (
-				<div className="ttc-preview-area">
+				<div className="bpsc-ttc-preview-area">
 					<div className="ttc-carousel-container" style={ { background: 'linear-gradient(135deg, ' + accentColor + '22 0%, ' + accentColor + '08 100%)', borderRadius: sectionBorderRadius + 'px', ...containerPadding } }>
 						{ previewMode ? (
 							<>
@@ -530,7 +530,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						) : (
 							<>
 								<TestimonialCard testimonial={ current } attributes={ attributes } />
-								<p className="ttc-edit-hint" style={ { color: accentColor } }>
+								<p className="bpsc-ttc-edit-hint" style={ { color: accentColor } }>
 									{ __( 'Editing mode — use the toolbar preview button to see carousel navigation.', 'section-collection' ) }
 								</p>
 							</>

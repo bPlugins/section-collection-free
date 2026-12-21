@@ -28,7 +28,7 @@ const OUT = path.join( __dirname, '..', 'src', 'admin', 'Dashboard', 'utils', 'p
 // the Pro plan shows these plus only what Pro adds.
 const FREE_FEATURES = [
 	'60+ ready-made section blocks',
-	'Style presets for every section',
+	'Style presets for most sections',
 	'Section manager (turn any section on or off)',
 	'Responsive controls (desktop, tablet, mobile)',
 	'Section scripts load only on pages that use them',

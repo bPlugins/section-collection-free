@@ -1,5 +1,7 @@
 // Resolves bundled-picture tokens (bpsc-asset:) in block defaults; must run before any block registers.
 import './utils/assets';
+// Scopes the shared bpl-tools helper classes to this plugin's own inspector (see the file).
+import './utils/inspectorMarker';
 import "./editor.scss";
 // Shared bpl-tools inspector styles (.bPlTabPanel / .bPlPanelBody, etc.).
 // Imported explicitly in the entry so it's never tree-shaken — the Components

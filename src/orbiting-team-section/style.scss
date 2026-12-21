@@ -79,16 +79,6 @@
       }
     }
   
-    .tsbo_halo {
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(
-        circle,
-        rgba(124, 92, 255, 0.35),
-        transparent 70%
-      );
-      filter: blur(6px);
-    }
   
     .tsbo_core {
       position: absolute;
@@ -114,7 +104,7 @@
   
     @for $i from 1 through 12 {
       .tsbo_orbit--#{$i} {
-        animation: spin
+        animation: bpsc-spin
           var(--orbit-animation-duration)
           linear
           infinite
@@ -200,7 +190,7 @@
       }
   
       .tsbo_orbit--#{$i} .tsbo_star__inner {
-        animation: spin-rev
+        animation: bpsc-spin-rev
           var(--orbit-animation-duration)
           linear
           infinite
@@ -209,7 +199,7 @@
     }
   }
   
-  @keyframes spin {
+  @keyframes bpsc-spin {
     from {
       transform: rotate(0deg);
     }
@@ -217,7 +207,7 @@
       transform: rotate(360deg);
     }
   }
-  @keyframes spin-rev {
+  @keyframes bpsc-spin-rev {
     from {
       transform: rotate(0deg);
     }
@@ -241,10 +231,6 @@
         height: calc(120px + var(--ring-count, 3) * 160px + 80px);
       }
   
-      .tsbo_halo {
-        width: calc(140px + 40px);
-        height: calc(140px + 40px);
-      }
       .tsbo_core {
         width: 140px;
         height: 140px;
@@ -283,10 +269,6 @@
         max-width: 100%;
       }
 
-      .tsbo_halo {
-        width: calc(130px + 40px);
-        height: calc(130px + 40px);
-      }
       .tsbo_core {
         width: 130px !important;
         height: 130px !important;

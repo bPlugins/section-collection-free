@@ -409,13 +409,13 @@ $font-mono: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", Menlo, Co
 	font-weight: 600;
 	padding: 0.35rem 0.75rem;
 	border-radius: 6px;
-	animation: scb-toast-in 0.25s ease, scb-toast-out 0.25s ease 1.5s forwards;
+	animation: bpsc-scb-toast-in 0.25s ease, bpsc-scb-toast-out 0.25s ease 1.5s forwards;
 	pointer-events: none;
 	z-index: 10;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-@keyframes scb-toast-in {
+@keyframes bpsc-scb-toast-in {
 	from {
 		opacity: 0;
 		transform: translateY(6px);
@@ -426,7 +426,7 @@ $font-mono: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", Menlo, Co
 	}
 }
 
-@keyframes scb-toast-out {
+@keyframes bpsc-scb-toast-out {
 	from {
 		opacity: 1;
 		transform: translateY(0);

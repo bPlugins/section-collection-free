@@ -730,11 +730,11 @@
 			width: max-content;
 
 			&.bpsc-spw-s5-track--left {
-				animation: spwMarqueeLeft 40s linear infinite;
+				animation: bpsc-spwMarqueeLeft 40s linear infinite;
 			}
 
 			&.bpsc-spw-s5-track--right {
-				animation: spwMarqueeRight 40s linear infinite;
+				animation: bpsc-spwMarqueeRight 40s linear infinite;
 			}
 		}
 
@@ -747,12 +747,12 @@
 			height: 100%;
 		}
 
-		@keyframes spwMarqueeLeft {
+		@keyframes bpsc-spwMarqueeLeft {
 			from { transform: translateX( 0 ); }
 			to   { transform: translateX( -33.333% ); }
 		}
 
-		@keyframes spwMarqueeRight {
+		@keyframes bpsc-spwMarqueeRight {
 			from { transform: translateX( -33.333% ); }
 			to   { transform: translateX( 0 ); }
 		}

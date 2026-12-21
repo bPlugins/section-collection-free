@@ -222,7 +222,7 @@ const General = ({ attributes, device, setAttributes }) => {
         title={__("Timeline Setting", "section-collection")}
         initialOpen={false}
       >
-        <p className="extra-lable">Timelines:</p>
+        <p className="bpsc-tl-label">Timelines:</p>
         {timeline.timelines?.map((tl, index) => {
           const { title, description } = tl || {};
           return (
@@ -268,7 +268,7 @@ const General = ({ attributes, device, setAttributes }) => {
               />
               <Flex>
                 <button
-                  className="btn copy"
+                  className="bpsc-tl-btn bpsc-tl-copy"
                   onClick={() => handleDuplicate(index)}
                 >
                   <span>{copyIcon}</span>Duplicate
@@ -276,7 +276,7 @@ const General = ({ attributes, device, setAttributes }) => {
                 {timeline.timelines.length > 1 && (
                   <button
                     onClick={() => handleDelete(index)}
-                    className="btn delete"
+                    className="bpsc-tl-btn bpsc-tl-delete"
                   >
                     <span>{deleteIcon}</span>Delete
                   </button>
@@ -286,7 +286,7 @@ const General = ({ attributes, device, setAttributes }) => {
           );
         })}
 
-        <button className="btn add" onClick={handleAdd}>
+        <button className="bpsc-tl-btn bpsc-tl-add" onClick={handleAdd}>
           Add A New Timeline
         </button>
 
@@ -294,7 +294,7 @@ const General = ({ attributes, device, setAttributes }) => {
 
         {selectedTheme === "theme1" && (
           <>
-            <p className="extra-lable">Left Side Cards:</p>
+            <p className="bpsc-tl-label">Left Side Cards:</p>
 
             {timeline.leftContent?.cards?.map((card, index) => {
               const { title, description } = card || {};
@@ -343,7 +343,7 @@ const General = ({ attributes, device, setAttributes }) => {
                   />
                   <Flex>
                     <button
-                      className="btn copy"
+                      className="bpsc-tl-btn bpsc-tl-copy"
                       onClick={() => handleDuplicateCard(index)}
                     >
                       <span>{copyIcon}</span>Duplicate
@@ -351,7 +351,7 @@ const General = ({ attributes, device, setAttributes }) => {
                     {timeline.timelines.length > 1 && (
                       <button
                         onClick={() => handleDeleteCard(index)}
-                        className="btn delete"
+                        className="bpsc-tl-btn bpsc-tl-delete"
                       >
                         <span>{deleteIcon}</span>Delete
                       </button>
@@ -361,11 +361,11 @@ const General = ({ attributes, device, setAttributes }) => {
               );
             })}
 
-            <button className="btn add" onClick={handleAddCard}>
+            <button className="bpsc-tl-btn bpsc-tl-add" onClick={handleAddCard}>
               Add A New Card
             </button>
 
-            <p className="extra-lable">Button:</p>
+            <p className="bpsc-tl-label">Button:</p>
             <Flex justify="start" align="center" gap={2}>
               <FormToggle
                 checked={button.status}

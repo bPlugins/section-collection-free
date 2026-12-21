@@ -1,14 +1,14 @@
 $primaryColor: #4527a4;
 :root {
-  --color-delete: #e53e3e;
-  --color-copy: #3b82f6;
-  --color-text: #ffffff;
-  --color-background: #f7fafc;
-  --spacing-unit: 6px;
-  --border-radius: 4px;
+  --bpsc-faq-color-delete: #e53e3e;
+  --bpsc-faq-color-copy: #3b82f6;
+  --bpsc-faq-color-text: #ffffff;
+  --bpsc-faq-color-background: #f7fafc;
+  --bpsc-faq-spacing-unit: 6px;
+  --bpsc-faq-border-radius: 4px;
 }
 
-.bBlocksInspectorInfo {
+.bpscInspectorInfo {
   padding: 6px;
 
   a {
@@ -76,7 +76,7 @@ $primaryColor: #4527a4;
   .button-container {
     display: flex;
     justify-content: center;
-    gap: calc(var(--spacing-unit) * 2);
+    gap: calc(var(--bpsc-faq-spacing-unit) * 2);
     flex-wrap: wrap;
   }
   
@@ -84,25 +84,25 @@ $primaryColor: #4527a4;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
-    border-radius: var(--border-radius);
+    padding: var(--bpsc-faq-spacing-unit) calc(var(--bpsc-faq-spacing-unit) * 2);
+    border-radius: var(--bpsc-faq-border-radius);
     border: none;
     font-weight: 500;
     font-size: 14px;
     cursor: pointer;
-    color: var(--color-text);
+    color: var(--bpsc-faq-color-text);
   }
   
   .custom-btn-text {
-    margin-left: var(--spacing-unit);
+    margin-left: var(--bpsc-faq-spacing-unit);
   }
   
   .custom-btn-delete {
-    background-color: var(--color-delete);
+    background-color: var(--bpsc-faq-color-delete);
   }
   
   .custom-btn-copy {
-    background-color: var(--color-copy);
+    background-color: var(--bpsc-faq-color-copy);
   }
   
   

@@ -133,7 +133,7 @@ const Style = ({ attributes: rawAttributes, id, isBackend = false }) => {
 					--_animation-duration:${options?.animationDuration}s;
 				}
 					${tickerButtonScroller}{
-					  animation: theme3Ticker-scroll var(--_animation-duration,${
+					  animation: bpsc-theme3Ticker-scroll var(--_animation-duration,${
               options?.animationDuration
             }s) ${
               options?.firstColumnDirection === "left"
@@ -144,7 +144,7 @@ const Style = ({ attributes: rawAttributes, id, isBackend = false }) => {
             } linear infinite;
 					}
 					 ${tickerButtonScrollerSecond}{
-					 animation: theme3Ticker-scroll var(--_animation-duration, ${
+					 animation: bpsc-theme3Ticker-scroll var(--_animation-duration, ${
              options?.animationDuration
            }s) ${
              options?.secondeColumnDirection === "left"
@@ -158,7 +158,7 @@ const Style = ({ attributes: rawAttributes, id, isBackend = false }) => {
 					
 					 ${mainSl} .ticker-scroller-x__list{
 
-					 	animation:scroll var(--_animation-duration,${
+					 	animation:bpsc-scroll var(--_animation-duration,${
               options?.animationDuration
             }s) var(--_animation-direction,forwards) linear infinite;
 						

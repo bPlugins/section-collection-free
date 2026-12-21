@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once BPSC_DIR_PATH . 'includes/blocks/ssr-copy-helpers.php';
-$id = wp_unique_id( 'bBlocksAboutUs-' );
+$id = wp_unique_id( 'bpscAboutUs-' );
 
 // Pictures that were replaced, matched by the end of the saved address so it works on any site URL:
 // - Style 4's "mission" pictures first pointed at another site (pixellyo.com, gone; bundled in 2.0.15). They came
