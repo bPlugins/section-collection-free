@@ -46,3 +46,10 @@ The folder structure that `plugin-zip` accepts is:
 
 ## Not Working after installed on Taste Wp
 #### When you run 'npm run bundle' on a block plugin, the zip file may not work properly. If any issue is encountered, please build and zip it manually.
+
+## Contributors
+
+| | Contributor | Role |
+|---|---|---|
+| <img src="https://github.com/sojibislam9878.png" width="40" alt=""> | [Sojib Islam](https://github.com/sojibislam9878) | Developer and maintainer |
+| <img src="https://github.com/claude.png" width="40" alt=""> | [Claude](https://github.com/claude) (Anthropic) | AI pair programmer, co-author of commits |
