@@ -18,9 +18,6 @@ $primaryColor: #4527a4;
 }
 
 .wp-block-b-blocks-faq-blocks {
-  .selectHelp {
-    color: #616063;
-  }
   .button-container{
     margin-top:10px;
     margin-bottom:10px;
@@ -55,24 +52,8 @@ $primaryColor: #4527a4;
     height: 14px;
   }
   
-  .copy-paper {
-    position: absolute;
-    width: 12px;
-    height: 14px;
-    background-color: white;
-    border-radius: 2px;
-  }
   
-  .copy-paper-back {
-    bottom: 0;
-    right: 0;
-  }
   
-  .copy-paper-front {
-    top: 0;
-    left: 0;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
   .button-container {
     display: flex;
     justify-content: center;

@@ -63,7 +63,7 @@ const LANGUAGE_OPTIONS = [
 	{ label: 'Rust', value: 'rust' },
 	{ label: 'Java', value: 'java' },
 	{ label: 'C#', value: 'csharp' },
-	{ label: 'Text', value: 'text' },
+	{ label: __( 'Text', 'section-collection' ), value: 'text' },
 ];
 
 /**

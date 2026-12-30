@@ -1,11 +1,11 @@
 import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
-  __experimentalBorderBoxControl as BorderBoxControl,
   RangeControl,
   PanelRow,
   ToggleControl,
 } from "@wordpress/components";
+import { BorderBoxControl } from '../../../../../utils/wpComponents';
 import {
   ColorControl,
   ColorsControl,
@@ -434,7 +434,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           initialOpen={false}
         >
           <Typography
-            label="Title Typography"
+            label={ __( 'Title Typography', 'section-collection' ) }
             value={items?.title?.typography}
             onChange={(newTypo) => {
               setAttributes({
@@ -760,7 +760,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           initialOpen={false}
         >
           <Typography
-            label="Title Typography"
+            label={ __( 'Title Typography', 'section-collection' ) }
             value={styles?.item?.title?.typography}
             onChange={(newTypo) => {
               setAttributes({
@@ -833,7 +833,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         initialOpen={false}
       >
         <Background
-          label="Set Background"
+          label={ __( 'Set Background', 'section-collection' ) }
           value={about?.bg?.[device]}
           onChange={(value) => {
             setAttributes({

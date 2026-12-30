@@ -166,9 +166,9 @@ const Style = ({ attributes, setAttributes, device = "desktop" }) => {
             {/* Tab bar */}
 
             <div className="tabCo">
-              <Button className={`tabCon ${selectedItem === "Title" ? "active" : ""}`} onClick={() => setSelectedItem('Title')}>Title</Button>
-              <Button className={`tabCon ${selectedItem === "Description" ? "active" : ""}`} onClick={() => setSelectedItem('Description')}>Description</Button>
-              <Button className={`tabCon ${selectedItem === "Button Text" ? "active" : ""}`} onClick={() => setSelectedItem('Button Text')}>Button</Button>
+              <Button className={`tabCon ${selectedItem === "Title" ? "active" : ""}`} onClick={() => setSelectedItem('Title')}>{ __( 'Title', 'section-collection' ) }</Button>
+              <Button className={`tabCon ${selectedItem === "Description" ? "active" : ""}`} onClick={() => setSelectedItem('Description')}>{ __( 'Description', 'section-collection' ) }</Button>
+              <Button className={`tabCon ${selectedItem === "Button Text" ? "active" : ""}`} onClick={() => setSelectedItem('Button Text')}>{ __( 'Button', 'section-collection' ) }</Button>
             </div>
 
             <Spacer />

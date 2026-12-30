@@ -51,7 +51,7 @@ const Edit = props => {
 		<>
 			<BlockControls>
 				<ToolbarGroup>
-					<ToolbarButton label='Button-one' onClick={() => setIsBtnOneLinkPickerVisible(!isBtnOneLinkPickerVisible)} icon={link} />
+					<ToolbarButton label={ __( 'Button-one', 'section-collection' ) } onClick={() => setIsBtnOneLinkPickerVisible(!isBtnOneLinkPickerVisible)} icon={link} />
 				</ToolbarGroup>
 			</BlockControls>
 
@@ -61,7 +61,7 @@ const Edit = props => {
 			{isBtnOneLinkPickerVisible && (
 				<Popover position="middle left" onFocusOutside={() => setIsBtnOneLinkPickerVisible(false)}>
 					<LinkControl value={btnOneUrl} onChange={(val) => updateObject('content', 'btnOneUrl', val)} />
-					<Button variant='primary' onClick={() => setIsBtnOneLinkPickerVisible(false)} style={{ display: 'block', width: '100%' }} > Confirm </Button>
+					<Button variant='primary' onClick={() => setIsBtnOneLinkPickerVisible(false)} style={{ display: 'block', width: '100%' }} > { __( 'Confirm', 'section-collection' ) } </Button>
 				</Popover>
 			)}
 		</>
@@ -69,7 +69,7 @@ const Edit = props => {
 
 	const btnTwoTextArea = (
 		<>
-			<BlockControls> <ToolbarGroup> <ToolbarButton label='button-two' onClick={() => setIsBtnTwoLinkPickerVisible(!isBtnTwoLinkPickerVisible)} icon={link} /> </ToolbarGroup> </BlockControls>
+			<BlockControls> <ToolbarGroup> <ToolbarButton label={ __( 'button-two', 'section-collection' ) } onClick={() => setIsBtnTwoLinkPickerVisible(!isBtnTwoLinkPickerVisible)} icon={link} /> </ToolbarGroup> </BlockControls>
 
 			<RichText tagName="a" className='btn' value={btnTwoText} onChange={(val) => updateObject('content', 'btnTwoText', val)} allowedFormats={[]} placeholder={__('Enter your text', 'section-collection')} inlineToolbar />
 
@@ -77,7 +77,7 @@ const Edit = props => {
 				<Popover position="middle center" onFocusOutside={() => setIsBtnTwoLinkPickerVisible(false)}>
 					<LinkControl value={btnTwoUrl} onChange={(val) => updateObject('content', 'btnTwoUrl', val)}
 					/>
-					<Button variant='primary' onClick={() => setIsBtnTwoLinkPickerVisible(false)} style={{ display: 'block', width: '100%' }} > Confirm </Button>
+					<Button variant='primary' onClick={() => setIsBtnTwoLinkPickerVisible(false)} style={{ display: 'block', width: '100%' }} > { __( 'Confirm', 'section-collection' ) } </Button>
 				</Popover>)}
 		</>);
 
@@ -85,7 +85,7 @@ const Edit = props => {
 		<div className="imgArea">
 			<div className="uploadArea">
 				<div className='upload'>
-					<MediaUploadCheck> <MediaUpload allowedTypes={['image']} value={img} onSelect={({ id, url, alt, title }) => setAttributes({ content: { ...content, img: { id, url, alt, title } } })} render={({ open }) => <ToolbarButton label="upload" onClick={open} />}
+					<MediaUploadCheck> <MediaUpload allowedTypes={['image']} value={img} onSelect={({ id, url, alt, title }) => setAttributes({ content: { ...content, img: { id, url, alt, title } } })} render={({ open }) => <ToolbarButton label={ __( 'upload', 'section-collection' ) } onClick={open} />}
 					/> </MediaUploadCheck>
 				</div>
 			</div>

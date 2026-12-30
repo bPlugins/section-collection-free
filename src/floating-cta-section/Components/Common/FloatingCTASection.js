@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import { useState, useEffect, useRef, useCallback } from "react";
 import { safeHref } from '../../../utils/security';
 
@@ -39,7 +40,7 @@ const FloatingCTASection = ({
               <a href={ safeHref( buttonLink ) } className="cta-button">
                 <span>{buttonText}</span>
               </a>
-              <button className="cta-minimize" onClick={() => setIsMinimized(true)} aria-label="Close">
+              <button className="cta-minimize" onClick={() => setIsMinimized(true)} aria-label={ i18n.__( 'Close', 'section-collection' ) }>
                 ✕
               </button>
             </div>
@@ -70,7 +71,7 @@ const FloatingCTASection = ({
               <button
                 className="cta-minimize"
                 onClick={() => setIsMinimized(!isMinimized)}
-                aria-label="Minimize"
+                aria-label={ i18n.__( 'Minimize', 'section-collection' ) }
               >
                 ✕
               </button>
@@ -512,7 +513,7 @@ const FloatingCTASection = ({
             <button
               className="cta-minimize"
               onClick={minimizeBanner}
-              aria-label="Close"
+              aria-label={ i18n.__( 'Close', 'section-collection' ) }
             >
               ✕
             </button>

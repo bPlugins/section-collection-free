@@ -7,10 +7,10 @@ import {
   FlexBlock,
   FlexItem,
   __experimentalUnitControl as UnitControl,
-  BoxControl as Bcontrol,
   __experimentalNumberControl as NumberControl,
   SelectControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from '../../../../utils/functions';
 import { Device, ItemsPanel, Label, BoxControl } from '../../../../../../../bpl-tools/Components';
 import Items from '../../items/Items';

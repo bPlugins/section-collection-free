@@ -6,6 +6,7 @@ import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import FooterSection from '../Common/FooterSection';
 import { createBackToTopEngine } from '../../utils/backToTopEngine';
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 /**
  * The editor canvas stays interactive (see editor-interactivity-policy): the
@@ -67,8 +68,7 @@ const Edit = ( props ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: getEditorDevice( select ),
 	};
 } )( Edit );

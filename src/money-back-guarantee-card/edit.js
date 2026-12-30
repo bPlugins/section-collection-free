@@ -7,7 +7,6 @@ import {
 } from "@wordpress/block-editor";
 import {
   Button,
-  ColorPalette,
   PanelBody,
   RangeControl,
   SelectControl,
@@ -16,6 +15,7 @@ import {
 } from "@wordpress/components";
 import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
+import { ColorPalette } from "../utils/wpComponents";
 import "./editor.scss";
 
 const THEMES = [

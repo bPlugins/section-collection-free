@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import { TextControl } from "@wordpress/components";
 import { updateData } from "../../utils/functions";
 const FaqSetting = (props) => {
@@ -8,7 +9,7 @@ const FaqSetting = (props) => {
   return (
     <div>
       <TextControl
-        label="Question"
+        label={ i18n.__( 'Question', 'section-collection' ) }
         value={item.question}
         onChange={(value) =>
           setAttributes({
@@ -17,7 +18,7 @@ const FaqSetting = (props) => {
         }
       />
       <TextControl
-        label="Answer"
+        label={ i18n.__( 'Answer', 'section-collection' ) }
         value={item.answer}
         onChange={(value) =>
           setAttributes({

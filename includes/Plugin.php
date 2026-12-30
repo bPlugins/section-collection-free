@@ -55,6 +55,12 @@ class BPSCPlugin{
 		if ( ! empty( $metadata['file'] ) && 0 === strpos( wp_normalize_path( $metadata['file'] ), wp_normalize_path( BPSC_DIR_PATH ) ) ) {
 			$metadata['version'] = BPSC_VERSION;
 
+			// Before WordPress 6.5 the shared handle in build/index.asset.php is not read, so the editor
+			// bundle was loaded again for every block. Name the handle enqueueAssets() uses instead.
+			if ( isset( $metadata['editorScript'] ) && [ 'file:../index.js' ] === (array) $metadata['editorScript'] && ! is_wp_version_compatible( '6.5' ) ) {
+				$metadata['editorScript'] = 'bpsc-script';
+			}
+
 			// Default and example pictures ship in assets/ and are written in block.json as
 			// "bpsc-asset:<path>" (see src/utils/assets.js); turn them into real URLs.
 			foreach ( [ 'attributes', 'example' ] as $key ) {

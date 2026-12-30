@@ -40,9 +40,9 @@ const General = ({ attributes, setAttributes }) => {
           label={__("Choose Style", "section-collection")}
           value={styleSl}
           options={[
-            { label: "Default", value: "styleDefault" },
-            { label: "Style 1", value: "styleOne" },
-            { label: "Style 2", value: "styleTwo" },
+            { label: __( 'Default', 'section-collection' ), value: "styleDefault" },
+            { label: __( 'Style 1', 'section-collection' ), value: "styleOne" },
+            { label: __( 'Style 2', 'section-collection' ), value: "styleTwo" },
           ]}
           onChange={updateStyle}
         />

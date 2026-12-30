@@ -9,6 +9,7 @@ import SectionHeader from '../Common/SectionHeader';
 import LogoDisplay from '../Common/LogoDisplay';
 import ArticleLink from '../Common/ArticleLink';
 import BottomCta from '../Common/BottomCta';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style4 = ( { attributes } ) => {
 	const {
@@ -18,7 +19,7 @@ const Style4 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showQuote   = elements?.isQuote !== false;
 	const showDate    = elements?.isDate;
@@ -57,7 +58,7 @@ const Style4 = ( { attributes } ) => {
 					} }
 				>
 					{ loopItems.map( ( item, idx ) => {
-						const itemAccent = item.accentColor || accent;
+						const itemAccent = cssColor( item.accentColor ) || accent;
 						return (
 							<article
 								key={ `${ item.id }-${ idx }` }

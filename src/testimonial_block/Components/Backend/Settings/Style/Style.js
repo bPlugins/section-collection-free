@@ -2,9 +2,9 @@ import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
   __experimentalBoxControl as BoxControl,
-  __experimentalBorderControl as BorderControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import {
   Background,
   ColorControl,

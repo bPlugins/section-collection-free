@@ -43,10 +43,10 @@ const General = ({ attributes, setAttributes }) => {
           onChange={(v) => setAttributes({ featureDetails: updateData(featureDetails, v, "imageFit") })}
         />
 
-        <Label className="mt10 ">Heading </Label>
+        <Label className="mt10 ">{ __( 'Heading', 'section-collection' ) } </Label>
 
         <TextControl
-          placeholder="heading..."
+          placeholder={ __( 'heading...', 'section-collection' ) }
           value={featureDetails?.heading}
           onChange={(v) =>
             setAttributes({
@@ -57,7 +57,7 @@ const General = ({ attributes, setAttributes }) => {
 
         <TextareaControl
           label={__("Description", "section-collection")}
-          placeholder="description..."
+          placeholder={ __( 'description...', 'section-collection' ) }
           value={featureDetails?.description}
           onChange={(v) =>
             setAttributes({
@@ -68,7 +68,7 @@ const General = ({ attributes, setAttributes }) => {
 
         <Label>
           {" "}
-          Button Show{" "}
+          { __( 'Button Show', 'section-collection' ) }{" "}
           <ToggleControl
             // help={ true ? 'Has fixed background.' : 'No fixed background.' }
             checked={featureDetails?.isButtonExist}
@@ -131,7 +131,7 @@ const General = ({ attributes, setAttributes }) => {
             />
 
             <Label>
-              URL Open in new tab{" "}
+              { __( 'URL Open in new tab', 'section-collection' ) }{" "}
               <ToggleControl
                 checked={featureDetails?.button?.isOpenNewTab}
                 onChange={() =>

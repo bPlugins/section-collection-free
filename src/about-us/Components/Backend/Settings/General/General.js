@@ -46,10 +46,10 @@ const General = ({ attributes, setAttributes, device }) => {
           label={__("Choose Style", "section-collection")}
           value={themeSl}
           options={[
-            { label: "Default", value: "themeOne" },
-            { label: "Style 1", value: "themeTwo" },
-            { label: "Style 2", value: "themeThree" },
-            { label: "Style 3", value: "themeFour" },
+            { label: __( 'Default', 'section-collection' ), value: "themeOne" },
+            { label: __( 'Style 1', 'section-collection' ), value: "themeTwo" },
+            { label: __( 'Style 2', 'section-collection' ), value: "themeThree" },
+            { label: __( 'Style 3', 'section-collection' ), value: "themeFour" },
           ]}
           onChange={updateTheme}
         />

@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import { updateData } from "../../utils/functions";
 import RichText, { inEditor, clean } from "../../../utils/RichTextLite";
 import { MediaUpload, MediaUploadCheck, Button } from "../../../utils/EditorLite";
@@ -13,10 +14,10 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
 
   const isEditor = inEditor();
 
+  // Parsed in a separate document, so nothing in the text can load or run.
   const hasAnchorLink = (description) => {
-    const tempDiv = document.createElement("div");
-    tempDiv.innerHTML = description;
-    return tempDiv.querySelector("a") !== null;
+    const doc = new DOMParser().parseFromString(String(description), "text/html");
+    return doc.querySelector("a") !== null;
   };
 
   const updatedisOpenLinkInNewTab = { ...isOpenLinkInNewTab };
@@ -80,7 +81,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                                 alt=""
                               />
                             ) : (
-                              <Button variant="primary">Select Image</Button>
+                              <Button variant="primary">{ i18n.__( 'Select Image', 'section-collection' ) }</Button>
                             )}
                           </div>
                         )}
@@ -117,7 +118,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                                 alt=""
                               />
                             ) : (
-                              <Button variant="primary">Select Image</Button>
+                              <Button variant="primary">{ i18n.__( 'Select Image', 'section-collection' ) }</Button>
                             )}
                           </div>
                         )}
@@ -154,7 +155,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                                 alt=""
                               />
                             ) : (
-                              <Button variant="primary">Select Image</Button>
+                              <Button variant="primary">{ i18n.__( 'Select Image', 'section-collection' ) }</Button>
                             )}
                           </div>
                         )}
@@ -187,7 +188,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                 <RichText
                   className="d-inline-block badge-text"
                   tagName="span"
-                  placeholder="Enter bagde text"
+                  placeholder={ i18n.__( 'Enter badge text', 'section-collection' ) }
                   allowedFormats={[
                     "core/bold",
                     "core/italic",
@@ -217,7 +218,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
               <RichText
                 tagName="h4"
                 className="mt-2 mb-12 about-title"
-                placeholder="Enter title"
+                placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                 allowedFormats={[
                   "core/bold",
                   "core/italic",
@@ -266,7 +267,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                             },
                           });
                         }}
-                        placeholder="Enter title"
+                        placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                         keepPlaceholderOnFocus={true}
                         allowedFormats={[
                           "core/bold",
@@ -282,7 +283,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                     {isEditor ? (
                       <RichText
                         className="mb-0 fs-14 item-description"
-                        placeholder="Enter description"
+                        placeholder={ i18n.__( 'Enter description', 'section-collection' ) }
                         allowedFormats={[
                           "core/bold",
                           "core/italic",

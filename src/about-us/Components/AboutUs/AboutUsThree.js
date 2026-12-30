@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import React from "react";
 import RichText, { inEditor, clean } from "../../../utils/RichTextLite";
 import { MediaUpload, MediaUploadCheck, Button } from "../../../utils/EditorLite";
@@ -51,7 +52,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                   <RichText
                     className="d-inline-block flex-grow-1 fw-medium btn-text"
                     tagName="span"
-                    placeholder="Enter bagde text"
+                    placeholder={ i18n.__( 'Enter badge text', 'section-collection' ) }
                     allowedFormats={[
                       "core/bold",
                       "core/italic",
@@ -78,7 +79,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                 <RichText
                   tagName="h3"
                   className="heading-title"
-                  placeholder="Enter title"
+                  placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                   allowedFormats={[
                     "core/bold",
                     "core/italic",
@@ -101,7 +102,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                 <RichText
                   tagName="p"
                   className="heading-description"
-                  placeholder="Enter title"
+                  placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                   allowedFormats={[
                     "core/bold",
                     "core/italic",
@@ -124,7 +125,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                 <RichText
                   tagName="h6"
                   className="item-title"
-                  placeholder="Enter title"
+                  placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                   allowedFormats={[
                     "core/bold",
                     "core/italic",
@@ -147,7 +148,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                 <RichText
                   tagName="p"
                   className="mb-0 item-description"
-                  placeholder="Enter title"
+                  placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                   allowedFormats={[
                     "core/bold",
                     "core/italic",
@@ -203,7 +204,7 @@ const AboutUsThree = ({ attributes, setAttributes, device }) => {
                                       />
                                     ) : (
                                       <Button variant="primary">
-                                        Select Image
+                                        { i18n.__( 'Select Image', 'section-collection' ) }
                                       </Button>
                                     )}
                                   </div>

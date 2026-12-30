@@ -1,6 +1,5 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-$this_sdk_version = '2.12.0';
 
 if (!class_exists('BPSC_BPluginsFSLite')) {
     require_once(dirname(__FILE__) . '/require.php');

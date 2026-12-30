@@ -10,6 +10,7 @@ import BottomCta from '../Common/BottomCta';
 import DietaryLegend from '../Common/DietaryLegend';
 import { deriveCategories, safeHref, readableTextOn } from '../../utils/functions';
 import { imagePlaceholderIcon, unavailableIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style2 = ( { attributes } ) => {
 	const {
@@ -21,7 +22,7 @@ const Style2 = ( { attributes } ) => {
 		accentColor,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#f59e0b';
+	const accent      = cssColor( accentColor?.color ) || '#f59e0b';
 	const headerAlign = content?.headerAlign || 'center';
 	const showImages  = elements?.isImages !== false;
 	const showBadges  = elements?.isBadgeChip !== false;

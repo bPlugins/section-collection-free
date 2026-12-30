@@ -12,16 +12,16 @@ const TickerSetting = (props) => {
     return (
         <div>
             <TextControl
-	label="Name"
+	label={ __( 'Name', 'section-collection' ) }
 	value={item?.name}
 	onChange={ e =>{
      setAttributes({trickers: updateData(trickers,e,index,'name')})
   }}
 	type="text"
 />
-<small>If empty, hide it</small>
+<small>{ __( 'If empty, hide it', 'section-collection' ) }</small>
 <TextControl
-	label="Link"
+	label={ __( 'Link', 'section-collection' ) }
 	value={item?.link}
 	onChange={ e =>{
      setAttributes({trickers: updateData(trickers,e,index,'link')})
@@ -35,7 +35,7 @@ const TickerSetting = (props) => {
     setAttributes({trickers: updateData(trickers,value?.url,index,'image')})
 
     
-  }} label={__("Image Upload","section-collection")} placeholder={__("Enter Your Image URL","section-collection")} />:<IconLibrary label="Icon" value={item?.icon} onChange={(value)=>{
+  }} label={__("Image Upload","section-collection")} placeholder={__("Enter Your Image URL","section-collection")} />:<IconLibrary label={ __( 'Icon', 'section-collection' ) } value={item?.icon} onChange={(value)=>{
     setAttributes({trickers: updateData(trickers,value,index,'icon')})
   
   }} />

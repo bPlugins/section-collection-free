@@ -5,6 +5,7 @@
 import { __ } from '@wordpress/i18n';
 import { renderIcon, arrowRightIcon, locationIcon, briefcaseIcon } from '../../utils/icons';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style5 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -26,7 +27,7 @@ const Style5 = ( { attributes } ) => {
 		applyButtonLabel,
 	} = content || {};
 	const { isBadge, isTitle, isSubtitle, isBenefits, isApplyButton, isSecondaryBtn } = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	return (
 		<section className="bpsc-ops-section bpsc-ops-style-5">

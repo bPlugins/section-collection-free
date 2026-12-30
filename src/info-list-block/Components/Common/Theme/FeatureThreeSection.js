@@ -1,3 +1,4 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor, clean } from "../../../../utils/RichTextLite";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { safeHref, safeIcon } from '../../../../utils/security';
@@ -34,7 +35,7 @@ const FeatureThreeSection = ({ attributes, setAttributes }) => {
                                                         <RichText
                                                             value={feature?.title}
                                                             onChange={(v) => setAttributes({ features: updateData(features, v, index, "title") })}
-                                                            placeholder="Enter Title"
+                                                            placeholder={ i18n.__( 'Enter Title', 'section-collection' ) }
                                                             allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
                                                         />
                                                     </a>
@@ -44,7 +45,7 @@ const FeatureThreeSection = ({ attributes, setAttributes }) => {
                                                         tagName="p"
                                                         value={feature?.description}
                                                         onChange={(v) => setAttributes({ features: updateData(features, v, index, "description") })}
-                                                        placeholder="Enter Description"
+                                                        placeholder={ i18n.__( 'Enter Description', 'section-collection' ) }
                                                         allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
                                                     />
                                                 </p>

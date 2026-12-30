@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
 import { useState } from "react";
@@ -56,7 +57,7 @@ const Edit = (props) => {
                         className="bpscMsBadge"
                         value={header?.badge || ""}
                         onChange={(val) => update("header", val, "badge")}
-                        placeholder="Badge..."
+                        placeholder={ __( 'Badge...', 'section-collection' ) }
                         allowedFormats={[]}
                       />
                     )}
@@ -65,7 +66,7 @@ const Edit = (props) => {
                       className="bpscMsTitle"
                       value={header?.title || ""}
                       onChange={(val) => update("header", val, "title")}
-                      placeholder="Section title..."
+                      placeholder={ __( 'Section title...', 'section-collection' ) }
                       allowedFormats={["core/bold", "core/italic"]}
                     />
                     <RichText
@@ -73,7 +74,7 @@ const Edit = (props) => {
                       className="bpscMsDescription"
                       value={header?.description || ""}
                       onChange={(val) => update("header", val, "description")}
-                      placeholder="Section description..."
+                      placeholder={ __( 'Section description...', 'section-collection' ) }
                       allowedFormats={["core/bold", "core/italic", "core/link"]}
                     />
                   </div>
@@ -135,7 +136,7 @@ const Edit = (props) => {
                       className="bpscMsButtonText"
                       value={button?.text || ""}
                       onChange={(val) => update("button", val, "text")}
-                      placeholder="Button text..."
+                      placeholder={ __( 'Button text...', 'section-collection' ) }
                       allowedFormats={[]}
                     />
                     {button?.icon && button?.iconPosition === "after" && (

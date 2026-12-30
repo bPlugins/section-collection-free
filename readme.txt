@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, blocks, landing page, page builder
 Requires at least: 6.3
 Tested up to: 7.2
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -127,8 +127,6 @@ Section Collection Pro is a separate plugin. It adds 19 premium sections, includ
 
 ### ⭐ Check out our other WordPress Plugins-
 
-🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
-
 🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Best video player plugin for WordPress.
 
 🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
@@ -136,8 +134,6 @@ Section Collection Pro is a separate plugin. It adds 19 premium sections, includ
 🔥 **[Document Embedder](https://bplugins.com/products/document-embedder)** – Best WordPress Document Embedder Plugin.
 
 🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
-
-🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Best Post Display Plugin for WordPress.
 
 
 == Installation ==
@@ -248,7 +244,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-* Source for this release (2.1.3): https://github.com/bPlugins/section-collection-free/tree/v2.1.3
+* Source for this release (2.1.4): https://github.com/bPlugins/section-collection-free/tree/v2.1.4
 * Repository: https://github.com/bPlugins/section-collection-free
 
 The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
@@ -258,11 +254,16 @@ Some editor controls and dashboard components come from bpl-tools, our shared op
 To build the plugin yourself (Node.js 18 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.3 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone --branch v2.1.4 https://github.com/bPlugins/section-collection-free.git section-collection`
    `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `section-collection` folder, run `npm install` and then `npm run build`.
 
 The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `section-collection`.
+
+The usage-data opt-in in `vendor/freemius-lite` is our freemius-lite library: https://github.com/bPlugins/freemius-lite. Its PHP files are readable as they ship. The files in its `build` folder are compiled from the `src` folder of that repository at commit 6a782256284d8a059b139d74610b39a2bdef36cd:
+
+1. In a copy of that commit, with this plugin's `node_modules`, run `npx wp-scripts build src/opt-in/opt-in-form.js src/opt-in/admin-notice.js`.
+2. In the `section-collection` folder, run `node bin/scope-fs-lite-build.js <path to that build folder> bpsc`. It adds this plugin's prefix to shared names, uses the pictures in the plugin instead of ones from other sites, and removes the marketing sentences from the opt-in text.
 
 = Bundled libraries =
 
@@ -278,7 +279,7 @@ All are bundled in the plugin (nothing loads from a CDN):
 * react-icons 5.7.0 (MIT; icon sets under their own open licences, e.g. Font Awesome Free under CC BY 4.0)
 * Icon sets in the icon picker (from bpl-tools 2.3.1): Bootstrap Icons (MIT), Lucide (ISC), Font Awesome Free icons (CC BY 4.0)
 * goober 2.2.0 (MIT), dashboard notice styles (used by react-hot-toast)
-* freemius-lite 2.12.0 (bPlugins, GPLv2 or later like this plugin), usage-data opt-in and licence screens, in vendor/freemius-lite
+* freemius-lite 2.12.0 (bPlugins, GPLv2 or later like this plugin), usage-data opt-in screen, in vendor/freemius-lite (source: see above)
 * Manrope, Archivo, Plus Jakarta Sans and Open Sans fonts (SIL Open Font License 1.1, see assets/fonts)
 
 = Image credits =
@@ -311,7 +312,15 @@ If you set the Newsletter section to "External provider", the visitor's browser 
 
 = Usage data opt-in (api.bplugins.com and Freemius) =
 
-After activation the plugin asks whether you want to share usage data; nothing is sent unless you opt in. If you do, it sends your name and email, the site name and address, the admin address, WordPress, PHP and plugin versions and your marketing-email choice, plus a short notice on activation, deactivation or deletion, to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), which bPlugins uses to manage licences.
+After activation the plugin asks whether you want to share usage data; nothing is sent unless you opt in. If you do, your browser and your site send this to Freemius (wp.freemius.com), the service bPlugins uses for usage data and licences, and to bPlugins (api.bplugins.com):
+
+* you: first and last name and email address (used for security and update emails);
+* the site: name, address, wp-admin address, language, an anonymous site ID and whether it is a local test site;
+* versions: WordPress, PHP, this plugin and the opt-in library, and whether the plugin is active;
+* permission to read the list of installed plugins and themes with their versions;
+* a short notice when the plugin is activated, deactivated or deleted, and any later change of these permissions.
+
+You can change or withdraw each permission later: Plugins > Section Collection > Opt Out.
 [bPlugins terms](https://bplugins.com/terms-of-service/), [bPlugins privacy](https://bplugins.com/privacy-policy/), [Freemius terms](https://freemius.com/terms/), [Freemius privacy](https://freemius.com/privacy/).
 
 = Freemius checkout (checkout.freemius.com) =
@@ -347,6 +356,16 @@ Learn how to get the most out of Section Collection.
 Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
+
+= 2.1.4 - 31 December, 2026 =
+* Security: text and links in every section are cleaned wherever they are shown, on the page and in the editor, so text saved by a Contributor can no longer run a script.
+* Security: Contact Form and Newsletter notification emails can no longer be redirected to someone else through a form in another post.
+* Security: a wrong style value is skipped on its own. It no longer removes the other styles of the section, and a colour can no longer load a file from another site.
+* Fixed: section settings open on every WordPress version from 6.3 to 7.2 and in Appearance > Widgets.
+* Fixed: a section no longer stays empty when one of its texts contains a code such as `&quot;`.
+* Improved: the remaining editor and dashboard texts can be translated, and some misspelled labels are corrected.
+* Improved: the editor styles count only while one of this plugin's sections is selected, so they never touch the blocks of other plugins. Unused styles are removed.
+* Changed: the usage-data opt-in no longer mentions offers, and the readme lists everything it sends. Your earlier answer is kept.
 
 = 2.1.3 - 21 December, 2026 =
 * Improved: every section's headings, text and links are now in the page HTML, so search engines and AI crawlers can read them. Existing pages get this without being saved again.
@@ -394,6 +413,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 Older versions (2.0.x and 1.x): see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.1.4 - 31 December, 2026 =
+* Security release: safer section texts, form emails and style values. Section settings open again on every WordPress version from 6.3. Please update.
 
 = 2.1.3 - 21 December, 2026 =
 * Search engines and AI crawlers now read the text and links of every section, and an editor fix for Authors.

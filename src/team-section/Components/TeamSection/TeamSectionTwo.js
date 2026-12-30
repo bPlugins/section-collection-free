@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import React from "react";
 import RichText, { inEditor, clean } from "../../../utils/RichTextLite";
 import { MediaUpload, MediaUploadCheck, Button } from "../../../utils/EditorLite";
@@ -29,7 +30,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
               <RichText
                 tagName="span"
                 className="highlight_secondary"
-                placeholder="Enter subtitle"
+                placeholder={ i18n.__( 'Enter subtitle', 'section-collection' ) }
                 allowedFormats={[
                   "core/bold",
                   "core/italic",
@@ -53,7 +54,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
               &nbsp;
               <RichText
                 tagName="span"
-                placeholder="Enter subtitle"
+                placeholder={ i18n.__( 'Enter subtitle', 'section-collection' ) }
                 allowedFormats={[
                   "core/bold",
                   "core/italic",
@@ -85,7 +86,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
             <h5 className="team-description">
               <RichText
                 tagName="span"
-                placeholder="Enter description"
+                placeholder={ i18n.__( 'Enter description', 'section-collection' ) }
                 allowedFormats={[
                   "core/bold",
                   "core/italic",
@@ -109,7 +110,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
               <br />
               <RichText
                 tagName="span"
-                placeholder="Enter description"
+                placeholder={ i18n.__( 'Enter description', 'section-collection' ) }
                 allowedFormats={[
                   "core/bold",
                   "core/italic",
@@ -181,7 +182,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                                   alt={ plain( item?.name ) }
                                 />
                               ) : (
-                                <Button variant="primary">Select Image</Button>
+                                <Button variant="primary">{ i18n.__( 'Select Image', 'section-collection' ) }</Button>
                               )}
                             </div>
                           )}
@@ -203,7 +204,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                         <a>
                           <RichText
                             tagName="h5"
-                            placeholder="Enter Name"
+                            placeholder={ i18n.__( 'Enter Name', 'section-collection' ) }
                             allowedFormats={[
                               "core/bold",
                               "core/italic",
@@ -236,7 +237,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                       <RichText
                         tagName="div"
                         className="team-role"
-                        placeholder="Enter Role"
+                        placeholder={ i18n.__( 'Enter Role', 'section-collection' ) }
                         allowedFormats={[
                           "core/bold",
                           "core/italic",
@@ -309,7 +310,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                                   alt={ plain( item?.name ) }
                                 />
                               ) : (
-                                <Button variant="primary">Select Image</Button>
+                                <Button variant="primary">{ i18n.__( 'Select Image', 'section-collection' ) }</Button>
                               )}
                             </div>
                           )}
@@ -332,7 +333,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                       {isEditor ? (
                         <RichText
                           tagName="h5"
-                          placeholder="Enter Name"
+                          placeholder={ i18n.__( 'Enter Name', 'section-collection' ) }
                           allowedFormats={[
                             "core/bold",
                             "core/italic",
@@ -362,7 +363,7 @@ const TeamSectionTwo = ({ attributes, setAttributes }) => {
                       <RichText
                         tagName="div"
                         className="team-role"
-                        placeholder="Enter Role"
+                        placeholder={ i18n.__( 'Enter Role', 'section-collection' ) }
                         allowedFormats={[
                           "core/bold",
                           "core/italic",

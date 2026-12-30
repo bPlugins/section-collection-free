@@ -67,7 +67,7 @@ const General = ({ attributes, setAttributes, device }) => {
             initialOpen={false}
           >
             <TextControl
-              label="Title"
+              label={ __( 'Title', 'section-collection' ) }
               value={faqs?.faqItems?.titleOne}
               onChange={(value) => {
                 setAttributes({
@@ -101,7 +101,7 @@ const General = ({ attributes, setAttributes, device }) => {
                     d="M12 4v16m8-8H4"
                   />
                 </svg>
-                Add New Item
+                { __( 'Add New Item', 'section-collection' ) }
               </button>
             </div>
           </PanelBody>
@@ -112,7 +112,7 @@ const General = ({ attributes, setAttributes, device }) => {
             initialOpen={false}
           >
             <TextControl
-              label="Title"
+              label={ __( 'Title', 'section-collection' ) }
               value={faqs?.faqItems?.titleTwo}
               onChange={(value) => {
                 setAttributes({
@@ -146,7 +146,7 @@ const General = ({ attributes, setAttributes, device }) => {
                     d="M12 4v16m8-8H4"
                   />
                 </svg>
-                Add New Item
+                { __( 'Add New Item', 'section-collection' ) }
               </button>
             </div>
           </PanelBody>
@@ -156,7 +156,7 @@ const General = ({ attributes, setAttributes, device }) => {
             initialOpen={false}
           >
             <TextControl
-              label="Title"
+              label={ __( 'Title', 'section-collection' ) }
               value={faqs?.faqItems?.titleThree}
               onChange={(value) => {
                 setAttributes({
@@ -190,7 +190,7 @@ const General = ({ attributes, setAttributes, device }) => {
                     d="M12 4v16m8-8H4"
                   />
                 </svg>
-                Add New Item
+                { __( 'Add New Item', 'section-collection' ) }
               </button>
             </div>
           </PanelBody>
@@ -219,8 +219,8 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={false}
       >
         <TextControl
-          placeholder="Title..."
-          label="Title"
+          placeholder={ __( 'Title...', 'section-collection' ) }
+          label={ __( 'Title', 'section-collection' ) }
           value={faqs?.title}
           onChange={(value) => {
             setAttributes({ faqs: updateData(faqs, value, "title") });
@@ -230,8 +230,8 @@ const General = ({ attributes, setAttributes, device }) => {
           ""
         ) : (
           <TextControl
-            placeholder="Description..."
-            label="Descriptions"
+            placeholder={ __( 'Description...', 'section-collection' ) }
+            label={ __( 'Descriptions', 'section-collection' ) }
             value={faqs?.description}
             onChange={(value) => {
               setAttributes({ faqs: updateData(faqs, value, "description") });
@@ -240,7 +240,7 @@ const General = ({ attributes, setAttributes, device }) => {
         )}
 
         <Label>
-          Show Button{" "}
+          { __( 'Show Button', 'section-collection' ) }{" "}
           <FormToggle
             checked={options?.isShowButton}
             onChange={() =>
@@ -256,20 +256,20 @@ const General = ({ attributes, setAttributes, device }) => {
             {" "}
             <TextControl
               value={faqs?.buttonText}
-              label="Button Text"
+              label={ __( 'Button Text', 'section-collection' ) }
               onChange={(value) =>
                 setAttributes({ faqs: updateData(faqs, value, "buttonText") })
               }
             />
             <TextControl
               value={faqs?.buttonLink}
-              label="Button Link"
+              label={ __( 'Button Link', 'section-collection' ) }
               onChange={(value) =>
                 setAttributes({ faqs: updateData(faqs, value, "buttonLink") })
               }
             />
             <Label>
-              Open In New Tab{" "}
+              { __( 'Open In New Tab', 'section-collection' ) }{" "}
               <FormToggle
                 checked={options?.isLinkTarget}
                 onChange={() =>
@@ -286,7 +286,7 @@ const General = ({ attributes, setAttributes, device }) => {
         )}
 
         <PanelRow>
-          <Label>Gap</Label>
+          <Label>{ __( 'Gap', 'section-collection' ) }</Label>
 
           <Device />
         </PanelRow>

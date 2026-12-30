@@ -146,9 +146,9 @@ class BPSC_FSActivate extends BPSC_FS_Lite
             } else {
                 if (isset($info['user_id']) && $info['user_id']) {
                     $user_api = new BPSC_Freemius_Lite('user', $info['user_id'], $info['user_public_key'] ?? '', $info['user_secret_key'] ?? '');
-                    $site = (object) map_deep(wp_unslash(isset($_POST['site']) ? $_POST['site'] : []), 'sanitize_text_field');
-                    $user_data = (array)$user_api->FS_Api('');
-                    $fs_accounts = $this->get_fs_accounts($info['user_id'], $user_data, $site);
+                    $site = $this->clean_site(map_deep(wp_unslash(isset($_POST['site']) ? $_POST['site'] : []), 'sanitize_text_field'));
+                    $user_data = $this->clean_user_reply($user_api->FS_Api(''));
+                    $fs_accounts = $this->get_fs_accounts(absint($info['user_id']), $user_data, $site);
                     if (isset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending'])) {
                         unset($fs_accounts['admin_notices'][$this->config->slug]['activation_pending']);
                     }
@@ -165,6 +165,52 @@ class BPSC_FSActivate extends BPSC_FS_Lite
         } catch (\Throwable $th) {
             wp_send_json_error($th->getMessage());
         }
+    }
+
+    /**
+     * wordpress.org: the server's reply is cleaned before it is stored. Only the fields of the
+     * account are kept, in the same shape as before (success + data).
+     */
+    private function clean_user_reply($reply)
+    {
+        $reply = is_object($reply) || is_array($reply) ? (array) $reply : [];
+        $data = isset($reply['data']) && (is_object($reply['data']) || is_array($reply['data'])) ? (array) $reply['data'] : [];
+        $clean = [];
+        if (isset($data['id'])) {
+            $clean['id'] = absint($data['id']);
+        }
+        if (isset($data['email']) && is_scalar($data['email'])) {
+            $clean['email'] = sanitize_email($data['email']);
+        }
+        foreach (['first', 'last', 'public_key', 'secret_key', 'created', 'updated'] as $key) {
+            if (isset($data[$key]) && is_scalar($data[$key])) {
+                $clean[$key] = sanitize_text_field($data[$key]);
+            }
+        }
+        if (isset($data['is_verified'])) {
+            $clean['is_verified'] = (bool) $data['is_verified'];
+        }
+        return ['success' => !empty($reply['success']), 'data' => (object) $clean];
+    }
+
+    /**
+     * The connected site: known fields only, ids as whole numbers.
+     */
+    private function clean_site($site)
+    {
+        $site = is_array($site) ? $site : [];
+        $clean = [];
+        foreach (['install_id', 'id', 'plan_id'] as $key) {
+            if (isset($site[$key]) && is_scalar($site[$key])) {
+                $clean[$key] = '' === $site[$key] ? '' : (string) absint($site[$key]);
+            }
+        }
+        foreach (['public_key', 'secret_key'] as $key) {
+            if (isset($site[$key]) && is_scalar($site[$key])) {
+                $clean[$key] = (string) $site[$key];
+            }
+        }
+        return (object) $clean;
     }
 
     function get_request($key = null)

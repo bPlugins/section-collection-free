@@ -1,3 +1,4 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor, clean } from "../../../../utils/RichTextLite";
 
 // 2.0.15: a button without a link was a link to "#" — it is now a plain label; text is cleaned before it is shown.
@@ -43,7 +44,7 @@ const CallToActionsOne = ({ attributes, setAttributes, }) => {
                                 value={cta?.highlight}
                                 onChange={(v) =>setAttributes({callToActions: updateData(callToActions, v, index, "highlight"),})}
                                 allowedFormats={["core/bold","core/italic","core/link","core/text-color",]}
-                                placeholder="Enter Your Highlight Text"
+                                placeholder={ i18n.__( 'Enter Your Highlight Text', 'section-collection' ) }
                               />
                             </span>
                           </h2>
@@ -55,7 +56,7 @@ const CallToActionsOne = ({ attributes, setAttributes, }) => {
                             value={cta.description}
                             onChange={(v) => setAttributes({ callToActions: updateData(callToActions, v, index, "description") })}
                             allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                            placeholder="Enter Your description"
+                            placeholder={ i18n.__( 'Enter Your description', 'section-collection' ) }
                           />
 
                           {/* button */}
@@ -66,7 +67,7 @@ const CallToActionsOne = ({ attributes, setAttributes, }) => {
                               tagName="span"
                               value={cta?.buttonName}
                               onChange={(v) =>setAttributes({callToActions: updateData(callToActions, v, index, "buttonName"),})}
-                              placeholder="Enter Button Text"
+                              placeholder={ i18n.__( 'Enter Button Text', 'section-collection' ) }
                             />
                              {showIcon && (
                               <div className="cta-button-icon" dangerouslySetInnerHTML={{ __html: safeIcon( cta?.icon )}} />

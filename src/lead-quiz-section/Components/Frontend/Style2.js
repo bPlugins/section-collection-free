@@ -6,6 +6,7 @@ import { __ } from '@wordpress/i18n';
 import { arrowRightIcon, arrowLeftIcon, refreshIcon, renderResultIcon, checkCircleIcon } from '../../utils/icons';
 import { useQuizState } from '../Common/QuizEngine';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style2 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -23,7 +24,7 @@ const Style2 = ( { attributes } ) => {
 		isBadge, isTitle, isSubtitle, isProgressBar,
 		isRetakeButton, isEmailCapture, isResultIcon,
 	} = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	const {
 		stage, currentStep, answers, matchedResult,

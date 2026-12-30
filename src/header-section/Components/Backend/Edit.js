@@ -8,6 +8,7 @@ import { __ } from '@wordpress/i18n';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import HeaderSection from '../Common/HeaderSection';
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 const DEFAULT_PREVIEW = { state: 'default', drawer: false, search: false, dropdown: false, mega: false };
 
@@ -205,8 +206,7 @@ const Edit = ( props ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: getEditorDevice( select ),
 	};
 } )( Edit );

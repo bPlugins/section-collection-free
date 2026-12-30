@@ -1,4 +1,5 @@
 import "./style.scss";
+import { cssColor } from "../utils/cssSafe";
 /**
  * Frontend script for the Testimonial Carousel block.
  * Handles navigation, autoplay, keyboard, and touch swipe interactions.
@@ -116,7 +117,7 @@ import "./style.scss";
 
     function updateDots(index) {
       dots.forEach(function (dot, i) {
-        var accent = dot.getAttribute("data-accent") || "";
+        var accent = cssColor( dot.getAttribute("data-accent") ) || "";
         if (i === index) {
           dot.classList.add("is-active");
           dot.setAttribute("aria-selected", "true");

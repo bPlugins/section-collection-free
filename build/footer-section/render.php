@@ -121,7 +121,7 @@ if ( $bpsc_on( 'isBottomBar' ) ) {
 
 $bpsc_parts = array_filter( $bpsc_parts );
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'><?php
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( bpsc_data_json( $attributes ) ); ?>'><?php
 if ( $bpsc_parts ) {
 	echo wp_kses(
 		'<div class="bpsc-footer-ssr">' . implode( '', $bpsc_parts ) . '</div>',

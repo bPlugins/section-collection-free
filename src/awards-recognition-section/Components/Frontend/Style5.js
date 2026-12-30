@@ -7,6 +7,7 @@ import SectionHeader from '../Common/SectionHeader';
 import { BadgePlaceholder } from '../Common/AwardCard';
 import { safeHref } from '../../utils/functions';
 import { externalLinkIcon, featuredIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 /**
  * Group awards by year (sorted descending).
@@ -49,7 +50,7 @@ const TimelineCard = ( { item, elements = {} } ) => {
 	const { isAwardingBody, isDescription } = elements;
 
 	const featuredStyle = isFeatured && accentColor
-		? { borderColor: accentColor, boxShadow: `0 0 0 2px color-mix(in srgb, ${ accentColor } 20%, transparent)` }
+		? { borderColor: accentColor, boxShadow: `0 0 0 2px color-mix(in srgb, ${ cssColor( accentColor ) } 20%, transparent)` }
 		: {};
 
 	const cardInner = (

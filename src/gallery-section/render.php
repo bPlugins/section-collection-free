@@ -250,7 +250,7 @@ if ( 'featured' === $bpsc_gl_type && $bpsc_gl_shown > 1 ) {
 	<?php if ( '' !== $bpsc_gl_bg_css ) : ?>
 		<style><?php echo '#' . esc_attr( $bpsc_gl_wrap_id ) . '{' . wp_strip_all_tags( $bpsc_gl_bg_css ) . '}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is validated in bpsc_gl_background_css(); tags stripped. ?></style>
 	<?php endif; ?>
-	<<?php echo esc_attr( $bpsc_gl_tag ); ?> id="<?php echo esc_attr( $bpsc_gl_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_gl_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_gl_style ); ?>" data-bpsc-gl="<?php echo esc_attr( wp_json_encode( $bpsc_gl_opts ) ); ?>"<?php echo '' !== $bpsc_gl_aria ? ' aria-label="' . esc_attr( $bpsc_gl_aria ) . '"' : ''; ?>>
+	<<?php echo esc_attr( $bpsc_gl_tag ); ?> id="<?php echo esc_attr( $bpsc_gl_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_gl_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_gl_style ); ?>" data-bpsc-gl="<?php echo esc_attr( bpsc_data_json( $bpsc_gl_opts ) ); ?>"<?php echo '' !== $bpsc_gl_aria ? ' aria-label="' . esc_attr( $bpsc_gl_aria ) . '"' : ''; ?>>
 		<div class="bpsc-gl-inner">
 			<?php if ( $bpsc_gl_has_head ) : ?>
 				<div class="bpsc-gl-head">

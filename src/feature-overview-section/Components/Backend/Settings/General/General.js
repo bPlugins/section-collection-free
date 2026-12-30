@@ -30,7 +30,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <Flex className="mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -43,7 +43,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -56,7 +56,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Min Height</Label>
+          <Label className="mt0">{ __( 'Section Min Height', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -75,7 +75,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt15">
-          <Label className="mt0">Feature Item Margin</Label>
+          <Label className="mt0">{ __( 'Feature Item Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -94,7 +94,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Feature Item Padding</Label>
+          <Label className="mt0">{ __( 'Feature Item Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -113,7 +113,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Feature Item Width</Label>
+          <Label className="mt0">{ __( 'Feature Item Width', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -187,7 +187,7 @@ const General = ({ attributes, setAttributes, device }) => {
               marginBottom: "8px",
             }}
           >
-            Features
+            { __( 'Features', 'section-collection' ) }
           </label>
 
           {featureItem?.rightConts?.features.map((item, inx) => (
@@ -236,7 +236,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   );
                   setAttributes({ featureItem: updatedItems });
                 }}
-                title="Copy"
+                title={ __( 'Copy', 'section-collection' ) }
               >
                 📄
               </Button>
@@ -257,7 +257,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   );
                   setAttributes({ featureItem: updatedItems });
                 }}
-                title="Delete"
+                title={ __( 'Delete', 'section-collection' ) }
               >
                 ❌
               </Button>
@@ -334,7 +334,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Links Open In New Tab</p>
+          <p className="mt10">{ __( 'Links Open In New Tab', 'section-collection' ) }</p>
         </Flex>
       </PanelBody>
     </>

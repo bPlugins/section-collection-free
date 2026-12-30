@@ -9,6 +9,7 @@ import BottomCta from '../Common/BottomCta';
 import ProjectCard from '../Common/ProjectCard';
 import { imagePlaceholderIcon, externalLinkIcon, featuredStarIcon } from '../../utils/icons';
 import { safeHref } from '../../utils/functions';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style5 = ( { attributes } ) => {
 	const {
@@ -18,7 +19,7 @@ const Style5 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 
 	const showClient  = elements?.isClient   !== false;
@@ -46,7 +47,7 @@ const Style5 = ( { attributes } ) => {
 		);
 	}
 
-	const heroAccent = heroProject?.accentColor || accent;
+	const heroAccent = cssColor( heroProject?.accentColor ) || accent;
 
 	return (
 		<section className="bpsc-pp-section bpsc-pp-style-5">

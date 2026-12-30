@@ -141,10 +141,20 @@ const BLOCK_NAMES = require("fs").readdirSync(path.resolve(__dirname, "src"), { 
 const blockNames = new webpack.DefinePlugin({ BPSC_BLOCK_NAMES: JSON.stringify(BLOCK_NAMES) });
 const OWN_BLOCKS = BLOCK_NAMESPACES.map((ns) => `[data-type^="${ns}/"]`).join(", ");
 const LIB_DROP = /svg\.bPlBlockIcon|^\.edit-post-visual-editor \.editor-styles-wrapper$|\.(CalendarDay|DayPickerNavigation|rateUs|pricingLicense|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlVideoPlayer|pricingMultiPlanFeatures|pricingLoadingSpinner|pricingFeatureCheck|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner)/;
+// 2.1.4 (LIB-4): bpl-tools classes that nothing in this plugin prints, checked against every built .js and .php
+// file. The icon library's names (.bPlIconLibrary…) are made at run time, so they stay.
+const LIB_EDITOR_DROP = /\.(gap(0|3|5|10|15|20|35)|mt(3|30|35)|mb(3|20|30|35)|m[lr]\d+|flex[3-6]|bPlNowEditing|bPlAutoTab|bPlToolbar|helpTooltip|helpItem|bPlMediaPlaceholder|bPlUrlInput|bplMediaAreaErrorMessage|bPlColorPopover|bplAdvRangeColor|panel-custom-tab|custom-single-tab)(?![\w-])/;
 const LIB_SCOPE = /^(\.(m[tblr]|gap)\d+\b|\.active\b|\.panel-custom-|\.components-button\.has-icon \.dashicon)/;
-// Only while one of this plugin's blocks is selected: src/utils/inspectorMarker.js puts an empty
-// .bpsc-inspector-marker in its inspector. :where() keeps the specificity of the original rule.
-const EDITOR_UI = ":where(body:has(.bpsc-inspector-marker)) :where(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+// Only while one of this plugin's blocks is selected: src/utils/inspectorMarker.js then puts the class
+// bpsc-block-selected on <body>. :where() keeps the specificity of the original rule.
+const EDITOR_UI = ":where(body.bpsc-block-selected) :where(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+// 2.1.4 (STD-7): the shared .bPl… / .bpl… classes of bpl-tools in the two editor stylesheets, so they do not
+// style the blocks of other plugins that use the same library. They count while one of this plugin's blocks
+// is selected (inspector, pop-ups, dialogs) and always inside its blocks (canvas, inserter preview).
+// The dashboard and front-end stylesheets load only on this plugin's own screens / blocks. .bpl-sc-… is ours.
+const LIB_EDITOR_FILES = /^(index|lead-quiz-section[\\/]index)\.css$/;
+const LIB_CLASS = /\.(bPl|bpl(?!-sc))/;
+const LIB_SELECTED = `:where(body.bpsc-block-selected, ${OWN_BLOCKS})`;
 // bpl-tools keyframes with generic names get this plugin's prefix (with their uses in the same file).
 const LIB_KEYFRAMES = { open: "bpsc-open", toastSlideInUp: "bpsc-toastSlideInUp", bPlDeviceControlReveal: "bpsc-bPlDeviceControlReveal", bPlLoadingSpin: "bpsc-bPlLoadingSpin" };
 // Keyframes of dropped (unused) bpl-tools rules.
@@ -167,8 +177,9 @@ class ScopeLibraryCSS {
               const next = [];
               for (const sel of rule.selectors) {
                 const s = sel.trim();
-                if (LIB_DROP.test(s)) { changed = true; continue; }
+                if (LIB_DROP.test(s) || (LIB_EDITOR_FILES.test(name) && LIB_EDITOR_DROP.test(s))) { changed = true; continue; }
                 if (LIB_FULL_ALIGN.test(s)) { next.push(`${s}:where(${OWN_BLOCKS})`); changed = true; continue; }
+                if (LIB_EDITOR_FILES.test(name) && LIB_CLASS.test(s)) { next.push(`${LIB_SELECTED} ${s}`); changed = true; continue; }
                 if (LIB_SCOPE.test(s)) { next.push(`${EDITOR_UI} ${s}`); changed = true; continue; }
                 next.push(sel);
               }
@@ -284,6 +295,12 @@ module.exports = {
         type: "javascript/auto",
         loader: path.resolve(__dirname, "bin/json-object-loader.js"),
       },
+      // 2.1.4 (STD-4): the section, plan and feature names of the dashboard can be translated.
+      {
+        test: /[\\/]src[\\/]admin[\\/]Dashboard[\\/]utils[\\/](proBlocks|product)\.json$/,
+        type: "javascript/auto",
+        loader: path.resolve(__dirname, "build-tools/translate-json-loader.js"),
+      },
       // wordpress.org: every translatable string needs this plugin's text domain.
       // bpl-tools (and a few of our own files) call __() without one; add
       // 'section-collection' before Babel compiles the file
@@ -299,13 +316,29 @@ module.exports = {
           options: { domain: "section-collection" },
         },
       },
+      // 2.1.4 (STD-3): bpl-tools panels also open on WordPress 6.3 / 6.4 and in Appearance > Widgets.
+      {
+        test: /\.jsx?$/,
+        enforce: "pre",
+        include: path.resolve(__dirname, "../bpl-tools"),
+        exclude: /node_modules/,
+        loader: path.resolve(__dirname, "build-tools/editor-compat-loader.js"),
+      },
       // wordpress.org: no premium/licence branches in this plugin. The bpl-tools
       // dashboard components (and the dashboard code that
       // feeds them) branch on an `isPremium` flag that is always false here;
       // the loader makes it a constant so the minifier drops those branches
       // (build-tools/strip-premium-loader.js, same as Alert Box Block).
-      // bpl-tools/Advanced is left alone: there `isPremium` is only a feature
-      // switch, and the Ticker block turns it on for everyone.
+      // In bpl-tools/Advanced `isPremium` is only a feature switch, and the Ticker
+      // block has every feature for everyone: there it becomes a constant true
+      // (2.1.4, TRL-4), so the panels stay and the switch is gone.
+      {
+        test: /\.jsx?$/,
+        enforce: "pre",
+        include: path.resolve(__dirname, "../bpl-tools/Advanced"),
+        exclude: /node_modules/,
+        use: { loader: path.resolve(__dirname, "build-tools/strip-premium-loader.js"), options: { value: true } },
+      },
       {
         test: /\.jsx?$/,
         enforce: "pre",

@@ -18,7 +18,7 @@ $bpsc_ssr_map = array(
 <div 
 <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?> 
 id='<?php echo esc_attr( $id ); ?>' 
-data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'
-data-content='<?php echo esc_attr( wp_json_encode( $content ) ); ?>'
+data-attributes='<?php echo esc_attr( bpsc_data_json( $attributes ) ); ?>'
+data-content='<?php echo esc_attr( wp_json_encode( $content, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >
 <?php bpsc_ssr_print( $attributes, $bpsc_ssr_map ); ?></div>

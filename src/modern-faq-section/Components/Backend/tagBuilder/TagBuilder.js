@@ -1,6 +1,7 @@
 import React from "react";
 import { RichText } from "@wordpress/block-editor";
 import { __ } from "@wordpress/i18n";
+import { cleanHtml } from '../../../../utils/security';
 
 /**
  * TagBuilder Component
@@ -35,7 +36,7 @@ const TagBuilder = ({
     value &&
       React.createElement(tag, {
         className,
-        dangerouslySetInnerHTML: { __html: value },
+        dangerouslySetInnerHTML: { __html: cleanHtml( value ) },
       })
   );
 };

@@ -1,3 +1,4 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor } from "./RichTextLite";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import { safeHref, safeIcon } from '../../../../utils/security';
@@ -18,7 +19,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                   className="pricing-h1"
                   tagName="h1"
                   value={title}
-                  placeholder="Enter Your Header Title "
+                  placeholder={ i18n.__( 'Enter Your Header Title ', 'section-collection' ) }
                   onChange={(newtext) => {
                     setAttributes({
                       MinimalPriceHeaderData: {
@@ -39,7 +40,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                   className="pricing-p"
                   tagName="p"
                   value={dec}
-                  placeholder="Enter Your Description "
+                  placeholder={ i18n.__( 'Enter Your Description ', 'section-collection' ) }
                   onChange={(newtext) => {
                     setAttributes({
                       MinimalPriceHeaderData: {
@@ -132,7 +133,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                           className="card-h3"
                           tagName="h3"
                           value={data?.name}
-                          placeholder="Enter Card Name"
+                          placeholder={ i18n.__( 'Enter Card Name', 'section-collection' ) }
                           onChange={(val) =>
                             setAttributes({
                               MinimalPriceCardData: updateData(
@@ -189,7 +190,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                             className="amount"
                             tagName="span"
                             value={data?.price}
-                            placeholder="Price"
+                            placeholder={ i18n.__( 'Price', 'section-collection' ) }
                             onChange={(val) =>
                               setAttributes({
                                 MinimalPriceCardData: updateData(
@@ -211,7 +212,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                             className="period"
                             tagName="span"
                             value={data?.period}
-                            placeholder="Your Period"
+                            placeholder={ i18n.__( 'Your Period', 'section-collection' ) }
                             onChange={(val) =>
                               setAttributes({
                                 MinimalPriceCardData: updateData(
@@ -266,7 +267,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                               ),
                             })
                           }
-                          placeholder="Enter Your Description"
+                          placeholder={ i18n.__( 'Enter Your Description', 'section-collection' ) }
                           allowedFormats={[
                             "core/bold",
                             "core/italic",
@@ -293,7 +294,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                             }`}
                             tagName="p"
                             value={data?.buttonText}
-                            placeholder="Enter Your Button Name"
+                            placeholder={ i18n.__( 'Enter Your Button Name', 'section-collection' ) }
                             onChange={(val) =>
                               setAttributes({
                                 MinimalPriceCardData: updateData(
@@ -364,7 +365,7 @@ const MinimalPricingTable = ({ attributes, setAttributes }) => {
                                   className="card-feature"
                                   tagName="span"
                                   value={feature?.title}
-                                  placeholder="Enter Feature"
+                                  placeholder={ i18n.__( 'Enter Feature', 'section-collection' ) }
                                   onChange={(vl) =>
                                     setAttributes({
                                       MinimalPriceCardData: updateData(

@@ -23,7 +23,7 @@ const ExternalIcon = () => (
 const isConfigured = ( fs ) => Boolean( fs && fs.product_id );
 
 // Fallback demo URL when a pro block doesn't define its own `demo`.
-const DEMO_FALLBACK = 'https://bplugins.com/products/section-collection/';
+const DEMO_FALLBACK = 'https://sectionswp.com/all-sections/';
 
 // Catalog of the sections in Section Collection Pro, a separate plugin. This
 // free plugin contains none of their code; the cards only describe them.

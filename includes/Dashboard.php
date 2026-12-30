@@ -43,8 +43,8 @@ class BPSCDashboard {
 		);
 
 		add_menu_page(
-			__( 'Section Collection', 'section-collection' ),
-			__( 'Section Collection', 'section-collection' ),
+			esc_html__( 'Section Collection', 'section-collection' ),
+			esc_html__( 'Section Collection', 'section-collection' ),
 			'manage_options',
 			'section-collection',
 			'',
@@ -56,8 +56,8 @@ class BPSCDashboard {
 
 		add_submenu_page(
 			'section-collection',
-			__( 'Dashboard', 'section-collection' ),
-			__( 'Dashboard', 'section-collection' ),
+			esc_html__( 'Dashboard', 'section-collection' ),
+			esc_html__( 'Dashboard', 'section-collection' ),
 			'manage_options',
 			'section-collection',
 			[ $this, 'dashboardPage' ]
@@ -107,6 +107,7 @@ class BPSCDashboard {
 			'nonce'              => wp_create_nonce( 'bpsc_ajax' ),
 			'dirUrl'             => BPSC_DIR_URL,
 			'newPageUrl'         => admin_url( 'post-new.php?post_type=page' ),
+			'adminUrl'           => self_admin_url(),
 		] ) ); ?>'></div>
 	<?php }
 

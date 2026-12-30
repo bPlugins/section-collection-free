@@ -1,6 +1,5 @@
 import { __ } from "@wordpress/i18n";
 import {
-  BoxControl as Bcontrol,
   Flex,
   PanelBody,
   SelectControl,
@@ -8,6 +7,7 @@ import {
   __experimentalUnitControl as UnitControl,
   __experimentalInputControl as InputControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   Device,
@@ -109,7 +109,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mt10 mb5">
-          <Label className="mt0">Margin</Label>
+          <Label className="mt0">{ __( 'Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -121,7 +121,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Padding</Label>
+          <Label className="mt0">{ __( 'Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl

@@ -1205,21 +1205,21 @@ export const styleItems = {
 
 export const toolTipPresets = [
   {
-    label: "Default",
+    label: __( 'Default', 'section-collection' ),
     value: "styleDefault",
     img: assetUrl( 'images/defaults/team-3.webp' ),
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style One",
+    label: __( 'Style One', 'section-collection' ),
     value: "styleOne",
     img: assetUrl( 'images/defaults/screenshot-28.webp' ),
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style Two",
+    label: __( 'Style Two', 'section-collection' ),
     value: "styleTwo",
     img: assetUrl( 'images/defaults/team-1.webp' ),
     height: "auto",

@@ -23,7 +23,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={false}
       >
         <Flex align="center">
-          <Label className="mt0">Select A Theme</Label>
+          <Label className="mt0">{ __( 'Select A Theme', 'section-collection' ) }</Label>
           <SelectControl
             label={__("Select A Theme", "section-collection")}
             hideLabelFromVision
@@ -32,10 +32,10 @@ const General = ({ attributes, setAttributes, device }) => {
               setAttributes(themeSwitch(value, attributes, device))
             }
             options={[
-              { value: null, label: "Select a Theme", disabled: true },
-              { value: "theme1", label: "Theme-1" },
-              { value: "theme2", label: "Theme-2" },
-              { value: "theme3", label: "Theme-3" },
+              { value: null, label: __( 'Select a Theme', 'section-collection' ), disabled: true },
+              { value: "theme1", label: __( 'Theme-1', 'section-collection' ) },
+              { value: "theme2", label: __( 'Theme-2', 'section-collection' ) },
+              { value: "theme3", label: __( 'Theme-3', 'section-collection' ) },
             ]}
           />
         </Flex>
@@ -67,7 +67,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={false}
       >
         <Label>
-          Mouse Hover Animation Stop{" "}
+          { __( 'Mouse Hover Animation Stop', 'section-collection' ) }{" "}
           <FormToggle
             checked={options?.hoverStop}
             onChange={() =>
@@ -78,7 +78,7 @@ const General = ({ attributes, setAttributes, device }) => {
           />{" "}
         </Label>
         <Label>
-          Fog Effect{" "}
+          { __( 'Fog Effect', 'section-collection' ) }{" "}
           <FormToggle
             checked={options.effect}
             onChange={() =>
@@ -90,7 +90,7 @@ const General = ({ attributes, setAttributes, device }) => {
         </Label>
 
         <Label>
-          Pulser Effect{" "}
+          { __( 'Pulser Effect', 'section-collection' ) }{" "}
           <FormToggle
             checked={options?.pulserAnimation}
             onChange={() =>
@@ -105,7 +105,7 @@ const General = ({ attributes, setAttributes, device }) => {
           />{" "}
         </Label>
         <Label>
-          Link Open New Tab{" "}
+          { __( 'Link Open New Tab', 'section-collection' ) }{" "}
           <FormToggle
             checked={options.newTab}
             onChange={() =>
@@ -117,7 +117,7 @@ const General = ({ attributes, setAttributes, device }) => {
         </Label>
 
         <Label>
-          Animation Duration(s){" "}
+          { __( 'Animation Duration(s)', 'section-collection' ) }{" "}
           <NumberControl
             onChange={(e) =>
               setAttributes({
@@ -134,7 +134,7 @@ const General = ({ attributes, setAttributes, device }) => {
         </Label>
 
         <Label>
-          Direction{" "}
+          { __( 'Direction', 'section-collection' ) }{" "}
           <SelectControl
             value={options?.firstColumnDirection}
             onChange={(value) => {
@@ -143,16 +143,16 @@ const General = ({ attributes, setAttributes, device }) => {
               });
             }}
             options={[
-              { value: null, label: "Select a Direction", disabled: true },
-              { value: "right", label: "Right" },
-              { value: "left", label: "Left" },
+              { value: null, label: __( 'Select a Direction', 'section-collection' ), disabled: true },
+              { value: "right", label: __( 'Right', 'section-collection' ) },
+              { value: "left", label: __( 'Left', 'section-collection' ) },
             ]}
           />
         </Label>
 
         <Label>
           {" "}
-          Double Column
+          { __( 'Double Column', 'section-collection' ) }
           <FormToggle
             checked={options?.duplicateColumn}
             onChange={() =>
@@ -168,7 +168,7 @@ const General = ({ attributes, setAttributes, device }) => {
         </Label>
         {options?.duplicateColumn && (
           <Label>
-            Direction{" "}
+            { __( 'Direction', 'section-collection' ) }{" "}
             <SelectControl
               value={options?.secondeColumnDirection}
               onChange={(value) => {
@@ -177,9 +177,9 @@ const General = ({ attributes, setAttributes, device }) => {
                 });
               }}
               options={[
-                { value: null, label: "Select a Direction", disabled: true },
-                { value: "right", label: "Right" },
-                { value: "left", label: "Left" },
+                { value: null, label: __( 'Select a Direction', 'section-collection' ), disabled: true },
+                { value: "right", label: __( 'Right', 'section-collection' ) },
+                { value: "left", label: __( 'Left', 'section-collection' ) },
               ]}
             />
           </Label>

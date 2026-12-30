@@ -10,6 +10,7 @@ import TagChips from '../Common/TagChips';
 import BottomCta from '../Common/BottomCta';
 import { imagePlaceholderIcon, externalLinkIcon, featuredStarIcon } from '../../utils/icons';
 import { safeHref, deriveCategories } from '../../utils/functions';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style4 = ( { attributes } ) => {
 	const {
@@ -20,7 +21,7 @@ const Style4 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showFilter  = elements?.isCategoryFilter !== false && filter?.enabled !== false;
 	const showClient  = elements?.isClient  !== false;
@@ -79,7 +80,7 @@ const Style4 = ( { attributes } ) => {
 				{ filteredProjects.length > 0 ? (
 					<div className="bpsc-pp-s4-list">
 						{ filteredProjects.map( ( project, idx ) => {
-							const itemAccent = project?.accentColor || accent;
+							const itemAccent = cssColor( project?.accentColor ) || accent;
 							return (
 								<article
 									key={ project.id || project.title }

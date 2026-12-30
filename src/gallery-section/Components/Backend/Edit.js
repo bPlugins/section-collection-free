@@ -4,6 +4,7 @@ import { withSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import Settings from './Settings/Settings';
 import Gallery from '../Common/Gallery';
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 /**
  * Editor preview. The front end is rendered by PHP (render.php); here the same
@@ -74,8 +75,7 @@ const Edit = ( props ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: getEditorDevice( select ),
 	};
 } )( Edit );

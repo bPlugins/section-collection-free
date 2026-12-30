@@ -226,7 +226,7 @@ const General = ({ attributes, setAttributes }) => {
       >
         <Flex className="bPlFlex">
           <FlexItem>
-            <p>Auto Play Status</p>
+            <p>{ __( 'Auto Play Status', 'section-collection' ) }</p>
           </FlexItem>
           <FlexBlock>
             <FormToggle
@@ -251,7 +251,7 @@ const General = ({ attributes, setAttributes }) => {
 
             <Flex className="bPlFlex">
               <FlexItem>
-                <p>Disable On Interaction</p>
+                <p>{ __( 'Disable On Interaction', 'section-collection' ) }</p>
               </FlexItem>
               <FlexBlock>
                 <FormToggle
@@ -277,18 +277,18 @@ const General = ({ attributes, setAttributes }) => {
             setAttributes({ sliderEffect: effect });
           }}
           options={[
-            { value: null, label: "Choose an effect", disabled: true },
-            { value: "slide", label: "Slide" },
-            { value: "fade", label: "Fade" },
-            { value: "coverflow", label: "Coverflow" },
-            { value: "flip", label: "Flip" },
-            { value: "cards", label: "Cards" },
+            { value: null, label: __( 'Choose an effect', 'section-collection' ), disabled: true },
+            { value: "slide", label: __( 'Slide', 'section-collection' ) },
+            { value: "fade", label: __( 'Fade', 'section-collection' ) },
+            { value: "coverflow", label: __( 'Coverflow', 'section-collection' ) },
+            { value: "flip", label: __( 'Flip', 'section-collection' ) },
+            { value: "cards", label: __( 'Cards', 'section-collection' ) },
           ]}
         />
 
         <Flex className="bPlFlex">
           <FlexItem>
-            <p>Navigation Button</p>
+            <p>{ __( 'Navigation Button', 'section-collection' ) }</p>
           </FlexItem>
           <FlexBlock>
             <FormToggle
@@ -301,7 +301,7 @@ const General = ({ attributes, setAttributes }) => {
         </Flex>
         <Flex className="bPlFlex">
           <FlexItem>
-            <p>Keyboard Control</p>
+            <p>{ __( 'Keyboard Control', 'section-collection' ) }</p>
           </FlexItem>
           <FlexBlock>
             <FormToggle
@@ -314,7 +314,7 @@ const General = ({ attributes, setAttributes }) => {
         </Flex>
         <Flex className="bPlFlex">
           <FlexItem>
-            <p>Loop</p>
+            <p>{ __( 'Loop', 'section-collection' ) }</p>
           </FlexItem>
           <FlexBlock>
             <FormToggle
@@ -334,7 +334,7 @@ const General = ({ attributes, setAttributes }) => {
               })
             }
           />
-          <p className="mt10">Link open in new tab</p>
+          <p className="mt10">{ __( 'Link open in new tab', 'section-collection' ) }</p>
         </Flex>
       </PanelBody>
     </>

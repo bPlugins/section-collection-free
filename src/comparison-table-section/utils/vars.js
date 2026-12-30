@@ -1,3 +1,4 @@
+import { cssColor } from '../../utils/cssSafe';
 import { SHADOWS, MAX_COLUMNS } from './options';
 
 const LEN = /^-?\d+(\.\d+)?(px|rem|em|%|vw|vh)$/;
@@ -154,8 +155,9 @@ export const getVars = ( a ) => {
 		typoVars( 'bt', bt?.typo )
 	);
 
-	// Drop empty values so CSS fallbacks apply.
+	// Drop unsafe values (render.php checks them too) and empty ones, so CSS fallbacks apply.
 	Object.keys( vars ).forEach( ( k ) => {
+		vars[ k ] = cssColor( vars[ k ] );
 		if ( vars[ k ] === undefined || vars[ k ] === '' || vars[ k ] === null ) delete vars[ k ];
 	} );
 	return vars;

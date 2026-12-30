@@ -17,7 +17,8 @@ import Layout from './Layout/Layout';
 import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import product from './utils/product.json';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
+// Own copy of the bpl-tools page: full wp-admin links and only plugins that are live on WordPress.org.
+import OurPlugins from '../../utils/bpl/OurPlugins';
 import Blocks from '../../../../bpl-tools/Admin/Blocks';
 // Own copy of the bpl-tools Demos page: demos open in a new tab, nothing is framed.
 import Demos from './Pages/Demos/Demos';
@@ -143,7 +144,7 @@ const Dashboard = (props) => {
 				<Route path='pricing' element={<Pricing {...props} pricingInfo={pricingInfo} freemius={freemius} options={{}} product={product} />} />
 
 				{/* 2.1.3: only plugins that are live on WordPress.org (advanced-post-block, html5-audio-player, b-slider and b-blocks are closed there). */}
-				<Route path='our-plugins' element={<OurPlugins {...props} slugs={OUR_PLUGIN_SLUGS} />} />
+				<Route path='our-plugins' element={<OurPlugins {...props} slugs={OUR_PLUGIN_SLUGS} adminUrl={props.info?.adminUrl} />} />
 				{/* <Route path='*' element={<Navigate to='welcome' replace />} /> */}
 			</Route>
 			{/* <Route path='/welcome' element={<Overview {...props} />} /> */}

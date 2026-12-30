@@ -1,7 +1,8 @@
 
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor } from "../../../../utils/RichTextLite";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
-import { safeIcon } from '../../../../utils/security';
+import { safeIcon, cleanHtml } from '../../../../utils/security';
 
 
 const FeatureTwoSection = ({ attributes, setAttributes }) => {
@@ -26,11 +27,11 @@ const FeatureTwoSection = ({ attributes, setAttributes }) => {
                                                     tagName="p"
                                                     value={feature?.title}
                                                     onChange={(v) => setAttributes({ features: updateData(features, v, index, "title") })}
-                                                    placeholder="Enter Description"
+                                                    placeholder={ i18n.__( 'Enter Description', 'section-collection' ) }
                                                     allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
                                                 />
                                             ) : (
-                                                <p className="text-heading" dangerouslySetInnerHTML={{ __html: feature?.title }} />
+                                                <p className="text-heading" dangerouslySetInnerHTML={{ __html: cleanHtml( feature?.title ) }} />
                                             )}
 
 
@@ -39,12 +40,12 @@ const FeatureTwoSection = ({ attributes, setAttributes }) => {
                                                     className="text-dec"
                                                     value={feature?.description}
                                                     onChange={(v) => setAttributes({ features: updateData(features, v, index, "description") })}
-                                                    placeholder="Enter Your Name"
+                                                    placeholder={ i18n.__( 'Enter Your Name', 'section-collection' ) }
                                                     allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
                                                 />
                                             ) : (
 
-                                                <span className="text-dec" dangerouslySetInnerHTML={{ __html: feature?.description }} />
+                                                <span className="text-dec" dangerouslySetInnerHTML={{ __html: cleanHtml( feature?.description ) }} />
                                             )}
 
                                         </div>

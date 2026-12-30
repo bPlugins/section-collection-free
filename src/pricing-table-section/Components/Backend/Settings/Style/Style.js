@@ -1,5 +1,6 @@
 import { __ } from "@wordpress/i18n";
-import { PanelBody, PanelRow, __experimentalSpacer as Spacer, __experimentalUnitControl as UnitControl, __experimentalBorderControl as BorderControl, } from "@wordpress/components";
+import { PanelBody, PanelRow, __experimentalSpacer as Spacer, __experimentalUnitControl as UnitControl,} from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import { Background, BoxControl, ColorControl, Device, Label, ShadowControl, SolidBackground, Typography } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
 import { featuredPriceingMargin, featuredTitleMargin, paddingReset, resetButtonRadius, resetCardButtonPadding, resetCardButtonRadius, resetcardDesMargin, resetCardMargin, resetcardMargin, resetCardPadding, resetCardPaddingTwo, resetCardPeriodMargin, resetFeatureddButtonRadius, resetFeaturedGetStartedPadding, resetFeaturedPadding, resetFeaturedPaddingTwo, resetFeaturedPriceMargin, resetFeaturedRadius, resetFeaturesMargin, resetFeaturesPadding, resetFeaturesPaddingTwo, resetfooterDesMargin, resetgetStartedPadding, resetHightRadius, resetIconMargin, resetPriceMargin, resetRadius, } from "../../../../utils/options";

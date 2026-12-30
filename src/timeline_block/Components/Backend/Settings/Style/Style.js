@@ -19,7 +19,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={true}
       >
         <Background
-          label={"Section Background"}
+          label={__( 'Section Background', 'section-collection' )}
           value={styles.sectionBg}
           onChange={(value) =>
             setAttributes({ styles: updateData(styles, value, "sectionBg") })
@@ -28,7 +28,7 @@ const Style = ({ attributes, setAttributes }) => {
 
         {selectedTheme === "theme1" && (
           <Background
-            label={"Container Background"}
+            label={__( 'Container Background', 'section-collection' )}
             value={styles.bodyBg}
             onChange={(value) =>
               setAttributes({ styles: updateData(styles, value, "bodyBg") })
@@ -37,7 +37,7 @@ const Style = ({ attributes, setAttributes }) => {
         )}
 
         <ColorControl
-          label={"Header Color"}
+          label={__( 'Header Color', 'section-collection' )}
           value={styles.header.color}
           onChange={(value) =>
             setAttributes({
@@ -46,7 +46,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <Typography
-          label={"Header Typo"}
+          label={__( 'Header Typo', 'section-collection' )}
           value={styles.header.typo}
           onChange={(value) =>
             setAttributes({
@@ -58,7 +58,7 @@ const Style = ({ attributes, setAttributes }) => {
         {selectedTheme === "theme2" && (
           <>
             <ColorControl
-              label={"Description Color"}
+              label={__( 'Description Color', 'section-collection' )}
               value={styles.description.color}
               onChange={(value) =>
                 setAttributes({
@@ -67,7 +67,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <Typography
-              label={"Description Typo"}
+              label={__( 'Description Typo', 'section-collection' )}
               value={styles.description.typo}
               onChange={(value) =>
                 setAttributes({
@@ -79,7 +79,7 @@ const Style = ({ attributes, setAttributes }) => {
         )}
 
         <ColorControl
-          label={"Timeline Title Color"}
+          label={__( 'Timeline Title Color', 'section-collection' )}
           value={styles.timelines.title.color}
           onChange={(value) =>
             setAttributes({
@@ -88,7 +88,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <Typography
-          label={"Timeline Title Typo"}
+          label={__( 'Timeline Title Typo', 'section-collection' )}
           value={styles.timelines.title.typo}
           onChange={(value) =>
             setAttributes({
@@ -98,7 +98,7 @@ const Style = ({ attributes, setAttributes }) => {
         />
 
         <ColorControl
-          label={"Timeline Description Color"}
+          label={__( 'Timeline Description Color', 'section-collection' )}
           value={styles.timelines.description.color}
           onChange={(value) =>
             setAttributes({
@@ -113,7 +113,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <Typography
-          label={"Timeline Description Typo"}
+          label={__( 'Timeline Description Typo', 'section-collection' )}
           value={styles.timelines.description.typo}
           onChange={(value) =>
             setAttributes({
@@ -131,7 +131,7 @@ const Style = ({ attributes, setAttributes }) => {
         {selectedTheme === "theme1" && (
           <>
             <ColorsControl
-              label={"Card Colors"}
+              label={__( 'Card Colors', 'section-collection' )}
               value={styles.leftCard.colors}
               onChange={(value) =>
                 setAttributes({
@@ -141,7 +141,7 @@ const Style = ({ attributes, setAttributes }) => {
             />
 
             <ColorControl
-              label={"Card Title Color"}
+              label={__( 'Card Title Color', 'section-collection' )}
               value={styles.leftCard.text.title.color}
               onChange={(value) =>
                 setAttributes({
@@ -157,7 +157,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <Typography
-              label={"Card Title Typo"}
+              label={__( 'Card Title Typo', 'section-collection' )}
               value={styles.leftCard.text.title.typo}
               onChange={(value) =>
                 setAttributes({
@@ -174,7 +174,7 @@ const Style = ({ attributes, setAttributes }) => {
             />
 
             <ColorControl
-              label={"Card Description Color"}
+              label={__( 'Card Description Color', 'section-collection' )}
               value={styles.leftCard.text.description.color}
               onChange={(value) =>
                 setAttributes({
@@ -190,7 +190,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <Typography
-              label={"Card Description Typo"}
+              label={__( 'Card Description Typo', 'section-collection' )}
               value={styles.leftCard.text.description.typo}
               onChange={(value) =>
                 setAttributes({
@@ -207,7 +207,7 @@ const Style = ({ attributes, setAttributes }) => {
             />
 
             <ColorsControl
-              label={"Button Colors"}
+              label={__( 'Button Colors', 'section-collection' )}
               value={styles.button}
               onChange={(value) =>
                 setAttributes({ styles: updateData(styles, value, "button") })
@@ -217,7 +217,7 @@ const Style = ({ attributes, setAttributes }) => {
         )}
 
         <ColorControl
-          label={"Indicator Color"}
+          label={__( 'Indicator Color', 'section-collection' )}
           value={styles.timelines.indicator.color}
           onChange={(value) =>
             setAttributes({
@@ -233,7 +233,7 @@ const Style = ({ attributes, setAttributes }) => {
         />
 
         <ColorControl
-          label={"Indicator BG Color"}
+          label={__( 'Indicator BG Color', 'section-collection' )}
           value={styles.timelines.indicator.bg}
           onChange={(value) =>
             setAttributes({
@@ -243,7 +243,7 @@ const Style = ({ attributes, setAttributes }) => {
         />
 
         <ColorControl
-          label={"Border Color"}
+          label={__( 'Border Color', 'section-collection' )}
           value={styles.timelines.border}
           onChange={(value) =>
             setAttributes({

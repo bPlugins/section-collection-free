@@ -81,7 +81,7 @@ const Edit = (props) => {
                     className="bpscSsBadge"
                     value={header?.badge || ""}
                     onChange={(val) => update("header", val, "badge")}
-                    placeholder="Badge..."
+                    placeholder={ __( 'Badge...', 'section-collection' ) }
                     allowedFormats={[]}
                   />
                 )}
@@ -90,7 +90,7 @@ const Edit = (props) => {
                   className="bpscSsTitle"
                   value={header?.title || ""}
                   onChange={(val) => update("header", val, "title")}
-                  placeholder="Section title..."
+                  placeholder={ __( 'Section title...', 'section-collection' ) }
                   allowedFormats={["core/bold", "core/italic"]}
                 />
                 <RichText
@@ -98,7 +98,7 @@ const Edit = (props) => {
                   className="bpscSsDescription"
                   value={header?.description || ""}
                   onChange={(val) => update("header", val, "description")}
-                  placeholder="Section description..."
+                  placeholder={ __( 'Section description...', 'section-collection' ) }
                   allowedFormats={["core/bold", "core/italic", "core/link"]}
                 />
               </div>

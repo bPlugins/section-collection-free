@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { safeHref } from '../../utils/security';
+import { cleanHtml, safeHref } from '../../utils/security';
 
 
 const ShortcodeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width={16} height={16} fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
@@ -33,7 +33,7 @@ const ThemeIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' wi
  * @param {string}   [props.title='Getting Started']
  * @param {string}   [props.subtitle="Pick how you'd like to embed your output — the steps below adapt to your editor."]
  * @param {Array}    [props.tabs]    - Array of { key, label, icon, steps:[{ num, title, body, link?:{ url, label } }] }.
- *                                     Step `body` is rendered with dangerouslySetInnerHTML so it can include inline <code>.
+ *                                     Step `body` may include inline <code> and <strong>; it is cleaned first (translations are not trusted).
  * @returns {JSX.Element}
  */
 const GettingStartedTabs = ({
@@ -81,7 +81,7 @@ const GettingStartedTabs = ({
 
                                     <div className='bpscDashGsStepBody'>
                                         <h3>{step.title}</h3>
-                                        <p dangerouslySetInnerHTML={{ __html: step.body }} />
+                                        <p dangerouslySetInnerHTML={{ __html: cleanHtml( step.body ) }} />
                                         {step.link && <a className='bpscDashGsLink' href={ safeHref( step.link.url ) }>{step.link.label} →</a>}
                                     </div>
                                 </div>

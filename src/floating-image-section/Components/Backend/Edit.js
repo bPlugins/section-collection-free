@@ -4,6 +4,7 @@ import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import FloatingImageSection from "../Common/FloatingImageSection";
 import InnerContent from "./Compos/InnerContent";
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device } = props;
@@ -21,8 +22,7 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

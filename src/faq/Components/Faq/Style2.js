@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import { useState } from "react";
 import FaqItem from "../../utils/FaqItem";
 import RichText, { clean } from "../../../utils/RichTextLite";
@@ -33,7 +34,7 @@ const Style2 = ({ faqs, setAttributes, attributes, isView }) => {
             <p className="description" dangerouslySetInnerHTML={{ __html: clean( faqs?.description ) }} />
           ) : (
             <RichText
-              placeholder="Enter Your Description Here......"
+              placeholder={ i18n.__( 'Enter Your Description Here......', 'section-collection' ) }
               value={faqs?.description}
               className="description"
               onChange={(value) => {

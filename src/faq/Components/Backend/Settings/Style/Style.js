@@ -182,7 +182,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           initialOpen={false}
         >
           <ColorControl
-            label="Background-Color"
+            label={ __( 'Background-Color', 'section-collection' ) }
             value={styles?.card?.bg}
             onChange={(value) => {
               setAttributes({
@@ -191,7 +191,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             }}
           />
           <BoxControl
-            label="Padding"
+            label={ __( 'Padding', 'section-collection' ) }
             values={styles?.card?.padding}
             onChange={(value) => {
               setAttributes({
@@ -203,7 +203,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             <Boxcontrol
               s
               values={styles?.card?.radius}
-              label="Radius"
+              label={ __( 'Radius', 'section-collection' ) }
               onChange={(value) => {
                 setAttributes({
                   styles: updateData(styles, value, "card", "radius"),
@@ -221,7 +221,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           />
 
           <Typography
-            label={"Title-Typography"}
+            label={__( 'Title-Typography', 'section-collection' )}
             value={styles?.card?.title?.typo}
             onChange={(value) => {
               setAttributes({
@@ -232,7 +232,7 @@ const Style = ({ attributes, setAttributes, device }) => {
 
           <ColorControl
             value={styles?.card?.title?.color}
-            label={"Title-Color"}
+            label={__( 'Title-Color', 'section-collection' )}
             onChange={(value) => {
               setAttributes({
                 styles: updateData(styles, value, "card", "title", "color"),
@@ -356,7 +356,7 @@ const Style = ({ attributes, setAttributes, device }) => {
 
         <Label>
           {" "}
-          Gap:{" "}
+          { __( 'Gap:', 'section-collection' ) }{" "}
           <UnitControl
             value={styles?.question?.gap}
             onChange={(value) =>

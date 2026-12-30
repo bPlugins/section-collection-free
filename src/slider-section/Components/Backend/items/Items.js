@@ -37,7 +37,7 @@ const Items = ({ attributes, setAttributes, index }) => {
 
       <Flex>
         <FlexItem className="mt10">
-          <p>BackGround Image</p>{" "}
+          <p>{ __( 'Background Image', 'section-collection' ) }</p>{" "}
         </FlexItem>
         <FlexBlock>
           <FormToggle
@@ -99,7 +99,7 @@ const Items = ({ attributes, setAttributes, index }) => {
             })
           }
         />
-        <p className="mt10">Show Button</p>
+        <p className="mt10">{ __( 'Show Button', 'section-collection' ) }</p>
       </Flex>
       {slides[index]?.button?.status && (
         <>

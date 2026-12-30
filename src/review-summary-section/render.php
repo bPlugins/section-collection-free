@@ -256,7 +256,7 @@ $bpsc_rs_svg_kses = [
 	<?php if ( '' !== $bpsc_rs_bg_css ) : ?>
 		<style><?php echo '#' . esc_attr( $bpsc_rs_wrap_id ) . '{' . wp_strip_all_tags( $bpsc_rs_bg_css ) . '}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is validated in bpsc_rs_background_css(); tags stripped. ?></style>
 	<?php endif; ?>
-	<<?php echo esc_attr( $bpsc_rs_tag ); ?> id="<?php echo esc_attr( $bpsc_rs_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_rs_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_rs_style ); ?>" data-bpsc-rs="<?php echo esc_attr( wp_json_encode( $bpsc_rs_opts ) ); ?>"<?php echo '' !== $bpsc_rs_aria ? ' aria-label="' . esc_attr( $bpsc_rs_aria ) . '"' : ''; ?>>
+	<<?php echo esc_attr( $bpsc_rs_tag ); ?> id="<?php echo esc_attr( $bpsc_rs_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_rs_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_rs_style ); ?>" data-bpsc-rs="<?php echo esc_attr( bpsc_data_json( $bpsc_rs_opts ) ); ?>"<?php echo '' !== $bpsc_rs_aria ? ' aria-label="' . esc_attr( $bpsc_rs_aria ) . '"' : ''; ?>>
 		<div class="bpsc-rs-inner">
 			<?php if ( $bpsc_rs_has_head ) : ?>
 				<div class="bpsc-rs-head">

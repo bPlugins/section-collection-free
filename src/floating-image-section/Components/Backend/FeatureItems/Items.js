@@ -82,7 +82,7 @@ const Items = ({ attributes, setAttributes, index }) => {
               lineHeight: "1",
             }}
             onClick={() => handleCopy(section, key, arr, inx)}
-            title="Copy"
+            title={ __( 'Copy', 'section-collection' ) }
           >
             📄
           </Button>
@@ -100,7 +100,7 @@ const Items = ({ attributes, setAttributes, index }) => {
               lineHeight: "1",
             }}
             onClick={() => handleDelete(section, key, arr, inx)}
-            title="Delete"
+            title={ __( 'Delete', 'section-collection' ) }
           >
             ❌
           </Button>

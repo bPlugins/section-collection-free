@@ -6,6 +6,7 @@
 import { __ } from '@wordpress/i18n';
 import { renderIcon } from '../../utils/icons';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style4 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -23,7 +24,7 @@ const Style4 = ( { attributes } ) => {
 		ctaSecondaryNewTab,
 	} = content || {};
 	const { isBadge, isTitle, isSubtitle, isSecondaryBtn } = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	return (
 		<section className="bpsc-hiw-section bpsc-hiw-style-4">

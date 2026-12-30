@@ -151,3 +151,62 @@ export const safeIcon = ( html ) => {
 
 	return root.innerHTML;
 };
+
+// ─── Text markup ──────────────────────────────────────────────────────────
+// Texts written in the editor can hold every format WordPress offers (inline images,
+// highlights, language, footnotes …) and older posts may hold simple HTML, so this list is
+// wider than clean() in RichTextLite.js. SVG, MathML and anything not listed is left out.
+
+const ALLOWED_TEXT_TAGS = new Set( [
+	'a', 'abbr', 'b', 'bdi', 'bdo', 'big', 'blockquote', 'br', 'cite', 'code', 'del', 'dfn', 'div', 'em',
+	'figcaption', 'figure', 'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img', 'ins', 'kbd', 'li',
+	'mark', 'ol', 'p', 'picture', 'pre', 'q', 's', 'samp', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'time',
+	'tt', 'u', 'ul', 'var', 'wbr',
+] );
+const ALLOWED_TEXT_ATTRS = new Set( [
+	'href', 'target', 'rel', 'class', 'id', 'style', 'title', 'lang', 'dir', 'role', 'align', 'color', 'face', 'size', 'cite', 'datetime', 'start', 'type', 'value',
+	'src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'download', 'hreflang',
+] );
+// Removed together with what is inside them; other unknown tags only lose the tag.
+const REMOVED_WITH_CONTENT = new Set( [ 'script', 'style', 'template', 'noscript', 'iframe', 'object', 'embed', 'textarea', 'title', 'xmp', 'noembed', 'noframes', 'plaintext', 'select' ] );
+const XHTML = 'http://www.w3.org/1999/xhtml';
+
+/**
+ * Clean text markup before it is passed to dangerouslySetInnerHTML: formatting, links and
+ * pictures stay as they were saved, everything that can run a script is removed.
+ *
+ * @param {string} html Saved text.
+ * @return {string} Markup that is safe to inject.
+ */
+export const cleanHtml = ( html ) => {
+	if ( null === html || undefined === html ) return '';
+	const raw = String( html );
+	if ( ! /[<&]/.test( raw ) ) return raw;
+	if ( 'undefined' === typeof window || ! window.DOMParser ) return '';
+
+	const root = new window.DOMParser().parseFromString( raw, 'text/html' ).body;
+	for ( const node of Array.from( root.querySelectorAll( '*' ) ) ) {
+		const tag = node.tagName.toLowerCase();
+		if ( XHTML !== node.namespaceURI || REMOVED_WITH_CONTENT.has( tag ) ) {
+			node.remove();
+			continue;
+		}
+		if ( ! ALLOWED_TEXT_TAGS.has( tag ) ) {
+			node.replaceWith( ...node.childNodes );
+			continue;
+		}
+		for ( const attr of Array.from( node.attributes ) ) {
+			const name = attr.name.toLowerCase();
+			const isData = /^(data|aria)-(?!wp-)[a-z0-9_.-]+$/.test( name );
+			const isUrl = 'href' === name || 'cite' === name;
+			if (
+				( ! isData && ! ALLOWED_TEXT_ATTRS.has( name ) ) ||
+				( isUrl && '' !== attr.value.trim() && '#' === safeHref( attr.value ) && '#' !== attr.value.trim() ) ||
+				( 'style' === name && UNSAFE_STYLE.test( attr.value ) )
+			) {
+				node.removeAttribute( attr.name );
+			}
+		}
+	}
+	return root.innerHTML;
+};

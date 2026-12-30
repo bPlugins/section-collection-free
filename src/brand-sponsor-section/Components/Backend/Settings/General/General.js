@@ -7,9 +7,9 @@ import {
   PanelBody,
   __experimentalInputControl as InputControl,
   __experimentalUnitControl as UnitControl,
-  BoxControl as Bcontrol,
   TextareaControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from "../../../../utils/functions";
 import { Device, ItemsPanel, Label, BoxControl } from "../../../../../../../bpl-tools/Components";
 import Items from "../../items/Items";

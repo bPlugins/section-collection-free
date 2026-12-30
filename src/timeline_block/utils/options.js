@@ -6,6 +6,6 @@ export const generalStyleTabs = [
 ];
 
 export const ThemeOptions = [
-	{ label: 'Default', value: 'theme1' },
-	{ label: 'Style 1', value: 'theme2' },
+	{ label: __( 'Default', 'section-collection' ), value: 'theme1' },
+	{ label: __( 'Style 1', 'section-collection' ), value: 'theme2' },
 ]

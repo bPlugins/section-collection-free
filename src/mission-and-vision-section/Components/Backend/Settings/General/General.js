@@ -6,10 +6,10 @@ import {
   PanelBody,
   __experimentalUnitControl as UnitControl,
   __experimentalInputControl as InputControl,
-  BoxControl as Bcontrol,
   TextareaControl,
   FormToggle,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from "../../../../utils/functions";
 import {
   Device,

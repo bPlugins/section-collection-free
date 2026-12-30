@@ -12,6 +12,7 @@ import BottomCta from '../Common/BottomCta';
 import DietaryLegend from '../Common/DietaryLegend';
 import { safeHref, readableTextOn } from '../../utils/functions';
 import { imagePlaceholderIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style5 = ( { attributes } ) => {
 	const {
@@ -22,7 +23,7 @@ const Style5 = ( { attributes } ) => {
 		accentColor,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#f59e0b';
+	const accent      = cssColor( accentColor?.color ) || '#f59e0b';
 	const headerAlign = content?.headerAlign || 'center';
 	const showImages  = elements?.isImages !== false;
 	const showDietary = elements?.isDietaryBadges !== false;

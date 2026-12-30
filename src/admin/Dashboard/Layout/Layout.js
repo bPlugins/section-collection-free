@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
-// import Header from '../../../bpl-tools/Admin/Header/Header';
-import Header from '../../../../../bpl-tools/Admin/Header';
+import Header from '../../../utils/bpl/FreeHeader';
 
 const navigation = [
 	{ name: __( 'Welcome', 'section-collection' ), href: '/welcome' },

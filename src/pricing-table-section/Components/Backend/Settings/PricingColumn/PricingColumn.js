@@ -56,7 +56,7 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                         <TextControl
                             value={MinimalPriceCardData[index]?.highlightText.replace(/<[^>]*>/g, '')}
                             label={__("Highlight Text", "section-collection")}
-                            placeholder="Enter Your Text"
+                            placeholder={ __( 'Enter Your Text', 'section-collection' ) }
                             onChange={val => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'highlightText') })}
                         />
                     )}
@@ -82,7 +82,7 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
             <TextControl
                 value={MinimalPriceCardData[index]?.name.replace(/<[^>]*>/g, '')}
                 label={__("Name", "section-collection")}
-                placeholder="Enter Card Name"
+                placeholder={ __( 'Enter Card Name', 'section-collection' ) }
                 onChange={val => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'name') })}
             />
             <Spacer />
@@ -91,7 +91,7 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                     <TextControl
                         value={MinimalPriceCardData[index]?.currency.replace(/<[^>]*>/g, '')}
                         label={__("Currency", "section-collection")}
-                        placeholder="Enter Your Currency"
+                        placeholder={ __( 'Enter Your Currency', 'section-collection' ) }
                         onChange={(val) =>
                             setAttributes({
                                 MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'currency'),
@@ -115,14 +115,14 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                 min={0}
                 value={MinimalPriceCardData[index]?.price.replace(/<[^>]*>/g, '')}
                 label={__("Price", "section-collection")}
-                placeholder="Enter Your Price"
+                placeholder={ __( 'Enter Your Price', 'section-collection' ) }
                 onChange={val => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'price') })}
             />
             <Spacer />
             <TextControl
                 value={MinimalPriceCardData[index]?.period.replace(/<[^>]*>/g, '')}
                 label={__("Period", "section-collection")}
-                placeholder="Enter Your Period"
+                placeholder={ __( 'Enter Your Period', 'section-collection' ) }
                 onChange={val => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'period') })}
             />
             <Spacer />
@@ -130,14 +130,14 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                 label={__("Description", "section-collection")}
                 value={MinimalPriceCardData[index]?.description.replace(/<[^>]*>/g, '')}
                 onChange={dec => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, dec, index, 'description') })}
-                placeholder="Enter Your Description"
+                placeholder={ __( 'Enter Your Description', 'section-collection' ) }
             />
             <Spacer />
 
             <TextControl
                 value={MinimalPriceCardData[index]?.buttonText.replace(/<[^>]*>/g, '')}
                 label={__("Button Name", "section-collection")}
-                placeholder="Enter Your Button Name"
+                placeholder={ __( 'Enter Your Button Name', 'section-collection' ) }
                 onChange={val => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, index, 'buttonText') })}
             />
             <Spacer />
@@ -145,7 +145,7 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                 label={__("Button URL", "section-collection")}
                 value={MinimalPriceCardData[index]?.buttonLink || '#'}
                 onChange={url => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, url, index, 'buttonLink') })}
-                placeholder="Enter URL"
+                placeholder={ __( 'Enter URL', 'section-collection' ) }
             />
             <Spacer />
             <ToggleControl
@@ -217,16 +217,16 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                             }
                             <Spacer />
 
-                            <TextControl value={title} placeholder="Enter Feature"
+                            <TextControl value={title} placeholder={ __( 'Enter Feature', 'section-collection' ) }
                                 onChange={vl => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, vl, index, 'features', featureIndex, "title") })}
                             />
                             <Spacer />
                             <div className="featuresButton">
                                 {/* Features Duplicate Button */}
-                                <button className="duplicate" onClick={() => duplicateFeature(index, featureIndex)}>Duplicate
+                                <button className="duplicate" onClick={() => duplicateFeature(index, featureIndex)}>{ __( 'Duplicate', 'section-collection' ) }
                                 </button>
                                 {/* Features Remove Button */}
-                                <button className="remove" onClick={() => removeFeature(index, featureIndex)}>Delete
+                                <button className="remove" onClick={() => removeFeature(index, featureIndex)}>{ __( 'Delete', 'section-collection' ) }
                                 </button>
                             </div>
                         </div>
@@ -236,7 +236,7 @@ export const PricingColumn = ({ attributes, setAttributes, arrKey, index, device
                 {/* New Features Added */}
                 <div className="button-wrapper">
                     <button className="addButton" onClick={() => addFeature(index)}>
-                        + Add Feature
+                        { __( '+ Add Feature', 'section-collection' ) }
                     </button>
                 </div>
 
