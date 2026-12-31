@@ -1,4 +1,6 @@
-import { safeHref } from '../../../utils/security';
+import i18n from '../../../utils/editorText';
+import { safeHref, cleanHtml } from '../../../utils/security';
+import { cssUrl } from '../../../utils/cssSafe';
 export default function GalaxyTeam({
   attributes,
   RichTextComponent,
@@ -12,7 +14,7 @@ export default function GalaxyTeam({
       {options.showTag && !RichTextComponent && (
         <span
           className="tsbo_eyebrow"
-          dangerouslySetInnerHTML={{ __html: tag }}
+          dangerouslySetInnerHTML={{ __html: cleanHtml( tag ) }}
         ></span>
       )}
       {options.showTag && RichTextComponent && (
@@ -23,13 +25,13 @@ export default function GalaxyTeam({
             setAttributes({ orbitTeam: { ...orbitTeam, tag: val } })
           }
           className="tsbo_eyebrow"
-          placeholder="Tag"
+          placeholder={ i18n.__( 'Tag', 'section-collection' ) }
         />
       )}
       {options.showTitle && !RichTextComponent && (
         <h2
           className="tsbo_title"
-          dangerouslySetInnerHTML={{ __html: title }}
+          dangerouslySetInnerHTML={{ __html: cleanHtml( title ) }}
         ></h2>
       )}
       {options.showTitle && RichTextComponent && (
@@ -40,13 +42,13 @@ export default function GalaxyTeam({
             setAttributes({ orbitTeam: { ...orbitTeam, title: val } })
           }
           className="tsbo_title"
-          placeholder="Title"
+          placeholder={ i18n.__( 'Title', 'section-collection' ) }
         />
       )}
       {options.showSubTitle && !RichTextComponent && (
         <p
           className="tsbo_lede"
-          dangerouslySetInnerHTML={{ __html: subTitle }}
+          dangerouslySetInnerHTML={{ __html: cleanHtml( subTitle ) }}
         ></p>
       )}
       {options.showSubTitle && RichTextComponent && (
@@ -57,7 +59,7 @@ export default function GalaxyTeam({
             setAttributes({ orbitTeam: { ...orbitTeam, subTitle: val } })
           }
           className="tsbo_lede"
-          placeholder="Sub Title"
+          placeholder={ i18n.__( 'Sub Title', 'section-collection' ) }
         />
       )}
 
@@ -65,7 +67,7 @@ export default function GalaxyTeam({
         className="tsbo_galaxy"
         style={{ "--ring-count": Math.max(1, teamMembers?.length || 1) }}
         role="group"
-        aria-label="Team members orbiting around the brand"
+        aria-label={ i18n.__( 'Team members orbiting around the brand', 'section-collection' ) }
       >
         <div className="tsbo_galaxy__rings" aria-hidden="true">
           {/* teamMembers */}
@@ -84,7 +86,7 @@ export default function GalaxyTeam({
           style={
             options?.uploadImage
               ? {
-                  background: `url(${options?.image}) center/cover no-repeat`,
+                  background: `url(${cssUrl(options?.image)}) center/cover no-repeat`,
                 }
               : {}
           }
@@ -94,7 +96,7 @@ export default function GalaxyTeam({
               {!RichTextComponent && (
                 <div
                   className="tsbo_core__mark"
-                  dangerouslySetInnerHTML={{ __html: brankMark }}
+                  dangerouslySetInnerHTML={{ __html: cleanHtml( brankMark ) }}
                 ></div>
               )}
               {RichTextComponent && (
@@ -107,13 +109,13 @@ export default function GalaxyTeam({
                     })
                   }
                   className="tsbo_core__mark"
-                  placeholder="Mark"
+                  placeholder={ i18n.__( 'Mark', 'section-collection' ) }
                 />
               )}
               {!RichTextComponent && (
                 <div
                   className="tsbo_core__title"
-                  dangerouslySetInnerHTML={{ __html: brankTitle }}
+                  dangerouslySetInnerHTML={{ __html: cleanHtml( brankTitle ) }}
                 ></div>
               )}
               {RichTextComponent && (
@@ -126,13 +128,13 @@ export default function GalaxyTeam({
                     })
                   }
                   className="tsbo_core__title"
-                  placeholder="Title"
+                  placeholder={ i18n.__( 'Title', 'section-collection' ) }
                 />
               )}
               {!RichTextComponent && (
                 <div
                   className="tsbo_core__sub"
-                  dangerouslySetInnerHTML={{ __html: brankEst }}
+                  dangerouslySetInnerHTML={{ __html: cleanHtml( brankEst ) }}
                 ></div>
               )}
               {RichTextComponent && (
@@ -145,7 +147,7 @@ export default function GalaxyTeam({
                     })
                   }
                   className="tsbo_core__sub"
-                  placeholder="Est."
+                  placeholder={ i18n.__( 'Est.', 'section-collection' ) }
                 />
               )}
             </div>

@@ -3,6 +3,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import FooterSection from './Components/Common/FooterSection';
 import { createBackToTopEngine } from './utils/backToTopEngine';
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blockEls = document.querySelectorAll( '.wp-block-bpsc-footer-section' );
@@ -12,7 +13,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		createRoot( blockEl ).render(
 			<>
-				<Style attributes={ attributes } id={ blockEl.id } />
+				<Style attributes={ attributes } id={ cssId( blockEl.id ) } />
 				<FooterSection attributes={ attributes } isEditor={ false } />
 			</>
 		);

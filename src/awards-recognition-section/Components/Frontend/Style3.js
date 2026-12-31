@@ -5,6 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { safeHref } from '../../utils/functions';
 import { externalLinkIcon, featuredIcon } from '../../utils/icons';
 import { BadgePlaceholder } from '../Common/AwardCard';
+import { cssColor } from '../../../utils/cssSafe';
 
 /**
  * Dark glassmorphism award card — accent glow driven by per-item accentColor.
@@ -25,7 +26,7 @@ const DarkAwardCard = ( { item, elements = {} } ) => {
 	const { isYear, isAwardingBody, isDescription } = elements;
 
 	const glowStyle = accentColor
-		? { '--bpsc-ars-item-accent': accentColor }
+		? { '--bpsc-ars-item-accent': cssColor( accentColor ) }
 		: {};
 
 	const cardInner = (
@@ -48,7 +49,7 @@ const DarkAwardCard = ( { item, elements = {} } ) => {
 				) : (
 					<div
 						className="bpsc-ars-s3-badge-circle"
-						style={ accentColor ? { boxShadow: `0 0 20px color-mix(in srgb, ${ accentColor } 40%, transparent)` } : {} }
+						style={ accentColor ? { boxShadow: `0 0 20px color-mix(in srgb, ${ cssColor( accentColor ) } 40%, transparent)` } : {} }
 					>
 						<BadgePlaceholder awardingBody={ awardingBody } accentColor={ accentColor || '#4f46e5' } />
 					</div>

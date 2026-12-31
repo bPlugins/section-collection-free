@@ -2,6 +2,7 @@ import RichText, { clean } from '../../../utils/RichTextLite';
 import { updateData } from '../../../../../bpl-tools/utils/functions';
 import { useEffect, useRef } from "react";
 import { safeHref, safeIcon } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 // 2.0.15: a ticker word without a link ("", "#") is shown as plain text (an <a> without href keeps the look).
 const hasLink = ( u ) => { const v = String( u || "" ).trim(); return !! v && v !== "#" && ! /^https?:\/\/?$/i.test( v ); };
@@ -144,7 +145,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                 {trickers.map((tricker, index) => (
                   <>
                   { isShow? tricker.name&&<li className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"
@@ -162,7 +163,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                       }}></RichText>}
                     </span>}
                   </li>:<li className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"
@@ -272,7 +273,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                 {trickers.map((tricker, index) => (
                   <>
                   { isShow? tricker.name&&<li  className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"
@@ -290,7 +291,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                       }}></RichText>}
                     </span>}
                   </li>:<li className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"
@@ -367,7 +368,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                 {trickers.map((tricker, index) => (
                   <>
                   { isShow? tricker.name&&<li  className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"
@@ -385,7 +386,7 @@ const MarqueeText = ({ attributes ,isShow,setAttributes}) => {
                       }}></RichText>}
                     </span>}
                   </li>:<li className="ticker" key={index}>
-                    { <span style={{backgroundColor:styles?.ticker?.rightSideColors?.bg}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
+                    { <span style={{backgroundColor:cssColor(styles?.ticker?.rightSideColors?.bg)}} className={`${tricker.name ? "tricker" : ""} ${!isShow ? "tricker" : ""}`}>
                       { isShow?tricker.name &&<span
                         dangerouslySetInnerHTML={{ __html: safeIcon( tricker?.icon )}}
                         className="d-inline-block flex-shrink-0 icon"

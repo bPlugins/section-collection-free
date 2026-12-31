@@ -29,7 +29,7 @@ const Items = ({ attributes, setAttributes, index }) => {
       />
       <Flex className="mt10">
         <FlexBlock>
-          <Label className="mt0">Label</Label>
+          <Label className="mt0">{ __( 'Label', 'section-collection' ) }</Label>
         </FlexBlock>
         <FlexItem>
           <InputControl
@@ -45,7 +45,7 @@ const Items = ({ attributes, setAttributes, index }) => {
       </Flex>
       <Flex className="mt10">
         <FlexBlock>
-          <Label className="mt0">Prefix</Label>
+          <Label className="mt0">{ __( 'Prefix', 'section-collection' ) }</Label>
         </FlexBlock>
         <FlexItem>
           <InputControl
@@ -80,7 +80,7 @@ const Items = ({ attributes, setAttributes, index }) => {
 
       <Flex className="mt10">
         <FlexBlock>
-          <Label className="mt0">Suffix</Label>
+          <Label className="mt0">{ __( 'Suffix', 'section-collection' ) }</Label>
         </FlexBlock>
         <FlexItem>
           <InputControl

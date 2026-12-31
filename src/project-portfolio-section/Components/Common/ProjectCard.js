@@ -4,10 +4,11 @@ import TagChips from './TagChips';
 import { imagePlaceholderIcon, externalLinkIcon, featuredStarIcon } from '../../utils/icons';
 import { safeHref } from '../../utils/functions';
 import { __ } from '@wordpress/i18n';
+import { cssColor } from '../../../utils/cssSafe';
 
 const ProjectCard = ( { project, attributes, extraClass = '', overlayMode = false } ) => {
 	const { elements, accentColor } = attributes;
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	const showClient       = elements?.isClient       !== false;
 	const showYear         = elements?.isYear         !== false;
@@ -18,7 +19,7 @@ const ProjectCard = ( { project, attributes, extraClass = '', overlayMode = fals
 	const showFeatured     = elements?.isFeaturedBadge !== false;
 	const showOverlay      = elements?.isHoverOverlay  !== false;
 
-	const itemAccent = project?.accentColor || accent;
+	const itemAccent = cssColor( project?.accentColor ) || accent;
 
 	const cardImage = project?.image?.url ? (
 		<img

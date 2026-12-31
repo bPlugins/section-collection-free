@@ -34,7 +34,7 @@ class BPSCSubmissions {
 		$title  = 1 === count( $active ) ? reset( $active )->menuLabel() : __( 'Submissions', 'section-collection' );
 		$this->title = $title;
 		$unread = BPSCEntries::unreadTotal( array_keys( $active ) );
-		$label  = $title;
+		$label  = esc_html( $title );
 		if ( $unread > 0 ) {
 			$label .= ' <span class="awaiting-mod">' . esc_html( number_format_i18n( $unread ) ) . '</span>';
 		}

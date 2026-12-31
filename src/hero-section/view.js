@@ -5,6 +5,7 @@ import Style from './Components/Common/Style';
 import Layout from './Components/Common/Wrapper';
 import { safeHref } from '../utils/security';
 import { clean } from '../utils/RichTextLite';
+import { cssId } from '../utils/cssSafe';
 
 // 2.0.15: title and sub title were printed without cleaning; the sub title (a sentence) was an <h4> — now a <p>;
 // buttons without a link were links to "#" — they now show as plain labels; links can open in a new tab;
@@ -38,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 
 		createRoot(blockEl).render(<>
-			<Style attributes={attributes} id={blockEl.id} />
+			<Style attributes={attributes} id={cssId(blockEl.id)} />
 			<div className={`bpscSectionCollection`}>
 				<Layout attributes={attributes} {...itemsProps} />
 			</div>

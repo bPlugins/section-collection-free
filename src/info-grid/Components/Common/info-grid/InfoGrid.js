@@ -1,6 +1,7 @@
 import { useId } from "@wordpress/element";
 import { sanitizeHTML } from "../../../../../../bpl-tools/utils/common";
 import { safeHref } from '../../../../utils/security';
+import { cssColor } from "../../../../utils/cssSafe";
 
 // 2.0.15: the wrapper was a <main> (a page has one main landmark already) — now a <div>; a card without a link
 // was still a link to "#" that opened the same page in a new tab — now plain text; every image had the same
@@ -16,7 +17,7 @@ const Title = ({ value }) => (
 
 const InfoGrid = ({ attributes, renderTitle }) => {
   const { infoGrid = [], styles } = attributes;
-  const glow = styles?.column?.glowColor || "#F65C34";
+  const glow = cssColor( styles?.column?.glowColor ) || "#F65C34";
   const uid = String( useId() ).replace( /[^a-zA-Z0-9_-]/g, "" );
 
   return (

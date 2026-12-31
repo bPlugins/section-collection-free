@@ -94,7 +94,7 @@ const Gallery = ( { attributes, id, filter = '*', onFilter, limit, onLoadMore, r
 									key={ `${ index }-${ it.id || it.url }` }
 									className={ `bpsc-gl-item${ 0 === i ? ' bpsc-gl-lead' : '' }${ fill && i === shown - 1 ? ' bpsc-gl-fill' : '' }` }
 									data-cats={ itemCats( it ).map( ( c ) => c.slug ).join( ' ' ) }
-									style={ { '--r': Math.round( itemRatio( it ) * 10000 ) / 10000, ...( fill && i === shown - 1 ? fill : {} ) } }
+									style={ { '--bpsc-gl-r': Math.round( itemRatio( it ) * 10000 ) / 10000, ...( fill && i === shown - 1 ? fill : {} ) } }
 								>
 									{ hasLink ? (
 										<a className="bpsc-gl-link" href={ 'lightbox' === click ? itemSrc( it ) : it.link } aria-haspopup={ 'lightbox' === click ? 'dialog' : undefined } onClick={ ( e ) => e.preventDefault() }>

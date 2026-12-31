@@ -132,16 +132,16 @@ const Items = ({ attributes, setAttributes, index }) => {
           {/* Action Buttons */}
           <Flex justify="flex-end" style={{ gap: "10px", marginTop: "5px" }}>
             <button
-              className="bpl-sc-mfaq-question-delete-btn"
+              className="bpsc-mfaq-question-delete-btn"
               onClick={() => deleteQuestion(idx)}
             >
-              Delete
+              { __( 'Delete', 'section-collection' ) }
             </button>
             <button
-              className="bpl-sc-mfaq-question-copy-btn"
+              className="bpsc-mfaq-question-copy-btn"
               onClick={() => copyQuestion(idx)}
             >
-              Duplicate
+              { __( 'Duplicate', 'section-collection' ) }
             </button>
           </Flex>
         </div>
@@ -150,10 +150,10 @@ const Items = ({ attributes, setAttributes, index }) => {
       {/* Add new question */}
       <div style={{ marginTop: "15px" }}>
         <button
-          className="bpl-sc-mfaq-question-add-btn"
+          className="bpsc-mfaq-question-add-btn"
           onClick={addNewQuestion}
         >
-          Add New Question +
+          { __( 'Add New Question +', 'section-collection' ) }
         </button>
       </div>
     </div>

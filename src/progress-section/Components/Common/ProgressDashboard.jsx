@@ -1,6 +1,7 @@
 import{ useEffect, useMemo, useState } from "react";
 import { updateData } from "../../utils/functions";
 import { __, sprintf } from "@wordpress/i18n";
+import { cleanHtml } from '../../../utils/security';
 // Starting tasks come from the block settings (they were fixed in the code)
 const toTasks = (list) =>
   (Array.isArray(list) ? list : []).map((t, i) => ({ id: String(i + 1), text: t.text || "", completed: !!t.completed }));
@@ -206,10 +207,10 @@ export default function ProgressDashboard({ attributes, isBackend = false, setAt
                 </>
               ) : (
                 <>
-                  <h2 dangerouslySetInnerHTML={{ __html: texts?.statTitle }} />
+                  <h2 dangerouslySetInnerHTML={{ __html: cleanHtml( texts?.statTitle ) }} />
                   <div
                     className="section-sub"
-                    dangerouslySetInnerHTML={{ __html: texts?.statSub }}
+                    dangerouslySetInnerHTML={{ __html: cleanHtml( texts?.statSub ) }}
                   />
                 </>
               )}
@@ -274,7 +275,7 @@ export default function ProgressDashboard({ attributes, isBackend = false, setAt
                   placeholder={__("Task Heading...", "section-collection")}
                 />
               ) : (
-                <h2 dangerouslySetInnerHTML={{ __html: texts?.taskTitle }} />
+                <h2 dangerouslySetInnerHTML={{ __html: cleanHtml( texts?.taskTitle ) }} />
               )}
 
               <div className="add-task-form">

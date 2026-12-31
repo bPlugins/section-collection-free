@@ -1,3 +1,4 @@
+import { adminUrl } from '../../../../../utils/adminUrl';
 import { __ } from '@wordpress/i18n';
 import {
 	PanelBody,
@@ -242,7 +243,7 @@ const General = ( { attributes, setAttributes, device, previewState, setPreviewS
 					<>
 						<Notice className="mt10" status="info">
 							{ __( 'Subscribers are saved in Section Collection > Newsletters.', 'section-collection' ) }{ ' ' }
-							<a href="admin.php?page=section-collection-submissions" target="_blank" rel="noopener noreferrer">
+							<a href={ adminUrl( 'admin.php?page=section-collection-submissions' ) } target="_blank" rel="noopener noreferrer">
 								{ __( 'Open Newsletters', 'section-collection' ) }
 							</a>
 						</Notice>

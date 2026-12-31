@@ -2,11 +2,12 @@
 // Centered logo, one wrapping row of inline links (columns are flattened —
 // this style is for small sites/portfolios that don't need grouped columns),
 // centered social row, centered copyright.
+import { safeTag } from '../../../utils/security';
 import { FooterBrand, FooterColumns, FooterSocialRow, FooterBottomBar, FooterBackToTop } from '../Common/FooterParts';
 
 const Style2 = ( { attributes, isEditor } ) => {
 	const { sectionTag, ariaLabel, content, elements, columns, social, legalLinks, backToTop } = attributes;
-	const SectionTag = sectionTag || 'footer';
+	const SectionTag = safeTag( sectionTag, 'footer' );
 
 	return (
 		<SectionTag className="bpsc-footer-section bpsc-footer-style-2" aria-label={ ariaLabel || undefined }>

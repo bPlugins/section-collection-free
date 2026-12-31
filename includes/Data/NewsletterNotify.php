@@ -31,6 +31,23 @@ class BPSCNewsletterNotify {
 		return substr( md5( (int) $post_id . '|' . (int) $position . '|' . wp_salt( 'auth' ) ), 0, 20 );
 	}
 
+	/** Id of a form that does not belong to the post it renders for (see BPSCFormSource). */
+	public static function guestFormId( $key, $position ) {
+		return substr( md5( 'newsletter|' . $key . '|' . (int) $position . '|' . wp_salt( 'auth' ) ), 0, 20 );
+	}
+
+	/** Whether exactly these settings are already stored for the form (off = nothing stored). */
+	public static function isStored( $form_id, $enabled, $recipient, $subject ) {
+		$map = get_option( self::OPTION, [] );
+		$old = is_array( $map ) && isset( $map[ $form_id ] ) && is_array( $map[ $form_id ] ) ? $map[ $form_id ] : null;
+		if ( ! $enabled || ! $old ) {
+			return ! $enabled && ! $old;
+		}
+		return isset( $old['recipient'], $old['subject'] )
+			&& ( is_email( $recipient ) ? sanitize_email( $recipient ) : '' ) === $old['recipient']
+			&& self::singleLine( $subject ) === $old['subject'];
+	}
+
 	/**
 	 * Whether a block on this post may send notifications to its own custom recipient.
 	 * Only a published (or private) post qualifies: only users who may publish can put a post

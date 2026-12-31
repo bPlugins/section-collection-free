@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import TabbedFeatureShowcaseSection from './Components/Common/TabbedFeatureShowcaseSection';
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blockEls = document.querySelectorAll( '.wp-block-bpsc-tabbed-feature-showcase-section' );
@@ -11,7 +12,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		createRoot( blockEl ).render(
 			<>
-				<Style attributes={ attributes } id={ blockEl.id } />
+				<Style attributes={ attributes } id={ cssId( blockEl.id ) } />
 				<TabbedFeatureShowcaseSection attributes={ attributes } />
 			</>
 		);

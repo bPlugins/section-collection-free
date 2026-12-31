@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import OpenPositionsSection from './Components/Common/OpenPositionsSection';
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blockEls = document.querySelectorAll( '.wp-block-bpsc-open-positions-section' );
@@ -11,7 +12,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		createRoot( blockEl ).render(
 			<>
-				<Style attributes={ attributes } id={ blockEl.id } />
+				<Style attributes={ attributes } id={ cssId( blockEl.id ) } />
 				<OpenPositionsSection attributes={ attributes } />
 			</>
 		);

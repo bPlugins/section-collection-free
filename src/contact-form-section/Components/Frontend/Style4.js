@@ -1,13 +1,14 @@
 // Style 4 - Image Background
 // Full-bleed photo (or a layered SVG landscape) under a deep overlay; the info
 // text sits directly on the image, the form in a translucent white card.
+import { safeTag } from '../../../utils/security';
 import { CfHeading, InfoList, SocialLinks, FormTitle, FinePrint, ContactForm } from '../Common/ContactParts';
 import Scene from '../Common/Scene';
 
 const Style4 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, info, hours, social, layout } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 	const hasPanel = !! elements.isInfoPanel;
 	const image = content.image;
 

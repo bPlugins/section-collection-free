@@ -3,6 +3,7 @@ import { safeHref, readableTextOn } from '../../utils/functions';
 import DietaryBadges from './DietaryBadges';
 import PriceDisplay from './PriceDisplay';
 import { imagePlaceholderIcon, unavailableIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 /**
  * Standard card layout — image top, name + price row, description, badges.
@@ -10,7 +11,7 @@ import { imagePlaceholderIcon, unavailableIcon } from '../../utils/icons';
  */
 const MenuItemCard = ( { item, attributes, compact = false } ) => {
 	const { elements, currency, accentColor } = attributes;
-	const accent = accentColor?.color || '#f59e0b';
+	const accent = cssColor( accentColor?.color ) || '#f59e0b';
 
 	const {
 		isImages      = true,

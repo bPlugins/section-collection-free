@@ -28,6 +28,21 @@ class BPSCContactNotify {
 		return substr( md5( 'contact|' . (int) $post_id . '|' . (int) $position . '|' . wp_salt( 'auth' ) ), 0, 20 );
 	}
 
+	/** Id of a form that does not belong to the post it renders for (see BPSCFormSource). */
+	public static function guestFormId( $key, $position ) {
+		return substr( md5( 'contact|' . $key . '|' . (int) $position . '|' . wp_salt( 'auth' ) ), 0, 20 );
+	}
+
+	/** Whether exactly these settings are already stored for the form. */
+	public static function isStored( $form_id, array $config ) {
+		$old = self::config( $form_id );
+		if ( ! is_array( $old ) ) {
+			return false;
+		}
+		unset( $old['ts'] );
+		return self::normalise( $config ) === $old;
+	}
+
 	/**
 	 * Normalise raw block settings into the stored shape.
 	 *

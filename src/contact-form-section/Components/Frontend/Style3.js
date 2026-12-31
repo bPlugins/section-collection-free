@@ -1,12 +1,13 @@
 // Style 3 - Dark Panel
 // A full dark section: the info panel is a raised dark card beside a form
 // with dark inputs, light labels and an accent glow on focus.
+import { safeTag } from '../../../utils/security';
 import { CfHeading, InfoList, SocialLinks, FormTitle, FinePrint, ContactForm } from '../Common/ContactParts';
 
 const Style3 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, info, hours, social, layout } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 	const hasPanel = !! elements.isInfoPanel;
 
 	return (

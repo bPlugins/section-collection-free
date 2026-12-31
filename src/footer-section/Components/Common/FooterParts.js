@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { safeHref } from '../../../utils/security';
+import { safeHref, cleanHtml } from '../../../utils/security';
 import { socialIcons, backToTopIcons } from '../../utils/icons';
 import { isRichTextEmpty, formatCopyright } from '../../utils/functions';
 
@@ -56,12 +56,12 @@ export const FooterHeadingCta = ( { content, elements, cta, isEditor, renderHead
 	const headingNode = renderHeading
 		? ( elements.isHeading ? renderHeading() : null )
 		: ( elements.isHeading && ! isRichTextEmpty( heading ) && (
-			<h2 className="bpsc-footer-heading" dangerouslySetInnerHTML={ { __html: heading } } />
+			<h2 className="bpsc-footer-heading" dangerouslySetInnerHTML={ { __html: cleanHtml( heading ) } } />
 		) );
 	const subheadingNode = renderSubheading
 		? ( elements.isSubheading ? renderSubheading() : null )
 		: ( elements.isSubheading && ! isRichTextEmpty( subheading ) && (
-			<p className="bpsc-footer-subheading" dangerouslySetInnerHTML={ { __html: subheading } } />
+			<p className="bpsc-footer-subheading" dangerouslySetInnerHTML={ { __html: cleanHtml( subheading ) } } />
 		) );
 
 	const showCta = elements.isCta && cta?.text;

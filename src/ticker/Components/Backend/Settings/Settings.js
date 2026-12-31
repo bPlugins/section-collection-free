@@ -41,7 +41,7 @@ const Settings = ({ attributes, setAttributes,device,clientId}) => {
 
 						{'style' === tab.name && <Style device={device} attributes={attributes} setAttributes={setAttributes} />}
 
-						{'advanced' === tab.name && <Advanced advanced={advanced} onChange={val=>setAttributes({advanced:val})} enabled={ ADVANCED_ENABLED } isPremium={true}  />}
+						{'advanced' === tab.name && <Advanced advanced={advanced} onChange={val=>setAttributes({advanced:val})} enabled={ ADVANCED_ENABLED }  />}
 					</>
 				}
 			</TabPanel>

@@ -41,7 +41,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Section Header</p>
+          <p className="mt10">{ __( 'Show Section Header', 'section-collection' ) }</p>
         </Flex>
         {sectionHeader?.status && (
           <>
@@ -74,7 +74,7 @@ const General = ({ attributes, setAttributes, device }) => {
         )}
 
         <Flex className="mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -87,7 +87,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -117,7 +117,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         /> */}
         <Flex className="mb5 mt10">
-          <Label className="mt0">Container Max Width</Label>
+          <Label className="mt0">{ __( 'Container Max Width', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl

@@ -61,6 +61,13 @@ if ( class_exists( 'BPSCContactNotify' ) && ! ( defined( 'REST_REQUEST' ) && RES
 	];
 
 	$bpsc_cf_form_id = BPSCContactNotify::formId( $bpsc_cf_post_id, $bpsc_cf_position );
+	// A form that is not part of this post (preview, Query Loop …) never changes this post's settings.
+	if ( ! BPSCContactNotify::isStored( $bpsc_cf_form_id, $bpsc_cf_config ) && ! BPSCFormSource::ownsPost( $bpsc_cf_post_id, $block ) ) {
+		$bpsc_cf_form_id = BPSCContactNotify::guestFormId( BPSCFormSource::guestKey( $bpsc_cf_post_id ), $bpsc_cf_position );
+		if ( ! BPSCContactNotify::canUseRecipient( BPSCFormSource::recipientPost( $bpsc_cf_post_id ) ) ) {
+			$bpsc_cf_config['notify']['recipient'] = '';
+		}
+	}
 	BPSCContactNotify::register( $bpsc_cf_form_id, $bpsc_cf_config );
 }
 
@@ -184,4 +191,4 @@ $bpsc_ssr_map     = array(
 	),
 );
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_cf_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_cf_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_cf_attrs, $bpsc_ssr_map ); ?></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_cf_id ); ?>' data-attributes='<?php echo esc_attr( bpsc_data_json( $bpsc_cf_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_cf_attrs, $bpsc_ssr_map ); ?></div>

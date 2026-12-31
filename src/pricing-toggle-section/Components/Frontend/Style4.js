@@ -7,6 +7,7 @@ import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { arrowRightIcon } from '../../utils/icons';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style4 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -22,7 +23,7 @@ const Style4 = ( { attributes } ) => {
 		plans = [],
 	} = content || {};
 	const { isBadge, isTitle, isSubtitle, isToggle, isSavingsBadge } = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	const [ billing, setBilling ] = useState( defaultBilling || 'annual' );
 	const isAnnual = billing === 'annual';

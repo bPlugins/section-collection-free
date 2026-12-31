@@ -114,4 +114,4 @@ $bpsc_ssr_map = array(
 	),
 );
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_dc_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_dc_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_dc_attrs, $bpsc_ssr_map ); ?></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_dc_id ); ?>' data-attributes='<?php echo esc_attr( bpsc_data_json( $bpsc_dc_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_dc_attrs, $bpsc_ssr_map ); ?></div>

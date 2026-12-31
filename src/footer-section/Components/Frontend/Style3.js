@@ -1,11 +1,12 @@
 // Style 3 — Dark Mega Footer
 // A large CTA heading/sub-heading strip up top, link columns below, brand +
 // social row, then the bottom bar. Dark background throughout.
+import { safeTag } from '../../../utils/security';
 import { FooterBrand, FooterHeadingCta, FooterColumns, FooterSocialRow, FooterBottomBar, FooterBackToTop } from '../Common/FooterParts';
 
 const Style3 = ( { attributes, isEditor, renderHeading, renderSubheading } ) => {
 	const { sectionTag, ariaLabel, content, elements, columns, social, legalLinks, backToTop, cta } = attributes;
-	const SectionTag = sectionTag || 'footer';
+	const SectionTag = safeTag( sectionTag, 'footer' );
 
 	return (
 		<SectionTag className="bpsc-footer-section bpsc-footer-style-3" aria-label={ ariaLabel || undefined }>

@@ -7,9 +7,9 @@ export const generalStyleTabs = [
 ];
 
 export const themeOptions = [
-	{ label: "Theme One", value: "theme-1" },
-	{ label: "Theme Two", value: "theme-2" },
-	{ label: "Theme Three", value: "theme-3" }
+	{ label: __( 'Theme One', 'section-collection' ), value: "theme-1" },
+	{ label: __( 'Theme Two', 'section-collection' ), value: "theme-2" },
+	{ label: __( 'Theme Three', 'section-collection' ), value: "theme-3" }
 	// { label: "Style Four", value: "theme-4" },
 ];
 

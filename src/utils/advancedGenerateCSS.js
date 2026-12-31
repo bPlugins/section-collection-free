@@ -110,7 +110,7 @@ const floatingCSS = (floating, selector, id = '') => {
 
 		const duration = Number(values?.duration) > 0 ? Number(values.duration) : 1000;
 		const delay = Number(values?.delay) > 0 ? Number(values.delay) : 0;
-		const keyframeName = `advFloat${name}${id ? `-${id}` : ''}`;
+		const keyframeName = `bpscAdvFloat${name}${id ? `-${id}` : ''}`;
 
 		keyframes.push(`@keyframes ${keyframeName}{ from{ ${property}: ${from}; } to{ ${property}: ${to}; } }`);
 		animations.push(`${keyframeName} ${duration}ms ease-in-out ${delay}ms infinite alternate`);
@@ -194,12 +194,12 @@ const motionEffectsCSS = (motion, selector, id) => {
 
 	// The keyframe name has to be a valid custom-ident, and some blocks pass a
 	// composite id ('someId>div'), so anything that is not a letter or digit is
-	// dropped. The `advMe` prefix keeps a leading digit from starting the name.
+	// dropped. The `bpscAdvMe` prefix keeps a leading digit from starting the name.
 	const suffix = String(id ?? '').replace(/[^a-zA-Z0-9]/g, '');
 
 	const push = (name, stops, obj) => {
-		keyframes.push(`@keyframes advMe${name}${suffix}{ ${stops} }`);
-		animations.push(`advMe${name}${suffix}`);
+		keyframes.push(`@keyframes bpscAdvMe${name}${suffix}{ ${stops} }`);
+		animations.push(`bpscAdvMe${name}${suffix}`);
 		timelines.push(timeline);
 		ranges.push(range(obj));
 	};
@@ -341,7 +341,7 @@ const motionEffectsCSS = (motion, selector, id) => {
 		if (!doc || !doc.defaultView) return;
 
 		const view = doc.defaultView;
-		const store = doc.bPlMouse || (doc.bPlMouse = { x: 0, y: 0, items: new Map(), frame: 0, last: 0 });
+		const store = doc.bpscMouse || (doc.bpscMouse = { x: 0, y: 0, items: new Map(), frame: 0, last: 0 });
 
 		// Re-registering on each render is what lets a changed speed take effect, and
 		// keeps the entry's current position so the element does not jump.

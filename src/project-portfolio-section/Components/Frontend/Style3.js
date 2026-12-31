@@ -10,6 +10,7 @@ import TagChips from '../Common/TagChips';
 import BottomCta from '../Common/BottomCta';
 import { imagePlaceholderIcon, externalLinkIcon, featuredStarIcon } from '../../utils/icons';
 import { safeHref } from '../../utils/functions';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style3 = ( { attributes } ) => {
 	const {
@@ -20,7 +21,7 @@ const Style3 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showFilter  = elements?.isCategoryFilter !== false && filter?.enabled !== false;
 	const showClient  = elements?.isClient  !== false;
@@ -74,7 +75,7 @@ const Style3 = ( { attributes } ) => {
 				{ filteredProjects.length > 0 ? (
 					<div className="bpsc-pp-grid">
 						{ filteredProjects.map( ( project ) => {
-							const itemAccent = project?.accentColor || accent;
+							const itemAccent = cssColor( project?.accentColor ) || accent;
 							const isFeat     = project?.isFeatured;
 
 							return (

@@ -3,9 +3,9 @@ import {
   PanelBody,
   PanelRow,
   RangeControl,
-  __experimentalBorderBoxControl as BorderBoxControl,
   SelectControl,
 } from "@wordpress/components";
+import { BorderBoxControl } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   ColorControl,

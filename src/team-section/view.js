@@ -4,6 +4,7 @@ import Style from "./Components/Common/Style";
 import TeamSectionDefault from "./Components/TeamSection/TeamSectionDefault";
 import TeamSectionOne from "./Components/TeamSection/TeamSectionOne";
 import TeamSectionTwo from "./Components/TeamSection/TeamSectionTwo";
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener("DOMContentLoaded", () => {
   const blockNameEls = document.querySelectorAll(
@@ -15,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     createRoot(blockNameEl).render(
       <>
-        <Style attributes={attributes} id={blockNameEl.id} />
+        <Style attributes={attributes} id={cssId(blockNameEl.id)} />
 
         {styleSl === "styleDefault" && (
           <TeamSectionDefault attributes={attributes} />

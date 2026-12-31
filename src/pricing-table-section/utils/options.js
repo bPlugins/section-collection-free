@@ -7,8 +7,8 @@ export const generalStyleTabs = [
 ];
 
 export const themeOptions = [
-	{ label: 'Style One', value: 'style-1' },
-	{ label: 'Style Two', value: 'style-2' }
+	{ label: __( 'Style One', 'section-collection' ), value: 'style-1' },
+	{ label: __( 'Style Two', 'section-collection' ), value: 'style-2' }
 ]
 
 export const resetCardPadding = { "top": "20px", "right": "24px", "bottom": "20px", "left": "24px" };
@@ -44,14 +44,14 @@ export const resetfooterDesMargin = { "top": "23px", "right": "0px", "bottom": "
 
 export const themePreview = [
 	{
-		label: "Style One",
+		label: __( 'Style One', 'section-collection' ),
 		value: "style-1",
 		img: assetUrl( 'images/defaults/minimal-pricing1-copy.webp' ),
 		height: "auto",
 		width: "160px",
 	},
 	{
-		label: "Style Two",
+		label: __( 'Style Two', 'section-collection' ),
 		value: "style-2",
 		img: assetUrl( 'images/defaults/horizatioal-pricing2-copy.webp' ),
 		height: "auto",

@@ -7,6 +7,7 @@ import AboutUs from "../AboutUs/AboutUs";
 import AboutUsThree from "../AboutUs/AboutUsThree";
 import AboutUsTwo from "../AboutUs/AboutUsTwo";
 import AboutUsFour from "../AboutUs/AboutUsFour";
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device } = props;
@@ -58,8 +59,7 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

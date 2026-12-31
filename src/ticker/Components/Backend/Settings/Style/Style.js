@@ -2,11 +2,11 @@ import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
   __experimentalUnitControl as UnitControl,
-  __experimentalBorderBoxControl as BorderBoxControl,
   FormToggle,
   PanelRow,
   SelectControl
 } from "@wordpress/components";
+import { BorderBoxControl } from '../../../../../utils/wpComponents';
 import { Background, BoxControl, ColorControl, ColorsControl, Device, IconLibrary, Label, MediaArea, Typography  } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../utils/functions";
 
@@ -30,7 +30,7 @@ const Style = ({ attributes, setAttributes,device }) => {
     <>
   <PanelBody className='bPlPanelBody' title={__('Container/Wrapper', 'section-collection')} initialOpen={false}>
 
-  <PanelRow><Label>Width</Label>  <Device></Device> </PanelRow>
+  <PanelRow><Label>{ __( 'Width', 'section-collection' ) }</Label>  <Device></Device> </PanelRow>
   <UnitControl
   onChange={ value => {
     
@@ -44,7 +44,7 @@ const Style = ({ attributes, setAttributes,device }) => {
  
   
 
-  <PanelRow><Label > Height </Label> <Device></Device></PanelRow>
+  <PanelRow><Label > { __( 'Height', 'section-collection' ) } </Label> <Device></Device></PanelRow>
        <UnitControl
   onChange={ value => {
     
@@ -61,22 +61,22 @@ const Style = ({ attributes, setAttributes,device }) => {
 
     
     {
-      options?.duplicateColumn && selectTheme ==="theme3" && <Label>Column Gap <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
+      options?.duplicateColumn && selectTheme ==="theme3" && <Label>{ __( 'Column Gap', 'section-collection' ) } <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
         setAttributes({layout: updateData(layout,value,"ticker","columnGap")});
       }}></UnitControl></div></Label>
     }
     {
-      selectTheme ==="theme2" && <Label>Column Gap <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
+      selectTheme ==="theme2" && <Label>{ __( 'Column Gap', 'section-collection' ) } <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
         setAttributes({layout: updateData(layout,value,"ticker","columnGap")});
       }}></UnitControl></div></Label>
     }
     {
-      selectTheme ==="theme1" && <Label>Column Gap <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
+      selectTheme ==="theme1" && <Label>{ __( 'Column Gap', 'section-collection' ) } <div className='asdfghj'><UnitControl units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]} min={0} value={layout?.ticker?.columnGap} onChange={(value)=>{
         setAttributes({layout: updateData(layout,value,"ticker","columnGap")});
       }}></UnitControl></div></Label>
     }
 
-<Label>Row Gap <div className='asdfghjafsdfs'><UnitControl units={[{ value: 'px', label: 'px' }]} min={0} value={layout?.ticker?.rowGap} onChange={(value)=>{
+<Label>{ __( 'Row Gap', 'section-collection' ) } <div className='asdfghjafsdfs'><UnitControl units={[{ value: 'px', label: 'px' }]} min={0} value={layout?.ticker?.rowGap} onChange={(value)=>{
   setAttributes({layout: updateData(layout,value,"ticker","rowGap")})
 }}></UnitControl></div></Label>
 
@@ -122,17 +122,17 @@ const Style = ({ attributes, setAttributes,device }) => {
         <Typography value={ticker?.typho} onChange={(value)=>{
           setAttributes({styles: updateData(styles,value,"ticker","typho") })
         }} />
-          <BoxControl label="Padding" values={ticker?.padding} onChange={(value)=>{
+          <BoxControl label={ __( 'Padding', 'section-collection' ) } values={ticker?.padding} onChange={(value)=>{
           setAttributes({ styles:updateData(styles,value,"ticker","padding")})
         }} ></BoxControl>
-          <BoxControl className="mt8" label="Radius" values={ticker?.radius} onChange={(value)=>{
+          <BoxControl className="mt8" label={ __( 'Radius', 'section-collection' ) } values={ticker?.radius} onChange={(value)=>{
           setAttributes({ styles: updateData(styles,value,"ticker","radius") })
         }} ></BoxControl>
        
         <UnitControl
 	onChange={ value => setAttributes({styles:updateData(styles,value,"ticker","gap")})}
 	onUnitChange={ () => '.log("new unconsoleit")' }
-	label="Gap"
+	label={ __( 'Gap', 'section-collection' ) }
   units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]}
 
 	value={ ticker?.gap } />
@@ -141,21 +141,21 @@ const Style = ({ attributes, setAttributes,device }) => {
         selectTheme ==="theme3" ?<>
         <UnitControl
         onChange={ value => setAttributes({styles: updateData(styles,value,"ticker","icon","image","width")})}
-        label="Image Width"
+        label={ __( 'Image Width', 'section-collection' ) }
         units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]}
       
         value={ ticker?.icon?.image?.width } />
         <UnitControl
         onChange={ value => setAttributes({styles: updateData(styles,value,"ticker","icon","image","height")})}
-        label="Image Height"
+        label={ __( 'Image Height', 'section-collection' ) }
         units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]}
       
         value={ ticker?.icon?.image?.height} />
-        </>:<> <ColorControl label="Icon Color" value={ticker?.icon?.color} onChange={value=>{
+        </>:<> <ColorControl label={ __( 'Icon Color', 'section-collection' ) } value={ticker?.icon?.color} onChange={value=>{
           setAttributes({ styles: updateData(styles,value,"ticker","icon","color") })
         }} /><UnitControl
         onChange={ value => setAttributes({styles: updateData(styles,value,"ticker","icon","size")})}
-        label="Icon Size"
+        label={ __( 'Icon Size', 'section-collection' ) }
         units={[{ value: 'px', label: 'px' },{ value: 'em', label: 'EM' },{ value: 'rem', label: 'REM' }]}
       
         value={ ticker?.icon?.size } /></>
@@ -178,7 +178,7 @@ const Style = ({ attributes, setAttributes,device }) => {
       {  options?.pulserAnimation  && <PanelBody  className="bPlPanelBody"
         title={__("Pulse Animation", "section-collection")}
         initialOpen={false}>
-          <Label>Hide Animation Mobile  <FormToggle
+          <Label>{ __( 'Hide Animation Mobile', 'section-collection' ) }  <FormToggle
   
     
 	checked={ options?.isAnimationShowMobile}
@@ -205,11 +205,11 @@ const Style = ({ attributes, setAttributes,device }) => {
             setAttributes({pulserContentStyle: updateData(pulserContentStyle,value,"bg") })
           }}  label={__("Background Color","section-collection")} />
 
-        <BoxControl className="mt8" label="Radius" values={pulserRadius} onChange={(value)=>{
+        <BoxControl className="mt8" label={ __( 'Radius', 'section-collection' ) } values={pulserRadius} onChange={(value)=>{
           setAttributes({ pulserRadius: value })
         }} ></BoxControl>
 
-        <Label>Blur<UnitControl value={pulserContentStyle?.blur || "15px"} onChange={(value)=>{
+        <Label>{ __( 'Blur', 'section-collection' ) }<UnitControl value={pulserContentStyle?.blur || "15px"} onChange={(value)=>{
             setAttributes({pulserContentStyle: updateData(pulserContentStyle,value,"blur") })
           }} units={[{ value: 'px', label: 'px' }]}    /> </Label>
 
@@ -224,8 +224,8 @@ const Style = ({ attributes, setAttributes,device }) => {
     }}
 
     /></Flex> */}
-    <SelectControl options={[{ label: "IMAGE", value: "image" },
-    { label: "ICON", value: "icon" }]} label={__("Symbol  Type","section-collection")} value={themeTwoLogo?.type}
+    <SelectControl options={[{ label: __( 'IMAGE', 'section-collection' ), value: "image" },
+    { label: __( 'ICON', 'section-collection' ), value: "icon" }]} label={__("Symbol  Type","section-collection")} value={themeTwoLogo?.type}
     onChange={(value)=>{[device]
     
         setAttributes({themeTwoLogo: updateData(themeTwoLogo,value,"type") })
@@ -251,14 +251,14 @@ const Style = ({ attributes, setAttributes,device }) => {
  {  themeTwoLogo?.type ==="icon" &&  <BorderBoxControl
 
 colors={[
-  { color: '#72aee6', name: 'Blue 20' },
-  { color: '#3582c4', name: 'Blue 40' },
-  { color: '#e65054', name: 'Red 40' },
-  { color: '#8a2424', name: 'Red 70' },
-  { color: '#f2d675', name: 'Yellow 10' },
-  { color: '#bd8600', name: 'Yellow 40' }
+  { color: '#72aee6', name: __( 'Blue 20', 'section-collection' ) },
+  { color: '#3582c4', name: __( 'Blue 40', 'section-collection' ) },
+  { color: '#e65054', name: __( 'Red 40', 'section-collection' ) },
+  { color: '#8a2424', name: __( 'Red 70', 'section-collection' ) },
+  { color: '#f2d675', name: __( 'Yellow 10', 'section-collection' ) },
+  { color: '#bd8600', name: __( 'Yellow 40', 'section-collection' ) }
 ]}
-label="Icon Border"
+label={ __( 'Icon Border', 'section-collection' ) }
 value={themeTwoLogoBorder}
 onChange={(value) => setAttributes({ themeTwoLogoBorder: updateData(themeTwoLogoBorder,value) })}
 />}
@@ -273,14 +273,14 @@ onChange={(value) => setAttributes({ themeTwoLogoBorder: updateData(themeTwoLogo
  {  themeTwoLogo?.type ==="image" &&  <BorderBoxControl
 
 colors={[
-  { color: '#72aee6', name: 'Blue 20' },
-  { color: '#3582c4', name: 'Blue 40' },
-  { color: '#e65054', name: 'Red 40' },
-  { color: '#8a2424', name: 'Red 70' },
-  { color: '#f2d675', name: 'Yellow 10' },
-  { color: '#bd8600', name: 'Yellow 40' }
+  { color: '#72aee6', name: __( 'Blue 20', 'section-collection' ) },
+  { color: '#3582c4', name: __( 'Blue 40', 'section-collection' ) },
+  { color: '#e65054', name: __( 'Red 40', 'section-collection' ) },
+  { color: '#8a2424', name: __( 'Red 70', 'section-collection' ) },
+  { color: '#f2d675', name: __( 'Yellow 10', 'section-collection' ) },
+  { color: '#bd8600', name: __( 'Yellow 40', 'section-collection' ) }
 ]}
-label="Image Border"
+label={ __( 'Image Border', 'section-collection' ) }
 value={themeTwoLogoBorder}
 onChange={(value) => setAttributes({ themeTwoLogoBorder: updateData(themeTwoLogoBorder,value) })}
 />}
@@ -337,14 +337,14 @@ onChange={(value) => setAttributes({ themeTwoLogoBorder: updateData(themeTwoLogo
 <BorderBoxControl
 
     colors={[
-      { color: '#72aee6', name: 'Blue 20' },
-      { color: '#3582c4', name: 'Blue 40' },
-      { color: '#e65054', name: 'Red 40' },
-      { color: '#8a2424', name: 'Red 70' },
-      { color: '#f2d675', name: 'Yellow 10' },
-      { color: '#bd8600', name: 'Yellow 40' }
+      { color: '#72aee6', name: __( 'Blue 20', 'section-collection' ) },
+      { color: '#3582c4', name: __( 'Blue 40', 'section-collection' ) },
+      { color: '#e65054', name: __( 'Red 40', 'section-collection' ) },
+      { color: '#8a2424', name: __( 'Red 70', 'section-collection' ) },
+      { color: '#f2d675', name: __( 'Yellow 10', 'section-collection' ) },
+      { color: '#bd8600', name: __( 'Yellow 40', 'section-collection' ) }
     ]}
-    label="Animation Border"
+    label={ __( 'Animation Border', 'section-collection' ) }
     value={borderOne}
     onChange={(value) => setAttributes({ borderOne: updateData(borderOne,value) })}
 />

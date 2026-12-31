@@ -1,4 +1,5 @@
 import { produce } from 'immer';
+import { cssColor } from '../../utils/cssSafe';
 
 /**
  * Immutably update a nested attribute object.
@@ -149,8 +150,9 @@ export const getBannerVars = ( a, imageUrl = '' ) => {
 	vars[ '--bpsc-ipb-sh-color' ] = sh?.color;
 	vars[ '--bpsc-ipb-sh-accent' ] = sh?.accent;
 
-	// Drop empty values so CSS fallbacks apply.
+	// Drop unsafe values (render.php checks them too) and empty ones, so CSS fallbacks apply.
 	Object.keys( vars ).forEach( ( k ) => {
+		if ( '--bpsc-ipb-bg-image' !== k || 'gradient' === bg?.type ) vars[ k ] = cssColor( vars[ k ] );
 		if ( vars[ k ] === undefined || vars[ k ] === '' || vars[ k ] === null ) delete vars[ k ];
 	} );
 	return vars;

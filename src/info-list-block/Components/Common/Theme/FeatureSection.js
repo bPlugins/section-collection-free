@@ -1,6 +1,7 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor } from "../../../../utils/RichTextLite";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
-import { safeIcon } from '../../../../utils/security';
+import { safeIcon, cleanHtml } from '../../../../utils/security';
 
 
 const FeatureSection = ({ attributes, setAttributes, }) => {
@@ -23,13 +24,13 @@ const FeatureSection = ({ attributes, setAttributes, }) => {
                                 {isEditor ? (
                                     <RichText className="d-inline-block"
                                         value={subTitle?.text}
-                                        placeholder="Your Badge Text"
+                                        placeholder={ i18n.__( 'Your Badge Text', 'section-collection' ) }
                                         onChange={(v) => {
                                             setAttributes({ heading: { ...heading, subTitle: { ...heading.subTitle, text: v } } })
                                         }
                                         }
                                         allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                                    />) : (<span className="d-inline-block" dangerouslySetInnerHTML={{ __html: subTitle?.text }} />)}
+                                    />) : (<span className="d-inline-block" dangerouslySetInnerHTML={{ __html: cleanHtml( subTitle?.text ) }} />)}
                             </span>
                             : ""
                         }
@@ -42,8 +43,8 @@ const FeatureSection = ({ attributes, setAttributes, }) => {
                                         value={title?.text}
                                         onChange={v => { setAttributes({ heading: { ...heading, title: { ...heading.title, text: v } } }) }}
                                         allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                                        placeholder="Enter Your Title"
-                                    />) : (<h3 className="title" dangerouslySetInnerHTML={{ __html: title?.text }} />)
+                                        placeholder={ i18n.__( 'Enter Your Title', 'section-collection' ) }
+                                    />) : (<h3 className="title" dangerouslySetInnerHTML={{ __html: cleanHtml( title?.text ) }} />)
                                 }
                             </>
                             : ""
@@ -70,10 +71,10 @@ const FeatureSection = ({ attributes, setAttributes, }) => {
                                             value={item.title}
                                             onChange={(v) => setAttributes({ features: updateData(features, v, indexFeature, 'title') })}
                                             allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                                            placeholder="Enter Your Title"
+                                            placeholder={ i18n.__( 'Enter Your Title', 'section-collection' ) }
                                         />
                                     ) : (
-                                        <h6 className="title-text" dangerouslySetInnerHTML={{ __html: item.title }} />
+                                        <h6 className="title-text" dangerouslySetInnerHTML={{ __html: cleanHtml( item.title ) }} />
                                     )}
 
                                     {isEditor ? (
@@ -82,10 +83,10 @@ const FeatureSection = ({ attributes, setAttributes, }) => {
                                             value={item.description}
                                             onChange={(v) => setAttributes({ features: updateData(features, v, indexFeature, "description") })}
                                             allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                                            placeholder="Enter Your description"
+                                            placeholder={ i18n.__( 'Enter Your description', 'section-collection' ) }
                                         />
                                     ) : (
-                                        <p className={`dec-text ${isLastFeature ? "last-dec-text" : ""}`} dangerouslySetInnerHTML={{ __html: item.description }} />
+                                        <p className={`dec-text ${isLastFeature ? "last-dec-text" : ""}`} dangerouslySetInnerHTML={{ __html: cleanHtml( item.description ) }} />
                                     )}
                                 </div>
                             </div>

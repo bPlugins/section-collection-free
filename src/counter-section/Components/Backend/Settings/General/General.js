@@ -5,11 +5,11 @@ import {
   FlexBlock,
   PanelBody,
   __experimentalUnitControl as UnitControl,
-  BoxControl as Bcontrol,
   __experimentalNumberControl as NumberControl,
   FlexItem,
   ToggleControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from '../../../../utils/functions';
 import Items from '../../items/Items';
 import {

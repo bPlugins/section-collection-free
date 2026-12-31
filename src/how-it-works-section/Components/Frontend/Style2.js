@@ -4,6 +4,7 @@
 // runs down the center with step-number circles on it.
 import { renderIcon, arrowRightIcon } from '../../utils/icons';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style2 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -21,7 +22,7 @@ const Style2 = ( { attributes } ) => {
 		ctaSecondaryNewTab,
 	} = content || {};
 	const { isBadge, isTitle, isSubtitle, isSecondaryBtn } = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	return (
 		<section className="bpsc-hiw-section bpsc-hiw-style-2">

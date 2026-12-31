@@ -2,8 +2,8 @@ import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
   __experimentalUnitControl as UnitControl,
-  BorderControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import { Background, ColorControl, ColorsControl, Typography } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../utils/functions";
 

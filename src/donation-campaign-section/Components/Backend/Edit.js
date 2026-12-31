@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import DonationSection from '../Common/DonationSection';
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 /**
  * Links and buttons are inert in the editor (clicks never navigate). Heading
@@ -48,8 +49,7 @@ const Edit = ( props ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: getEditorDevice( select ),
 	};
 } )( Edit );

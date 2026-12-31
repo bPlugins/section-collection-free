@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import './style.scss';
 import Style from './Components/Common/Style';
 import FloatingCTASection from './Components/Common/FloatingCTASection';
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener('DOMContentLoaded', () => {
 	const blockNameEls = document.querySelectorAll(
@@ -12,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		createRoot(blockNameEl).render(
       <>
-        <Style attributes={attributes} id={blockNameEl.id} />
+        <Style attributes={attributes} id={cssId(blockNameEl.id)} />
 
         <FloatingCTASection
           isBackend={false} // or omit, default is false

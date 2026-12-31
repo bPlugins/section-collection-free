@@ -250,7 +250,7 @@ if ( 'featured' === $bpsc_gl_type && $bpsc_gl_shown > 1 ) {
 	<?php if ( '' !== $bpsc_gl_bg_css ) : ?>
 		<style><?php echo '#' . esc_attr( $bpsc_gl_wrap_id ) . '{' . wp_strip_all_tags( $bpsc_gl_bg_css ) . '}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is validated in bpsc_gl_background_css(); tags stripped. ?></style>
 	<?php endif; ?>
-	<<?php echo esc_attr( $bpsc_gl_tag ); ?> id="<?php echo esc_attr( $bpsc_gl_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_gl_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_gl_style ); ?>" data-bpsc-gl="<?php echo esc_attr( wp_json_encode( $bpsc_gl_opts ) ); ?>"<?php echo '' !== $bpsc_gl_aria ? ' aria-label="' . esc_attr( $bpsc_gl_aria ) . '"' : ''; ?>>
+	<<?php echo esc_attr( $bpsc_gl_tag ); ?> id="<?php echo esc_attr( $bpsc_gl_wrap_id ); ?>" class="<?php echo esc_attr( implode( ' ', $bpsc_gl_classes ) ); ?>" style="<?php echo esc_attr( $bpsc_gl_style ); ?>" data-bpsc-gl="<?php echo esc_attr( bpsc_data_json( $bpsc_gl_opts ) ); ?>"<?php echo '' !== $bpsc_gl_aria ? ' aria-label="' . esc_attr( $bpsc_gl_aria ) . '"' : ''; ?>>
 		<div class="bpsc-gl-inner">
 			<?php if ( $bpsc_gl_has_head ) : ?>
 				<div class="bpsc-gl-head">
@@ -286,7 +286,7 @@ if ( 'featured' === $bpsc_gl_type && $bpsc_gl_shown > 1 ) {
 						$bpsc_gl_show_cap     = $bpsc_gl_on( 'isCaption' ) && '' !== $bpsc_gl_it['caption'];
 						$bpsc_gl_media        = '<span class="bpsc-gl-media">' . $bpsc_gl_it['img'] . '</span>';
 						?>
-						<figure class="<?php echo esc_attr( $bpsc_gl_item_classes ); ?>" data-cats="<?php echo esc_attr( implode( ' ', array_keys( $bpsc_gl_it['cats'] ) ) ); ?>" style="--r:<?php echo esc_attr( round( $bpsc_gl_it['ratio'], 4 ) . ';' . ( $bpsc_gl_is_fill ? $bpsc_gl_fill_attr : '' ) ); ?>"<?php echo $bpsc_gl_paged && $bpsc_gl_i >= $bpsc_gl_per ? ' hidden' : ''; ?>>
+						<figure class="<?php echo esc_attr( $bpsc_gl_item_classes ); ?>" data-cats="<?php echo esc_attr( implode( ' ', array_keys( $bpsc_gl_it['cats'] ) ) ); ?>" style="--bpsc-gl-r:<?php echo esc_attr( round( $bpsc_gl_it['ratio'], 4 ) . ';' . ( $bpsc_gl_is_fill ? $bpsc_gl_fill_attr : '' ) ); ?>"<?php echo $bpsc_gl_paged && $bpsc_gl_i >= $bpsc_gl_per ? ' hidden' : ''; ?>>
 							<?php if ( 'lightbox' === $bpsc_gl_click ) : ?>
 								<a class="bpsc-gl-link" href="<?php echo esc_url( $bpsc_gl_it['full'] ); ?>" aria-haspopup="dialog"<?php echo '' !== $bpsc_gl_it['srcset'] ? ' data-srcset="' . esc_attr( $bpsc_gl_it['srcset'] ) . '"' : ''; ?> data-caption="<?php echo esc_attr( $bpsc_gl_it['caption'] ); ?>">
 									<?php echo wp_kses( $bpsc_gl_media, $bpsc_gl_img_tags ); ?>

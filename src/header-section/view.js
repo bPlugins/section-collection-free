@@ -3,6 +3,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import HeaderSection from './Components/Common/HeaderSection';
 import { createHeaderEngine } from './utils/headerEngine';
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blockEls = document.querySelectorAll( '.wp-block-bpsc-header-section' );
@@ -17,7 +18,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		createRoot( blockEl ).render(
 			<>
-				<Style attributes={ attributes } id={ blockEl.id } />
+				<Style attributes={ attributes } id={ cssId( blockEl.id ) } />
 				<HeaderSection attributes={ attributes } isEditor={ false } runtime={ runtime } forceDiv={ forceDiv } />
 			</>
 		);

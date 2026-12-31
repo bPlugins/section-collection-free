@@ -58,7 +58,7 @@ const Items = ({ attributes, setAttributes, index }) => {
       />
       <Flex className="mt10">
         <FlexItem>
-          <Label className="mt0">Left Label</Label>
+          <Label className="mt0">{ __( 'Left Label', 'section-collection' ) }</Label>
         </FlexItem>
         <FlexBlock>
           <InputControl
@@ -75,7 +75,7 @@ const Items = ({ attributes, setAttributes, index }) => {
 
       <Flex className="mt10">
         <FlexItem>
-          <Label className="mt0">Right Label</Label>
+          <Label className="mt0">{ __( 'Right Label', 'section-collection' ) }</Label>
         </FlexItem>
         <FlexBlock>
           <InputControl

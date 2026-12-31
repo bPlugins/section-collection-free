@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { updateData } from "../../utils/functions";
 import { __ } from "@wordpress/i18n";
-import { safeHref } from '../../../utils/security';
+import { safeHref, cleanHtml } from '../../../utils/security';
 
 
 // RichTextComponent is passed in by the editor only: importing @wordpress/block-editor here loaded the whole
@@ -91,11 +91,11 @@ const FilterableShowcaseSection = ({
             ) : (
               <>
                 <h2
-                  dangerouslySetInnerHTML={{ __html: sectionHeading?.title }}
+                  dangerouslySetInnerHTML={{ __html: cleanHtml( sectionHeading?.title ) }}
                 />
                 <p
                   dangerouslySetInnerHTML={{
-                    __html: sectionHeading?.description,
+                    __html: cleanHtml( sectionHeading?.description ),
                   }}
                 />
               </>

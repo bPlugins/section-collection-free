@@ -35,7 +35,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
           <PanelBody className="bPlPanelBody" title={__("Header Content", "section-collection")} initialOpen={false}>
             <InputControl
               label={__("Title", "section-collection")}
-              placeholder="Enter Your Title"
+              placeholder={ __( 'Enter Your Title', 'section-collection' ) }
               value={MinimalPriceHeaderData?.title?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ MinimalPriceHeaderData: { ...MinimalPriceHeaderData, title: newtext } }) }}
             />
@@ -44,7 +44,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
 
             <TextareaControl
               label={__("Decription", "section-collection")}
-              placeholder="Enter Your Decription"
+              placeholder={ __( 'Enter Your Description', 'section-collection' ) }
               value={MinimalPriceHeaderData?.dec?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ MinimalPriceHeaderData: { ...MinimalPriceHeaderData, dec: newtext } }) }}
             />
@@ -204,21 +204,21 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
           <PanelBody className="bPlPanelBody" title={__('Footer', 'section-collection')} initialOpen={false}>
             <InputControl
               label={__("Title :", "section-collection")}
-              placeholder="Enter Your Title"
+              placeholder={ __( 'Enter Your Title', 'section-collection' ) }
               value={footerData?.title?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ footerData: { ...footerData, title: newtext } }) }}
             />
             <Spacer />
             <TextareaControl
               label={__("Decription :", "section-collection")}
-              placeholder="Enter Your Decription"
+              placeholder={ __( 'Enter Your Description', 'section-collection' ) }
               value={footerData?.des?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ footerData: { ...footerData, des: newtext } }) }}
             />
             <Spacer />
             <InputControl
               label={__("Button Text :", "section-collection")}
-              placeholder="Enter Your Button Name"
+              placeholder={ __( 'Enter Your Button Name', 'section-collection' ) }
               value={footerData?.buttonName?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ footerData: { ...footerData, buttonName: newtext } }) }}
             />
@@ -233,7 +233,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
               label={__("Button URL :", "section-collection")}
               value={footerData?.buttonLink || '#'}
               onChange={url => setAttributes({ footerData: updateData(footerData, url, 'buttonLink') })}
-              placeholder="Enter URL"
+              placeholder={ __( 'Enter URL', 'section-collection' ) }
             />
             <Spacer />
             <ToggleControl

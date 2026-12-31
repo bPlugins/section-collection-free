@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 import {
-  BoxControl as Bcontrol,
   Flex,
   FormToggle,
   PanelBody,
@@ -8,6 +7,7 @@ import {
   TextControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   Device,
@@ -29,7 +29,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <Flex className="mt10 mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -42,7 +42,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -54,7 +54,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Min Height</Label>
+          <Label className="mt0">{ __( 'Section Min Height', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -72,7 +72,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Chart Cont Max Width</Label>
+          <Label className="mt0">{ __( 'Chart Cont Max Width', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -150,7 +150,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Stat Panel</p>
+          <p className="mt10">{ __( 'Stat Panel', 'section-collection' ) }</p>
         </Flex>
         {options?.isStatPanel && (
           <Flex justify="start" align="center" gap={2}>
@@ -162,7 +162,7 @@ const General = ({ attributes, setAttributes, device }) => {
                 })
               }
             />
-            <p className="mt10">Notice Box</p>
+            <p className="mt10">{ __( 'Notice Box', 'section-collection' ) }</p>
           </Flex>
         )}
       </PanelBody>

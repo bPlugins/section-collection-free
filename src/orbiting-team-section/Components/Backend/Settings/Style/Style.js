@@ -1,11 +1,11 @@
 import { __ } from "@wordpress/i18n";
 import {
-  BorderControl,
   PanelBody,
   PanelRow,
   RangeControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import {
   Background,
   BoxControl,
@@ -51,7 +51,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <PanelRow>
-          <Label> Margin</Label>
+          <Label> { __( 'Margin', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
         <BoxControl
@@ -67,7 +67,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <PanelRow>
-          <Label> Padding</Label>
+          <Label> { __( 'Padding', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
         <BoxControl
@@ -83,7 +83,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <PanelRow>
-          <Label> Heading Gap</Label>
+          <Label> { __( 'Heading Gap', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
         <RangeControl

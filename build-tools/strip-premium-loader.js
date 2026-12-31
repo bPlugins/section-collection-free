@@ -13,6 +13,10 @@
  *   <Header isPremium={ x } />           →  <Header />
  *   { isPremium: false, ... }            →  { ... }
  *
+ * bpl-tools/Advanced uses the same flag as a plain feature switch, and this plugin gives
+ * every one of its panels to everyone. There the flag is replaced by true (option `value: true`),
+ * so the panels stay and the flag is gone.
+ *
  * Temporary until bpl-tools ships components without premium branches for free
  * plugins (see WPORG-AUDIT.md, item 7). Used in webpack.config.js.
  */
@@ -20,7 +24,7 @@ const babel = require( '@babel/core' );
 
 const NAME = 'isPremium';
 
-const stripPremium = ( { types: t } ) => ( {
+const stripPremium = ( value ) => ( { types: t } ) => ( {
 	visitor: {
 		Program: {
 			// Run first, before other plugins see the code.
@@ -35,7 +39,7 @@ const stripPremium = ( { types: t } ) => ( {
 							const local = prop.get( 'value' );
 							const id = local.isAssignmentPattern() ? local.get( 'left' ) : local;
 							if ( id.isIdentifier() ) {
-								replaceReferences( path.scope, id.node.name );
+								replaceReferences( path.scope, id.node.name, value );
 							}
 							prop.remove();
 						}
@@ -44,7 +48,7 @@ const stripPremium = ( { types: t } ) => ( {
 					// (the right side may be a hook call), make every read false.
 					VariableDeclarator( path ) {
 						if ( t.isIdentifier( path.node.id, { name: NAME } ) ) {
-							replaceReferences( path.scope, NAME );
+							replaceReferences( path.scope, NAME, value );
 						}
 					},
 					// props.isPremium, block?.isPremium (reads only)
@@ -55,7 +59,7 @@ const stripPremium = ( { types: t } ) => ( {
 						if ( isWrite( path ) ) {
 							return;
 						}
-						path.replaceWith( t.booleanLiteral( false ) );
+						path.replaceWith( t.booleanLiteral( value ) );
 					},
 					// <Comp isPremium={ x } />
 					JSXAttribute( path ) {
@@ -86,15 +90,15 @@ function isWrite( path ) {
 		( parent.isUnaryExpression( { operator: 'delete' } ) );
 }
 
-// Replace every read of the local binding `name` with `false`. Assignments to
+// Replace every read of the local binding `name` with the constant. Assignments to
 // it (constantViolations) are left alone.
-function replaceReferences( scope, name ) {
+function replaceReferences( scope, name, value ) {
 	const binding = scope.getBinding( name );
 	if ( ! binding ) {
 		return;
 	}
 	for ( const ref of binding.referencePaths ) {
-		ref.replaceWith( babel.types.booleanLiteral( false ) );
+		ref.replaceWith( babel.types.booleanLiteral( value ) );
 	}
 }
 
@@ -103,6 +107,7 @@ function replaceReferences( scope, name ) {
 const PRO_MODAL_FOR = /\{\s*htmlFor:\s*['"]b-blocks-admin-pro-modal-toggle['"]\s*\}/g;
 
 module.exports = function stripPremiumLoader( source, inputMap ) {
+	const { value = false } = this.getOptions();
 	source = source.replace( PRO_MODAL_FOR, '{}' );
 	if ( ! source.includes( NAME ) ) {
 		return this.callback( null, source, inputMap );
@@ -115,7 +120,7 @@ module.exports = function stripPremiumLoader( source, inputMap ) {
 		sourceMaps: this.sourceMap,
 		inputSourceMap: inputMap || undefined,
 		parserOpts: { sourceType: 'module', plugins: [ 'jsx' ] },
-		plugins: [ stripPremium ],
+		plugins: [ stripPremium( value ) ],
 	} );
 	this.callback( null, result.code, result.map || undefined );
 };

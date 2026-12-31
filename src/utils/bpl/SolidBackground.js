@@ -18,7 +18,7 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
-import { Button, Dropdown, GradientPicker } from '@wordpress/components';
+import { Button, Dropdown } from '@wordpress/components';
 
 import Label from '../../../../bpl-tools/Components/Label/Label';
 import BButtonGroup from '../../../../bpl-tools/Components/BButtonGroup/BButtonGroup';
@@ -26,6 +26,7 @@ import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/Colo
 import '../../../../bpl-tools/Components/SolidBackground/style.css';
 import { gradient } from '../../../../bpl-tools/utils/data';
 import { cssValue } from '../cssSafe';
+import { GradientPicker } from '../wpComponents';
 
 const SolidBackground = (props) => {
 	const { label = __('Color'), value: rawValue, onChange = () => { }, className = '', gradients } = props;

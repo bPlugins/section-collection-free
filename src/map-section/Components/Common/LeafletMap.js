@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { tileProviders } from "../../utils/options";
+import { cleanHtml } from '../../../utils/security';
 
 const makePinIcon = (color = "#4f46e5") => {
   const svg = `
@@ -76,10 +77,10 @@ const LeafletMap = ({ map, marker, blockId, isEditor = false }) => {
       });
       const mk = L.marker([lat, lng], { icon }).addTo(mapInstance);
       const popupHtml = `
-				${marker?.title ? `<div class="bpscMsPopupTitle">${marker.title}</div>` : ""}
+				${marker?.title ? `<div class="bpscMsPopupTitle">${cleanHtml(marker.title)}</div>` : ""}
 				${
           marker?.description
-            ? `<div class="bpscMsPopupDesc">${marker.description}</div>`
+            ? `<div class="bpscMsPopupDesc">${cleanHtml(marker.description)}</div>`
             : ""
         }
 			`.trim();

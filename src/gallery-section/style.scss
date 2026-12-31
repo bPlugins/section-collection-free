@@ -240,7 +240,7 @@
 		position: relative;
 		display: block;
 		overflow: hidden;
-		aspect-ratio: var(--r, 4 / 3);
+		aspect-ratio: var(--bpsc-gl-r, var(--r, 4 / 3));
 		background: rgba(127, 127, 127, 0.12);
 	}
 
@@ -391,7 +391,7 @@
 	}
 
 	// ---- Justified: rows of equal height, every image uncropped ----
-	// Each item grows in proportion to its ratio (--r), so all items of a row end at the
+	// Each item grows in proportion to its ratio (--bpsc-gl-r; --r on pages cached before 2.1.4), so all items of a row end at the
 	// same height. The ::after spacer soaks up the last row's free space.
 	.bpsc-gl-layout-justified .bpsc-gl-grid {
 		display: flex;
@@ -413,14 +413,14 @@
 	}
 
 	.bpsc-gl-layout-justified .bpsc-gl-item {
-		flex: calc(var(--r, 1.333) * 1000) 1 calc(var(--r, 1.333) * var(--bpsc-gl-rh-d, 260px));
+		flex: calc(var(--bpsc-gl-r, var(--r, 1.333)) * 1000) 1 calc(var(--bpsc-gl-r, var(--r, 1.333)) * var(--bpsc-gl-rh-d, 260px));
 
 		@media (max-width: 1024px) {
-			flex-basis: calc(var(--r, 1.333) * var(--bpsc-gl-rh-t, 210px));
+			flex-basis: calc(var(--bpsc-gl-r, var(--r, 1.333)) * var(--bpsc-gl-rh-t, 210px));
 		}
 
 		@media (max-width: 767px) {
-			flex-basis: calc(var(--r, 1.333) * var(--bpsc-gl-rh-m, 140px));
+			flex-basis: calc(var(--bpsc-gl-r, var(--r, 1.333)) * var(--bpsc-gl-rh-m, 140px));
 		}
 	}
 

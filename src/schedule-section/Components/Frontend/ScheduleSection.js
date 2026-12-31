@@ -1,3 +1,4 @@
+import { safeTag } from '../../../utils/security';
 import { __ } from '@wordpress/i18n';
 import EventCard from '../Common/EventCard';
 import { sortEventsByDate, splitEvents } from '../../utils/functions';
@@ -14,7 +15,7 @@ const ScheduleSection = ( { attributes } ) => {
 		eventBox,
 		button,
 	} = attributes;
-	const TitleTag = header?.titleTag || 'h2';
+	const TitleTag = safeTag( header?.titleTag, 'h2' );
 
 	let upcoming = events || [];
 	let past = [];

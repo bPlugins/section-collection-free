@@ -43,8 +43,8 @@ class BPSCDashboard {
 		);
 
 		add_menu_page(
-			__( 'Section Collection', 'section-collection' ),
-			__( 'Section Collection', 'section-collection' ),
+			esc_html__( 'Section Collection', 'section-collection' ),
+			esc_html__( 'Section Collection', 'section-collection' ),
 			'manage_options',
 			'section-collection',
 			'',
@@ -56,8 +56,8 @@ class BPSCDashboard {
 
 		add_submenu_page(
 			'section-collection',
-			__( 'Dashboard', 'section-collection' ),
-			__( 'Dashboard', 'section-collection' ),
+			esc_html__( 'Dashboard', 'section-collection' ),
+			esc_html__( 'Dashboard', 'section-collection' ),
 			'manage_options',
 			'section-collection',
 			[ $this, 'dashboardPage' ]
@@ -107,6 +107,7 @@ class BPSCDashboard {
 			'nonce'              => wp_create_nonce( 'bpsc_ajax' ),
 			'dirUrl'             => BPSC_DIR_URL,
 			'newPageUrl'         => admin_url( 'post-new.php?post_type=page' ),
+			'adminUrl'           => self_admin_url(),
 		] ) ); ?>'></div>
 	<?php }
 
@@ -115,10 +116,10 @@ class BPSCDashboard {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
 		if ( ! wp_verify_nonce( $nonce, 'bpsc_ajax' ) ) {
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid Request', 'section-collection' ) );
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Unauthorized' );
+			wp_send_json_error( __( 'Unauthorized', 'section-collection' ) );
 		}
 
 		$raw     = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below after json_decode

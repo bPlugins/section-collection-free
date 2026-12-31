@@ -1746,28 +1746,28 @@ export const themes = {
 
 export const toolTipPresets = [
   {
-    label: "Default",
+    label: __( "Default", "section-collection" ),
     value: "themeOne",
     img: assetUrl( 'images/defaults/default-theme.webp' ),
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style One",
+    label: __( "Style One", "section-collection" ),
     value: "themeTwo",
     img: assetUrl( 'images/defaults/themetwo.webp' ),
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style Two",
+    label: __( "Style Two", "section-collection" ),
     value: "themeThree",
     img: assetUrl( 'images/defaults/theme-three.webp' ),
     height: "auto",
     width: "160px",
   },
   {
-    label: "Style Three",
+    label: __( "Style Three", "section-collection" ),
     value: "themeFour",
     img: assetUrl( 'images/defaults/theme-four.webp' ),
     height: "auto",

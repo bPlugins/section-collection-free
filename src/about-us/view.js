@@ -5,6 +5,7 @@ import AboutUs from "./Components/AboutUs/AboutUs";
 import AboutUsTwo from "./Components/AboutUs/AboutUsTwo";
 import AboutUsThree from "./Components/AboutUs/AboutUsThree";
 import AboutUsFour from "./Components/AboutUs/AboutUsFour";
+import { cssId } from '../utils/cssSafe';
 
 document.addEventListener("DOMContentLoaded", () => {
   const blockNameEls = document.querySelectorAll(".wp-block-b-blocks-about-us");
@@ -14,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { themeSl } = attributes;
     createRoot(blockNameEl).render(
       <>
-        <Style attributes={attributes} id={blockNameEl.id} />
+        <Style attributes={attributes} id={cssId(blockNameEl.id)} />
 
         {themeSl === "themeOne" && <AboutUs attributes={attributes} />}
         {themeSl === "themeTwo" && <AboutUsTwo attributes={attributes} />}

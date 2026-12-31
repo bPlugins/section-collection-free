@@ -1,10 +1,11 @@
 // Style 2 - Full-width banner: story and thermometer left, inline chips and button right.
+import { safeTag } from '../../../utils/security';
 import { DcHead, GoalMeter, CampaignStats, DonatePanel, FinePrint } from '../Common/DonationParts';
 
 const Style2 = ( props ) => {
 	const { attributes, isEditor } = props;
 	const { sectionTag, ariaLabel, content, elements, meter } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 	const head = <DcHead content={ content } elements={ elements } renderHeading={ props.renderHeading } renderSubheading={ props.renderSubheading } />;
 	const gauge = <GoalMeter content={ content } elements={ elements } meter={ meter } isEditor={ isEditor } />;
 	const stats = <CampaignStats content={ content } elements={ elements } />;

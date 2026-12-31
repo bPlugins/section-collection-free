@@ -1,3 +1,4 @@
+import { adminUrl } from '../../../../utils/adminUrl';
 import { useState } from '@wordpress/element';
 import { TextControl, TextareaControl, SelectControl, Button, Notice, Spinner } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
@@ -139,7 +140,7 @@ const PostForm = ( { post, onDone, onCancel, compact = false } ) => {
 
 			<div className="bpsc-lp-mf-actions">
 				{ ! isNew && (
-					<Button variant="link" href={ `post.php?post=${ post.id }&action=edit` } target="_blank" rel="noopener noreferrer">
+					<Button variant="link" href={ adminUrl( `post.php?post=${ post.id }&action=edit` ) } target="_blank" rel="noopener noreferrer">
 						{ compact ? __( 'Full editor', 'section-collection' ) : __( 'Open in the post editor', 'section-collection' ) }
 					</Button>
 				) }

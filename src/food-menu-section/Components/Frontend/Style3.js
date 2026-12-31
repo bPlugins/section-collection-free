@@ -10,6 +10,7 @@ import MenuItemCard from '../Common/MenuItemCard';
 import BottomCta from '../Common/BottomCta';
 import DietaryLegend from '../Common/DietaryLegend';
 import { deriveCategories } from '../../utils/functions';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style3 = ( { attributes } ) => {
 	const {
@@ -20,7 +21,7 @@ const Style3 = ( { attributes } ) => {
 		accentColor,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#f59e0b';
+	const accent      = cssColor( accentColor?.color ) || '#f59e0b';
 	// Active tab text uses the dish-name colour: the accent alone was unreadable
 	// as text for light accents like amber. The accent stays as the underline.
 	const nameColor   = attributes?.nameStyle?.color || '#111827';

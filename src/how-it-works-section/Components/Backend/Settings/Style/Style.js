@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ColorPalette, SelectControl } from '@wordpress/components';
+import { PanelBody, SelectControl } from '@wordpress/components';
+import { ColorPalette } from '../../../../../utils/wpComponents';
 import {
 	Background,
 	BoxControl,

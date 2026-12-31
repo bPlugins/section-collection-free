@@ -7,6 +7,7 @@ import LogoDisplay from '../Common/LogoDisplay';
 import ArticleLink from '../Common/ArticleLink';
 import BottomCta from '../Common/BottomCta';
 import { quoteMarkIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style1 = ( { attributes } ) => {
 	const {
@@ -16,7 +17,7 @@ const Style1 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showQuote   = elements?.isQuote !== false;
 	const showDate    = elements?.isDate;
@@ -69,7 +70,7 @@ const Style1 = ( { attributes } ) => {
 								<div className="bpsc-pm-logo-wrap">
 									<LogoDisplay
 										item={ item }
-										accentColor={ item.accentColor || accent }
+										accentColor={ cssColor( item.accentColor ) || accent }
 										isGrayscale={ isGray }
 									/>
 								</div>

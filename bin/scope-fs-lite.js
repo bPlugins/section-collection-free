@@ -106,13 +106,8 @@ for ( const [ needle, label ] of [
 }
 
 // 2. Compiled opt-in form: the AJAX action it calls and the global it defines.
-let js = read( 'build/opt-in-form.js' );
-js = sub( js, /"fs_init"/g, `"${ prefix }_fs_init"`, 'opt-in-form.js "fs_init"' );
-js = sub( js, /window\.bsdkOptInFormHandler\b/g, `window.${ prefix }BsdkOptInFormHandler`, 'opt-in-form.js handler' );
-write( 'build/opt-in-form.js', js );
-if ( /"fs_init"|bsdkOptInFormHandler/.test( read( 'build/admin-notice.js' ) ) ) {
-	throw new Error( 'admin-notice.js uses a shared name this script does not rename' );
-}
+//    See bin/scope-fs-lite-build.js, which can also be run alone on a fresh build/ folder.
+total += require( './scope-fs-lite-build.js' )( file( 'build' ), prefix );
 
 // 3. Uninstall callback: a static method that forwards to this plugin's instance
 //    (the class is unique to this plugin now, so there is exactly one), plus a
@@ -209,12 +204,20 @@ patch( 'inc/Base/Freemius_Lite.php', [
 	[ /(\n([ \t]*)private \$base_endpoint;)/, "$1\n$2private $api_endpoint; // declared: a dynamic property is deprecated on PHP 8.2+.", 'api_endpoint' ],
 ] );
 
-// The free plugin has no premium licence dialog: drop its .fs-premium rules (wordpress.org TRL-4).
-// Also inside @media blocks; an @media left empty is removed.
-for ( const rel of [ 'build/style-opt-in-form.css', 'build/style-opt-in-form-rtl.css' ] ) {
-	if ( ! fs.existsSync( file( rel ) ) ) continue;
-	let css = read( rel );
-	css = css.replace( /[^{}]*\.fs-premium[^{}]*\{[^{}]*\}/g, '' ).replace( /@media[^{}]*\{\s*\}/g, '' );
-	write( rel, css );
+// 6. Fixes that live directly in vendor/freemius-lite of this repository (2.1.3 and 2.1.4). A new SDK
+//    copy does not have them: carry them over from git before building a release.
+const missing = [
+	[ 'inc/Base/FSActivate.php', 'function clean_user_reply(', "the server's reply is cleaned before it is stored" ],
+	[ 'inc/Base/FSActivate.php', 'function clean_site(', 'the connected site is cleaned before it is stored' ],
+	[ 'inc/Base/FSActivate.php', 'function is_own_screen(', 'SDK files load on the own screens only' ],
+	[ 'inc/Base/FSActivate.php', "dirname(__DIR__, 2) . '/build/'", 'dependencies are read from the SDK build folder' ],
+	[ 'inc/Base/FSActivate.php', 'assets/connect.svg', 'the Freemius logo ships with the SDK' ],
+	[ 'inc/Base/Freemius_Lite.php', '!empty($permissions->user)', 'permissions are stored as true / false' ],
+].filter( ( [ rel, needle ] ) => ! read( rel ).includes( needle ) );
+for ( const [ rel, , what ] of missing ) {
+	console.warn( `STILL TO CARRY OVER in ${ rel }: ${ what }` );
+}
+if ( missing.length ) {
+	process.exitCode = 2;
 }
 console.log( `Scoped ${ dir } with prefix "${ prefix }" (${ P }_…), text domain "${ domain }": ${ total } replacements.` );

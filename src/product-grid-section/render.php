@@ -307,7 +307,8 @@ $bpsc_pg_need_ajax  = false;
 						$bpsc_pg_show_rating = $bpsc_pg_on( 'isRating' ) && $bpsc_pg_ratings_on && ( $bpsc_pg_avg > 0 || ! empty( $bpsc_pg_content['showEmptyRating'] ) );
 
 						$bpsc_pg_excerpt = '';
-						if ( $bpsc_pg_on( 'isExcerpt' ) ) {
+						// The description of a password-protected product is shown only after the password was given.
+						if ( $bpsc_pg_on( 'isExcerpt' ) && ! post_password_required( $bpsc_pg_product->get_id() ) ) {
 							$bpsc_pg_excerpt = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $bpsc_pg_product->get_short_description() ) ), $bpsc_pg_words, '…' );
 						}
 

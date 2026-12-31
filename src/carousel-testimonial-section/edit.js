@@ -27,6 +27,7 @@ import {
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 
+import { cssColor, cssValue } from '../utils/cssSafe';
 import './editor.scss';
 
 const DEFAULT_TESTIMONIAL = {
@@ -52,10 +53,11 @@ function StarRating( { rating, color } ) {
 }
 
 function TestimonialCard( { testimonial, attributes } ) {
-	const { showRating, showCompany, textAlign, cardBgColor, cardBorderRadius, shadowIntensity, accentColor, textColor, nameColor, roleColor, companyColor, ratingColor, textItalic, textBold } = attributes;
+	const { showRating, showCompany, textAlign, cardBgColor, cardBorderRadius, shadowIntensity, textColor, nameColor, roleColor, companyColor, ratingColor, textItalic, textBold } = attributes;
+	const accentColor = cssColor( attributes.accentColor );
 	const shadowVal = shadowIntensity * 8;
 	const cardStyle = {
-		background: cardBgColor,
+		background: cssValue( cardBgColor ),
 		borderRadius: cardBorderRadius + 'px',
 		boxShadow: `0 ${ shadowVal }px ${ shadowVal * 2 }px rgba(0,0,0,${ 0.04 * shadowIntensity })`,
 		textAlign,
@@ -486,7 +488,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				</Placeholder>
 			) : (
 				<div className="bpsc-ttc-preview-area">
-					<div className="ttc-carousel-container" style={ { background: 'linear-gradient(135deg, ' + accentColor + '22 0%, ' + accentColor + '08 100%)', borderRadius: sectionBorderRadius + 'px', ...containerPadding } }>
+					<div className="ttc-carousel-container" style={ { background: 'linear-gradient(135deg, ' + cssColor( accentColor ) + '22 0%, ' + cssColor( accentColor ) + '08 100%)', borderRadius: sectionBorderRadius + 'px', ...containerPadding } }>
 						{ previewMode ? (
 							<>
 								<TestimonialCard testimonial={ previewItem } attributes={ attributes } />
@@ -519,7 +521,7 @@ export default function Edit( { attributes, setAttributes } ) {
 												type="button"
 												key={ i }
 												className={ `ttc-dot ${ i === previewIndex ? 'is-active' : '' }` }
-												style={ i === previewIndex ? { background: accentColor } : {} }
+												style={ i === previewIndex ? { background: cssColor( accentColor ) } : {} }
 												onClick={ () => setPreviewIndex( i ) }
 												aria-label={ __( 'Go to testimonial', 'section-collection' ) + ' ' + ( i + 1 ) }
 											/>
