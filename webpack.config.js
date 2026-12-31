@@ -143,7 +143,7 @@ const OWN_BLOCKS = BLOCK_NAMESPACES.map((ns) => `[data-type^="${ns}/"]`).join(",
 const LIB_DROP = /svg\.bPlBlockIcon|^\.edit-post-visual-editor \.editor-styles-wrapper$|\.(CalendarDay|DayPickerNavigation|rateUs|pricingLicense|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlVideoPlayer|pricingMultiPlanFeatures|pricingLoadingSpinner|pricingFeatureCheck|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner)/;
 // 2.1.4 (LIB-4): bpl-tools classes that nothing in this plugin prints, checked against every built .js and .php
 // file. The icon library's names (.bPlIconLibrary…) are made at run time, so they stay.
-const LIB_EDITOR_DROP = /\.(gap(0|3|5|10|15|20|35)|mt(3|30|35)|mb(3|20|30|35)|m[lr]\d+|flex[3-6]|bPlNowEditing|bPlAutoTab|bPlToolbar|helpTooltip|helpItem|bPlMediaPlaceholder|bPlUrlInput|bplMediaAreaErrorMessage|bPlColorPopover|bplAdvRangeColor|panel-custom-tab|custom-single-tab)(?![\w-])/;
+const LIB_EDITOR_DROP = /\.(gap(0|3|5|10|15|20|35)|mt(3|30|35)|mb(3|20|30|35)|m[lr]\d+|flex[3-6]|bPlNowEditing|bPlAutoTab|bPlToolbar|helpTooltip|helpItem|bPlMediaPlaceholder|bPlUrlInput|bplMediaAreaErrorMessage|bPlColorPopover|bplAdvRangeColor|panel-custom-tab|custom-single-tab|css-(wdf2ti-Wrapper|19yq0mf-BeforeIconWrapper|5p7d2w-ThumbWrapper))(?![\w-])/;
 const LIB_SCOPE = /^(\.(m[tblr]|gap)\d+\b|\.active\b|\.panel-custom-|\.components-button\.has-icon \.dashicon)/;
 // Only while one of this plugin's blocks is selected: src/utils/inspectorMarker.js then puts the class
 // bpsc-block-selected on <body>. :where() keeps the specificity of the original rule.
@@ -160,6 +160,42 @@ const LIB_KEYFRAMES = { open: "bpsc-open", toastSlideInUp: "bpsc-toastSlideInUp"
 // Keyframes of dropped (unused) bpl-tools rules.
 const LIB_DROP_KEYFRAMES = /^(bplPricingSpin|bplFeatureCompareSpin)$/;
 const LIB_FULL_ALIGN = /^(\.wp-block|\.block-editor-block-list__block)\[data-align=["']?full["']?\]$/;
+// 2.1.4 (STD-7): the Swiper library's own rules (.swiper…) count only inside the two blocks that use it, so they
+// do not restyle a slider of the theme or another plugin on the same page. :where() keeps the specificity. Its
+// :root defaults become fallbacks where they are used (a site's own --swiper-… value still wins), its :host rule
+// (web component, not used here) goes, and its font and keyframes get this plugin's prefix.
+const SWIPER_BLOCKS = ":where(.wp-block-bpsc-slider-section, .wp-block-b-blocks-testimonials-pro)";
+const SWIPER_ROOT = { "--swiper-theme-color": "#007aff", "--swiper-navigation-size": "44px" };
+const scopeSwiper = (root) => {
+  let changed = false;
+  root.walkRules((rule) => {
+    if (rule.parent && rule.parent.type === "atrule" && /keyframes/i.test(rule.parent.name)) return;
+    if (rule.selector === ":host") { rule.remove(); changed = true; return; }
+    if (rule.selector === ":root") {
+      rule.walkDecls((d) => {
+        if (!(d.prop in SWIPER_ROOT)) return;
+        if (d.value !== SWIPER_ROOT[d.prop]) throw new Error(`Swiper default ${d.prop} is now ${d.value}: update SWIPER_ROOT`);
+        d.remove();
+        changed = true;
+      });
+      if (!rule.nodes.length) rule.remove();
+      return;
+    }
+    const next = rule.selectors.map((s) => (/^\.swiper(?![a-z])/.test(s.trim()) ? `${SWIPER_BLOCKS} ${s.trim()}` : s));
+    if (next.join() !== rule.selectors.join()) { rule.selectors = next; changed = true; }
+  });
+  root.walkAtRules(/keyframes$/i, (at) => {
+    if (at.params.trim() === "swiper-preloader-spin") { at.params = "bpsc-swiper-preloader-spin"; changed = true; }
+  });
+  root.walkDecls((d) => {
+    const v = d.value
+      .replace(/var\((--swiper-(?:theme-color|navigation-size))\)/g, (m, k) => `var(${k},${SWIPER_ROOT[k]})`)
+      .replace(/(^|[\s,"'])swiper-icons(?=$|[\s,"'])/g, (m, pre) => (/^font(-family)?$/i.test(d.prop) ? `${pre}bpsc-swiper-icons` : m))
+      .replace(/(^|[\s,])swiper-preloader-spin(?=$|[\s,])/g, (m, pre) => (/^(-webkit-)?animation(-name)?$/i.test(d.prop) ? `${pre}bpsc-swiper-preloader-spin` : m));
+    if (v !== d.value) { d.value = v; changed = true; }
+  });
+  return changed;
+};
 class ScopeLibraryCSS {
   apply(compiler) {
     const { Compilation, sources } = compiler.webpack;
@@ -194,6 +230,7 @@ class ScopeLibraryCSS {
               const v = decl.value.replace(/(^|[\s,])(open|toastSlideInUp|bPlDeviceControlReveal|bPlLoadingSpin)(?=$|[\s,])/g, (m, pre, k) => pre + LIB_KEYFRAMES[k]);
               if (v !== decl.value) { decl.value = v; changed = true; }
             });
+            if (scopeSwiper(root)) changed = true;
             root.walkAtRules((at) => { if (at.nodes && !at.nodes.length) at.remove(); });
             if (changed) compilation.updateAsset(name, new sources.RawSource(root.toString()));
           }
@@ -274,7 +311,7 @@ module.exports = {
       // node_modules only — never from a bpl-tools/node_modules folder. A clean
       // checkout of bpl-tools (no node_modules) then builds exactly like a dev
       // machine where bpl-tools happens to have its own install (readme "Source
-      // code"). bpl-tools and our own src both use immer 11.2.15; bpl-tools gets its
+      // code"). bpl-tools and our own src both use immer 11.2.26; bpl-tools gets its
       // own pinned copy, installed as `immer-bpl`.
       {
         include: path.resolve(__dirname, "../bpl-tools"),
@@ -315,6 +352,14 @@ module.exports = {
           loader: path.resolve(__dirname, "build-tools/add-text-domain-loader.js"),
           options: { domain: "section-collection" },
         },
+      },
+      // 2.1.4 (STD-4): plain labels of bpl-tools controls can be translated.
+      {
+        test: /\.jsx?$/,
+        enforce: "pre",
+        include: path.resolve(__dirname, "../bpl-tools/Components"),
+        exclude: /node_modules/,
+        use: { loader: path.resolve(__dirname, "build-tools/translate-labels-loader.js"), options: { domain: "section-collection" } },
       },
       // 2.1.4 (STD-3): bpl-tools panels also open on WordPress 6.3 / 6.4 and in Appearance > Widgets.
       {

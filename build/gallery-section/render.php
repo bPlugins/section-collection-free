@@ -286,7 +286,7 @@ if ( 'featured' === $bpsc_gl_type && $bpsc_gl_shown > 1 ) {
 						$bpsc_gl_show_cap     = $bpsc_gl_on( 'isCaption' ) && '' !== $bpsc_gl_it['caption'];
 						$bpsc_gl_media        = '<span class="bpsc-gl-media">' . $bpsc_gl_it['img'] . '</span>';
 						?>
-						<figure class="<?php echo esc_attr( $bpsc_gl_item_classes ); ?>" data-cats="<?php echo esc_attr( implode( ' ', array_keys( $bpsc_gl_it['cats'] ) ) ); ?>" style="--r:<?php echo esc_attr( round( $bpsc_gl_it['ratio'], 4 ) . ';' . ( $bpsc_gl_is_fill ? $bpsc_gl_fill_attr : '' ) ); ?>"<?php echo $bpsc_gl_paged && $bpsc_gl_i >= $bpsc_gl_per ? ' hidden' : ''; ?>>
+						<figure class="<?php echo esc_attr( $bpsc_gl_item_classes ); ?>" data-cats="<?php echo esc_attr( implode( ' ', array_keys( $bpsc_gl_it['cats'] ) ) ); ?>" style="--bpsc-gl-r:<?php echo esc_attr( round( $bpsc_gl_it['ratio'], 4 ) . ';' . ( $bpsc_gl_is_fill ? $bpsc_gl_fill_attr : '' ) ); ?>"<?php echo $bpsc_gl_paged && $bpsc_gl_i >= $bpsc_gl_per ? ' hidden' : ''; ?>>
 							<?php if ( 'lightbox' === $bpsc_gl_click ) : ?>
 								<a class="bpsc-gl-link" href="<?php echo esc_url( $bpsc_gl_it['full'] ); ?>" aria-haspopup="dialog"<?php echo '' !== $bpsc_gl_it['srcset'] ? ' data-srcset="' . esc_attr( $bpsc_gl_it['srcset'] ) . '"' : ''; ?> data-caption="<?php echo esc_attr( $bpsc_gl_it['caption'] ); ?>">
 									<?php echo wp_kses( $bpsc_gl_media, $bpsc_gl_img_tags ); ?>

@@ -210,6 +210,7 @@ const missing = [
 	[ 'inc/Base/FSActivate.php', 'function clean_user_reply(', "the server's reply is cleaned before it is stored" ],
 	[ 'inc/Base/FSActivate.php', 'function clean_site(', 'the connected site is cleaned before it is stored' ],
 	[ 'inc/Base/FSActivate.php', 'function is_own_screen(', 'SDK files load on the own screens only' ],
+	[ 'inc/Base/FSActivate.php', "dirname(__DIR__, 2) . '/build/'", 'dependencies are read from the SDK build folder' ],
 	[ 'inc/Base/FSActivate.php', 'assets/connect.svg', 'the Freemius logo ships with the SDK' ],
 	[ 'inc/Base/Freemius_Lite.php', '!empty($permissions->user)', 'permissions are stored as true / false' ],
 ].filter( ( [ rel, needle ] ) => ! read( rel ).includes( needle ) );

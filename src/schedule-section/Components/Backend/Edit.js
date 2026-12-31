@@ -1,3 +1,4 @@
+import { safeTag } from '../../../utils/security';
 import { __ } from "@wordpress/i18n";
 import { useBlockProps, RichText } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
@@ -37,7 +38,7 @@ const Edit = (props) => {
     });
   };
 
-  const TitleTag = header?.titleTag || "h2";
+  const TitleTag = safeTag( header?.titleTag, 'h2' );
 
   // Same filtering/sorting as frontend so the editor preview matches
   let upcoming = events || [];

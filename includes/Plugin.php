@@ -138,7 +138,7 @@ class BPSCPlugin{
 		}
 		wp_add_inline_script(
 			'wp-blocks',
-			'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
+			'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAdminUrl = ' . wp_json_encode( esc_url_raw( admin_url() ) ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
 			'after'
 		);
 	}

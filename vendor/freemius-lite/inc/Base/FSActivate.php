@@ -91,7 +91,7 @@ class BPSC_FSActivate extends BPSC_FS_Lite
      */
     function asset($name)
     {
-        $file = plugin_dir_path(__DIR__) . 'build/' . $name . '.asset.php';
+        $file = dirname(__DIR__, 2) . '/build/' . $name . '.asset.php';
         $asset = is_readable($file) ? include $file : [];
         return [
             'dependencies' => $asset['dependencies'] ?? [],
@@ -318,8 +318,8 @@ class BPSC_FSActivate extends BPSC_FS_Lite
             $is_enabled =  sanitize_text_field(isset($_POST['is_enabled']) ? wp_unslash($_POST['is_enabled']) : '') === 'true';
             $fs_accounts = $this->get_fs_accounts();
             $result = $api->permission_update($fs_accounts, $this->config, compact('permissions', 'is_enabled'));
-            if (!$result['success']) {
-                wp_send_json_error($result['message']);
+            if (empty($result['success'])) {
+                wp_send_json_error($result['message'] ?? null);
             }
         }
 

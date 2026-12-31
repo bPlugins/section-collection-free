@@ -1,12 +1,13 @@
 // Style 5 - Minimal
 // No cards or shadows: a big plain heading, a form with underline-only inputs,
 // and the contact details in one quiet row beneath, set off by thin rules.
+import { safeTag } from '../../../utils/security';
 import { CfHeading, InfoList, SocialLinks, FormTitle, FinePrint, ContactForm } from '../Common/ContactParts';
 
 const Style5 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, info, hours, social } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 
 	return (
 		<SectionTag className="bpsc-cf-section bpsc-cf-style-5" aria-label={ ariaLabel || undefined }>

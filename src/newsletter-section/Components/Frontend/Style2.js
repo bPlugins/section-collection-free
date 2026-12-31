@@ -1,12 +1,13 @@
 // Style 2 - Split with Benefits
 // Left: heading, check-mark benefit list and social-proof avatars.
 // Right: a white card with the stacked form (optional name + consent).
+import { safeTag } from '../../../utils/security';
 import { NlIcon, NlHeading, BenefitList, SocialProof, SubscribeForm, FinePrint } from '../Common/NewsletterParts';
 
 const Style2 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, benefits, avatars } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 
 	return (
 		<SectionTag className="bpsc-nl-section bpsc-nl-style-2" aria-label={ ariaLabel || undefined }>

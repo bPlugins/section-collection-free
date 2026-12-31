@@ -13,13 +13,11 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! function_exists( 'bpsc_data_json' ) ) {
-	/**
-	 * @param mixed $value Value to encode. Still needs esc_attr() where it is printed.
-	 * @return string JSON.
-	 */
-	function bpsc_data_json( $value ) {
-		$json = (string) wp_json_encode( $value );
-		return (string) preg_replace( '/&(?=(?:quot|#0*(?:9|10|13|34|92)|#x0*(?:9|a|d|22|5c));)/i', '\\u0026', $json );
-	}
+/**
+ * @param mixed $value Value to encode. Still needs esc_attr() where it is printed.
+ * @return string JSON.
+ */
+function bpsc_data_json( $value ) {
+	$json = (string) wp_json_encode( $value );
+	return (string) preg_replace( '/&(?=(?:quot|#0*(?:9|10|13|34|92)|#x0*(?:9|a|d|22|5c));)/i', '\\u0026', $json );
 }

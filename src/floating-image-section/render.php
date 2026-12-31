@@ -12,4 +12,6 @@ id='<?php echo esc_attr( $id ); ?>'
 data-attributes='<?php echo esc_attr( bpsc_data_json( $attributes ) ); ?>'
 data-content='<?php echo esc_attr( wp_json_encode( $content, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >
-<?php bpsc_ssr_print( $attributes, $bpsc_ssr_map ); ?></div>
+<?php
+// 2.1.4: marks this wrapper as printed by the plugin (see innerContentOf() in src/utils/security.js).
+?><bpsc-inner hidden></bpsc-inner><?php bpsc_ssr_print( $attributes, $bpsc_ssr_map ); ?></div>

@@ -3,6 +3,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import { Suspense, lazy } from "react";
 import { __ } from "@wordpress/i18n";
+import { cssId } from '../utils/cssSafe';
 const ModernFAQSection = lazy(() =>
   import("./Components/Common/ModernFAQSection")
 );
@@ -16,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		createRoot(blockNameEl).render(
       <>
-        <Style attributes={attributes} id={blockNameEl.id} />
+        <Style attributes={attributes} id={cssId(blockNameEl.id)} />
 
         <Suspense fallback={<p>{__("Loading FAQs…", "section-collection")}</p>}>
           <ModernFAQSection {...{ attributes }} />

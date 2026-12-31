@@ -17,7 +17,7 @@ export const changeLog = [
 			__( '<strong>Fixed:</strong> Security: section texts and links, form notification emails and style values are checked more strictly. Please update.', 'section-collection' ),
 			__( '<strong>Fixed:</strong> Section settings open on every WordPress version from 6.3 to 7.2 and in Appearance > Widgets.', 'section-collection' ),
 			__( '<strong>Fixed:</strong> A section no longer stays empty when one of its texts contains a quote code.', 'section-collection' ),
-			__( '<strong>Improve:</strong> All editor and dashboard texts can be translated, and the editor styles never touch other plugins.', 'section-collection' ),
+			__( '<strong>Improve:</strong> Many more editor and dashboard texts can be translated, and the editor styles never touch other plugins.', 'section-collection' ),
 			__( '<strong>Changed:</strong> The usage-data opt-in no longer mentions offers. Your earlier answer is kept.', 'section-collection' )
 		],
 	},

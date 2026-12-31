@@ -52,6 +52,19 @@ export const safeHref = ( url, fallback = '#' ) => {
 	return ALLOWED_SCHEMES.includes( scheme[ 1 ].toLowerCase() ) ? trimmed : fallback;
 };
 
+// Tags a "heading tag" or "section tag" setting may use. The settings offer some of these; none can
+// run a script or change the page's styles (`script`, `style`, … can).
+const SAFE_TAGS = [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav' ];
+
+/**
+ * A tag name saved in a block setting, checked before it is used as an element.
+ *
+ * @param {string} tag      Saved tag name.
+ * @param {string} fallback Used when it is empty or not in the list.
+ * @return {string} A tag name that is safe to render.
+ */
+export const safeTag = ( tag, fallback = 'div' ) => ( SAFE_TAGS.includes( tag ) ? tag : fallback );
+
 // ─── Icon markup ──────────────────────────────────────────────────────────
 // Icons come from the bpl-tools icon picker (inline <svg>) or, for a few older
 // blocks, a small snippet of HTML. The allowlists below cover everything those
@@ -208,5 +221,50 @@ export const cleanHtml = ( html ) => {
 			}
 		}
 	}
+	return root.innerHTML;
+};
+
+// Removed from inner blocks that this plugin did not print itself.
+const REMOVED_INNER = 'script,style,template,noscript,math,object,embed,applet,base,meta,link,xmp,noembed,noframes,plaintext,frame,frameset,portal';
+
+/**
+ * Inner blocks of a section, as shown on the page.
+ *
+ * WordPress has already checked the inner blocks that render.php prints into `data-content`, and
+ * render.php marks its wrapper with an empty <bpsc-inner> element.
+ * WordPress removes unknown elements from what a contributor saves, so a wrapper without that mark was written by
+ * hand (or comes from a page cached before 2.1.4): everything that can run a script is removed there.
+ *
+ * @param {HTMLElement} el Wrapper of the section, before React renders into it.
+ * @return {string} Markup that is safe to inject.
+ */
+export const innerContentOf = ( el ) => {
+	const html = String( JSON.parse( el.dataset.content ) ?? '' );
+	if ( Array.from( el.children ).some( ( c ) => 'BPSC-INNER' === c.tagName ) ) {
+		return html;
+	}
+
+	const root = new window.DOMParser().parseFromString( html, 'text/html' ).body;
+	root.querySelectorAll( REMOVED_INNER ).forEach( ( node ) => node.remove() );
+	root.querySelectorAll( 'svg' ).forEach( ( node ) => {
+		const box = root.ownerDocument.createElement( 'span' );
+		box.innerHTML = safeIcon( node.outerHTML );
+		node.replaceWith( ...box.childNodes );
+	} );
+	root.querySelectorAll( '*' ).forEach( ( node ) => {
+		for ( const attr of Array.from( node.attributes ) ) {
+			const name = attr.name.toLowerCase();
+			const value = attr.value.trim();
+			const isUrl = [ 'href', 'src', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'xlink:href' ].includes( name );
+			if (
+				name.startsWith( 'on' ) ||
+				'srcdoc' === name ||
+				( isUrl && '' !== value && '#' !== value && '#' === safeHref( value ) && ! ( 'IMG' === node.tagName && /^data:image\//i.test( value ) ) ) ||
+				( 'style' === name && UNSAFE_STYLE.test( value ) )
+			) {
+				node.removeAttribute( attr.name );
+			}
+		}
+	} );
 	return root.innerHTML;
 };

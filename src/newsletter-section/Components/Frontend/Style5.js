@@ -1,12 +1,13 @@
 // Style 5 - Slim Strip
 // A single horizontal band: icon + one-line headline on the left, a compact
 // inline form on the right. Meant for above the footer or mid-article.
+import { safeTag } from '../../../utils/security';
 import { NlIcon, NlHeading, SocialProof, SubscribeForm, FinePrint } from '../Common/NewsletterParts';
 
 const Style5 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, avatars } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 
 	return (
 		<SectionTag className="bpsc-nl-section bpsc-nl-style-5" aria-label={ ariaLabel || undefined }>

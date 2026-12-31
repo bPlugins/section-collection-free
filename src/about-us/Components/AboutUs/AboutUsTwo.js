@@ -312,10 +312,7 @@ const AboutUsTwo = ({ attributes, setAttributes, device }) => {
                         className="mb-0 fs-14 item-description"
                         dangerouslySetInnerHTML={{
                           __html: hasLink
-                            ? clean( item.description ).replace(
-                                /<a /g,
-                                `<a rel="noopener noreferrer" target="${targetValue}" `
-                              )
+                            ? clean( String( item.description ).replace( /<a /g, `<a rel="noopener noreferrer" target="${targetValue}" ` ) )
                             : clean( item.description ),
                         }}
                       />

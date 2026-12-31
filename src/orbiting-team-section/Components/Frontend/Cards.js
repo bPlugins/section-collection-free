@@ -1,5 +1,6 @@
 import i18n from '../../../utils/editorText';
 import { safeHref, cleanHtml } from '../../../utils/security';
+import { cssUrl } from '../../../utils/cssSafe';
 export default function GalaxyTeam({
   attributes,
   RichTextComponent,
@@ -85,7 +86,7 @@ export default function GalaxyTeam({
           style={
             options?.uploadImage
               ? {
-                  background: `url(${options?.image}) center/cover no-repeat`,
+                  background: `url(${cssUrl(options?.image)}) center/cover no-repeat`,
                 }
               : {}
           }

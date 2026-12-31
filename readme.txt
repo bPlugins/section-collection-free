@@ -273,7 +273,7 @@ All are bundled in the plugin (nothing loads from a CDN):
 * Swiper 11.2.10 (MIT), sliders. Swiper 12+ changed its API; the plugin stays on the latest 11.x release.
 * Ace 1.45.2 with react-ace 15.0.0 (BSD-3-Clause / MIT), code display
 * React Router 7.18.8 (MIT), dashboard pages
-* immer 11.2.15 (MIT), editor state
+* immer 11.2.26 (MIT), editor state
 * dnd-kit: core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2 (MIT), drag and drop in settings
 * react-hot-toast 2.6.1 (MIT), dashboard notices
 * react-icons 5.7.0 (MIT; icon sets under their own open licences, e.g. Font Awesome Free under CC BY 4.0)
@@ -314,11 +314,12 @@ If you set the Newsletter section to "External provider", the visitor's browser 
 
 After activation the plugin asks whether you want to share usage data; nothing is sent unless you opt in. If you do, your browser and your site send this to Freemius (wp.freemius.com), the service bPlugins uses for usage data and licences, and to bPlugins (api.bplugins.com):
 
-* you: first and last name and email address (used for security and update emails);
+* you: first and last name and email address (used for security, update and new feature emails);
 * the site: name, address, wp-admin address, language, an anonymous site ID and whether it is a local test site;
 * versions: WordPress, PHP, this plugin and the opt-in library, and whether the plugin is active;
+* this plugin's ID, name and public key at Freemius, whether it is a paid version, and links back to your wp-admin that contain a short-lived security token;
 * permission to read the list of installed plugins and themes with their versions;
-* a short notice when the plugin is activated, deactivated or deleted, and any later change of these permissions.
+* any later change of these permissions.
 
 You can change or withdraw each permission later: Plugins > Section Collection > Opt Out.
 [bPlugins terms](https://bplugins.com/terms-of-service/), [bPlugins privacy](https://bplugins.com/privacy-policy/), [Freemius terms](https://freemius.com/terms/), [Freemius privacy](https://freemius.com/privacy/).
@@ -358,14 +359,16 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 == Changelog ==
 
 = 2.1.4 - 31 December, 2026 =
-* Security: text and links in every section are cleaned wherever they are shown, on the page and in the editor, so text saved by a Contributor can no longer run a script.
+* Security: texts, links and heading tags are checked wherever they are shown, on the page and in the editor, so a script saved in them by a Contributor is not run.
+* Security: the map popup, the inner blocks of Feature Overview and Floating Image, and the ids used in the styles are checked too. Hand-written HTML in a post can no longer use them to run a script or restyle the page.
+* Security: Product Grid no longer shows the short description of a password-protected product before the password is given.
 * Security: Contact Form and Newsletter notification emails can no longer be redirected to someone else through a form in another post.
-* Security: a wrong style value is skipped on its own. It no longer removes the other styles of the section, and a colour can no longer load a file from another site.
+* Security: a wrong style value is skipped on its own. It no longer removes the other styles of the section, and a link in a colour setting is not loaded (a gradient with a photo still works).
 * Fixed: section settings open on every WordPress version from 6.3 to 7.2 and in Appearance > Widgets.
 * Fixed: a section no longer stays empty when one of its texts contains a code such as `&quot;`.
-* Improved: the remaining editor and dashboard texts can be translated, and some misspelled labels are corrected.
-* Improved: the editor styles count only while one of this plugin's sections is selected, so they never touch the blocks of other plugins. Unused styles are removed.
-* Changed: the usage-data opt-in no longer mentions offers, and the readme lists everything it sends. Your earlier answer is kept.
+* Improved: many more editor and dashboard texts can be translated, and some misspelled labels are corrected.
+* Improved: the editor styles count only while one of this plugin's sections is selected, so they never touch the blocks of other plugins, and the slider styles no longer change a slider of your theme or another plugin. Unused styles are removed.
+* Changed: the usage-data opt-in no longer mentions offers, and the readme describes what it sends. Your earlier answer is kept.
 
 = 2.1.3 - 21 December, 2026 =
 * Improved: every section's headings, text and links are now in the page HTML, so search engines and AI crawlers can read them. Existing pages get this without being saved again.

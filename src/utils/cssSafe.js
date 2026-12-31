@@ -49,8 +49,9 @@ const isBalanced = ( v ) => {
 	return ! quote && 0 === depth;
 };
 
-// A picture link belongs in a background, never in a plain colour ("color", "titleColor").
-// "backgroundColor" and "bgColor" may hold a gradient with a photo (SolidBackground control).
+// A picture link belongs in a background next to a gradient, never in a plain colour ("color", "titleColor").
+// "backgroundColor" and "bgColor" may hold a gradient with a photo (SolidBackground control). A link on its
+// own is not a colour, so it is dropped (same rule as includes/blocks/background-helpers.php).
 const isPlainColor = ( key ) => /colou?r/i.test( key ) && ! /bg|background/i.test( key );
 
 export const cssValue = ( value, key = '' ) => {
@@ -61,12 +62,15 @@ export const cssValue = ( value, key = '' ) => {
 		return value;
 	}
 	const v = value.replace( CONTROL, ' ' ).trim();
-	const rest = isPlainColor( key ) ? v : v.replace( SAFE_URL, '' );
+	const rest = isPlainColor( key ) || ! /gradient\(/i.test( v ) ? v : v.replace( SAFE_URL, '' );
 	return UNSAFE.test( rest ) || ! isBalanced( v ) ? '' : v;
 };
 
 // The same check for one colour used in an inline style (accent colours of single items).
 export const cssColor = ( value ) => cssValue( value, 'color' );
+
+// A picture address inside `url(…)`: the characters that could end it are encoded, so it stays one address.
+export const cssUrl = ( value ) => String( value ?? '' ).trim().replace( /[\s"'()\\]/g, ( c ) => '%' + c.charCodeAt( 0 ).toString( 16 ).padStart( 2, '0' ) );
 
 // Font names: letters, digits, spaces and hyphens only (they also go into the Google Fonts URL).
 const FONT_NAME = /^[A-Za-z0-9 _-]+$/;
@@ -113,3 +117,7 @@ export const keepSaved = ( next, clean, raw ) => {
 	}
 	return Object.fromEntries( Object.entries( next ).map( ( [ k, v ] ) => [ k, k in clean ? keepSaved( v, clean[ k ], raw[ k ] ) : v ] ) );
 };
+
+// The wrapper's id, used as `#id` in the CSS. Ids made by the plugin stay as they are; in an id written
+// by hand (HTML block) every character that could end the selector is escaped.
+export const cssId = ( id ) => ( /^[\w\u00a0-\uffff-]*$/.test( id ) ? id : window.CSS.escape( id ) );

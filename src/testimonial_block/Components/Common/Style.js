@@ -43,12 +43,12 @@ const Style = ({ attributes: rawAttributes, id }) => {
   const imageContSl = `${testimonialRowsSl} .image-cont`;
 
   const animationConfig = scroll.stopOnHover
-    ? `animation: scrollY var(--_animation-duration, ${scroll.speed}s)
+    ? `animation: bpscScrollY var(--_animation-duration, ${scroll.speed}s)
                   var(--_animation-direction, forwards) linear infinite;
                 &:hover {
                   animation-play-state: paused;
                 }`
-    : `animation: scrollY var(--_animation-duration, ${scroll.speed}s)
+    : `animation: bpscScrollY var(--_animation-duration, ${scroll.speed}s)
                   var(--_animation-direction, forwards) linear infinite;`;
 
   const fogEffectConfig = fogEffect
@@ -156,9 +156,9 @@ mask: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
 			${animationConfig}
 		  }
 		
-		  @keyframes scrollY {
+		  @keyframes bpscScrollY {
 			
-			form {
+			from {
 			  transform: translateY(0%);
 			}
 			to {

@@ -342,10 +342,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                           className="mb-0 body-description"
                           dangerouslySetInnerHTML={{
                             __html: hasLink
-                              ? clean( item.description ).replace(
-                                  /<a /g,
-                                  `<a rel="noopener noreferrer" target="${targetValue}" `
-                                )
+                              ? clean( String( item.description ).replace( /<a /g, `<a rel="noopener noreferrer" target="${targetValue}" ` ) )
                               : clean( item.description ),
                           }}
                         />

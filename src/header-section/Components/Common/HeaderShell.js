@@ -1,3 +1,4 @@
+import { safeTag } from '../../../utils/security';
 import { HeaderSkipLink } from './HeaderParts';
 
 /**
@@ -8,7 +9,7 @@ import { HeaderSkipLink } from './HeaderParts';
  */
 const HeaderShell = ( { attributes, isEditor, preview, forceDiv, theme, children } ) => {
 	const { sectionTag, ariaLabel, behavior, drawer, search, layout, menuLinkStyle, content, elements } = attributes;
-	const Tag = forceDiv ? 'div' : sectionTag || 'header';
+	const Tag = forceDiv ? 'div' : safeTag( sectionTag, 'header' );
 	const state = preview?.state || 'default';
 	const transparent = !! behavior?.transparent?.enabled && ( ! isEditor || 'transparent' === state );
 	const scrolled = isEditor && 'scrolled' === state;

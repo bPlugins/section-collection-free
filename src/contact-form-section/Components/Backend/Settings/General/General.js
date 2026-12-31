@@ -1,3 +1,4 @@
+import { adminUrl } from '../../../../../utils/adminUrl';
 import { __ } from '@wordpress/i18n';
 import {
 	PanelBody,
@@ -300,7 +301,7 @@ const General = ( { attributes, setAttributes, previewState, setPreviewState, de
 			<PanelBody className="bPlPanelBody" title={ __( 'Email Notification', 'section-collection' ) } initialOpen={ false }>
 				<Notice status="info">
 					{ __( 'Messages are always saved in Section Collection > Contact Messages.', 'section-collection' ) }{ ' ' }
-					<a href="admin.php?page=section-collection-submissions" target="_blank" rel="noopener noreferrer">
+					<a href={ adminUrl( 'admin.php?page=section-collection-submissions' ) } target="_blank" rel="noopener noreferrer">
 						{ __( 'Open Contact Messages', 'section-collection' ) }
 					</a>
 				</Notice>

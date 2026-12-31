@@ -7,7 +7,7 @@ import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import LeafletMap from "../Common/LeafletMap";
 import { updateData } from "../../utils/functions";
-import { safeIcon } from '../../../utils/security';
+import { safeIcon, safeTag } from '../../../utils/security';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device } = props;
@@ -26,7 +26,7 @@ const Edit = (props) => {
     });
   };
 
-  const TitleTag = header?.titleTag || "h2";
+  const TitleTag = safeTag( header?.titleTag, 'h2' );
 
   return (
     <>

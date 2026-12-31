@@ -220,7 +220,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
               {/* Copy Button */}
               <Button
-                className="bpl-sc-fos-copy-btn"
+                className="bpsc-fos-copy-btn"
                 onClick={() => {
                   const newArr = [...featureItem?.rightConts?.features];
                   newArr.splice(
@@ -244,7 +244,7 @@ const General = ({ attributes, setAttributes, device }) => {
               {/* Delete Button */}
               <Button
                 isDestructive
-                className="bpl-sc-fos-delete-btn"
+                className="bpsc-fos-delete-btn"
                 onClick={() => {
                   const newArr = featureItem?.rightConts?.features.filter(
                     (_, i) => i !== inx
@@ -266,7 +266,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
           {/* Add Button */}
           <Button
-            className="bpl-sc-fos-add-btn"
+            className="bpsc-fos-add-btn"
             onClick={() => {
               const newArr = [...featureItem?.rightConts?.features, ""];
               const updatedItems = updateData(

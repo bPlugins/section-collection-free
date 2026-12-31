@@ -1,3 +1,4 @@
+import { adminUrl } from '../../../../../utils/adminUrl';
 import { __ } from '@wordpress/i18n';
 import {
 	PanelBody,
@@ -188,11 +189,11 @@ const General = ( { attributes, setAttributes, device, manage } ) => {
 				</p>
 				{ manage?.isLoading ? <Spinner /> : <PostItems posts={ manage?.posts || [] } manage={ manage } /> }
 				<p className="bpsc-lp-manage-links">
-					<a href="edit.php" target="_blank" rel="noopener noreferrer">
+					<a href={ adminUrl( 'edit.php' ) } target="_blank" rel="noopener noreferrer">
 						{ __( 'All posts', 'section-collection' ) }
 					</a>
 					{ ' · ' }
-					<a href="edit.php?post_status=trash&post_type=post" target="_blank" rel="noopener noreferrer">
+					<a href={ adminUrl( 'edit.php?post_status=trash&post_type=post' ) } target="_blank" rel="noopener noreferrer">
 						{ __( 'Trash', 'section-collection' ) }
 					</a>
 				</p>
