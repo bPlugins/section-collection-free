@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { readableTextOn, safeHref } from '../../utils/functions';
 import { externalLinkIcon, featuredIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 /**
  * Text-initial pill fallback for missing badge images.
@@ -92,7 +93,7 @@ const AwardCard = ( { item, elements = {}, extraClass = '', showAccentGlow = fal
 	);
 
 	const glowStyle = showAccentGlow && accentColor
-		? { '--bpsc-ars-item-accent': accentColor }
+		? { '--bpsc-ars-item-accent': cssColor( accentColor ) }
 		: {};
 
 	if ( linkUrl ) {

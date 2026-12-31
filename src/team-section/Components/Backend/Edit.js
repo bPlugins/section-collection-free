@@ -5,6 +5,7 @@ import TeamSectionDefault from "../TeamSection/TeamSectionDefault";
 import TeamSectionOne from "../TeamSection/TeamSectionOne";
 import TeamSectionTwo from "../TeamSection/TeamSectionTwo";
 import { withSelect } from "@wordpress/data";
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device } = props;
@@ -48,8 +49,7 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

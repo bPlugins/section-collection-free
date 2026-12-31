@@ -141,7 +141,7 @@ if (!class_exists('BPSC_Freemius_Lite')) {
             if ($this->has_error($result)) {
                 return [
                     'success' => false,
-                    'message' => $result->data->message ?? 'Unknown error occurred'
+                    'message' => isset($result->data->message) && is_scalar($result->data->message) ? sanitize_text_field($result->data->message) : 'Unknown error occurred'
                 ];
             }
 
@@ -161,10 +161,11 @@ if (!class_exists('BPSC_Freemius_Lite')) {
         private function update_permissions($permissions, $fs_accounts, $config)
         {
             $fs_accounts['plugin_data'][$config->slug] = [
-                'is_user_tracking_allowed' => $permissions->user,
-                'is_site_tracking_allowed' => $permissions->site,
-                'is_events_tracking_allowed' => $permissions->site,
-                'is_extensions_tracking_allowed' => $permissions->extensions
+                // wordpress.org: the server's reply is stored as true / false only.
+                'is_user_tracking_allowed' => !empty($permissions->user),
+                'is_site_tracking_allowed' => !empty($permissions->site),
+                'is_events_tracking_allowed' => !empty($permissions->site),
+                'is_extensions_tracking_allowed' => !empty($permissions->extensions)
             ];
 
             update_option('fs_lite_accounts', $fs_accounts);

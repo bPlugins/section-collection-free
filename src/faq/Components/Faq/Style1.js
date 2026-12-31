@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import { useState } from "react";
 import FaqItem from "../../utils/FaqItem";
 import RichText, { clean } from "../../../utils/RichTextLite";
@@ -64,7 +65,7 @@ const Style1 = ({ faqs, setAttributes, attributes, isView }) => {
           <h2 className="title style-3-title" dangerouslySetInnerHTML={{ __html: clean( faqs?.title ) }} />
         ) : (
           <RichText
-            placeholder=" title Here..."
+            placeholder={ i18n.__( ' title Here...', 'section-collection' ) }
             value={faqs?.title}
             className="title style-3-title"
             onChange={(value) => {

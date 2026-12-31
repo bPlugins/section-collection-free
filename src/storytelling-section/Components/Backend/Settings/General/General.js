@@ -1,13 +1,13 @@
 import { __ } from '@wordpress/i18n';
 
 import {
-  BoxControl as Bcontrol,
   Flex,
   FormToggle,
   PanelBody,
   __experimentalInputControl as InputControl,
   TextareaControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   Device,
@@ -32,8 +32,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <p className="bpsc-storytelling-warning">
-          Note: Some effects may not be visible in the editor and only appear on
-          the view page.
+          { __( 'Note: Some effects may not be visible in the editor and only appear on the view page.', 'section-collection' ) }
         </p>
         <Flex justify="start" align="center" gap={2}>
           <FormToggle
@@ -44,7 +43,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Section Header</p>
+          <p className="mt10">{ __( 'Show Section Header', 'section-collection' ) }</p>
         </Flex>
         {heading?.status && (
           <>
@@ -72,7 +71,7 @@ const General = ({ attributes, setAttributes, device }) => {
           </>
         )}
         <Flex className="mt10 mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -85,7 +84,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -194,7 +193,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Arrow</p>
+          <p className="mt10">{ __( 'Show Arrow', 'section-collection' ) }</p>
         </Flex>
       </PanelBody>
     </>

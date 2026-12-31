@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { dietaryFullLabel } from '../../utils/functions';
 
 /**
@@ -9,7 +10,7 @@ const DietaryBadges = ( { badges = [], accentColor = '#f59e0b' } ) => {
 	if ( ! badges || badges.length === 0 ) return null;
 
 	return (
-		<ul className="bpsc-fm-dietary-badges" aria-label="Dietary information">
+		<ul className="bpsc-fm-dietary-badges" aria-label={ __( 'Dietary information', 'section-collection' ) }>
 			{ badges.map( ( code ) => (
 				<li key={ code } className="bpsc-fm-dietary-badge">
 					<abbr

@@ -1,12 +1,13 @@
 // Style 1 - Split Card
 // One rounded card on a warm band: a deep-blue info panel on one side, the
 // white form on the other. Panel and form share the card radius and shadow.
+import { safeTag } from '../../../utils/security';
 import { CfHeading, InfoList, SocialLinks, FormTitle, FinePrint, ContactForm } from '../Common/ContactParts';
 
 const Style1 = ( props ) => {
 	const { attributes } = props;
 	const { sectionTag, ariaLabel, content, elements, info, hours, social, layout } = attributes;
-	const SectionTag = sectionTag || 'section';
+	const SectionTag = safeTag( sectionTag, 'section' );
 	const hasPanel = !! elements.isInfoPanel;
 
 	return (

@@ -104,7 +104,7 @@ const General = ({ attributes, setAttributes }) => {
           <TextControl
             label={__("Tag", "section-collection")}
             className="mt10"
-            placeholder="Enter tag"
+            placeholder={ __( 'Enter tag', 'section-collection' ) }
             value={orbitTeam.tag}
             onChange={(v) =>
               setAttributes({ orbitTeam: updateData(orbitTeam, v, "tag") })
@@ -115,7 +115,7 @@ const General = ({ attributes, setAttributes }) => {
           <TextControl
             label={__("Title", "section-collection")}
             className="mt10"
-            placeholder="Enter title"
+            placeholder={ __( 'Enter title', 'section-collection' ) }
             value={orbitTeam.title}
             onChange={(v) =>
               setAttributes({ orbitTeam: updateData(orbitTeam, v, "title") })
@@ -126,7 +126,7 @@ const General = ({ attributes, setAttributes }) => {
           <TextControl
             label={__("Sub Title", "section-collection")}
             className="mt10"
-            placeholder="Enter sub title"
+            placeholder={ __( 'Enter sub title', 'section-collection' ) }
             value={orbitTeam.subTitle}
             onChange={(v) =>
               setAttributes({ orbitTeam: updateData(orbitTeam, v, "subTitle") })
@@ -144,7 +144,7 @@ const General = ({ attributes, setAttributes }) => {
             <TextControl
               label={__("Mark", "section-collection")}
               className="mt10"
-              placeholder="Enter mark"
+              placeholder={ __( 'Enter mark', 'section-collection' ) }
               value={orbitTeam.brankMark}
               onChange={(v) =>
                 setAttributes({
@@ -155,7 +155,7 @@ const General = ({ attributes, setAttributes }) => {
             <TextControl
               label={__("Title", "section-collection")}
               className="mt10"
-              placeholder="Enter title"
+              placeholder={ __( 'Enter title', 'section-collection' ) }
               value={orbitTeam.brankTitle}
               onChange={(v) =>
                 setAttributes({
@@ -166,7 +166,7 @@ const General = ({ attributes, setAttributes }) => {
             <TextControl
               label={__("Est.", "section-collection")}
               className="mt10"
-              placeholder="Enter est"
+              placeholder={ __( 'Enter est', 'section-collection' ) }
               value={orbitTeam.brankEst}
               onChange={(v) =>
                 setAttributes({

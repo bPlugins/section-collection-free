@@ -213,7 +213,7 @@ export default function save( { attributes: raw } ) {
 								style={ i === 0 ? { background: accentColor } : {} }
 								data-index={ i }
 								data-accent={ accentColor }
-								role="tab"
+								role="tab"
 								aria-label={ `Go to testimonial ${ i + 1 }` }
 							/>
 						) ) }

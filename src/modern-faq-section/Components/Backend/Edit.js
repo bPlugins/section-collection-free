@@ -5,6 +5,7 @@ import Style from "../Common/Style";
 import{ Suspense, lazy } from "react";
 import TagBuilder from "./tagBuilder/TagBuilder";
 import { __ } from "@wordpress/i18n";
+import { getEditorDevice } from '../../../utils/editorDevice';
 const ModernFAQSection = lazy(() => import("../Common/ModernFAQSection"));
 
 
@@ -27,8 +28,7 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

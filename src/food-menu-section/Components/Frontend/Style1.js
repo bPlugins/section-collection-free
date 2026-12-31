@@ -8,6 +8,7 @@ import MenuItemCard from '../Common/MenuItemCard';
 import BottomCta from '../Common/BottomCta';
 import DietaryLegend from '../Common/DietaryLegend';
 import { deriveCategories } from '../../utils/functions';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style1 = ( { attributes } ) => {
 	const {
@@ -18,7 +19,7 @@ const Style1 = ( { attributes } ) => {
 		accentColor,
 	} = attributes;
 
-	const accent        = accentColor?.color || '#f59e0b';
+	const accent        = cssColor( accentColor?.color ) || '#f59e0b';
 	const headerAlign   = content?.headerAlign || 'center';
 	const showFilter    = elements?.isCategoryFilter !== false;
 	const showLegend    = elements?.isDietaryLegend;

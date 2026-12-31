@@ -1,3 +1,4 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor, clean } from "../../../../utils/RichTextLite";
 
 // 2.0.15: a button without a link was a link to "#" — it is now a plain label; text is cleaned before it is shown.
@@ -57,7 +58,7 @@ const CallToActionsTwo = ({ attributes, setAttributes}) => {
                                 value={cta.description}
                                 onChange={(v) => setAttributes({ callToActions: updateData(callToActions, v, index, "description") })}
                                 allowedFormats={['core/bold', 'core/italic', 'core/link', 'core/text-color']}
-                                placeholder="Enter Your description"
+                                placeholder={ i18n.__( 'Enter Your description', 'section-collection' ) }
                               />
     
                               {/* button */}
@@ -68,7 +69,7 @@ const CallToActionsTwo = ({ attributes, setAttributes}) => {
                                   tagName="span"
                                   value={cta?.buttonName}
                                   onChange={(v) =>setAttributes({callToActions: updateData(callToActions, v, index, "buttonName"),})}
-                                  placeholder="Enter Button Text"
+                                  placeholder={ i18n.__( 'Enter Button Text', 'section-collection' ) }
                                 />
                               </CtaLink>
                             </>

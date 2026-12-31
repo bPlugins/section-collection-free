@@ -52,6 +52,19 @@ export const safeHref = ( url, fallback = '#' ) => {
 	return ALLOWED_SCHEMES.includes( scheme[ 1 ].toLowerCase() ) ? trimmed : fallback;
 };
 
+// Tags a "heading tag" or "section tag" setting may use. The settings offer some of these; none can
+// run a script or change the page's styles (`script`, `style`, … can).
+const SAFE_TAGS = [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span', 'section', 'article', 'aside', 'header', 'footer', 'main', 'nav' ];
+
+/**
+ * A tag name saved in a block setting, checked before it is used as an element.
+ *
+ * @param {string} tag      Saved tag name.
+ * @param {string} fallback Used when it is empty or not in the list.
+ * @return {string} A tag name that is safe to render.
+ */
+export const safeTag = ( tag, fallback = 'div' ) => ( SAFE_TAGS.includes( tag ) ? tag : fallback );
+
 // ─── Icon markup ──────────────────────────────────────────────────────────
 // Icons come from the bpl-tools icon picker (inline <svg>) or, for a few older
 // blocks, a small snippet of HTML. The allowlists below cover everything those
@@ -149,5 +162,109 @@ export const safeIcon = ( html ) => {
 		}
 	}
 
+	return root.innerHTML;
+};
+
+// ─── Text markup ──────────────────────────────────────────────────────────
+// Texts written in the editor can hold every format WordPress offers (inline images,
+// highlights, language, footnotes …) and older posts may hold simple HTML, so this list is
+// wider than clean() in RichTextLite.js. SVG, MathML and anything not listed is left out.
+
+const ALLOWED_TEXT_TAGS = new Set( [
+	'a', 'abbr', 'b', 'bdi', 'bdo', 'big', 'blockquote', 'br', 'cite', 'code', 'del', 'dfn', 'div', 'em',
+	'figcaption', 'figure', 'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img', 'ins', 'kbd', 'li',
+	'mark', 'ol', 'p', 'picture', 'pre', 'q', 's', 'samp', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'time',
+	'tt', 'u', 'ul', 'var', 'wbr',
+] );
+const ALLOWED_TEXT_ATTRS = new Set( [
+	'href', 'target', 'rel', 'class', 'id', 'style', 'title', 'lang', 'dir', 'role', 'align', 'color', 'face', 'size', 'cite', 'datetime', 'start', 'type', 'value',
+	'src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'download', 'hreflang',
+] );
+// Removed together with what is inside them; other unknown tags only lose the tag.
+const REMOVED_WITH_CONTENT = new Set( [ 'script', 'style', 'template', 'noscript', 'iframe', 'object', 'embed', 'textarea', 'title', 'xmp', 'noembed', 'noframes', 'plaintext', 'select' ] );
+const XHTML = 'http://www.w3.org/1999/xhtml';
+
+/**
+ * Clean text markup before it is passed to dangerouslySetInnerHTML: formatting, links and
+ * pictures stay as they were saved, everything that can run a script is removed.
+ *
+ * @param {string} html Saved text.
+ * @return {string} Markup that is safe to inject.
+ */
+export const cleanHtml = ( html ) => {
+	if ( null === html || undefined === html ) return '';
+	const raw = String( html );
+	if ( ! /[<&]/.test( raw ) ) return raw;
+	if ( 'undefined' === typeof window || ! window.DOMParser ) return '';
+
+	const root = new window.DOMParser().parseFromString( raw, 'text/html' ).body;
+	for ( const node of Array.from( root.querySelectorAll( '*' ) ) ) {
+		const tag = node.tagName.toLowerCase();
+		if ( XHTML !== node.namespaceURI || REMOVED_WITH_CONTENT.has( tag ) ) {
+			node.remove();
+			continue;
+		}
+		if ( ! ALLOWED_TEXT_TAGS.has( tag ) ) {
+			node.replaceWith( ...node.childNodes );
+			continue;
+		}
+		for ( const attr of Array.from( node.attributes ) ) {
+			const name = attr.name.toLowerCase();
+			const isData = /^(data|aria)-(?!wp-)[a-z0-9_.-]+$/.test( name );
+			const isUrl = 'href' === name || 'cite' === name;
+			if (
+				( ! isData && ! ALLOWED_TEXT_ATTRS.has( name ) ) ||
+				( isUrl && '' !== attr.value.trim() && '#' === safeHref( attr.value ) && '#' !== attr.value.trim() ) ||
+				( 'style' === name && UNSAFE_STYLE.test( attr.value ) )
+			) {
+				node.removeAttribute( attr.name );
+			}
+		}
+	}
+	return root.innerHTML;
+};
+
+// Removed from inner blocks that this plugin did not print itself.
+const REMOVED_INNER = 'script,style,template,noscript,math,object,embed,applet,base,meta,link,xmp,noembed,noframes,plaintext,frame,frameset,portal';
+
+/**
+ * Inner blocks of a section, as shown on the page.
+ *
+ * WordPress has already checked the inner blocks that render.php prints into `data-content`, and
+ * render.php marks its wrapper with an empty <bpsc-inner> element.
+ * WordPress removes unknown elements from what a contributor saves, so a wrapper without that mark was written by
+ * hand (or comes from a page cached before 2.1.4): everything that can run a script is removed there.
+ *
+ * @param {HTMLElement} el Wrapper of the section, before React renders into it.
+ * @return {string} Markup that is safe to inject.
+ */
+export const innerContentOf = ( el ) => {
+	const html = String( JSON.parse( el.dataset.content ) ?? '' );
+	if ( Array.from( el.children ).some( ( c ) => 'BPSC-INNER' === c.tagName ) ) {
+		return html;
+	}
+
+	const root = new window.DOMParser().parseFromString( html, 'text/html' ).body;
+	root.querySelectorAll( REMOVED_INNER ).forEach( ( node ) => node.remove() );
+	root.querySelectorAll( 'svg' ).forEach( ( node ) => {
+		const box = root.ownerDocument.createElement( 'span' );
+		box.innerHTML = safeIcon( node.outerHTML );
+		node.replaceWith( ...box.childNodes );
+	} );
+	root.querySelectorAll( '*' ).forEach( ( node ) => {
+		for ( const attr of Array.from( node.attributes ) ) {
+			const name = attr.name.toLowerCase();
+			const value = attr.value.trim();
+			const isUrl = [ 'href', 'src', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'xlink:href' ].includes( name );
+			if (
+				name.startsWith( 'on' ) ||
+				'srcdoc' === name ||
+				( isUrl && '' !== value && '#' !== value && '#' === safeHref( value ) && ! ( 'IMG' === node.tagName && /^data:image\//i.test( value ) ) ) ||
+				( 'style' === name && UNSAFE_STYLE.test( value ) )
+			) {
+				node.removeAttribute( attr.name );
+			}
+		}
+	} );
 	return root.innerHTML;
 };

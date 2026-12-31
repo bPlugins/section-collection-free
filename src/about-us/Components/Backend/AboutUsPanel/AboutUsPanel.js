@@ -35,10 +35,10 @@ const AboutUsPanel = ({
     setActiveIndex && setActiveIndex(index);
   };
 
+  // Parsed in a separate document, so nothing in the text can load or run.
   const hasAnchorLink = (description) => {
-    const tempDiv = document.createElement("div");
-    tempDiv.innerHTML = description;
-    return tempDiv.querySelector("a") !== null;
+    const doc = new DOMParser().parseFromString(String(description), "text/html");
+    return doc.querySelector("a") !== null;
   };
 
   const updatedisOpenLinkInNewTab = { ...isOpenLinkInNewTab };
@@ -127,7 +127,7 @@ const AboutUsPanel = ({
 
       {hasLink && (
         <ToggleControl
-          label="Open Link in New Tab"
+          label={ __( 'Open Link in New Tab', 'section-collection' ) }
           checked={isOpenLinkInNewTab[items[index]?.id] || false}
           onChange={() => handleToggle(items[index]?.id)}
         />

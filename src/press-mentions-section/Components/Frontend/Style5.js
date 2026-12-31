@@ -8,6 +8,7 @@ import LogoDisplay from '../Common/LogoDisplay';
 import ArticleLink from '../Common/ArticleLink';
 import BottomCta from '../Common/BottomCta';
 import { quoteMarkIcon } from '../../utils/icons';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style5 = ( { attributes } ) => {
 	const {
@@ -17,7 +18,7 @@ const Style5 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showQuote   = elements?.isQuote !== false;
 	const showDate    = elements?.isDate;
@@ -43,7 +44,7 @@ const Style5 = ( { attributes } ) => {
 		);
 	}
 
-	const spotAccent = spotlightItem.accentColor || accent;
+	const spotAccent = cssColor( spotlightItem.accentColor ) || accent;
 
 	return (
 		<section className="bpsc-pm-section bpsc-pm-style-5">
@@ -119,7 +120,7 @@ const Style5 = ( { attributes } ) => {
 							>
 								<LogoDisplay
 									item={ item }
-									accentColor={ item.accentColor || accent }
+									accentColor={ cssColor( item.accentColor ) || accent }
 									isGrayscale={ isGray }
 									extraClass="bpsc-pm-s5-strip-logo"
 								/>

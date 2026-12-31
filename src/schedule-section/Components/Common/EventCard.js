@@ -1,11 +1,13 @@
+import { __ } from '@wordpress/i18n';
 import { formatClock, formatEventDate } from '../../utils/functions';
 import { clockIcon, pinIcon, videoIcon } from '../../utils/icons';
 import { safeHref, safeIcon } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const EventCard = ( { event, eventBox, button, isPast = false } ) => {
 	const date = formatEventDate( event?.datetime );
 	const isVirtual = event?.locationType === 'virtual';
-	const accent = event?.accentColor || '#4f46e5';
+	const accent = cssColor( event?.accentColor ) || '#4f46e5';
 
 	const inlineAccentStyle = {
 		'--bpscSsAccent': accent,
@@ -93,7 +95,7 @@ const EventCard = ( { event, eventBox, button, isPast = false } ) => {
 					<div className="bpscSsBadges">
 						{ showFeatured && (
 							<span className="bpscSsFeatured">
-								{ eventBox?.featuredBadgeText || 'FEATURED' }
+								{ eventBox?.featuredBadgeText || __( 'FEATURED', 'section-collection' ) }
 							</span>
 						) }
 						{ showCategory && (
@@ -112,7 +114,7 @@ const EventCard = ( { event, eventBox, button, isPast = false } ) => {
 					<div className="bpscSsListBadges">
 						{ showFeatured && (
 							<span className="bpscSsFeatured">
-								{ eventBox?.featuredBadgeText || 'FEATURED' }
+								{ eventBox?.featuredBadgeText || __( 'FEATURED', 'section-collection' ) }
 							</span>
 						) }
 						{ showCategory && (

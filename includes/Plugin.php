@@ -55,6 +55,12 @@ class BPSCPlugin{
 		if ( ! empty( $metadata['file'] ) && 0 === strpos( wp_normalize_path( $metadata['file'] ), wp_normalize_path( BPSC_DIR_PATH ) ) ) {
 			$metadata['version'] = BPSC_VERSION;
 
+			// Before WordPress 6.5 the shared handle in build/index.asset.php is not read, so the editor
+			// bundle was loaded again for every block. Name the handle enqueueAssets() uses instead.
+			if ( isset( $metadata['editorScript'] ) && [ 'file:../index.js' ] === (array) $metadata['editorScript'] && ! is_wp_version_compatible( '6.5' ) ) {
+				$metadata['editorScript'] = 'bpsc-script';
+			}
+
 			// Default and example pictures ship in assets/ and are written in block.json as
 			// "bpsc-asset:<path>" (see src/utils/assets.js); turn them into real URLs.
 			foreach ( [ 'attributes', 'example' ] as $key ) {
@@ -132,7 +138,7 @@ class BPSCPlugin{
 		}
 		wp_add_inline_script(
 			'wp-blocks',
-			'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
+			'window.bpscWc = ' . wp_json_encode( $woo ) . ';window.bpscDisabledBlocks = ' . wp_json_encode( $disabled ) . ';window.bpscAdminUrl = ' . wp_json_encode( esc_url_raw( admin_url() ) ) . ';window.bpscAssetsUrl = ' . wp_json_encode( esc_url_raw( BPSC_DIR_URL . 'assets/' ) ) . ';window.bpscIpbSite = ' . wp_json_encode( [ 'banner' => $site_info, 'headerSelector' => BPSCSiteBanner::default_selector(), 'titleSelector' => BPSCSiteBanner::default_title_selector(), 'canSet' => current_user_can( 'edit_theme_options' ) ] ) . ';',
 			'after'
 		);
 	}

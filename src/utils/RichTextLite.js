@@ -6,6 +6,10 @@
 const ALLOWED_TAGS = new Set( [ 'b', 'strong', 'i', 'em', 'u', 's', 'del', 'mark', 'span', 'a', 'br', 'sub', 'sup', 'code', 'small', 'kbd' ] );
 const ALLOWED_ATTRS = new Set( [ 'class', 'style', 'href', 'target', 'rel', 'title' ] );
 
+// Browsers ignore spaces, tabs and other control characters inside "javascript:", so drop them before the check.
+// eslint-disable-next-line no-control-regex
+const isScriptUrl = ( url ) => /^(javascript|data|vbscript):/i.test( String( url ).replace( /[\u0000-\u0020\u007f-\u009f]/g, '' ) );
+
 export const clean = ( html ) => {
 	if ( ! html ) return '';
 	if ( 'undefined' === typeof window || ! window.DOMParser ) return '';
@@ -18,7 +22,7 @@ export const clean = ( html ) => {
 		}
 		[ ...node.attributes ].forEach( ( a ) => {
 			const name = a.name.toLowerCase();
-			if ( ! ALLOWED_ATTRS.has( name ) || ( name === 'href' && /^\s*(javascript|data|vbscript):/i.test( a.value ) ) || ( name === 'style' && /url\(|expression/i.test( a.value ) ) ) {
+			if ( ! ALLOWED_ATTRS.has( name ) || ( name === 'href' && isScriptUrl( a.value ) ) || ( name === 'style' && /url\(|expression/i.test( a.value ) ) ) {
 				node.removeAttribute( a.name );
 			}
 		} );

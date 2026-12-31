@@ -8,6 +8,7 @@ import {
   SelectControl,
   TextareaControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 // import { purposeTypeOptions } from '../../../../utils/options';
 // import { updateData } from '../../../../utils/functions';
 import {
@@ -24,7 +25,6 @@ import {
   __experimentalNumberControl as NumberControl,
   __experimentalUnitControl as UnitControl,
   __experimentalBoxControl as BoxC,
-  __experimentalBorderControl as BorderControl,
 } from "@wordpress/components";
 import {
   emUnit,
@@ -77,7 +77,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <PanelRow>
-          <Label className="mt0">Select A Theme</Label>
+          <Label className="mt0">{ __( 'Select A Theme', 'section-collection' ) }</Label>
           <SelectControl
             label={__("Select A Theme", "section-collection")}
             hideLabelFromVision
@@ -102,7 +102,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Section Header</p>
+          <p className="mt10">{ __( 'Section Header', 'section-collection' ) }</p>
         </Flex>
 
         {sectionHeader.status && (
@@ -121,7 +121,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   })
                 }
               />
-              <p className="mt10">Badge</p>
+              <p className="mt10">{ __( 'Badge', 'section-collection' ) }</p>
             </Flex>
 
             {badge.status && (
@@ -461,7 +461,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   })
                 }
               />
-              <p className="mt10">Animation Stop On Hover</p>
+              <p className="mt10">{ __( 'Animation Stop On Hover', 'section-collection' ) }</p>
             </Flex>
             <NumberControl
               label={__("Animation Delay", "section-collection")}
@@ -483,13 +483,13 @@ const General = ({ attributes, setAttributes, device }) => {
                   })
                 }
               />
-              <p className="mt10">Show Tags On Bottom</p>
+              <p className="mt10">{ __( 'Show Tags On Bottom', 'section-collection' ) }</p>
             </Flex>
             <BButtonGroup
               options={[
-                { label: "Left", value: "left" },
-                { label: "Center", value: "center" },
-                { label: "Right", value: "right" },
+                { label: __( 'Left', 'section-collection' ), value: "left" },
+                { label: __( 'Center', 'section-collection' ), value: "center" },
+                { label: __( 'Right', 'section-collection' ), value: "right" },
               ]}
               value={tagsAlignment}
               onChange={(value) => {
@@ -497,7 +497,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   options: updateData(options, value, "tagsAlignment"),
                 });
               }}
-              label="Tags Alignment"
+              label={ __( 'Tags Alignment', 'section-collection' ) }
             />
           </>
         )}
@@ -520,9 +520,9 @@ const General = ({ attributes, setAttributes, device }) => {
                     })
                   }
                 />
-                <p className="mt10">Simulate Touch</p>
+                <p className="mt10">{ __( 'Simulate Touch', 'section-collection' ) }</p>
               </Flex>
-              <p>Simulate Touch only work on Frontend</p>
+              <p>{ __( 'Simulate Touch only work on Frontend', 'section-collection' ) }</p>
 
               <NumberControl
                 label={__("Sliding Delay (ms)", "section-collection")}
@@ -549,7 +549,7 @@ const General = ({ attributes, setAttributes, device }) => {
                 })
               }
             />
-            <p className="mt10">Glow Effect</p>
+            <p className="mt10">{ __( 'Glow Effect', 'section-collection' ) }</p>
           </Flex>
         )}
 
@@ -565,7 +565,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   })
                 }
               />
-              <p className="mt10">Show Navigation Button</p>
+              <p className="mt10">{ __( 'Show Navigation Button', 'section-collection' ) }</p>
             </Flex>
             <Flex justify="start" align="center" gap={2}>
               <FormToggle
@@ -580,7 +580,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   })
                 }
               />
-              <p className="mt10">Slides Control With Keyborad</p>
+              <p className="mt10">{ __( 'Slides Control With Keyboard', 'section-collection' ) }</p>
             </Flex>
           </>
         )}
@@ -594,7 +594,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Links Open In New Tab</p>
+          <p className="mt10">{ __( 'Links Open In New Tab', 'section-collection' ) }</p>
         </Flex>
         {(selectedTheme === "theme1" || selectedTheme === "theme2") && (
           <Flex justify="start" align="center" gap={2}>
@@ -606,7 +606,7 @@ const General = ({ attributes, setAttributes, device }) => {
                 })
               }
             />
-            <p className="mt10">Fog Effect</p>
+            <p className="mt10">{ __( 'Fog Effect', 'section-collection' ) }</p>
           </Flex>
         )}
       </PanelBody>

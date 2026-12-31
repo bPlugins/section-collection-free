@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 class BPSC_FS_Lite
 {
     protected const FS_VERSION = '2.12.0';
+    // Existing data: the opt-in answers of every plugin that uses this SDK are stored in this one option,
+    // each under its own slug. Renaming it would lose the answer people already gave.
     protected const ACCOUNTS_KEY = 'fs_lite_accounts';
     // wordpress.org: prefixed option name. Older copies used the unprefixed 'unique_id'; it is still
     // read (never deleted) so a site keeps the same anonymous id.

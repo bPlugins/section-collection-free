@@ -24,36 +24,36 @@ export const resetTitle = { top: 24, right: 0, bottom: 12, left: 0 };
 export const resetdec = { top: 0, right: 0, bottom: 16, left: 0 };
 
 export const themeOptions = [
-	{ label: "Theme One", value: "theme-1" },
-	{ label: "Theme Two", value: "theme-2" },
-	{ label: "Theme Three", value: "theme-3" },
-	{ label: "Theme Four", value: "theme-4" },
+	{ label: __( 'Theme One', 'section-collection' ), value: "theme-1" },
+	{ label: __( 'Theme Two', 'section-collection' ), value: "theme-2" },
+	{ label: __( 'Theme Three', 'section-collection' ), value: "theme-3" },
+	{ label: __( 'Theme Four', 'section-collection' ), value: "theme-4" },
 ];
 
 export const themePreview = [
 	{
-		label: "Theme One",
+		label: __( 'Theme One', 'section-collection' ),
 		value: "theme-1",
 		img: assetUrl( 'images/defaults/1-min.webp' ),
 		height: "auto",
 		width: "160px",
 	},
 	{
-		label: "Theme Two",
+		label: __( 'Theme Two', 'section-collection' ),
 		value: "theme-2",
 		img: assetUrl( 'images/defaults/2-min.webp' ),
 		height: "auto",
 		width: "160px",
 	},
 	{
-		label: "Theme Three",
+		label: __( 'Theme Three', 'section-collection' ),
 		value: "theme-3",
 		img: assetUrl( 'images/defaults/3-min.webp' ),
 		height: "auto",
 		width: "160px",
 	},
 	{
-		label: "Theme Four",
+		label: __( 'Theme Four', 'section-collection' ),
 		value: "theme-4",
 		img: assetUrl( 'images/defaults/4-min.webp' ),
 		height: "auto",

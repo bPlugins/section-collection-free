@@ -1,11 +1,12 @@
 // Style 1 — Classic 4-Column
 // Brand block (logo, tagline, social) on the left, link columns on the right,
 // full-width bottom bar with copyright + legal links.
+import { safeTag } from '../../../utils/security';
 import { FooterBrand, FooterColumns, FooterSocialRow, FooterBottomBar, FooterBackToTop } from '../Common/FooterParts';
 
 const Style1 = ( { attributes, isEditor } ) => {
 	const { sectionTag, ariaLabel, content, elements, columns, social, legalLinks, backToTop } = attributes;
-	const SectionTag = sectionTag || 'footer';
+	const SectionTag = safeTag( sectionTag, 'footer' );
 
 	return (
 		<SectionTag className="bpsc-footer-section bpsc-footer-style-1" aria-label={ ariaLabel || undefined }>

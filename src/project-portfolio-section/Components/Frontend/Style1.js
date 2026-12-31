@@ -9,6 +9,7 @@ import SectionHeader from '../Common/SectionHeader';
 import ProjectCard from '../Common/ProjectCard';
 import CategoryFilterPills from '../Common/CategoryFilterPills';
 import BottomCta from '../Common/BottomCta';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style1 = ( { attributes } ) => {
 	const {
@@ -20,7 +21,7 @@ const Style1 = ( { attributes } ) => {
 		content,
 	} = attributes;
 
-	const accent      = accentColor?.color || '#6366f1';
+	const accent      = cssColor( accentColor?.color ) || '#6366f1';
 	const headerAlign = content?.headerAlign || 'center';
 	const showFilter  = elements?.isCategoryFilter !== false && filter?.enabled !== false;
 

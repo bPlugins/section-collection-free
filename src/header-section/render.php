@@ -240,7 +240,7 @@ $bpsc_h_nav_label = ! empty( $attributes['navAriaLabel'] ) ? (string) $attribute
 <div
 	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
 	id="<?php echo esc_attr( $bpsc_h_id ); ?>"
-	data-attributes="<?php echo esc_attr( wp_json_encode( $bpsc_h_attributes ) ); ?>"
+	data-attributes="<?php echo esc_attr( bpsc_data_json( $bpsc_h_attributes ) ); ?>"
 >
 	<?php if ( ! empty( $bpsc_h_elements['isMenu'] ) && $bpsc_h_noscript_items ) : ?>
 		<noscript>

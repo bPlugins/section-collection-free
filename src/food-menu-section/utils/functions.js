@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
 
 /**
@@ -83,15 +84,15 @@ export const dietaryFullLabel = {
  * All available dietary badge options.
  */
 export const dietaryOptions = [
-	{ value: 'V', label: 'V - Vegetarian' },
-	{ value: 'VG', label: 'VG - Vegan' },
-	{ value: 'GF', label: 'GF - Gluten-Free' },
-	{ value: 'DF', label: 'DF - Dairy-Free' },
-	{ value: 'NF', label: 'NF - Nut-Free' },
-	{ value: 'SF', label: 'SF - Soy-Free' },
-	{ value: 'H', label: 'H - Halal' },
-	{ value: 'K', label: 'K - Kosher' },
-	{ value: 'SP', label: 'SP - Spicy' },
+	{ value: 'V', label: __( 'V - Vegetarian', 'section-collection' ) },
+	{ value: 'VG', label: __( 'VG - Vegan', 'section-collection' ) },
+	{ value: 'GF', label: __( 'GF - Gluten-Free', 'section-collection' ) },
+	{ value: 'DF', label: __( 'DF - Dairy-Free', 'section-collection' ) },
+	{ value: 'NF', label: __( 'NF - Nut-Free', 'section-collection' ) },
+	{ value: 'SF', label: __( 'SF - Soy-Free', 'section-collection' ) },
+	{ value: 'H', label: __( 'H - Halal', 'section-collection' ) },
+	{ value: 'K', label: __( 'K - Kosher', 'section-collection' ) },
+	{ value: 'SP', label: __( 'SP - Spicy', 'section-collection' ) },
 ];
 
 /**

@@ -1,3 +1,4 @@
+import i18n from '../../../../utils/editorText';
 import RichText, { inEditor } from "./RichTextLite";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { safeHref, safeIcon } from '../../../../utils/security';
@@ -17,7 +18,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
               {/* Title */}
               <div className={`card-section ${featuresColumn[device] === 1 ? "card-section-oneCol" : ""}`}>
                 {isEditor ? (
-                  <RichText className="card-h2" tagName="h2" value={singleData?.name} placeholder="Enter Your Title "
+                  <RichText className="card-h2" tagName="h2" value={singleData?.name} placeholder={ i18n.__( 'Enter Your Title ', 'section-collection' ) }
                     onChange={(val) => setAttributes({ MinimalPriceCardData: updateData( MinimalPriceCardData, val, idx,"name")})}
                     allowedFormats={[ "core/bold",  "core/italic",  "core/link", "core/text-color",]}
                   />
@@ -28,26 +29,26 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                 <div className="price">
                   {isEditor ? (
                     <>
-                      <span className="amount" dangerouslySetInnerHTML={{ __html: singleData?.currencyTwo}}
+                      <span className="amount" dangerouslySetInnerHTML={{ __html: safeIcon( singleData?.currencyTwo )}}
                       />
-                      <RichText className="amount" tagName="span" value={singleData?.price} placeholder="Price "
+                      <RichText className="amount" tagName="span" value={singleData?.price} placeholder={ i18n.__( 'Price ', 'section-collection' ) }
                         onChange={(val) => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, idx, "price") })}
                         allowedFormats={["core/bold", "core/italic", "core/link", "core/text-color",]}
                       />
-                      <RichText className="period" tagName="span" value={singleData?.period} placeholder="Period " onChange={(val) => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, idx, "period"), })}
+                      <RichText className="period" tagName="span" value={singleData?.period} placeholder={ i18n.__( 'Period ', 'section-collection' ) } onChange={(val) => setAttributes({ MinimalPriceCardData: updateData(MinimalPriceCardData, val, idx, "period"), })}
                         allowedFormats={["core/bold", "core/italic", "core/link", "core/text-color"]}
                       />
                     </>
                   ) : (
                     <>
-                      <span className="amount" dangerouslySetInnerHTML={{ __html: singleData?.currencyTwo}} />
+                      <span className="amount" dangerouslySetInnerHTML={{ __html: safeIcon( singleData?.currencyTwo )}} />
                       <RichText.Content tagName="span" className="amount" value={singleData?.price} />
                       <RichText.Content tagName="span" className="period" value={singleData?.period} />
                     </>
                   )}
                 </div>
                 {isEditor ? (
-                  <RichText className="description" tagName="p" value={singleData?.description} placeholder="Enter Your description "
+                  <RichText className="description" tagName="p" value={singleData?.description} placeholder={ i18n.__( 'Enter Your description ', 'section-collection' ) }
                     onChange={(val) => setAttributes({  MinimalPriceCardData: updateData( MinimalPriceCardData, val, idx,"description" )})}
                     allowedFormats={[ "core/bold",  "core/italic", "core/link", "core/text-color"]}
                   />
@@ -68,7 +69,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                           <>
                             <span className={`checkmark icon-${index}`} dangerouslySetInnerHTML={{  __html: safeIcon( feature?.icon )}}
                             />
-                            <RichText  className="fea-item" tagName="span" value={feature?.title}  placeholder="Enter Your feature " onChange={(val) => setAttributes({  MinimalPriceCardData: updateData(  MinimalPriceCardData, val, idx, "features", index, "title"), })} allowedFormats={[ "core/bold", "core/italic", "core/link", "core/text-color",]}
+                            <RichText  className="fea-item" tagName="span" value={feature?.title}  placeholder={ i18n.__( 'Enter Your feature ', 'section-collection' ) } onChange={(val) => setAttributes({  MinimalPriceCardData: updateData(  MinimalPriceCardData, val, idx, "features", index, "title"), })} allowedFormats={[ "core/bold", "core/italic", "core/link", "core/text-color",]}
                             />
                           </>
                         ) : (
@@ -113,7 +114,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                       className="get-started"
                       tagName="div"
                       value={singleData.buttonText}
-                      placeholder="Enter Button Name "
+                      placeholder={ i18n.__( 'Enter Button Name ', 'section-collection' ) }
                       onChange={(val) =>
                         setAttributes({
                           MinimalPriceCardData: updateData(
@@ -168,7 +169,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                     className="footer-h3"
                     tagName="h3"
                     value={footerData?.title}
-                    placeholder="Enter Your text"
+                    placeholder={ i18n.__( 'Enter Your text', 'section-collection' ) }
                     onChange={(newtext) => {
                       setAttributes({
                         footerData: { ...footerData, title: newtext },
@@ -185,7 +186,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                     className="footer-p"
                     tagName="p"
                     value={footerData?.des}
-                    placeholder="Enter Your Header Title "
+                    placeholder={ i18n.__( 'Enter Your Header Title ', 'section-collection' ) }
                     onChange={(newtext) => {
                       setAttributes({
                         footerData: { ...footerData, des: newtext },
@@ -233,7 +234,7 @@ const HorizontalPricingTable = ({ attributes, setAttributes, device }) => {
                       className="footer-icon-text"
                       tagName="p"
                       value={footerData?.buttonName}
-                      placeholder="Enter Button Name"
+                      placeholder={ i18n.__( 'Enter Button Name', 'section-collection' ) }
                       onChange={(newtext) => {
                         setAttributes({
                           footerData: { ...footerData, buttonName: newtext },

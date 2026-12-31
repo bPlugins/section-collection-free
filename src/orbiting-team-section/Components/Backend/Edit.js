@@ -5,6 +5,7 @@ import Style from "../Common/Style";
 import GalaxyTeam from "../Frontend/Cards";
 import RichTextComponent from "../../utils/RichText";
 import { withSelect } from "@wordpress/data";
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device } = props;
@@ -25,9 +26,7 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

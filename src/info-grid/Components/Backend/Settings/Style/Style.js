@@ -3,8 +3,8 @@ import {
   PanelBody,
   PanelRow,
   __experimentalUnitControl as UnitControl,
-  BorderControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import {
   Background,
   BoxControl,
@@ -32,7 +32,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <PanelRow>
-          <Label className="mt10">Padding</Label>
+          <Label className="mt10">{ __( 'Padding', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
         <BoxControl
@@ -96,7 +96,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <PanelRow>
-          <Label className="mt10">Padding</Label>
+          <Label className="mt10">{ __( 'Padding', 'section-collection' ) }</Label>
         </PanelRow>
 
         <BoxControl

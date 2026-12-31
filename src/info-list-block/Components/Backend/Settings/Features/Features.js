@@ -30,7 +30,7 @@ const Features = ({ attributes, setAttributes, arrKey, index }) => {
           <TextControl 
             value={features[index]?.title.replace(/<[^>]*>/g, '')}
             label={__("Title", "section-collection")}
-            placeholder="Enter Your Title"
+            placeholder={ __( 'Enter Your Title', 'section-collection' ) }
             onChange={val => setAttributes({ features: updateData(features, val, index, 'title') })}
           />
           <Spacer />
@@ -39,7 +39,7 @@ const Features = ({ attributes, setAttributes, arrKey, index }) => {
             label={__("Description", "section-collection")}
             value={features[index]?.description.replace(/<[^>]*>/g, '')}
             onChange={dec => setAttributes({ features: updateData(features, dec, index, 'description') })}
-            placeholder="Enter Your Description"
+            placeholder={ __( 'Enter Your Description', 'section-collection' ) }
           />
 
           {
@@ -51,7 +51,7 @@ const Features = ({ attributes, setAttributes, arrKey, index }) => {
                   label={__("Title URL", "section-collection")}
                   value={features[index]?.link || '#'}
                   onChange={url => setAttributes({ features: updateData(features, url, index, 'link') })}
-                  placeholder="Enter URL"
+                  placeholder={ __( 'Enter URL', 'section-collection' ) }
                 />
                 <Spacer />
 

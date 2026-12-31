@@ -1,4 +1,5 @@
 import { safeHref, safeIcon } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 // 2.0.15: the button was always printed and linked to "#" when no link was set — it now shows only with a title and
 // a real link; the icon is hidden from screen readers (the title says it).
@@ -12,7 +13,7 @@ const ServiceCard = ({ attributes }) => {
         const url = String( card?.button?.url || "" ).trim();
         const showBtn = card?.button?.title && url && url !== "#";
         return (
-          <div className="card__bx" key={index} style={{ "--clr": card.themeColor }}>
+          <div className="card__bx" key={index} style={{ "--clr": cssColor( card.themeColor ) }}>
             <div className="shadow__div">
               <div className="card__data">
                 {card?.icon && (

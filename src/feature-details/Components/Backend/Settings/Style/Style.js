@@ -31,7 +31,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <PanelRow>
-          <Label>Padding</Label>
+          <Label>{ __( 'Padding', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
 
@@ -43,7 +43,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <PanelRow>
-          <Label>Margin</Label>
+          <Label>{ __( 'Margin', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
 
@@ -69,7 +69,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         initialOpen={false}
       >
         <PanelRow>
-          <Label>Width</Label> <Device />{" "}
+          <Label>{ __( 'Width', 'section-collection' ) }</Label> <Device />{" "}
         </PanelRow>
 
         <UnitControl
@@ -90,7 +90,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <PanelRow>
-          <Label>Padding</Label>
+          <Label>{ __( 'Padding', 'section-collection' ) }</Label>
           <Device />
         </PanelRow>
 
@@ -106,7 +106,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         {/* <BoxControl className="mt10" label="Radius" values={styles?.content?.radius}  onChange={v=>setAttributes({styles:updateData(styles,v,"content","radius")})}  /> */}
 
         <PanelRow>
-          <Label>Image Height</Label> <Device />
+          <Label>{ __( 'Image Height', 'section-collection' ) }</Label> <Device />
         </PanelRow>
         <UnitControl
           style={{ marginTop: "10px" }}
@@ -126,7 +126,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <ColorControl
-          label="Title Color "
+          label={ __( 'Title Color', 'section-collection' ) }
           value={styles?.content?.title?.color}
           onChange={(v) =>
             setAttributes({
@@ -135,7 +135,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <Typography
-          label="Title Typography "
+          label={ __( 'Title Typography', 'section-collection' ) }
           value={styles?.content?.title?.typo}
           onChange={(v) =>
             setAttributes({
@@ -144,7 +144,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <ColorControl
-          label="Description Color "
+          label={ __( 'Description Color', 'section-collection' ) }
           value={styles?.content?.description?.color}
           onChange={(v) =>
             setAttributes({
@@ -153,7 +153,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <Typography
-          label="Description Typography "
+          label={ __( 'Description Typography', 'section-collection' ) }
           value={styles?.content?.description?.typo}
           onChange={(v) =>
             setAttributes({
@@ -163,7 +163,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <ColorControl
-          label="Button Color "
+          label={ __( 'Button Color', 'section-collection' ) }
           value={styles?.content?.button?.color}
           onChange={(v) =>
             setAttributes({
@@ -173,7 +173,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <ColorControl
-          label="Button Background "
+          label={ __( 'Button Background', 'section-collection' ) }
           value={styles?.content?.button?.bg}
           onChange={(v) =>
             setAttributes({
@@ -183,7 +183,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         />
 
         <Typography
-          label="Button Typography "
+          label={ __( 'Button Typography', 'section-collection' ) }
           value={styles?.content?.button?.typo}
           onChange={(v) =>
             setAttributes({
@@ -192,7 +192,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }
         />
         <BoxControl
-          label="Button Radius "
+          label={ __( 'Button Radius', 'section-collection' ) }
           values={styles?.content?.button?.radius}
           onChange={(v) =>
             setAttributes({

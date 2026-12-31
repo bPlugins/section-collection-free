@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { updateData } from "../../utils/functions";
 import { __ } from "@wordpress/i18n";
-import { safeHref } from '../../../utils/security';
+import { safeHref, cleanHtml } from '../../../utils/security';
 
 // RichTextComponent is passed in by the editor only: importing @wordpress/block-editor here loaded the whole
 // block editor on the front end for visitors.
@@ -195,9 +195,9 @@ const RecommendationSection = ({
           </>
         ) : (
           <>
-            <h2 dangerouslySetInnerHTML={{ __html: sectionHeading?.title }} />
+            <h2 dangerouslySetInnerHTML={{ __html: cleanHtml( sectionHeading?.title ) }} />
             <p
-              dangerouslySetInnerHTML={{ __html: sectionHeading?.description }}
+              dangerouslySetInnerHTML={{ __html: cleanHtml( sectionHeading?.description ) }}
             />
           </>
         ))}

@@ -16,7 +16,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={true}
       >
         <Background
-          label="Scetion Backgound"
+          label={ __( 'Section Background', 'section-collection' ) }
           value={styles?.section?.bg}
           onChange={(value) =>
             setAttributes({
@@ -27,7 +27,7 @@ const Style = ({ attributes, setAttributes }) => {
         {sectionHeader?.status && (
           <>
             <ColorControl
-              label="Scetion Title Color"
+              label={ __( 'Section Title Color', 'section-collection' ) }
               value={styles?.section?.title?.color}
               onChange={(value) =>
                 setAttributes({
@@ -42,7 +42,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <Typography
-              label="Scetion Title Typo"
+              label={ __( 'Section Title Typo', 'section-collection' ) }
               value={styles?.section?.title?.typo}
               onChange={(value) =>
                 setAttributes({
@@ -51,7 +51,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <ColorControl
-              label="Scetion Description Color"
+              label={ __( 'Section Description Color', 'section-collection' ) }
               value={styles?.section?.description?.color}
               onChange={(value) =>
                 setAttributes({
@@ -66,7 +66,7 @@ const Style = ({ attributes, setAttributes }) => {
               }
             />
             <Typography
-              label="Scetion Description Typo"
+              label={ __( 'Section Description Typo', 'section-collection' ) }
               value={styles?.section?.description?.typo}
               onChange={(value) =>
                 setAttributes({
@@ -89,7 +89,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={false}
       >
         <ColorsControl
-          label="Play Button Colors"
+          label={ __( 'Play Button Colors', 'section-collection' ) }
           value={styles?.videoCont?.playBtn}
           onChange={(value) =>
             setAttributes({
@@ -98,7 +98,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <ShadowControl
-          label="Shadow"
+          label={ __( 'Shadow', 'section-collection' ) }
           value={styles?.videoCont?.shadow?.normal}
           onChange={(value) =>
             setAttributes({
@@ -107,7 +107,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <ShadowControl
-          label="Hover Shadow"
+          label={ __( 'Hover Shadow', 'section-collection' ) }
           value={styles?.videoCont?.shadow?.hover}
           onChange={(value) =>
             setAttributes({
@@ -116,7 +116,7 @@ const Style = ({ attributes, setAttributes }) => {
           }
         />
         <ColorControl
-          label="Modal Backgound Color"
+          label={ __( 'Modal Background Color', 'section-collection' ) }
           value={styles?.videoCont?.modalBg}
           onChange={(value) =>
             setAttributes({

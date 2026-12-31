@@ -41,7 +41,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
             <TextControl
               value={cta?.title.replace(/<[^>]*>/g, '')}
               label={__("Title", "section-collection")}
-              placeholder="Enter Title"
+              placeholder={ __( 'Enter Title', 'section-collection' ) }
               onChange={val => setAttributes({ callToActions: updateData(callToActions, val, index, 'title') })}
             />
             <Spacer />
@@ -49,7 +49,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
             <TextControl
               value={cta?.description.replace(/<[^>]*>/g, '')}
               label={__("Description", "section-collection")}
-              placeholder="Enter Description"
+              placeholder={ __( 'Enter Description', 'section-collection' ) }
               onChange={val => setAttributes({ callToActions: updateData(callToActions, val, index, 'description') })}
             />
             <Spacer />
@@ -57,7 +57,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
               label={__("Button Name", "section-collection")}
               value={cta?.buttonName.replace(/<[^>]*>/g, '')}
               onChange={dec => setAttributes({ callToActions: updateData(callToActions, dec, index, 'buttonName') })}
-              placeholder="Enter Button Name"
+              placeholder={ __( 'Enter Button Name', 'section-collection' ) }
             />
             <Spacer />
 
@@ -86,7 +86,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
               label={__("Button URL", "section-collection")}
               value={cta?.buttonLink || '#'}
               onChange={url => setAttributes({ callToActions: updateData(callToActions, url, index, 'buttonLink') })}
-              placeholder="Enter URL"
+              placeholder={ __( 'Enter URL', 'section-collection' ) }
             />
             <Spacer />
 

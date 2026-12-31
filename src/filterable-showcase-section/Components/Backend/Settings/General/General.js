@@ -1,6 +1,5 @@
 import { __ } from "@wordpress/i18n";
 import {
-  BoxControl as Bcontrol,
   Flex,
   FormToggle,
   PanelBody,
@@ -9,6 +8,7 @@ import {
   __experimentalUnitControl as UnitControl,
     __experimentalInputControl as InputControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   Device,
@@ -44,7 +44,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Section Header</p>
+          <p className="mt10">{ __( 'Show Section Header', 'section-collection' ) }</p>
         </Flex>
         {sectionHeading?.status && (
           <>
@@ -76,7 +76,7 @@ const General = ({ attributes, setAttributes, device }) => {
           </>
         )}
         <Flex className="mt10 mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -88,7 +88,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -128,7 +128,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Card Min Height</Label>
+          <Label className="mt0">{ __( 'Card Min Height', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -146,7 +146,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Gird Columns</Label>
+          <Label className="mt0">{ __( 'Grid Columns', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <RangeControl

@@ -1,10 +1,10 @@
 import LeafletMap from '../Common/LeafletMap';
-import { safeHref, safeIcon } from '../../../utils/security';
+import { safeHref, safeIcon, safeTag } from '../../../utils/security';
 
 const MapSection = ( { attributes, blockId } ) => {
 	const { header, contacts, button, map, marker, layout, alignment } =
 		attributes;
-	const TitleTag = header?.titleTag || 'h2';
+	const TitleTag = safeTag( header?.titleTag, 'h2' );
 
 	return (
 		<div className="bpscMsSection" data-alignment={ alignment || 'left' }>

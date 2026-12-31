@@ -50,4 +50,4 @@ if ( 'hide' === ( $attributes['pastEventsMode'] ?? 'archive' ) && ! empty( $attr
 	);
 }
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id="<?php echo esc_attr( $id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"><?php bpsc_ssr_print( $bpsc_ssr_attrs, $bpsc_ssr_map ); ?></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id="<?php echo esc_attr( $id ); ?>" data-attributes="<?php echo esc_attr( bpsc_data_json( $attributes ) ); ?>"><?php bpsc_ssr_print( $bpsc_ssr_attrs, $bpsc_ssr_map ); ?></div>

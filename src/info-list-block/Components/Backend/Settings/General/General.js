@@ -46,7 +46,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
           >
             <InputControl
               label={__("Badge Text", "section-collection")}
-              placeholder="Enter Badge Text"
+              placeholder={ __( 'Enter Badge Text', 'section-collection' ) }
               value={heading?.subTitle?.text?.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ heading: { ...heading, subTitle: { ...heading.subTitle, text: newtext } } }) }}
             />
@@ -63,7 +63,7 @@ const General = ({ attributes, setAttributes, device = "desktop" }) => {
 
             <InputControl
               label={__("title", "section-collection")}
-              placeholder="Enter Your Title"
+              placeholder={ __( 'Enter Your Title', 'section-collection' ) }
               value={heading?.title?.text.replace(/<\/?[^>]+(>|$)/g, "")}
               onChange={(newtext) => { setAttributes({ heading: { ...heading, title: { ...heading.title, text: newtext } } }) }}
             />

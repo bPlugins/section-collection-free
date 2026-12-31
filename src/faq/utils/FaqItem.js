@@ -1,3 +1,4 @@
+import i18n from '../../utils/editorText';
 import { useRef } from "react";
 import RichText from "../../utils/RichTextLite";
 import { updateData } from "./functions";
@@ -30,7 +31,7 @@ const FaqItem = ({
           <RichText.Content value={question} tagName="h3" className="question"></RichText.Content>
         ) : (
           <RichText
-            placeholder="Enter Your Questions Here..."
+            placeholder={ i18n.__( 'Enter Your Questions Here...', 'section-collection' ) }
             className="question"
             value={question}
             tagName="h3"
@@ -58,7 +59,7 @@ const FaqItem = ({
             }}
           />
         )}
-        <button type="button" className="toggle-btn" aria-expanded={ isActive ? "true" : "false" } aria-label={ isActive ? "Hide answer" : "Show answer" }>
+        <button type="button" className="toggle-btn" aria-expanded={ isActive ? "true" : "false" } aria-label={ isActive ? i18n.__( 'Hide answer', 'section-collection' ) : i18n.__( 'Show answer', 'section-collection' ) }>
           <span
             className="icon"
             dangerouslySetInnerHTML={{ __html: safeIcon( options?.icon )}}
@@ -79,7 +80,7 @@ const FaqItem = ({
           <RichText.Content value={answer}  tagName="p" className="faq-answer-dec"></RichText.Content>
         ) : (
           <RichText
-            placeholder="Enter Your Answer Here..."
+            placeholder={ i18n.__( 'Enter Your Answer Here...', 'section-collection' ) }
             className="faq-answer-dec"
             value={answer}
             tagName="p"

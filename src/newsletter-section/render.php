@@ -34,12 +34,17 @@ $bpsc_nl_position = $GLOBALS['bpsc_nl_positions'][ $bpsc_nl_post_id ];
 // A REST render (the core block-renderer endpoint, edit_posts only) never stores form settings.
 if ( 'store' === $bpsc_nl_mode && class_exists( 'BPSCNewsletterNotify' ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 	$bpsc_nl_form_id = BPSCNewsletterNotify::formId( $bpsc_nl_post_id, $bpsc_nl_position );
-	BPSCNewsletterNotify::register(
-		$bpsc_nl_form_id,
-		! empty( $bpsc_nl_notify['enabled'] ),
-		isset( $bpsc_nl_notify['recipient'] ) && BPSCNewsletterNotify::canUseRecipient( $bpsc_nl_post_id ) ? (string) $bpsc_nl_notify['recipient'] : '',
-		isset( $bpsc_nl_notify['subject'] ) ? (string) $bpsc_nl_notify['subject'] : ''
-	);
+	$bpsc_nl_enabled   = ! empty( $bpsc_nl_notify['enabled'] );
+	$bpsc_nl_recipient = isset( $bpsc_nl_notify['recipient'] ) && BPSCNewsletterNotify::canUseRecipient( $bpsc_nl_post_id ) ? (string) $bpsc_nl_notify['recipient'] : '';
+	$bpsc_nl_subject   = isset( $bpsc_nl_notify['subject'] ) ? (string) $bpsc_nl_notify['subject'] : '';
+	// A form that is not part of this post (preview, Query Loop …) never changes this post's settings.
+	if ( ! BPSCNewsletterNotify::isStored( $bpsc_nl_form_id, $bpsc_nl_enabled, $bpsc_nl_recipient, $bpsc_nl_subject ) && ! BPSCFormSource::ownsPost( $bpsc_nl_post_id, $block ) ) {
+		$bpsc_nl_form_id = BPSCNewsletterNotify::guestFormId( BPSCFormSource::guestKey( $bpsc_nl_post_id ), $bpsc_nl_position );
+		if ( ! BPSCNewsletterNotify::canUseRecipient( BPSCFormSource::recipientPost( $bpsc_nl_post_id ) ) ) {
+			$bpsc_nl_recipient = '';
+		}
+	}
+	BPSCNewsletterNotify::register( $bpsc_nl_form_id, $bpsc_nl_enabled, $bpsc_nl_recipient, $bpsc_nl_subject );
 }
 
 // Sanitize rich-text copy server-side: block attributes are not run through
@@ -91,4 +96,4 @@ $bpsc_ssr_map = array(
 	array( 'tag' => 'p', 'text' => 'content.proofText', 'if' => array( 'elements.isSocialProof', 'themeStyle.theme!=style-2|style-5' ) ),
 );
 ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_nl_id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bpsc_nl_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_nl_attrs, $bpsc_ssr_map ); ?></div>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes() ); ?> id='<?php echo esc_attr( $bpsc_nl_id ); ?>' data-attributes='<?php echo esc_attr( bpsc_data_json( $bpsc_nl_attrs ) ); ?>'><?php bpsc_ssr_print( $bpsc_nl_attrs, $bpsc_ssr_map ); ?></div>

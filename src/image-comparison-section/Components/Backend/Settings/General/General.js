@@ -8,8 +8,8 @@ import {
   __experimentalInputControl as InputControl,
   TextareaControl,
   __experimentalUnitControl as UnitControl,
-  BoxControl as Bcontrol,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from "../../../../utils/functions";
 import {
   BoxControl,
@@ -74,7 +74,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Section Header</p>
+          <p className="mt10">{ __( 'Show Section Header', 'section-collection' ) }</p>
         </Flex>
         {sectionHeader?.status && (
           <>
@@ -106,7 +106,7 @@ const General = ({ attributes, setAttributes, device }) => {
           </>
         )}
         <Flex className="mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -119,7 +119,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -131,7 +131,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Min Height</Label>
+          <Label className="mt0">{ __( 'Section Min Height', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -149,7 +149,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Container Max Width</Label>
+          <Label className="mt0">{ __( 'Container Max Width', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -161,7 +161,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Columns</Label>
+          <Label className="mt0">{ __( 'Columns', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <RangeControl
@@ -184,7 +184,7 @@ const General = ({ attributes, setAttributes, device }) => {
           max={5}
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Column Gap</Label>
+          <Label className="mt0">{ __( 'Column Gap', 'section-collection' ) }</Label>
           <FlexBlock>
             <UnitControl
               value={cards.colGap}
@@ -197,7 +197,7 @@ const General = ({ attributes, setAttributes, device }) => {
           </FlexBlock>
         </Flex>
         <UnitControl
-          label="Card Min Height"
+          label={ __( 'Card Min Height', 'section-collection' ) }
           value={cards.cardsMinHeight}
           onChange={(values) =>
             setAttributes({

@@ -63,7 +63,7 @@ const Items = ({ attributes, setAttributes, index }) => {
           key={idx}
           style={{ padding: "15px 0", borderBottom: "1px solid #eee" }}
         >
-          <p>Card {idx + 1} :</p>
+          <p>{ __( 'Card', 'section-collection' ) } {idx + 1} :</p>
           <InputControl
             label={__("Date", "section-collection")}
             placeholder={__("Date...", "section-collection")}
@@ -109,22 +109,22 @@ const Items = ({ attributes, setAttributes, index }) => {
           {/* Action Buttons */}
           <Flex justify="flex-end" style={{ gap: "10px", marginTop: "5px" }}>
             <button
-              className="bpl-sc-mfaq-question-delete-btn"
+              className="bpsc-mfaq-question-delete-btn"
               onClick={() => deleteQuestion(idx)}
             >
-              Delete
+              { __( 'Delete', 'section-collection' ) }
             </button>
             <button
-              className="bpl-sc-mfaq-question-copy-btn"
+              className="bpsc-mfaq-question-copy-btn"
               onClick={() => copyQuestion(idx)}
             >
-              Duplicate
+              { __( 'Duplicate', 'section-collection' ) }
             </button>
           </Flex>
         </div>
       ))}
-      <button className="bpl-sc-mfaq-question-add-btn" onClick={addNewCard}>
-        Add New Item +
+      <button className="bpsc-mfaq-question-add-btn" onClick={addNewCard}>
+        { __( 'Add New Item +', 'section-collection' ) }
       </button>
     </div>
   );

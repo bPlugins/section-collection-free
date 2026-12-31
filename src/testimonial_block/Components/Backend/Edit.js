@@ -5,6 +5,7 @@ import Style from "../Common/Style";
 import Testimonial from "../Common/Testimonial";
 import Testimonial2nd from "../Common/Testimonial2nd";
 import Testimonial3rd from "../Common/Testimonial3rd";
+import { getEditorDevice } from '../../../utils/editorDevice';
 const Edit = (props) => {
   const { attributes, setAttributes, clientId , device} = props;
 
@@ -25,8 +26,7 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: getEditorDevice( select ),
   };
 })(Edit);

@@ -5,8 +5,8 @@ import {
   __experimentalInputControl as InputControl,
   TextareaControl,
   Flex,
-  BoxControl as BControl,
 } from "@wordpress/components";
+import { BoxControl as BControl } from '../../../../../utils/wpComponents';
 import { updateData } from '../../../../utils/functions';
 import { BoxControl, Device, ItemsPanel, Label } from '../../../../../../../bpl-tools/Components';
 import Items from '../../faqItems/Items';
@@ -26,7 +26,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <Flex className="mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -39,7 +39,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -71,7 +71,7 @@ const General = ({ attributes, setAttributes, device }) => {
         /> */}
 
         <Flex className="mt10 mb5">
-          <Label className="mt0">Container Margin</Label>
+          <Label className="mt0">{ __( 'Container Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -83,7 +83,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mt5 mb5">
-          <Label className="mt0">Container Padding</Label>
+          <Label className="mt0">{ __( 'Container Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl

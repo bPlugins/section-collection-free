@@ -1,3 +1,4 @@
+import i18n from '../../../utils/editorText';
 import React, { useEffect, useRef } from "react";
 import { updateData } from "../../utils/functions";
 import RichText, { inEditor, clean } from "../../../utils/RichTextLite";
@@ -40,10 +41,10 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
     }
   }, [items]);
 
+  // Parsed in a separate document, so nothing in the text can load or run.
   const hasAnchorLink = (description) => {
-    const tempDiv = document.createElement("div");
-    tempDiv.innerHTML = description;
-    return tempDiv.querySelector("a") !== null;
+    const doc = new DOMParser().parseFromString(String(description), "text/html");
+    return doc.querySelector("a") !== null;
   };
 
   const updatedisOpenLinkInNewTab = { ...isOpenLinkInNewTab };
@@ -101,7 +102,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                     <RichText
                       className="d-inline-block btn-text flex-grow-1 fw-medium"
                       tagName="span"
-                      placeholder="Enter badge text"
+                      placeholder={ i18n.__( 'Enter badge text', 'section-collection' ) }
                       allowedFormats={[
                         "core/bold",
                         "core/italic",
@@ -129,7 +130,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                   <RichText
                     tagName="h3"
                     className="mb-0 about-title"
-                    placeholder="Enter title"
+                    placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                     allowedFormats={[
                       "core/bold",
                       "core/italic",
@@ -169,7 +170,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                                   />
                                 ) : (
                                   <Button variant="primary">
-                                    Select Image
+                                    { i18n.__( 'Select Image', 'section-collection' ) }
                                   </Button>
                                 )}
                               </div>
@@ -204,7 +205,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                                   />
                                 ) : (
                                   <Button variant="primary">
-                                    Select Image
+                                    { i18n.__( 'Select Image', 'section-collection' ) }
                                   </Button>
                                 )}
                               </div>
@@ -266,7 +267,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                                   />
                                 ) : (
                                   <Button variant="primary">
-                                    Select Image
+                                    { i18n.__( 'Select Image', 'section-collection' ) }
                                   </Button>
                                 )}
                               </div>
@@ -296,7 +297,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                               },
                             });
                           }}
-                          placeholder="Enter title"
+                          placeholder={ i18n.__( 'Enter title', 'section-collection' ) }
                           keepPlaceholderOnFocus={true}
                           allowedFormats={[
                             "core/bold",
@@ -312,7 +313,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                       {isEditor ? (
                         <RichText
                           className="mb-0 body-description"
-                          placeholder="Enter description"
+                          placeholder={ i18n.__( 'Enter description', 'section-collection' ) }
                           allowedFormats={[
                             "core/bold",
                             "core/italic",
@@ -341,10 +342,7 @@ const AboutUs = ({ attributes, setAttributes, device }) => {
                           className="mb-0 body-description"
                           dangerouslySetInnerHTML={{
                             __html: hasLink
-                              ? clean( item.description ).replace(
-                                  /<a /g,
-                                  `<a rel="noopener noreferrer" target="${targetValue}" `
-                                )
+                              ? clean( String( item.description ).replace( /<a /g, `<a rel="noopener noreferrer" target="${targetValue}" ` ) )
                               : clean( item.description ),
                           }}
                         />

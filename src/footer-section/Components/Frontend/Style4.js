@@ -1,11 +1,12 @@
 // Style 4 — Split Two-Column
 // Left: brand + short heading/CTA + social. Right: all link columns grouped
 // together in one row.
+import { safeTag } from '../../../utils/security';
 import { FooterBrand, FooterHeadingCta, FooterColumns, FooterSocialRow, FooterBottomBar, FooterBackToTop } from '../Common/FooterParts';
 
 const Style4 = ( { attributes, isEditor, renderHeading, renderSubheading } ) => {
 	const { sectionTag, ariaLabel, content, elements, columns, social, legalLinks, backToTop, cta } = attributes;
-	const SectionTag = sectionTag || 'footer';
+	const SectionTag = safeTag( sectionTag, 'footer' );
 
 	return (
 		<SectionTag className="bpsc-footer-section bpsc-footer-style-4" aria-label={ ariaLabel || undefined }>

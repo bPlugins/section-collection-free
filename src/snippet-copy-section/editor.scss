@@ -135,18 +135,6 @@
 			}
 		}
 
-		.snippet-copy-block__copy-btn {
-			color: #3b82f6 !important;
-
-			&:hover {
-				color: #60a5fa !important;
-				background: rgba(59, 130, 246, 0.12) !important;
-			}
-
-			&.is-copied {
-				color: #22c55e !important;
-			}
-		}
 
 		.snippet-copy-block__duplicate-btn {
 			color: var(--scb-muted) !important;

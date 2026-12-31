@@ -7,34 +7,34 @@ export const generalStyleTabs = [
 ];
 
 export const themesOption = [
-	{ label: 'Default', value: 'theme1' },
-	{ label: 'Style 2', value: 'theme2' },
-	{ label: 'Style 3', value: 'theme3' }
+	{ label: __( 'Default', 'section-collection' ), value: 'theme1' },
+	{ label: __( 'Style 2', 'section-collection' ), value: 'theme2' },
+	{ label: __( 'Style 3', 'section-collection' ), value: 'theme3' }
 ]
 export const contentAlignment = [
-	{ label: 'Left', value: 'left' },
-	{ label: 'Center', value: 'center' },
-	{ label: 'Right', value: 'right' }
+	{ label: __( 'Left', 'section-collection' ), value: 'left' },
+	{ label: __( 'Center', 'section-collection' ), value: 'center' },
+	{ label: __( 'Right', 'section-collection' ), value: 'right' }
 ]
 
 
 export const toolTipPresets = [
 	{
-		label: "Default",
+		label: __( 'Default', 'section-collection' ),
 		value: "theme1",
 		img: assetUrl( 'images/defaults/image-3.webp' ),
 		height: "auto",
 		width: "160px",
 		},
 		{
-		label: "Style One",
+		label: __( 'Style One', 'section-collection' ),
 		value: "theme2",
 		img: assetUrl( 'images/defaults/image-2.webp' ),
 		height: "auto",
 		width: "160px",
 		},
 		{
-		label: "Style Two",
+		label: __( 'Style Two', 'section-collection' ),
 		value: "theme3",
 		img: assetUrl( 'images/defaults/image-4.webp' ),
 		height: "auto",

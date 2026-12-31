@@ -1,3 +1,4 @@
+import { safeTag } from '../../../utils/security';
 import { __ } from "@wordpress/i18n";
 import { useBlockProps, RichText } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
@@ -37,7 +38,7 @@ const Edit = (props) => {
     });
   };
 
-  const TitleTag = header?.titleTag || "h2";
+  const TitleTag = safeTag( header?.titleTag, 'h2' );
 
   // Same filtering/sorting as frontend so the editor preview matches
   let upcoming = events || [];
@@ -81,7 +82,7 @@ const Edit = (props) => {
                     className="bpscSsBadge"
                     value={header?.badge || ""}
                     onChange={(val) => update("header", val, "badge")}
-                    placeholder="Badge..."
+                    placeholder={ __( 'Badge...', 'section-collection' ) }
                     allowedFormats={[]}
                   />
                 )}
@@ -90,7 +91,7 @@ const Edit = (props) => {
                   className="bpscSsTitle"
                   value={header?.title || ""}
                   onChange={(val) => update("header", val, "title")}
-                  placeholder="Section title..."
+                  placeholder={ __( 'Section title...', 'section-collection' ) }
                   allowedFormats={["core/bold", "core/italic"]}
                 />
                 <RichText
@@ -98,7 +99,7 @@ const Edit = (props) => {
                   className="bpscSsDescription"
                   value={header?.description || ""}
                   onChange={(val) => update("header", val, "description")}
-                  placeholder="Section description..."
+                  placeholder={ __( 'Section description...', 'section-collection' ) }
                   allowedFormats={["core/bold", "core/italic", "core/link"]}
                 />
               </div>

@@ -1,11 +1,11 @@
 import { __ } from "@wordpress/i18n";
 import {
   PanelBody,
-  BorderControl,
   FlexBlock,
   Flex,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { BorderControl } from '../../../../../utils/wpComponents';
 import {
   Background,
   ColorControl,
@@ -27,7 +27,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={true}
       >
         <Background
-          label="Scetion Backgound"
+          label={ __( 'Section Background', 'section-collection' ) }
           value={section?.background}
           onChange={(value) =>
             setAttributes({
@@ -43,7 +43,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={false}
       >
         <Background
-          label="Backgound"
+          label={ __( 'Background', 'section-collection' ) }
           value={container?.upperBg}
           onChange={(value) =>
             setAttributes({
@@ -237,7 +237,7 @@ const Style = ({ attributes, setAttributes }) => {
         initialOpen={false}
       >
         <Background
-          label="Backgound"
+          label={ __( 'Background', 'section-collection' ) }
           value={container?.lowerBg}
           onChange={(value) =>
             setAttributes({
@@ -354,7 +354,7 @@ const Style = ({ attributes, setAttributes }) => {
         />
         <Flex>
           <FlexBlock>
-            <Label className="mt0">Plus Icon Size</Label>
+            <Label className="mt0">{ __( 'Plus Icon Size', 'section-collection' ) }</Label>
           </FlexBlock>
           <FlexBlock>
             <UnitControl

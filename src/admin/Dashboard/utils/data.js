@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { changeLog } from './changeLog';
+import { cleanHtml } from '../../../utils/security';
 import { gsIcons } from '../../Components/GettingStartedTabs';
 
 const slug = 'section-collection';
@@ -43,16 +44,17 @@ export const dashboardInfo = (info) => {
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
-			landing: `https://bplugins.com/products/${slug}/`,
-			docs: `https://bplugins.com/docs/${slug}/`,
-			pricing: `https://bplugins.com/products/${slug}/#pricing`,
+			landing: 'https://sectionswp.com/',
+			docs: 'https://sectionswp.com/docs/',
+			pricing: 'https://sectionswp.com/#pricing',
 		},
 		freemius: {
 			product_id: '32173',
 			plan_id: '52795',
 			public_key: 'pk_face61a1423f9128eaeb000f0b809',
 		},
-		changelogs: changeLog,
+		// The card prints each line as HTML (<strong> labels), so translated lines are cleaned first.
+		changelogs: changeLog.map( ( entry ) => ( { ...entry, list: entry.list.map( cleanHtml ) } ) ),
 		proFeatures: [
 			__( 'Premium section blocks added regularly.', 'section-collection' ),
 			__( '19 premium interactive sections (scroll, video and game effects).', 'section-collection' ),

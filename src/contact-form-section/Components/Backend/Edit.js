@@ -5,6 +5,7 @@ import { __ } from '@wordpress/i18n';
 import Settings from './Settings/Settings';
 import Style from '../Common/Style';
 import ContactSection from '../Common/ContactSection';
+import { getEditorDevice } from '../../../utils/editorDevice';
 
 /**
  * The form is fully inert in the editor (submit is prevented). The sidebar
@@ -52,8 +53,7 @@ const Edit = ( props ) => {
 };
 
 export default withSelect( ( select ) => {
-	const { getDeviceType } = select( 'core/editor' );
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: getEditorDevice( select ),
 	};
 } )( Edit );

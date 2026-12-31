@@ -5,9 +5,9 @@ import {
   FlexBlock,
   PanelBody,
   __experimentalUnitControl as UnitControl,
-  BoxControl as Bcontrol,
   FormToggle
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import { updateData } from '../../../../utils/functions';
 import { BoxControl, Device, ItemsPanel, Label } from '../../../../../../../bpl-tools/Components';
 import Items from '../../items/Items';

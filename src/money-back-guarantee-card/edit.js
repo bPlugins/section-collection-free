@@ -7,7 +7,6 @@ import {
 } from "@wordpress/block-editor";
 import {
   Button,
-  ColorPalette,
   PanelBody,
   RangeControl,
   SelectControl,
@@ -16,6 +15,7 @@ import {
 } from "@wordpress/components";
 import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
+import { ColorPalette } from "../utils/wpComponents";
 import "./editor.scss";
 
 const THEMES = [
@@ -212,7 +212,7 @@ export default function Edit({ attributes, setAttributes }) {
                 )}
               />
               <MediaUploadCheck>
-                <div className="bpl-sc-mbg-media-control">
+                <div className="bpsc-mbg-media-control">
                   <p>
                     <strong>
                       {__("Custom Seal Image", "section-collection")}
@@ -231,7 +231,7 @@ export default function Edit({ attributes, setAttributes }) {
                     allowedTypes={["image"]}
                     value={customSeal?.id}
                     render={({ open }) => (
-                      <div className="bpl-sc-mbg-media-preview">
+                      <div className="bpsc-mbg-media-preview">
                         {customSeal ? (
                           <>
                             <img
@@ -246,7 +246,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 objectFit: "contain",
                               }}
                             />
-                            <div className="bpl-sc-mbg-media-actions">
+                            <div className="bpsc-mbg-media-actions">
                               <Button onClick={open} variant="secondary">
                                 {__("Change Image", "section-collection")}
                               </Button>
@@ -296,7 +296,7 @@ export default function Edit({ attributes, setAttributes }) {
             onChange={(value) => setAttributes({ ceoDesignation: value })}
           />
           <MediaUploadCheck>
-            <div className="bpl-sc-mbg-media-control">
+            <div className="bpsc-mbg-media-control">
               <p>
                 <strong>{__("CEO Photo", "section-collection")}</strong>
               </p>
@@ -309,7 +309,7 @@ export default function Edit({ attributes, setAttributes }) {
                 allowedTypes={["image"]}
                 value={ceoPhoto?.id}
                 render={({ open }) => (
-                  <div className="bpl-sc-mbg-media-preview">
+                  <div className="bpsc-mbg-media-preview">
                     {ceoPhoto ? (
                       <>
                         <img
@@ -322,7 +322,7 @@ export default function Edit({ attributes, setAttributes }) {
                             borderRadius: "50%",
                           }}
                         />
-                        <div className="bpl-sc-mbg-media-actions">
+                        <div className="bpsc-mbg-media-actions">
                           <Button onClick={open} variant="secondary">
                             {__("Change Photo", "section-collection")}
                           </Button>
@@ -346,7 +346,7 @@ export default function Edit({ attributes, setAttributes }) {
             </div>
           </MediaUploadCheck>
           <MediaUploadCheck>
-            <div className="bpl-sc-mbg-media-control">
+            <div className="bpsc-mbg-media-control">
               <p>
                 <strong>{__("Signature", "section-collection")}</strong>
               </p>
@@ -359,7 +359,7 @@ export default function Edit({ attributes, setAttributes }) {
                 allowedTypes={["image"]}
                 value={signature?.id}
                 render={({ open }) => (
-                  <div className="bpl-sc-mbg-media-preview">
+                  <div className="bpsc-mbg-media-preview">
                     {signature ? (
                       <>
                         <img
@@ -374,7 +374,7 @@ export default function Edit({ attributes, setAttributes }) {
                             objectFit: "contain",
                           }}
                         />
-                        <div className="bpl-sc-mbg-media-actions">
+                        <div className="bpsc-mbg-media-actions">
                           <Button onClick={open} variant="secondary">
                             {__("Change Signature", "section-collection")}
                           </Button>

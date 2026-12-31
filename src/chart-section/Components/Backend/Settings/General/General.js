@@ -1,13 +1,13 @@
 import { __ } from "@wordpress/i18n";
 
 import {
-  BoxControl as Bcontrol,
   Flex,
   FormToggle,
   PanelBody,
   SelectControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { BoxControl as Bcontrol } from '../../../../../utils/wpComponents';
 import {
   BoxControl,
   Device,
@@ -29,7 +29,7 @@ const General = ({ attributes, setAttributes, device }) => {
         initialOpen={true}
       >
         <Flex className="mt10 mb5">
-          <Label className="mt0">Section Margin</Label>
+          <Label className="mt0">{ __( 'Section Margin', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -42,7 +42,7 @@ const General = ({ attributes, setAttributes, device }) => {
         />
 
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Padding</Label>
+          <Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <BoxControl
@@ -54,7 +54,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Section Min Height</Label>
+          <Label className="mt0">{ __( 'Section Min Height', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -72,7 +72,7 @@ const General = ({ attributes, setAttributes, device }) => {
           }
         />
         <Flex className="mb5 mt10">
-          <Label className="mt0">Chart Cont Max Width</Label>
+          <Label className="mt0">{ __( 'Chart Cont Max Width', 'section-collection' ) }</Label>
           <Device />
         </Flex>
         <UnitControl
@@ -131,11 +131,11 @@ const General = ({ attributes, setAttributes, device }) => {
             })
           }
           options={[
-            { value: null, label: "Select a Type", disabled: true },
-            { value: "bar", label: "Bar" },
-            { value: "line", label: "Line" },
-            { value: "pie", label: "Pie" },
-            { value: "radar", label: "Radar" },
+            { value: null, label: __( 'Select a Type', 'section-collection' ), disabled: true },
+            { value: "bar", label: __( 'Bar', 'section-collection' ) },
+            { value: "line", label: __( 'Line', 'section-collection' ) },
+            { value: "pie", label: __( 'Pie', 'section-collection' ) },
+            { value: "radar", label: __( 'Radar', 'section-collection' ) },
           ]}
         />
         <Flex justify="start" align="center" gap={2}>
@@ -147,7 +147,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Grid</p>
+          <p className="mt10">{ __( 'Grid', 'section-collection' ) }</p>
         </Flex>
         <Flex justify="start" align="center" gap={2}>
           <FormToggle
@@ -158,7 +158,7 @@ const General = ({ attributes, setAttributes, device }) => {
               })
             }
           />
-          <p className="mt10">Show Data Panel</p>
+          <p className="mt10">{ __( 'Show Data Panel', 'section-collection' ) }</p>
         </Flex>
       </PanelBody>
     </>

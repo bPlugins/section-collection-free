@@ -34,7 +34,7 @@ const Items = ({ attributes, setAttributes, index }) => {
           })
         }
       />
-      <p className="bpsc-resource-download-note">Note: File must hosted on same website</p>
+      <p className="bpsc-resource-download-note">{ __( 'Note: File must hosted on same website', 'section-collection' ) }</p>
       <InputControl
         className="mt10"
         label={__("Title", "section-collection")}
@@ -109,7 +109,7 @@ const Items = ({ attributes, setAttributes, index }) => {
             })
           }
         />
-        <p className="mt10">Is Featured</p>
+        <p className="mt10">{ __( 'Is Featured', 'section-collection' ) }</p>
       </Flex>
     </div>
   );

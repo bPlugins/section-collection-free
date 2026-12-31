@@ -222,7 +222,7 @@ const General = ({ attributes, device, setAttributes }) => {
         title={__("Timeline Setting", "section-collection")}
         initialOpen={false}
       >
-        <p className="bpsc-tl-label">Timelines:</p>
+        <p className="bpsc-tl-label">{ __( 'Timelines:', 'section-collection' ) }</p>
         {timeline.timelines?.map((tl, index) => {
           const { title, description } = tl || {};
           return (
@@ -271,14 +271,14 @@ const General = ({ attributes, device, setAttributes }) => {
                   className="bpsc-tl-btn bpsc-tl-copy"
                   onClick={() => handleDuplicate(index)}
                 >
-                  <span>{copyIcon}</span>Duplicate
+                  <span>{copyIcon}</span>{ __( 'Duplicate', 'section-collection' ) }
                 </button>
                 {timeline.timelines.length > 1 && (
                   <button
                     onClick={() => handleDelete(index)}
                     className="bpsc-tl-btn bpsc-tl-delete"
                   >
-                    <span>{deleteIcon}</span>Delete
+                    <span>{deleteIcon}</span>{ __( 'Delete', 'section-collection' ) }
                   </button>
                 )}
               </Flex>
@@ -287,14 +287,14 @@ const General = ({ attributes, device, setAttributes }) => {
         })}
 
         <button className="bpsc-tl-btn bpsc-tl-add" onClick={handleAdd}>
-          Add A New Timeline
+          { __( 'Add A New Timeline', 'section-collection' ) }
         </button>
 
         {/* left side cards  */}
 
         {selectedTheme === "theme1" && (
           <>
-            <p className="bpsc-tl-label">Left Side Cards:</p>
+            <p className="bpsc-tl-label">{ __( 'Left Side Cards:', 'section-collection' ) }</p>
 
             {timeline.leftContent?.cards?.map((card, index) => {
               const { title, description } = card || {};
@@ -346,14 +346,14 @@ const General = ({ attributes, device, setAttributes }) => {
                       className="bpsc-tl-btn bpsc-tl-copy"
                       onClick={() => handleDuplicateCard(index)}
                     >
-                      <span>{copyIcon}</span>Duplicate
+                      <span>{copyIcon}</span>{ __( 'Duplicate', 'section-collection' ) }
                     </button>
                     {timeline.timelines.length > 1 && (
                       <button
                         onClick={() => handleDeleteCard(index)}
                         className="bpsc-tl-btn bpsc-tl-delete"
                       >
-                        <span>{deleteIcon}</span>Delete
+                        <span>{deleteIcon}</span>{ __( 'Delete', 'section-collection' ) }
                       </button>
                     )}
                   </Flex>
@@ -362,10 +362,10 @@ const General = ({ attributes, device, setAttributes }) => {
             })}
 
             <button className="bpsc-tl-btn bpsc-tl-add" onClick={handleAddCard}>
-              Add A New Card
+              { __( 'Add A New Card', 'section-collection' ) }
             </button>
 
-            <p className="bpsc-tl-label">Button:</p>
+            <p className="bpsc-tl-label">{ __( 'Button:', 'section-collection' ) }</p>
             <Flex justify="start" align="center" gap={2}>
               <FormToggle
                 checked={button.status}
@@ -380,7 +380,7 @@ const General = ({ attributes, device, setAttributes }) => {
                   })
                 }
               />
-              <p className="mt10">Button</p>
+              <p className="mt10">{ __( 'Button', 'section-collection' ) }</p>
             </Flex>
             {button.status && (
               <>
@@ -420,7 +420,7 @@ const General = ({ attributes, device, setAttributes }) => {
                       })
                     }
                   />
-                  <p className="mt10">Link Open In New Tab</p>
+                  <p className="mt10">{ __( 'Link Open In New Tab', 'section-collection' ) }</p>
                 </Flex>
               </>
             )}

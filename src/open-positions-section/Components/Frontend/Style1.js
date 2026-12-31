@@ -7,6 +7,7 @@ import { useState } from '@wordpress/element';
 import { renderIcon, arrowRightIcon, locationIcon, briefcaseIcon } from '../../utils/icons';
 import { getDepartments } from '../../utils/functions';
 import { safeHref } from '../../../utils/security';
+import { cssColor } from '../../../utils/cssSafe';
 
 const Style1 = ( { attributes } ) => {
 	const { content, elements, accentColor } = attributes;
@@ -28,7 +29,7 @@ const Style1 = ( { attributes } ) => {
 		applyButtonLabel,
 	} = content || {};
 	const { isBadge, isTitle, isSubtitle, isBenefits, isDepartmentFilter, isApplyButton, isSecondaryBtn } = elements || {};
-	const accent = accentColor?.color || '#6366f1';
+	const accent = cssColor( accentColor?.color ) || '#6366f1';
 
 	const [ activeFilter, setActiveFilter ] = useState( 'All' );
 
