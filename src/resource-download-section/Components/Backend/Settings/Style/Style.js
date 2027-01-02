@@ -263,15 +263,6 @@ const Style = ({ attributes, setAttributes }) => {
             })
           }
         />
-        <Typography
-          label={__("Cards Meta Typo", "section-collection")}
-          value={styles?.card?.meta?.typo}
-          onChange={(value) =>
-            setAttributes({
-              styles: updateData(styles, value, "card", "meta", "typo"),
-            })
-          }
-        />
         <ColorsControl
           label={__("Button Colors", "section-collection")}
           value={styles?.card?.btn?.colors}

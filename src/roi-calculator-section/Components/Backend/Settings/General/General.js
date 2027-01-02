@@ -701,17 +701,6 @@ const General = ( { attributes, setAttributes, device } ) => {
 					}
 				/>
 
-				{ theme === 'style-1' && (
-					<ToggleControl
-						className="mt10"
-						label={ __( 'Sticky Results Panel', 'section-collection' ) }
-						checked={ layout?.resultsSticky }
-						onChange={ ( val ) =>
-							setAttributes( { layout: updateData( layout, val, 'resultsSticky' ) } )
-						}
-					/>
-				) }
-
 				<Flex className="mt10 mb5">
 					<Label className="mt0">{ __( 'Section Padding', 'section-collection' ) }</Label>
 					<Device />

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Section Collection
  * Description: A versatile section collection plugin featuring essential UI blocks to craft impactful, engaging, and user-centric web pages.
- * Version: 2.1.4
+ * Version: 2.1.5
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires at least: 6.3
@@ -42,7 +42,7 @@ if ( defined( 'BPSC_PLUGIN_VERSION' ) ) {
 
 // Constant
 // BPSC_PLUGIN_VERSION is the real plugin version; BPSC_VERSION is the asset version (the same value).
-define( 'BPSC_PLUGIN_VERSION', '2.1.4' );
+define( 'BPSC_PLUGIN_VERSION', '2.1.5' );
 define( 'BPSC_VERSION', BPSC_PLUGIN_VERSION );
 define( 'BPSC_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPSC_DIR_PATH', plugin_dir_path( __FILE__ ) );

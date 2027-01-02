@@ -18,13 +18,6 @@ export const contentAlignOptions = [
 	{ label: __( 'Left', 'section-collection' ), value: 'left' },
 ];
 
-export const stepNumberStyleOptions = [
-	{ label: __( 'Filled Circle', 'section-collection' ), value: 'filled' },
-	{ label: __( 'Outlined Circle', 'section-collection' ), value: 'outlined' },
-	{ label: __( 'Square', 'section-collection' ), value: 'square' },
-	{ label: __( 'Text Only', 'section-collection' ), value: 'text' },
-];
-
 export const connectorStyleOptions = [
 	{ label: __( 'Solid Line', 'section-collection' ), value: 'solid' },
 	{ label: __( 'Dashed Line', 'section-collection' ), value: 'dashed' },

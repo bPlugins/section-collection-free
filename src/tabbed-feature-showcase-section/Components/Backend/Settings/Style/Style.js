@@ -134,34 +134,6 @@ const StylePanel = ( { attributes, setAttributes, device } ) => {
 					title={ __( 'Tab Style', 'section-collection' ) }
 					initialOpen={ false }
 				>
-					<ColorControl
-						label={ __( 'Active Tab Background', 'section-collection' ) }
-						value={ tabStyle?.activeBg }
-						onChange={ ( val ) =>
-							setAttributes( { tabStyle: updateData( tabStyle, val, 'activeBg' ) } )
-						}
-					/>
-					<ColorControl
-						label={ __( 'Active Tab Text Color', 'section-collection' ) }
-						value={ tabStyle?.activeColor }
-						onChange={ ( val ) =>
-							setAttributes( { tabStyle: updateData( tabStyle, val, 'activeColor' ) } )
-						}
-					/>
-					<ColorControl
-						label={ __( 'Inactive Tab Background', 'section-collection' ) }
-						value={ tabStyle?.inactiveBg }
-						onChange={ ( val ) =>
-							setAttributes( { tabStyle: updateData( tabStyle, val, 'inactiveBg' ) } )
-						}
-					/>
-					<ColorControl
-						label={ __( 'Inactive Tab Text Color', 'section-collection' ) }
-						value={ tabStyle?.inactiveColor }
-						onChange={ ( val ) =>
-							setAttributes( { tabStyle: updateData( tabStyle, val, 'inactiveColor' ) } )
-						}
-					/>
 					<Typography
 						label={ __( 'Tab Typography', 'section-collection' ) }
 						value={ tabStyle?.typo }
