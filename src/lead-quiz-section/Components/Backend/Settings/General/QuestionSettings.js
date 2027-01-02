@@ -1,7 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { SelectControl, TextareaControl } from '@wordpress/components';
+import { TextareaControl } from '@wordpress/components';
 import { ItemsPanel } from '../../../../../../../bpl-tools/Components';
-import { inputTypeOptions } from '../../../../utils/options';
 import { genId } from '../../../../utils/functions';
 import ChoiceSettings from './ChoiceSettings';
 
@@ -20,13 +19,6 @@ const QuestionSettings = ( { value, onChange, index } ) => {
 				value={ question.question }
 				onChange={ ( val ) => update( 'question', val ) }
 				rows={ 2 }
-			/>
-			<SelectControl
-				className="mt10"
-				label={ __( 'Input Type', 'section-collection' ) }
-				value={ question.inputType }
-				options={ inputTypeOptions }
-				onChange={ ( val ) => update( 'inputType', val ) }
 			/>
 
 			<p style={ { fontSize: '12px', fontWeight: 600, marginTop: '12px', marginBottom: '6px' } }>

@@ -383,16 +383,6 @@ const General = ( { attributes, setAttributes, device } ) => {
 						setAttributes( { elements: updateData( elements, val, 'isLogoGrayscale' ) } )
 					}
 				/>
-				{ elements?.isLogoGrayscale !== false && (
-					<ToggleControl
-						className="mt5"
-						label={ __( 'Logo — Colour on Hover', 'section-collection' ) }
-						checked={ elements?.isLogoColorOnHover !== false }
-						onChange={ ( val ) =>
-							setAttributes( { elements: updateData( elements, val, 'isLogoColorOnHover' ) } )
-						}
-					/>
-				) }
 
 				{ /* Style 2 — expand behaviour */ }
 				{ theme === 'style-2' && (

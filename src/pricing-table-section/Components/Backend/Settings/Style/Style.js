@@ -1,8 +1,9 @@
 import { __ } from "@wordpress/i18n";
 import { PanelBody, PanelRow, __experimentalSpacer as Spacer, __experimentalUnitControl as UnitControl,} from "@wordpress/components";
 import { BorderControl } from '../../../../../utils/wpComponents';
-import { Background, BoxControl, ColorControl, Device, Label, ShadowControl, SolidBackground, Typography } from "../../../../../../../bpl-tools/Components";
+import { Background, BoxControl, ColorControl, Device, Label, SolidBackground, Typography } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
+import ShadowControl from '../../Panel/PlainShadowControl';
 import { featuredPriceingMargin, featuredTitleMargin, paddingReset, resetButtonRadius, resetCardButtonPadding, resetCardButtonRadius, resetcardDesMargin, resetCardMargin, resetcardMargin, resetCardPadding, resetCardPaddingTwo, resetCardPeriodMargin, resetFeatureddButtonRadius, resetFeaturedGetStartedPadding, resetFeaturedPadding, resetFeaturedPaddingTwo, resetFeaturedPriceMargin, resetFeaturedRadius, resetFeaturesMargin, resetFeaturesPadding, resetFeaturesPaddingTwo, resetfooterDesMargin, resetgetStartedPadding, resetHightRadius, resetIconMargin, resetPriceMargin, resetRadius, } from "../../../../utils/options";
 import { emUnit, perUnit, pxUnit } from "../../../../../../../bpl-tools/utils/options";
 
@@ -986,12 +987,11 @@ const Style = ({ attributes, setAttributes, device }) => {
               <Spacer />
               <PanelRow>
                 <Label className="">{__("Padding :", "section-collection")}</Label>
-                <Device />
               </PanelRow>
               <BoxControl
-                values={styleTwo?.tabileRowStyle?.featuredStyle?.featuredPadding[device]}
+                values={styleTwo?.tabileRowStyle?.featuredStyle?.featuredPadding?.desktop}
                 resetValues={resetFeaturedPaddingTwo}
-                onChange={(padd) => { setAttributes({ styleTwo: updateData(styleTwo, padd, "tabileRowStyle", "featuredStyle", "featuredPadding", device) }); }}
+                onChange={(padd) => { setAttributes({ styleTwo: updateData(styleTwo, padd, "tabileRowStyle", "featuredStyle", "featuredPadding", "desktop") }); }}
               />
               <Spacer />
               <ShadowControl
@@ -1066,12 +1066,6 @@ const Style = ({ attributes, setAttributes, device }) => {
                 value={styleTwo?.tabileRowStyle?.featuredStyle?.featuredPeriodTypo}
                 defaults={{ fontSize: { desktop: 22, tablet: 22, mobile: 22 } }}
                 onChange={(typog) => { setAttributes({ styleTwo: updateData(styleTwo, typog, "tabileRowStyle", "featuredStyle", "featuredPeriodTypo") }); }}
-              />
-              <Spacer />
-              <ColorControl
-                label={__("Period Color :", "section-collection")} defaultColor="#edeff1"
-                value={styleTwo?.tabileRowStyle?.featuredStyle?.featuredPeriodColor}
-                onChange={(newColor) => { setAttributes({ styleTwo: updateData(styleTwo, newColor, 'tabileRowStyle', 'featuredStyle', 'featuredPeriodColor') }); }}
               />
               <Spacer />
               <PanelRow>

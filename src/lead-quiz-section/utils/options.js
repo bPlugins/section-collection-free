@@ -18,11 +18,6 @@ export const contentAlignOptions = [
 	{ label: __( 'Left', 'section-collection' ), value: 'left' },
 ];
 
-export const inputTypeOptions = [
-	{ label: __( 'Button Grid', 'section-collection' ), value: 'button' },
-	{ label: __( 'Radio List', 'section-collection' ), value: 'radio' },
-];
-
 export const accentColorOptions = [
 	{ name: __( 'Indigo',  'section-collection' ), color: '#6366f1' },
 	{ name: __( 'Violet',  'section-collection' ), color: '#8b5cf6' },

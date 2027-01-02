@@ -11,6 +11,14 @@ import { __ } from '@wordpress/i18n';
 
 export const changeLog = [
 	{
+		version: '2.1.5 - 2 January, 2027',
+		type: 'update',
+		list: [
+			__( '<strong>Fixed:</strong> Security: the slider library is updated. Slider and Testimonials look and work the same.', 'section-collection' ),
+			__( '<strong>Remove:</strong> Settings that had no effect are gone from the editor. Your pages do not change.', 'section-collection' )
+		],
+	},
+	{
 		version: '2.1.4 - 31 December, 2026',
 		type: 'update',
 		list: [
@@ -30,15 +38,6 @@ export const changeLog = [
 			__( '<strong>Fixed:</strong> Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves; several section display fixes.', 'section-collection' ),
 			__( '<strong>Changed:</strong> Default photos and illustrations replaced by CC0 photos and our own drawings; your own pictures and text are kept.', 'section-collection' ),
 			__( '<strong>Improve:</strong> Faster editor (the script loads once); opt-in loads nothing on the Plugins screen; editor styles no longer touch other plugins.', 'section-collection' )
-		],
-	},
-	{
-		version: '2.1.2 - 18 December, 2026',
-		type: 'update',
-		list: [
-			__( '<strong>Improve:</strong> Footer section links (such as Privacy Policy and Refund Policy) are now in the page HTML, so search engines and AI shopping crawlers find them.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Gradient backgrounds with a photo in them (such as a dark overlay on a picture) show again.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Security: links in six sections accept only web, email, phone and relative links.', 'section-collection' )
 		],
 	},
 ];

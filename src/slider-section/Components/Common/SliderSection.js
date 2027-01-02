@@ -1,12 +1,12 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import "swiper/css/effect-fade";
-import "swiper/css/effect-coverflow";
-import "swiper/css/effect-flip";
-import "swiper/css/effect-cards";
-import "swiper/css/effect-creative";
+import "../../../utils/swiper-styles/swiper.css";
+import "../../../utils/swiper-styles/pagination.css";
+import "../../../utils/swiper-styles/navigation.css";
+import "../../../utils/swiper-styles/effect-fade.css";
+import "../../../utils/swiper-styles/effect-coverflow.css";
+import "../../../utils/swiper-styles/effect-flip.css";
+import "../../../utils/swiper-styles/effect-cards.css";
+import "../../../utils/swiper-styles/effect-creative.css";
 
 import {
   Autoplay,
@@ -72,7 +72,7 @@ const SliderSection = ({ attributes, renderText }) => {
             },
           }}
           grabCursor={true}
-          navigation={navigationBtn}
+          navigation={navigationBtn ? { addIcons: false } : navigationBtn}
           loop={loop}
           modules={[
             Autoplay,
