@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, blocks, landing page, page builder
 Requires at least: 6.3
 Tested up to: 7.2
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -244,19 +244,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-* Source for this release (2.1.5): https://github.com/bPlugins/section-collection-free/tree/v2.1.5
+* Source for this release (2.1.6): https://github.com/bPlugins/section-collection-free/tree/v2.1.6
 * Repository: https://github.com/bPlugins/section-collection-free
 
 The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
 
-Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from tag v2.3.1, commit 5e007c556effbd06b347a8d557c5407b3c9d8524).
+Some editor controls and dashboard components come from bpl-tools, our shared open-source library: https://github.com/bPlugins/bpl-tools (this release was built from version 3.2.1, commit a78a24143b11ff3a23c7a12babc80cc067944e45). A few parts are our own copies from bpl-tools 2.3.1: `src/utils/bpl`, `src/utils/advancedHelpers.js`, `src/utils/advancedGenerateCSS.js`, `src/utils/mask-shapes`, `src/utils/_old-helpers.scss`, `src/admin/Components/FSCheckoutButton.js` and `src/admin/Components/pro-ads.scss`.
 
 To build the plugin yourself (Node.js 18 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.5 https://github.com/bPlugins/section-collection-free.git section-collection`
-   `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
-2. In the `section-collection` folder, run `npm install` and then `npm run build`.
+   `git clone --branch v2.1.6 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone https://github.com/bPlugins/bpl-tools.git`
+   `git -C bpl-tools checkout a78a24143b11ff3a23c7a12babc80cc067944e45`
+2. In the `section-collection` folder, run `npm install` and then `npm run build`. The build stops if bpl-tools is another version or commit.
 
 The build is written to the `build` folder. bpl-tools needs no install of its own; it uses the packages installed in `section-collection`.
 
@@ -277,7 +278,7 @@ All are bundled in the plugin (nothing loads from a CDN):
 * dnd-kit: core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2 (MIT), drag and drop in settings
 * react-hot-toast 2.6.1 (MIT), dashboard notices
 * react-icons 5.7.0 (MIT; icon sets under their own open licences, e.g. Font Awesome Free under CC BY 4.0)
-* Icon sets in the icon picker (from bpl-tools 2.3.1): Bootstrap Icons (MIT), Lucide (ISC), Font Awesome Free icons (CC BY 4.0)
+* Icon sets in the icon picker (from bpl-tools 3.2.1): Bootstrap Icons (MIT), Lucide (ISC), Font Awesome Free icons (CC BY 4.0)
 * goober 2.2.0 (MIT), dashboard notice styles (used by react-hot-toast)
 * freemius-lite 2.12.0 (bPlugins, GPLv2 or later like this plugin), usage-data opt-in screen, in vendor/freemius-lite (source: see above)
 * Manrope, Archivo, Plus Jakarta Sans and Open Sans fonts (SIL Open Font License 1.1, see assets/fonts)
@@ -358,6 +359,11 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
 
+= 2.1.6 - 5 January, 2027 =
+* Improved: the shared editor library (bpl-tools) is updated to 3.2.1. Your pages and saved settings stay the same.
+* Fixed: Info Grid, Modern FAQ, Slider and Feature Details show highlighted, crossed-out, small and code text again. These words were missing from the page.
+* Fixed: Ticker > Advanced > Transform: Rotate, Offset and Skew can be set again. Before, they gave an error and nothing was saved.
+
 = 2.1.5 - 2 January, 2027 =
 * Security: the slider library (Swiper) is updated to 12.2.0. Slider and Testimonials look and work the same as before.
 * Changed: settings that had no effect are removed from the editor in 24 sections. Your pages do not change and saved values are kept.
@@ -420,6 +426,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 Older versions (2.0.x and 1.x): see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.1.6 - 5 January, 2027 =
+Updated editor library. Your pages and saved settings stay the same.
 
 = 2.1.5 - 2 January, 2027 =
 * Security update of the slider library. Your pages look the same.

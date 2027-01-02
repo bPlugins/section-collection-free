@@ -3,7 +3,8 @@
 // shipped with this plugin, so the call never did anything. All CSS output is the same.
 import { isExist } from '../../../bpl-tools/utils/common';
 import { deskBreakpoint, mobileBreakpoint, tabBreakpoint } from '../../../bpl-tools/utils/data';
-import { getAdvBGCSS, getBorderBoxCSS, getBoxCSS, getMaskCSS, getMultiShadowCSS, getOverlayCSS, getTransformCSS, isValidCSS } from '../../../bpl-tools/utils/getCSS';
+import { getBorderBoxCSS, getBoxCSS, getMultiShadowCSS, isValidCSS } from './safeGetCSS';
+import { getAdvBGCSS, getMaskCSS, getOverlayCSS, getTransformCSS } from './advancedHelpers';
 
 const dimensionCSS = (dimension) => {
 	const { padding, margin, height, width } = dimension || {};

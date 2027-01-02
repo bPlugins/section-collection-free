@@ -29,6 +29,12 @@
 		"report": "node report/build.js",
 		"report:shots": "node report/shots.js"
 	},
+	"bplTools": {
+		"folder": "bpl-tools",
+		"version": "3.2.1",
+		"commit": "a78a24143b11ff3a23c7a12babc80cc067944e45",
+		"repository": "https://github.com/bPlugins/bpl-tools.git"
+	},
 	"dependencies": {
 		"@dnd-kit/core": "6.3.1",
 		"@dnd-kit/modifiers": "9.0.0",

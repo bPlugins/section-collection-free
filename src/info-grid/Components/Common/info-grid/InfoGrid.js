@@ -1,5 +1,5 @@
 import { useId } from "@wordpress/element";
-import { sanitizeHTML } from "../../../../../../bpl-tools/utils/common";
+import { sanitizeHTML } from "../../../../utils/sanitizeHTML";
 import { safeHref } from '../../../../utils/security';
 import { cssColor } from "../../../../utils/cssSafe";
 

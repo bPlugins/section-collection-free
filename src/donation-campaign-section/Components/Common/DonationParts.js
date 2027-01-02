@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { safeHref } from '../../../utils/security';
 import { arrowIcon, heartIcon } from '../../utils/icons';
 import { avatarColor, buildDonateUrl, formatMoney, formatNumber, isRichTextEmpty, num } from '../../utils/functions';
-import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHTML } from '../../../utils/sanitizeHTML';
 
 /**
  * Shared, presentational building blocks. Each Components/Frontend/StyleN.js

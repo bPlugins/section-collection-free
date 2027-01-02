@@ -1,0 +1,2 @@
+// Copy of bpl-tools 2.3.1 Components/AdvPosition/utils/options.js (never edited there): later free versions have no such control.
+export const positionType = [{ label: 'Default', value: '' }, { label: 'Absolute', value: 'absolute' }, { label: 'Fixed', value: 'fixed' }, { label: 'Relative', value: 'relative' }];

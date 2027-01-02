@@ -1,4 +1,4 @@
-import { sanitizeHTML } from "../../../../../bpl-tools/utils/common";
+import { sanitizeHTML } from "../../../utils/sanitizeHTML";
 import { safeHref } from '../../../utils/security';
 
 // 2.0.15: the front end imported the editor's RichText and InnerBlocks, which loaded the whole block editor for

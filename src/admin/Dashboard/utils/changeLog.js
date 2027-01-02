@@ -11,6 +11,15 @@ import { __ } from '@wordpress/i18n';
 
 export const changeLog = [
 	{
+		version: '2.1.6 - 5 January, 2027',
+		type: 'update',
+		list: [
+			__( '<strong>Improve:</strong> The shared editor library is updated. Your pages and saved settings stay the same.', 'section-collection' ),
+			__( '<strong>Fix:</strong> Info Grid, Modern FAQ, Slider and Feature Details show highlighted, crossed-out, small and code text again.', 'section-collection' ),
+			__( '<strong>Fix:</strong> Ticker: Rotate, Offset and Skew in the Advanced tab can be set again.', 'section-collection' )
+		],
+	},
+	{
 		version: '2.1.5 - 2 January, 2027',
 		type: 'update',
 		list: [
@@ -27,17 +36,6 @@ export const changeLog = [
 			__( '<strong>Fixed:</strong> A section no longer stays empty when one of its texts contains a quote code.', 'section-collection' ),
 			__( '<strong>Improve:</strong> Many more editor and dashboard texts can be translated, and the editor styles never touch other plugins.', 'section-collection' ),
 			__( '<strong>Changed:</strong> The usage-data opt-in no longer mentions offers. Your earlier answer is kept.', 'section-collection' )
-		],
-	},
-	{
-		version: '2.1.3 - 21 December, 2026',
-		type: 'update',
-		list: [
-			__( '<strong>Improve:</strong> Every section\'s headings, text and links are now in the page HTML, so search engines and AI crawlers read them.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Security: headings, chart and colour values, Snippet Copy sizes and form recipients are checked before use.', 'section-collection' ),
-			__( '<strong>Fixed:</strong> Carousel Testimonial and Money Back Guarantee Card stay valid when an Author saves; several section display fixes.', 'section-collection' ),
-			__( '<strong>Changed:</strong> Default photos and illustrations replaced by CC0 photos and our own drawings; your own pictures and text are kept.', 'section-collection' ),
-			__( '<strong>Improve:</strong> Faster editor (the script loads once); opt-in loads nothing on the Plugins screen; editor styles no longer touch other plugins.', 'section-collection' )
 		],
 	},
 ];

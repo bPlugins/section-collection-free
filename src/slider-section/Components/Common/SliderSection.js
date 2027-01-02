@@ -19,7 +19,7 @@ import {
   EffectCards,
   EffectCreative,
 } from "swiper/modules";
-import { sanitizeHTML } from "../../../../../bpl-tools/utils/common";
+import { sanitizeHTML } from "../../../utils/sanitizeHTML";
 import { safeHref } from '../../../utils/security';
 
 // 2.0.15: every slide heading was an <h1> (a page should have one) — now <h2>; the front end loaded the whole

@@ -1,0 +1,20 @@
+// Helper classes and editor rules that were part of bpl-tools until 2.3.1. The newer library renamed them
+// (.mt10 is .bPlMT10 there) or removed them; our settings panels and full-width sections still use them.
+@each $prop, $prefix in (gap: gap, margin-top: mt, margin-bottom: mb, margin-left: ml, margin-right: mr) {
+	$values: if($prefix == gap, (0, 3, 5, 10, 15, 20, 35), (0, 3, 5, 10, 15, 20, 30, 35));
+
+	@each $value in $values {
+		.#{$prefix}#{$value} {
+			#{$prop}: #{$value}px !important;
+		}
+	}
+}
+
+.block-editor-block-list__block[data-align="full"],
+.wp-block[data-align="full"] {
+	max-width: 100% !important;
+}
+
+.components-button.has-icon .dashicon {
+	margin: 0;
+}

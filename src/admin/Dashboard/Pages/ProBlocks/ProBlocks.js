@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
-import FSCheckoutButton from '../../../../../../bpl-tools/Admin/FSCheckoutButton';
+import FSCheckoutButton from '../../../Components/FSCheckoutButton';
 import { proBlocks, premiumPlan } from '../../utils/proBlocks';
 
 import './style.scss';

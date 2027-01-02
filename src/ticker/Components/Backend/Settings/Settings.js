@@ -6,7 +6,8 @@ import { tabController } from '../../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
-import Advanced from "../../../../../../bpl-tools/Advanced"
+// Own copy: the newer bpl-tools has no Motion, Floating, Position, Transform, Mask or video background.
+import Advanced from "../../../../utils/bpl/advanced/Advanced"
 import { BplBlockPreview } from '../../../../../../bpl-tools/Components';
 import theme from "../../../theme.json"
 import { updateData } from '../../../utils/functions';

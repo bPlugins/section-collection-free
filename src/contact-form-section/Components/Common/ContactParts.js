@@ -1,7 +1,7 @@
 import { useId, useRef, useState, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { safeHref } from '../../../utils/security';
-import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHTML } from '../../../utils/sanitizeHTML';
 import {
 	buttonIcons,
 	checkIcon,

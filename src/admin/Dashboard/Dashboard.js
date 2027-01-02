@@ -12,10 +12,10 @@ import { __, sprintf } from '@wordpress/i18n';
 // import { freemius, pricingInfo } from './utils/data2';
 // import Settings from './Pages/Settings/Settings';
 import Layout from './Layout/Layout';
-// The Base components take the plan data as a prop: the WordPress.org build ships it
+// These components take the plan data as a prop: the WordPress.org build ships it
 // (utils/product.json, refreshed by bin/product-data.js) instead of fetching it from api.bplugins.com.
-import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+import Pricing from '../../../../bpl-tools/Admin/Pricing';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
 import product from './utils/product.json';
 // Own copy of the bpl-tools page: full wp-admin links and only plugins that are live on WordPress.org.
 import OurPlugins from '../../utils/bpl/OurPlugins';

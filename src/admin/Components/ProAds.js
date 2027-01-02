@@ -3,7 +3,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import { checkIcon } from '../../../../bpl-tools/Admin/utils/icons';
 
-import '../../../../bpl-tools/Admin/Welcome/ProAds/style.scss';
+import './pro-ads.scss';
 
 /**
  * "What Pro adds" card on the Welcome page.

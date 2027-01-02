@@ -1,4 +1,4 @@
-import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHTML } from '../../../utils/sanitizeHTML';
 
 import { prefix } from '../../utils/data';
 import { safeIcon } from '../../../utils/security';

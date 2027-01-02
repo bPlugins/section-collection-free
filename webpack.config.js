@@ -4,6 +4,11 @@ const TerserPlugin = require("terser-webpack-plugin");
 const path = require("path");
 const webpack = require("webpack");
 
+// The shared library (bpl-tools, next to this plugin), only in the version named in package.json.
+const LIBRARY = require("./build-tools/check-library")(__dirname);
+// Our copies of bpl-tools panels (Ticker > Advanced) get the same fixes as the library's own.
+const ADVANCED_COPY = path.resolve(__dirname, "src/utils/bpl/advanced");
+
 // WP.org REM-1: every import of bpl-tools/utils/getCSS.js (ours and bpl-tools' own) gets
 // src/utils/safeGetCSS.js instead, which never makes a Google Fonts link for a generic family
 // such as "sans-serif". bpl-tools is not edited; only safeGetCSS.js itself imports the original.
@@ -143,7 +148,7 @@ const OWN_BLOCKS = BLOCK_NAMESPACES.map((ns) => `[data-type^="${ns}/"]`).join(",
 const LIB_DROP = /svg\.bPlBlockIcon|^\.edit-post-visual-editor \.editor-styles-wrapper$|\.(CalendarDay|DayPickerNavigation|rateUs|pricingLicense|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlVideoPlayer|pricingMultiPlanFeatures|pricingLoadingSpinner|pricingFeatureCheck|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|fcSpinner)/;
 // 2.1.4 (LIB-4): bpl-tools classes that nothing in this plugin prints, checked against every built .js and .php
 // file. The icon library's names (.bPlIconLibrary…) are made at run time, so they stay.
-const LIB_EDITOR_DROP = /\.(gap(0|3|5|10|15|20|35)|mt(3|30|35)|mb(3|20|30|35)|m[lr]\d+|flex[3-6]|bPlNowEditing|bPlAutoTab|bPlToolbar|helpTooltip|helpItem|bPlMediaPlaceholder|bPlUrlInput|bplMediaAreaErrorMessage|bPlColorPopover|bplAdvRangeColor|panel-custom-tab|custom-single-tab|css-(wdf2ti-Wrapper|19yq0mf-BeforeIconWrapper|5p7d2w-ThumbWrapper))(?![\w-])/;
+const LIB_EDITOR_DROP = /\.(gap(0|3|5|10|15|20|35)|mt(3|30|35)|mb(3|15|20|30|35)|m[lr]\d+|flex[3-6]|bPlNowEditing|bPlAutoTab|bPlToolbar|helpTooltip|helpItem|bPlMediaPlaceholder|bPlUrlInput|bplMediaAreaErrorMessage|bPlColorPopover|bplAdvRangeColor|bPlGap(0|3|5|10|15|20|35)|bPlMT(0|3|30|35)|bPlMB(0|3|20|30|35)|bPlM[LR]\d+|panel-custom-tab|custom-single-tab|css-(wdf2ti-Wrapper|19yq0mf-BeforeIconWrapper|5p7d2w-ThumbWrapper))(?![\w-])/;
 const LIB_SCOPE = /^(\.(m[tblr]|gap)\d+\b|\.active\b|\.panel-custom-|\.components-button\.has-icon \.dashicon)/;
 // Only while one of this plugin's blocks is selected: src/utils/inspectorMarker.js then puts the class
 // bpsc-block-selected on <body>. :where() keeps the specificity of the original rule.
@@ -156,7 +161,7 @@ const LIB_EDITOR_FILES = /^(index|lead-quiz-section[\\/]index)\.css$/;
 const LIB_CLASS = /\.(bPl|bpl(?!-sc))/;
 const LIB_SELECTED = `:where(body.bpsc-block-selected, ${OWN_BLOCKS})`;
 // bpl-tools keyframes with generic names get this plugin's prefix (with their uses in the same file).
-const LIB_KEYFRAMES = { open: "bpsc-open", toastSlideInUp: "bpsc-toastSlideInUp", bPlDeviceControlReveal: "bpsc-bPlDeviceControlReveal", bPlLoadingSpin: "bpsc-bPlLoadingSpin" };
+const LIB_KEYFRAMES = { open: "bpsc-open", toastSlideInUp: "bpsc-toastSlideInUp", bPlToastSlideInUp: "bpsc-bPlToastSlideInUp", bPlIconLibraryOpen: "bpsc-bPlIconLibraryOpen", bPlDeviceControlReveal: "bpsc-bPlDeviceControlReveal", bPlLoadingSpin: "bpsc-bPlLoadingSpin" };
 // Keyframes of dropped (unused) bpl-tools rules.
 const LIB_DROP_KEYFRAMES = /^(bplPricingSpin|bplFeatureCompareSpin)$/;
 const LIB_FULL_ALIGN = /^(\.wp-block|\.block-editor-block-list__block)\[data-align=["']?full["']?\]$/;
@@ -181,7 +186,7 @@ const scopeSwiper = (root) => {
       if (!rule.nodes.length) rule.remove();
       return;
     }
-    const next = rule.selectors.map((s) => (/^\.swiper(?![a-z])/.test(s.trim()) ? `${SWIPER_BLOCKS} ${s.trim()}` : s));
+    const next = rule.selectors.map((s) => (/^(button)?\.swiper(?![a-z])/.test(s.trim()) ? `${SWIPER_BLOCKS} ${s.trim()}` : s));
     if (next.join() !== rule.selectors.join()) { rule.selectors = next; changed = true; }
   });
   root.walkAtRules(/keyframes$/i, (at) => {
@@ -227,7 +232,7 @@ class ScopeLibraryCSS {
               if (/keyframes$/i.test(at.name) && LIB_KEYFRAMES[at.params.trim()]) { at.params = LIB_KEYFRAMES[at.params.trim()]; changed = true; }
             });
             root.walkDecls(/^(-webkit-)?animation(-name)?$/i, (decl) => {
-              const v = decl.value.replace(/(^|[\s,])(open|toastSlideInUp|bPlDeviceControlReveal|bPlLoadingSpin)(?=$|[\s,])/g, (m, pre, k) => pre + LIB_KEYFRAMES[k]);
+              const v = decl.value.replace(/(^|[\s,])(open|toastSlideInUp|bPlToastSlideInUp|bPlIconLibraryOpen|bPlDeviceControlReveal|bPlLoadingSpin)(?=$|[\s,])/g, (m, pre, k) => pre + LIB_KEYFRAMES[k]);
               if (v !== decl.value) { decl.value = v; changed = true; }
             });
             if (scopeSwiper(root)) changed = true;
@@ -314,7 +319,7 @@ module.exports = {
       // code"). bpl-tools and our own src both use immer 11.2.26; bpl-tools gets its
       // own pinned copy, installed as `immer-bpl`.
       {
-        include: path.resolve(__dirname, "../bpl-tools"),
+        include: LIBRARY,
         resolve: {
           modules: [path.resolve(__dirname, "node_modules")],
           alias: { immer$: "immer-bpl" },
@@ -346,7 +351,7 @@ module.exports = {
       {
         test: /\.jsx?$/,
         enforce: "pre",
-        include: [path.resolve(__dirname, "../bpl-tools"), path.resolve(__dirname, "src")],
+        include: [LIBRARY, path.resolve(__dirname, "src")],
         exclude: /node_modules/,
         use: {
           loader: path.resolve(__dirname, "build-tools/add-text-domain-loader.js"),
@@ -357,7 +362,7 @@ module.exports = {
       {
         test: /\.jsx?$/,
         enforce: "pre",
-        include: path.resolve(__dirname, "../bpl-tools/Components"),
+        include: [path.resolve(LIBRARY, "Components"), ADVANCED_COPY],
         exclude: /node_modules/,
         use: { loader: path.resolve(__dirname, "build-tools/translate-labels-loader.js"), options: { domain: "section-collection" } },
       },
@@ -365,7 +370,7 @@ module.exports = {
       {
         test: /\.jsx?$/,
         enforce: "pre",
-        include: path.resolve(__dirname, "../bpl-tools"),
+        include: [LIBRARY, ADVANCED_COPY],
         exclude: /node_modules/,
         loader: path.resolve(__dirname, "build-tools/editor-compat-loader.js"),
       },
@@ -380,7 +385,7 @@ module.exports = {
       {
         test: /\.jsx?$/,
         enforce: "pre",
-        include: path.resolve(__dirname, "../bpl-tools/Advanced"),
+        include: path.resolve(LIBRARY, "Advanced"),
         exclude: /node_modules/,
         use: { loader: path.resolve(__dirname, "build-tools/strip-premium-loader.js"), options: { value: true } },
       },
@@ -388,11 +393,11 @@ module.exports = {
         test: /\.jsx?$/,
         enforce: "pre",
         include: [
-          path.resolve(__dirname, "../bpl-tools"),
+          LIBRARY,
           path.resolve(__dirname, "src/admin"),
           path.resolve(__dirname, "src/backend"),
         ],
-        exclude: [/node_modules/, path.resolve(__dirname, "../bpl-tools/Advanced")],
+        exclude: [/node_modules/, path.resolve(LIBRARY, "Advanced")],
         use: { loader: path.resolve(__dirname, "build-tools/strip-premium-loader.js") },
       },
     ],

@@ -62,7 +62,7 @@ const SolidBackground = (props) => {
 				</div>}
 
 				renderContent={({ isOpen, onToggle, onClose }) => (
-					<div className='panel-custom-color-control-container'>
+					<div className='panel-custom-color-control-container bPlPanelCustomColorControlContainer'>
 						<BButtonGroup label={__('Type:')} options={[{ label: __('Solid'), value: 'solid' }, { label: __('Gradient'), value: 'gradient' }]} value={tab} onChange={(val) => setTab(val)} />
 
 						{tab === 'solid' && <div style={{ marginTop: '20px' }}>

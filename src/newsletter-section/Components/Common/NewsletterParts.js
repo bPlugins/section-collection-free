@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { safeHref } from '../../../utils/security';
 import { buttonIcons, checkIcon, errorIcon, mailIcon, spinnerIcon } from '../../utils/icons';
 import { avatarColor, isRichTextEmpty } from '../../utils/functions';
-import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHTML } from '../../../utils/sanitizeHTML';
 import { EMAIL_RE, HONEYPOT_FIELD, useSubscribe } from '../../utils/submit';
 
 /**

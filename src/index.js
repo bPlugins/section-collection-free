@@ -8,6 +8,7 @@ import "./editor.scss";
 // barrel that normally pulls it is marked side-effect-free for JS tree-shaking,
 // which otherwise drops this side-effect CSS import.
 import "../../bpl-tools/Components/style.scss";
+import "./utils/_old-helpers.scss";
 import './testimonial_block';
 import './timeline_block';
 import './ticker'
