@@ -99,7 +99,7 @@ const Testimonial3rd = ({ attributes, setAttributes, from }) => {
                 keyboard={{
                   enabled: options.keyboardControl,
                 }}
-                navigation={options.navButton}
+                navigation={options.navButton ? { addIcons: false } : options.navButton}
                 modules={[Keyboard, Navigation, EffectFade, Autoplay]}
               >
                 {testimonials?.map((testimonial, index) => {

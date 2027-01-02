@@ -4,7 +4,7 @@ Donate link:  https://www.buymeacoffee.com/abuhayat
 Tags: gutenberg, sections, blocks, landing page, page builder
 Requires at least: 6.3
 Tested up to: 7.2
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -244,7 +244,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 The JavaScript and CSS in the plugin's `build` folder are compiled. The human-readable source code is public on GitHub:
 
-* Source for this release (2.1.4): https://github.com/bPlugins/section-collection-free/tree/v2.1.4
+* Source for this release (2.1.5): https://github.com/bPlugins/section-collection-free/tree/v2.1.5
 * Repository: https://github.com/bPlugins/section-collection-free
 
 The `src` folder holds the blocks, the dashboard and the editor code; `package.json`, `webpack.config.js` and the helpers in `bin` and `build-tools` are the build setup.
@@ -254,7 +254,7 @@ Some editor controls and dashboard components come from bpl-tools, our shared op
 To build the plugin yourself (Node.js 18 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.4 https://github.com/bPlugins/section-collection-free.git section-collection`
+   `git clone --branch v2.1.5 https://github.com/bPlugins/section-collection-free.git section-collection`
    `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `section-collection` folder, run `npm install` and then `npm run build`.
 
@@ -270,7 +270,7 @@ The usage-data opt-in in `vendor/freemius-lite` is our freemius-lite library: ht
 All are bundled in the plugin (nothing loads from a CDN):
 
 * Leaflet 1.9.4 (BSD-2-Clause), maps
-* Swiper 11.2.10 (MIT), sliders. Swiper 12+ changed its API; the plugin stays on the latest 11.x release.
+* Swiper 12.2.0 (MIT), sliders. The slider styles are the ones from Swiper 11.2.10, kept in `src/utils/swiper-styles`, so existing sliders look the same.
 * Ace 1.45.2 with react-ace 15.0.0 (BSD-3-Clause / MIT), code display
 * React Router 7.18.8 (MIT), dashboard pages
 * immer 11.2.26 (MIT), editor state
@@ -358,6 +358,10 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 == Changelog ==
 
+= 2.1.5 - 2 January, 2027 =
+* Security: the slider library (Swiper) is updated to 12.2.0. Slider and Testimonials look and work the same as before.
+* Changed: settings that had no effect are removed from the editor in 24 sections. Your pages do not change and saved values are kept.
+
 = 2.1.4 - 31 December, 2026 =
 * Security: texts, links and heading tags are checked wherever they are shown, on the page and in the editor, so a script saved in them by a Contributor is not run.
 * Security: the map popup, the inner blocks of Feature Overview and Floating Image, and the ids used in the styles are checked too. Hand-written HTML in a post can no longer use them to run a script or restyle the page.
@@ -416,6 +420,9 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 Older versions (2.0.x and 1.x): see changelog.txt in the plugin folder.
 
 == Upgrade Notice ==
+
+= 2.1.5 - 2 January, 2027 =
+* Security update of the slider library. Your pages look the same.
 
 = 2.1.4 - 31 December, 2026 =
 * Security release: safer section texts, form emails and style values. Section settings open again on every WordPress version from 6.3. Please update.

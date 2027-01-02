@@ -1,8 +1,6 @@
-import { __ } from "@wordpress/i18n";
 import {
   InspectorControls,
   BlockControls,
-  AlignmentToolbar,
 } from "@wordpress/block-editor";
 import { TabPanel } from "@wordpress/components";
 import { tabController } from "../../../../../../bpl-tools/utils/functions";
@@ -17,7 +15,7 @@ import BPlBlockPreview from "./Panel/BplBlockPreview/BplBlockPreview";
 // import BplBlockPreview from "./Panel/BplBlockPreview/BplBlockPreview";
 
 const Settings = ({ attributes, setAttributes, device }) => {
-  const { styleSl, alignment } = attributes;
+  const { styleSl } = attributes;
 
   const updateStyle = (newStyle) => {
     setAttributes({
@@ -60,28 +58,6 @@ const Settings = ({ attributes, setAttributes, device }) => {
       </InspectorControls>
 
       <BlockControls>
-        <AlignmentToolbar
-          value={alignment}
-          onChange={(val) => setAttributes({ alignment: val })}
-          describedBy={__("Block Name Alignment")}
-          alignmentControls={[
-            {
-              title: __("Block Name in left", "section-collection"),
-              align: "left",
-              icon: "align-left",
-            },
-            {
-              title: __("Block Name in center", "section-collection"),
-              align: "center",
-              icon: "align-center",
-            },
-            {
-              title: __("Block Name in right", "section-collection"),
-              align: "right",
-              icon: "align-right",
-            },
-          ]}
-        />
 
         <BPlBlockPreview
           options={toolTipPresets}

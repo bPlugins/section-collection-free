@@ -7,9 +7,8 @@ import { __ } from "@wordpress/i18n";
 import { updateData } from "../../utils/functions";
 import { checkMarkIcon } from "../../utils/icons";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/autoplay";
+import "../../../utils/swiper-styles/swiper.css";
+import "../../../utils/swiper-styles/navigation.css";
 import { Autoplay } from "swiper/modules";
 
 const Testimonial2nd = ({ attributes, setAttributes, from }) => {

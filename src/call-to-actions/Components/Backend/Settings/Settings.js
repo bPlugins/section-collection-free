@@ -1,6 +1,5 @@
 // import Advanced from '../../../../../bpl-tools/Advanced/index';
-import { __ } from '@wordpress/i18n';
-import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
+import { InspectorControls, BlockControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 import { tabController, updateData, } from '../../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs } from '../../../utils/options';
@@ -16,7 +15,7 @@ const themeData = resolveAssets( themeDataRaw );
 
 
 const Settings = ({ attributes, setAttributes, clientId, device }) => {
-	const { alignment, layout } = attributes;
+	const { layout } = attributes;
 
 
 	return <>
@@ -38,12 +37,6 @@ const Settings = ({ attributes, setAttributes, clientId, device }) => {
 
 
 		<BlockControls>
-
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Block Name Alignment')} alignmentControls={[
-				{ title: __('Block Name in left', 'section-collection'), align: 'left', icon: 'align-left' },
-				{ title: __('Block Name in center', 'section-collection'), align: 'center', icon: 'align-center' },
-				{ title: __('Block Name in right', 'section-collection'), align: 'right', icon: 'align-right' }
-			]} />
 
 			<BplBlockPreview blocks={themeData} clientId={clientId} value={layout?.theme} minHeight="150px" minWidth="400px"
 				onChange={(value) => {setAttributes({ layout: updateData(layout, value, "theme")})}}

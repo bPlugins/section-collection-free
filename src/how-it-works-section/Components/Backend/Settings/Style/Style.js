@@ -11,7 +11,7 @@ import {
 } from '../../../../../../../bpl-tools/Components';
 import { Flex } from '@wordpress/components';
 import { updateData } from '../../../../utils/functions';
-import { connectorStyleOptions, stepNumberStyleOptions } from '../../../../utils/options';
+import { connectorStyleOptions } from '../../../../utils/options';
 
 const subLabel = ( text ) => (
 	<p style={ { fontSize: '12px', fontWeight: 600, marginTop: '18px', marginBottom: '6px', color: '#1e1e1e' } }>
@@ -202,14 +202,6 @@ const Style = ( { attributes, setAttributes, device } ) => {
 				{ ! isDarkPreset && (
 					<>
 						{ subLabel( __( 'Step Number Badge', 'section-collection' ) ) }
-						<SelectControl
-							label={ __( 'Badge Style', 'section-collection' ) }
-							value={ stepNumberStyle?.style }
-							options={ stepNumberStyleOptions }
-							onChange={ ( val ) =>
-								setAttributes( { stepNumberStyle: updateData( stepNumberStyle, val, 'style' ) } )
-							}
-						/>
 						<ColorControl
 							label={ __( 'Badge Background', 'section-collection' ) }
 							value={ stepNumberStyle?.backgroundColor }
